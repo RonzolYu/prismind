@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#104e49">
+<title>理林 · 理论物理与量子力学</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="course.js"></script>
+<script defer src="lab.js"></script>
+<script defer src="check-ABC.js"></script>
+<script defer src="check-DE.js"></script>
+<script defer src="check-FGH.js"></script>
+<script defer src="inquiry.js"></script>
+<script defer src="app.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header><div class="bar wrap">
+<a class="brand" href="#home" aria-label="理林首页">
+<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="22" cy="22" r="19.5"/><path d="M9 31Q23 31 22 9M35 31Q21 31 22 9M13 21Q20 20 22 12M31 21Q24 20 22 12"/><circle cx="22" cy="32" r="2" fill="currentColor"/></svg>
+<b>理林</b><small>LILIN</small></a>
+<nav aria-label="课程导航"><a href="#home">课程总览</a><a href="#outline">章节索引</a><a href="#labs">计算实验</a><a href="#records">学习记录</a></nav>
+<button id="find" aria-label="搜索课程，快捷键斜线"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 6 6"/></svg> 搜索课程 <kbd>/</kbd></button>
+</div></header>
+<main id="main" class="wrap" tabindex="-1"><noscript>请开启 JavaScript 以使用本地公式、课文与实验。</noscript></main>
+<footer><div class="wrap"><span>理林　·　知林物理课程</span><a href="#records">本地记录</a><button id="top">回到顶部 ↑</button></div></footer>
+<dialog id="search" aria-labelledby="search-label">
+<div class="searchbar"><label id="search-label" for="query">搜索</label><input type="search" id="query" placeholder="课号、概念或实验" autocomplete="off"><button id="close">关闭</button></div>
+<div id="hits"></div>
+</dialog>
+<div id="toast" role="status"></div>
+</body></html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A16 自动化、调试与小项目 · 数谱</title>
+<meta name="theme-color" content="#101b27">
+<link rel="icon" href="../../KnowledgeGrove/assets/prismind-icon.svg">
+<script src="../../KnowledgeGrove/assets/theme.js"></script>
+<link rel="stylesheet" href="../../KnowledgeGrove/assets/theme.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/A.css">
+</head>
+<body class="lesson">
+<header><div class="top">
+<a class="prism" aria-label="返回知谱首页" href="../../KnowledgeGrove/index.html#home"><img class="brandSign" width="56" src="../../KnowledgeGrove/assets/prismind.svg" alt=""><b>知谱</b></a><a class="brand" href="index.html">数谱 <span>Sumphony</span></a>
+<span class="courseName">数学语言与形式化证明</span>
+<a class="topbtn" href="index.html">全部大类</a>
+<button class="themeSwitch" data-theme-toggle type="button" aria-label="切换到浅色模式"></button></div></header>
+<div class="frame"><div id="shade"></div><aside id="side" aria-label="课程目录"><div class="summary"><div><b>学习进度</b><span class="count" data-count="A">0 / 16 课</span><button id="close" type="button" aria-label="关闭目录"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div><div class="meter"><div data-bar="A"></div></div></div><nav id="nav"><details><summary><small>单元 1</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式语言与逻辑</b></summary><a class="navrow" data-id="A01" href="A01.html"><i>01</i><span>从自然语言到形式系统</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A02" href="A02.html"><i>02</i><span>项、公式与变量绑定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A03" href="A03.html"><i>03</i><span>联结词、量词与边界情形</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A04" href="A04.html"><i>04</i><span>理论、模型与两种完备性</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A05" href="A05.html"><i>05</i><span>集合论与依赖类型论</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A06" href="A06.html"><i>06</i><span>写出可检查的规格</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 2</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>Lean 语言入门</b></summary><a class="navrow" data-id="A07" href="A07.html"><i>07</i><span>工具链、文件与观察命令</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A08" href="A08.html"><i>08</i><span>类型、数与函数</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A09" href="A09.html"><i>09</i><span>模式匹配、列表与递归</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A10" href="A10.html"><i>10</i><span>多态、依赖类型与类型类</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A11" href="A11.html"><i>11</i><span>定理声明、证明状态与报错</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details open><summary><small>单元 3</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式化证明</b></summary><a class="navrow" data-id="A12" href="A12.html"><i>12</i><span>证明状态与基本策略</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A13" href="A13.html"><i>13</i><span>析取、存在与否定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A14" href="A14.html"><i>14</i><span>等式重写与自然数归纳</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A15" href="A15.html"><i>15</i><span>列表性质、单射与集合分配律</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow here" aria-current="page" data-id="A16" href="A16.html"><i>16</i><span>自动化、调试与小项目</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details></nav></aside>
+<main>
+<div class="crumbs"><button id="open" type="button" aria-controls="side" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H21M9 12H21M9 18H21M3 6H4M3 12H4M3 18H4"/></svg> 课程目录</button><span class="trail">单元 3　/　形式化证明</span><div class="jump"><a href="A15.html" aria-label="上一课：列表性质、单射与集合分配律">上一课</a></div></div>
+<section class="hero"><svg viewBox="0 0 400 200" aria-hidden="true">
+<defs><linearGradient id="mt" x2="0" y2="1"><stop stop-color="#84b7a4"/><stop offset="1" stop-color="#4a8779"/></linearGradient><g id="pine"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 0V-56"/><path fill="currentColor" d="M0 -69L-11 -43L-4 -45L-17 -28L-6 -30L-22 -9Q0 -14 22 -9L6 -30L17 -28L4 -45L11 -43Z"/></g><path id="bird" d="M0 0Q7 -3 10 3Q13 -5 21 -6" fill="none" stroke="#f6e0b1" stroke-width="1.7" stroke-linecap="round"/></defs>
+<circle cx="237" cy="87" r="57" fill="#f1c68b"/><text x="237" y="83" text-anchor="middle" font-size="46" fill="#6b4a2c">∀</text><path d="M75 145Q130 104 166 120L223 95L271 120L361 62L420 119V205H56Z" fill="url(#mt)"/>
+<path d="M0 201Q80 184 140 126Q168 114 245 150Q320 90 348 114Q390 129 423 104V211H0Z" fill="#367666"/>
+<path d="M48 205Q101 130 161 157T298 108Q332 78 415 146V208Z" fill="#205748"/>
+<g color="#12453c"><use href="#pine" x="343" y="153"/><use href="#pine" x="370" y="171"/><use href="#pine" x="318" y="164"/><use href="#pine" x="156" y="203"/></g>
+<path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
+<g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
+<div><small>第 A16 课</small><h1>自动化、<wbr>调试与小项目</h1><p>每人加一分，人数和总分都对，就能保证每个人的分数都对吗</p></div></section>
+<nav id="tabs" aria-label="本课小节"><a href="#先看要证明什么">先看要证明什么</a><a href="#项目从边界开始">项目从边界开始</a><a href="#证明人数和总分">证明人数和总分</a><a href="#两条规格漏掉了什么">两条规格漏掉了什么</a><a href="#调试和验收">调试和验收</a><a href="#练习">练习</a><a href="#独立小项目">独立小项目</a></nav>
+<article class="prose">
+<div class="tip"><b>这一课讲</b><div><ul><li>omega、simp、decide 的适用范围</li><li>审查证明：前提、公理、占位</li><li>项目：为一个短函数写两条规格并证明</li></ul><p>先修：<a href="A15.html">A15 列表性质、单射与集合分配律</a></p><p class="sample"><details class="prismCode"><summary>展开示例代码　A16.lean</summary><pre><code>import Std
+
+example : (7 : Nat) / 2 = 3 ∧ 7 % 2 = 1 := by decide
+
+example (xs : List Nat) : (xs ++ []).length = xs.length := by
+  simp
+
+theorem room (a b : Nat) (h : a + 2 ≤ b) : a &lt; b := by
+  omega
+
+theorem undoSub (a b : Nat) (h : b ≤ a) : a - b + b = a := by
+  omega
+
+example : (2 : Nat) - 5 + 5 ≠ 2 := by decide
+
+def bump : List Nat → List Nat
+  | [] =&gt; []
+  | x :: xs =&gt; (x + 1) :: bump xs
+
+#eval bump []
+#eval bump [0]
+#eval bump [2, 4, 6]
+
+example : bump [] = [] := rfl
+example (x : Nat) : bump [x] = [x + 1] := rfl
+
+theorem bumpLength (xs : List Nat) :
+    (bump xs).length = xs.length := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x tail ih =&gt;
+      simp only [bump, List.length_cons, ih]
+
+theorem bumpSum (xs : List Nat) :
+    (bump xs).sum = xs.sum + xs.length := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x tail ih =&gt;
+      simp only [bump, List.sum_cons, List.length_cons, ih]
+      omega
+
+#eval (bump [2, 4, 6]).reverse
+
+theorem bumpSpec (xs : List Nat) :
+    bump xs = xs.map (fun x =&gt; x + 1) := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x tail ih =&gt; simp only [bump, List.map_cons, ih]
+
+def backwards (xs : List Nat) : List Nat := (bump xs).reverse
+
+theorem sumAtEnd (xs : List Nat) (x : Nat) :
+    (xs ++ [x]).sum = xs.sum + x := by
+  induction xs with
+  | nil =&gt; simp
+  | cons y tail ih =&gt;
+      simp only [List.cons_append, List.sum_cons, ih, Nat.add_assoc]
+
+theorem reverseSum (xs : List Nat) : xs.reverse.sum = xs.sum := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x tail ih =&gt;
+      simp only [List.reverse_cons, sumAtEnd, List.sum_cons, ih]
+      omega
+
+example (xs : List Nat) : (backwards xs).length = xs.length := by
+  rw [backwards, List.length_reverse, bumpLength]
+
+example (xs : List Nat) : (backwards xs).sum = xs.sum + xs.length := by
+  rw [backwards, reverseSum, bumpSum]
+
+example : backwards [2, 4, 6] ≠ [2, 4, 6].map (fun x =&gt; x + 1) := by
+  decide
+
+#print axioms bumpLength
+#print axioms bumpSum
+#print axioms bumpSpec
+
+theorem roomAgain (a b : Nat) (h : a + 2 ≤ b) :
+    a &lt; b ∧ b - a ≥ 2 := by
+  constructor
+  · exact room a b h
+  · omega
+
+theorem bumpAppend (xs ys : List Nat) :
+    bump (xs ++ ys) = bump xs ++ bump ys := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x tail ih =&gt;
+      simp only [List.cons_append, bump, ih]
+
+#print axioms bumpAppend
+
+def bonus (k : Nat) : List Nat → List Nat
+  | [] =&gt; []
+  | x :: xs =&gt; (x + k) :: bonus k xs
+
+example (k : Nat) : bonus k [] = [] := rfl
+example (k x : Nat) : bonus k [x] = [x + k] := rfl
+
+theorem bonusLength (k : Nat) (xs : List Nat) :
+    (bonus k xs).length = xs.length := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x tail ih =&gt; simp only [bonus, List.length_cons, ih]
+
+theorem bonusSpec (k : Nat) (xs : List Nat) :
+    bonus k xs = xs.map (fun x =&gt; x + k) := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x tail ih =&gt; simp only [bonus, List.map_cons, ih]
+
+theorem bonusZero (xs : List Nat) : bonus 0 xs = xs := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x tail ih =&gt; simp only [bonus, Nat.add_zero, ih]
+
+#print axioms bonusLength
+#print axioms bonusSpec
+#print axioms bonusZero
+</code></pre></details></p></div></div>
+<p>三名同学按学号排好，原来的分数是 <code>[2, 4, 6]</code>。每人加一分，系统交出 <code>[7, 5, 3]</code>。人数仍是三人，总分也从 12 涨到 15。第一位同学从 2 分变成了 7 分，比应得的 3 分多了 4 分。</p>
+<p>最后一课要交付一个小程序和它的证明。你会先写出两条看似合理的规格，用 Lean 证明它们，再用上面的反例找出两条规格合起来还漏掉的要求。</p>
+<h2 id="先看要证明什么">先看要证明什么</h2>
+<p>在 <a href="A14.html">A14 等式重写与自然数归纳</a> 和 <a href="A15.html">A15 列表性质、单射与集合分配律</a> 中，归纳与分情况决定了证明的大体结构。到了一个具体分支，有些计算和推理可以交给专门的策略。先试三个目标。</p>
+<pre class="lean"><code>import Std
+
+example : (7 : Nat) / 2 = 3 ∧ 7 % 2 = 1 := by decide
+
+example (xs : List Nat) : (xs ++ []).length = xs.length := by
+  simp
+
+theorem room (a b : Nat) (h : a + 2 ≤ b) : a &lt; b := by
+  omega</code></pre>
+<p>第一题只有具体的自然数，Lean 能判定两个等式，再判定它们的合取。第二题里 <code>xs</code> 可以是任意列表，没法把所有列表拿来跑一遍。但库里有“右边拼接空表得到原表”的化简规则，用过之后两边相同。第三题中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math> 也是未知数，不过 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> 至少比 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> 大 2，属于自然数上的线性算术。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">策略</th>
+<th style="text-align: left;">先问自己</th>
+<th style="text-align: left;">适合的任务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>decide</code></td>
+<td style="text-align: left;">能找到判定过程，而且它现在就能算出结果吗？</td>
+<td style="text-align: left;">具体数值、有限对象上的可计算命题</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>simp</code></td>
+<td style="text-align: left;">哪些等式能把目标化得更简单？</td>
+<td style="text-align: left;">展开指定定义、消去空表、使用归纳假设</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>omega</code></td>
+<td style="text-align: left;">目标和前提能写成自然数或整数的线性约束吗？</td>
+<td style="text-align: left;">加减、常数倍、等式和不等式</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>simp only [引理列表]</code> 可以把可用的化简规则限定到列出的内容，便于追查是哪一步改变了目标。<code>omega</code> 能处理 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">2a+b</annotation></semantics></math> 这样的式子。若出现两个未知数相乘的 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">ab</annotation></semantics></math>，</span>就别指望它凭线性算术证明一般的乘法恒等式。</p>
+<div class="example">
+<p><strong>例 1　失败时先查一个小输入</strong></p>
+<p>尝试在自然数里证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mo>+</mo><mi>b</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">a-b+b=a</annotation></semantics></math>。</span>若取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>2</mn><mo>,</mo><mi>b</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">a=2,b=5</annotation></semantics></math>，</span>左边是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>。</span>问题出在命题本身。回到 <a href="A06.html">A06 写出可检查的规格</a>，补上减法不被截断的条件，再把修订后的命题和原来的反例分别交给 Lean。</p>
+<pre class="lean"><code>theorem undoSub (a b : Nat) (h : b ≤ a) : a - b + b = a := by
+  omega
+
+example : (2 : Nat) - 5 + 5 ≠ 2 := by decide</code></pre>
+<p>第一条定理对所有符合前提的输入都成立。第二条只检查一个输入，却足以否定原来的无条件命题。</p>
+</div>
+<h2 id="项目从边界开始">项目从边界开始</h2>
+<p><strong>任务。</strong> 输入一张自然数分数表，每个位置保存一名学生的分数。给每名学生加一分，保持原来的顺序。本题不设满分上限。请先在纸上写下空表、单元素列表和三人列表的预期输出。</p>
+<p>沿用 <a href="A09.html">A09 模式匹配、列表与递归</a> 的两个分支。遇到空表，返回空表。遇到表头 <code>x</code> 和尾表 <code>xs</code>，把 <code>x + 1</code> 放到处理好的尾表前。</p>
+<pre class="lean"><code>def bump : List Nat → List Nat
+  | [] =&gt; []
+  | x :: xs =&gt; (x + 1) :: bump xs
+
+#eval bump []
+#eval bump [0]
+#eval bump [2, 4, 6]
+
+example : bump [] = [] := rfl
+example (x : Nat) : bump [x] = [x + 1] := rfl</code></pre>
+<p>三次求值得到 <code>[]</code>、<code>[1]</code>、<code>[3, 5, 7]</code>。最后两行检查边界。尤其注意 <code>example (x : Nat)</code>，它一次覆盖所有单元素输入，比试一个 <code>[0]</code> 多走了一步。</p>
+<p>现在从两位检查者的立场写规格。班主任要核对人数，财务要核对按分发放的奖励总额。用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> 表示 <code>bump</code>，用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math> 表示长度，用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> 表示列表各项之和。</p>
+<ol type="1">
+<li>人数不变。对任意列表 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">xs</annotation></semantics></math>，</span>有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ell(B(xs))=\ell(xs)</annotation></semantics></math>。</span></li>
+<li>每人加一分后，总分增加原来的人数。对任意列表 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">xs</annotation></semantics></math>，</span>有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma(B(xs))=\sigma(xs)+\ell(xs)</annotation></semantics></math>。</span></li>
+</ol>
+<h2 id="证明人数和总分">证明人数和总分</h2>
+<div class="example">
+<p><strong>例 2　人数不变</strong></p>
+<p>对输入列表归纳。空表直接算出两边都是零。非空表 <code>x :: tail</code> 经过处理，头部变成 <code>x + 1</code>，仍然只占一个位置。剩下的长度靠尾表的归纳假设处理。</p>
+<pre class="lean"><code>theorem bumpLength (xs : List Nat) :
+    (bump xs).length = xs.length := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x tail ih =&gt;
+      simp only [bump, List.length_cons, ih]</code></pre>
+<p>读最后一行时，先展开 <code>bump</code>，再用 <code>List.length_cons</code> 把左右两边的表头各算成 1。此时要证的是</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>a</mi><mi>i</mi><mi>l</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn><mo>=</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>a</mi><mi>i</mi><mi>l</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\ell(B(tail))+1=\ell(tail)+1.</annotation></semantics></math></span></p>
+<p><code>ih</code> 给出的正是两个加号左边的等式，化简就结束了。</p>
+</div>
+<div class="example">
+<p><strong>例 3　总分增加多少</strong></p>
+<p>非空分支里，先处理新表头，再看尾表。设旧尾表总分为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>，</span>长度为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>。</span>由归纳假设，新尾表的总分为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">s+k</annotation></semantics></math>。</span>代入后只剩</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>+</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(x+1)+(s+k)=(x+s)+(k+1).</annotation></semantics></math></span></p>
+<p>左边按处理完的列表求和，右边按原总分加原人数。两个未知量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>,</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">s,k</annotation></semantics></math> 都只参与加法，这正是 <code>omega</code> 能处理的部分。</p>
+<pre class="lean"><code>theorem bumpSum (xs : List Nat) :
+    (bump xs).sum = xs.sum + xs.length := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x tail ih =&gt;
+      simp only [bump, List.sum_cons, List.length_cons, ih]
+      omega</code></pre>
+<p>这里给两个策略分了工。<code>simp only</code> 利用递归定义、求和与长度的方程，把尾表的结论换进去。<code>omega</code> 接手最后的加法等式。若想亲眼看到中间目标，可以在练习副本里把光标放到 <code>omega</code> 前面，查看编辑器显示的证明状态。</p>
+</div>
+<h2 id="两条规格漏掉了什么">两条规格漏掉了什么</h2>
+<p>回到开头。把正确结果倒过来，仍然有三项，总和也没变。更一般地，反转任意有限列表都保持长度与总和。只检查这两项，程序就算把学生的分数倒着发也能过关。</p>
+<p>补一条能逐个位置核对的规格。标准库的 <code>xs.map f</code> 按原顺序把同一个函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 用于每一项。要求我们的程序与“对每一项加一”产生<strong>完全相同的列表</strong>。</p>
+<pre class="lean"><code>#eval (bump [2, 4, 6]).reverse
+
+theorem bumpSpec (xs : List Nat) :
+    bump xs = xs.map (fun x =&gt; x + 1) := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x tail ih =&gt; simp only [bump, List.map_cons, ih]</code></pre>
+<p>第一行输出 <code>[7, 5, 3]</code>，重现了开头的错误。最后一条证明中，非空分支的两个表头都是 <code>x + 1</code>，两个尾表由 <code>ih</code> 保证相等。因此这次连每个位置都检查到了。</p>
+<details>
+<summary>
+用 Lean 验证倒序程序也能通过前两条规格
+</summary>
+<p>故意写一个加完分就把列表倒过来的程序 <code>backwards</code>。先证一个小引理，往表尾追加一项 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>，</span>总和增加 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>。</span>再看反转非空表，原来的首项移到表尾，其他项按归纳假设保持总和。最后只差交换两项相加的顺序。</p>
+<pre class="lean"><code>def backwards (xs : List Nat) : List Nat := (bump xs).reverse
+
+theorem sumAtEnd (xs : List Nat) (x : Nat) :
+    (xs ++ [x]).sum = xs.sum + x := by
+  induction xs with
+  | nil =&gt; simp
+  | cons y tail ih =&gt;
+      simp only [List.cons_append, List.sum_cons, ih, Nat.add_assoc]
+
+theorem reverseSum (xs : List Nat) : xs.reverse.sum = xs.sum := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x tail ih =&gt;
+      simp only [List.reverse_cons, sumAtEnd, List.sum_cons, ih]
+      omega
+
+example (xs : List Nat) : (backwards xs).length = xs.length := by
+  rw [backwards, List.length_reverse, bumpLength]
+
+example (xs : List Nat) : (backwards xs).sum = xs.sum + xs.length := by
+  rw [backwards, reverseSum, bumpSum]
+
+example : backwards [2, 4, 6] ≠ [2, 4, 6].map (fun x =&gt; x + 1) := by
+  decide</code></pre>
+<p>两个带参数的 <code>example</code> 证明，哪怕把所有输入都拿来检查，长度和总和也识别不出这个程序的错误。最后一个 <code>example</code> 只用三名学生的分数，就证明了它违反逐项规格。</p>
+</details>
+<div class="care">
+<p><strong>还要核对输入的含义。</strong> 这三条定理以列表的位置对应学生为前提。若导入成绩时已经把学号排错了，或者制度要求满分封顶，当前模型都没有覆盖。后一种情形甚至会改变总分公式。</p>
+</div>
+<h2 id="调试和验收">调试和验收</h2>
+<p>遇到卡住的证明，先看当前状态和刚执行的一行。下面每个问题都可以在前几课的例子里重现。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">现象</th>
+<th style="text-align: left;">先做的检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">找不到名字或类型不符</td>
+<td style="text-align: left;">用 <code>#check</code> 查看完整名字和类型，核对导入、参数顺序及 <code>Nat</code> 与 <code>Int</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rw</code> 找不到子式</td>
+<td style="text-align: left;">检查要换的那一边是否出现，是否需要 <code>←</code>，要改的是目标还是假设</td>
+</tr>
+<tr>
+<td style="text-align: left;">仍有待证目标</td>
+<td style="text-align: left;">看 <code>constructor</code>、<code>cases</code> 分出了几支，逐支读 <code>⊢</code> 后面的结论</td>
+</tr>
+<tr>
+<td style="text-align: left;">归纳假设用不上</td>
+<td style="text-align: left;">对照递归调用和 <code>ih</code> 中的参数。若递归时累加器改变了，考虑在归纳前把它推广成任意值</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>omega</code> 失败</td>
+<td style="text-align: left;">先用小输入找反例，再检查是否还藏着未展开的列表运算或非线性项</td>
+</tr>
+</tbody>
+</table></div>
+<p>在 <a href="A07.html">A07 工具链、文件与观察命令</a> 的练习工程根目录保存 <code>A16.lean</code>。本课使用 Lean 4.19.0 和随工具链提供的 <code>Std</code>。在终端执行 <code>lean --version</code> 和 <code>lake env lean A16.lean</code>。文件中的三行命令会列出证明依赖的公理：</p>
+<pre class="lean"><code>#print axioms bumpLength
+#print axioms bumpSum
+#print axioms bumpSpec</code></pre>
+<p>在本课使用的版本里，输出为</p>
+<pre class="text"><code>&#39;bumpLength&#39; depends on axioms: [propext]
+&#39;bumpSum&#39; depends on axioms: [propext, Quot.sound]
+&#39;bumpSpec&#39; depends on axioms: [propext]</code></pre>
+<p><code>propext</code> 是命题外延性，<code>Quot.sound</code> 允许在商类型里把等价的代表元判为相等。二者都可能来自证明使用的库引理。像 <a href="A13.html">A13 析取、存在与否定</a> 中的 <code>Classical.choice</code> 一样，是否允许这些依赖要看采用的数学基础。若出现 <code>sorryAx</code>，要继续追查哪里留了占位证明。</p>
+<div class="example">
+<p><strong>例 4　一次故意的错误审查</strong></p>
+<p>假设有人想证明“偶数加偶数仍是偶数”，却提交了 <code>example (n : Nat) : n = n := rfl</code>。这行代码完全可以通过。把它读回中文，只剩下“任意自然数等于自身”。两份偶数假设、相加以及结果的偶性全都不见了。</p>
+<p>同样，若提交的是 <code>bumpLength</code>，检查器只保证长度相等。要验收本课的任务，还要对照每个位置加一的要求，找到对应的 <code>bumpSpec</code>。</p>
+</div>
+<p>交付自己的项目时，一并保存原题、函数、用自然语言写的规格、Lean 声明、关键步骤的说明，以及版本、运行命令和输出。检查是否多添了让命题空真的前提，有没有 <code>sorry</code>、<code>admit</code> 或未经说明的公理。最后让同伴只看定理声明，试着复述程序应该做什么。</p>
+<h2 id="练习">练习</h2>
+<div class="quiz" data-answer="3">
+<p><strong>1.</strong> 已知 <code>a b : Nat</code>、<code>h : a + 2 ≤ b</code>。要证 <code>b - a ≥ 2</code>，哪条策略最直接？</p>
+<ol type="1">
+<li><code>rfl</code></li>
+<li><code>decide</code></li>
+<li><code>omega</code></li>
+</ol>
+<div class="why">
+<p>目标是带有未知量和假设的自然数线性算术。判定具体数值的计算无法直接代替利用 <code>h</code> 的推理，左右两边也无法仅靠定义展开对齐。</p>
+</div>
+</div>
+<div class="quiz" data-answer="2">
+<p><strong>2.</strong> 想知道 <code>bump [1, 3]</code> 是否恰好等于 <code>[2, 4]</code>，并请 Lean 检查一份证明。哪一行完成了这件事？</p>
+<ol type="1">
+<li><code>#eval bump [1, 3]</code></li>
+<li><code>example : bump [1, 3] = [2, 4] := by decide</code></li>
+<li><code>#check (bump [1, 3] = [2, 4])</code></li>
+</ol>
+<div class="why">
+<p>第二行对一个可以判定的具体等式构造证明。第一行给出程序结果，第三行说明这个等式是一个命题。</p>
+</div>
+</div>
+<div class="quiz" data-answer="1">
+<p><strong>3.</strong> 原表为 <code>[2, 4, 6]</code>。哪张新表能通过人数和总分检查，却违反逐项加一？</p>
+<ol type="1">
+<li><code>[5, 3, 7]</code></li>
+<li><code>[3, 5, 7]</code></li>
+<li><code>[3, 5, 8]</code></li>
+</ol>
+<div class="why">
+<p>第一张有三项，总和为 15，但头两个位置颠倒了。第二张完全正确。第三张的总和为 16，连总分检查也过不了。</p>
+</div>
+</div>
+<div class="quiz" data-answer="3">
+<p><strong>4.</strong> 某个定理文件处理结束后，<code>#print axioms</code> 列出了 <code>sorryAx</code>。下一步应该做什么？</p>
+<ol type="1">
+<li>再测几个输入就可以交付</li>
+<li>删掉打印命令</li>
+<li>沿证明依赖找到占位并补齐</li>
+</ol>
+<div class="why">
+<p>删掉检查命令只会隐藏输出。占位也可能出现在被调用的引理里，需要补齐对应的证明，重新检查警告和公理依赖。</p>
+</div>
+</div>
+<div class="question">
+<p><strong>5.</strong> 已知自然数 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mn>2</mn><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a+2\le b</annotation></semantics></math>。</span>先复用本课的 <code>room</code>，再结合 <code>omega</code>，证明 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a&lt;b</annotation></semantics></math> 且 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>−</mo><mi>a</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">b-a\ge2</annotation></semantics></math>。</span>若把前提放宽到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mn>1</mn><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a+1\le b</annotation></semantics></math>，</span>哪个结论会失败？</p>
+<details>
+<summary>
+看解答
+</summary>
+<p><code>constructor</code> 拆出两个目标。已有的定理正好完成第一个，第二个交给线性算术。</p>
+<pre class="lean"><code>theorem roomAgain (a b : Nat) (h : a + 2 ≤ b) :
+    a &lt; b ∧ b - a ≥ 2 := by
+  constructor
+  · exact room a b h
+  · omega</code></pre>
+<p>放宽后，取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>3</mn><mo>,</mo><mi>b</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">a=3,b=4</annotation></semantics></math>。</span>仍有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>&lt;</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">3&lt;4</annotation></semantics></math>，</span>但 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">4-3=1</annotation></semantics></math>，</span>差至少为 2 的结论失败。</p>
+</details>
+</div>
+<div class="question">
+<p><strong>6.</strong> 老师把两班成绩拼成一张表再加分，助教先分别加分再拼起来。请写出两种处理结果完全相同的规格，并证明它。只比较两张表的长度够吗？</p>
+<details>
+<summary>
+看解答
+</summary>
+<p>对任意两张表 <code>xs</code> 和 <code>ys</code>，要求 <code>bump (xs ++ ys) = bump xs ++ bump ys</code>。左侧的拼接和右侧的 <code>bump xs</code> 都沿着 <code>xs</code> 展开，所以选择第一张表归纳。</p>
+<pre class="lean"><code>theorem bumpAppend (xs ys : List Nat) :
+    bump (xs ++ ys) = bump xs ++ bump ys := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x tail ih =&gt;
+      simp only [List.cons_append, bump, ih]
+
+#print axioms bumpAppend</code></pre>
+<p>空表分支两边都化为 <code>bump ys</code>。非空分支两边都以 <code>x + 1</code> 开头，剩下的恰好是尾表的归纳假设。列表相等保证顺序和每项的值都相同。只比较长度会放过开头的错误。</p>
+</details>
+</div>
+<h2 id="独立小项目">独立小项目</h2>
+<p>现在把 <code>bump</code> 的“一分”换成任意自然数 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>。</span>先合上参考代码，单独新建 <code>Bonus.lean</code>，只写 <code>import Std</code>，再试着完成下面的任务。</p>
+<ol type="1">
+<li>写一个函数 <code>bonus (k : Nat) (xs : List Nat) : List Nat</code>。让它依次给每一项加 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>，</span>不改变顺序。</li>
+<li>先检查空表、单元素和 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=0</annotation></semantics></math>。</span>再写出两条适用于任意列表的规格，分别约束长度和每个位置上的值。</li>
+<li>用结构归纳证明它们。试着把输出倒序，确认至少一条规格能发现这个错误。</li>
+<li>运行 <code>lake env lean Bonus.lean</code>，核对警告和定理的公理依赖，保留一次完整输出。用一句话说明每条规格能排除什么错误。</li>
+</ol>
+<details>
+<summary>
+看项目参考实现
+</summary>
+<p>把下列代码接在 <code>import Std</code> 后即可单独运行。下载的 <code>A16.lean</code> 末尾也包含这一段。</p>
+<pre class="lean"><code>def bonus (k : Nat) : List Nat → List Nat
+  | [] =&gt; []
+  | x :: xs =&gt; (x + k) :: bonus k xs
+
+example (k : Nat) : bonus k [] = [] := rfl
+example (k x : Nat) : bonus k [x] = [x + k] := rfl
+
+theorem bonusLength (k : Nat) (xs : List Nat) :
+    (bonus k xs).length = xs.length := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x tail ih =&gt; simp only [bonus, List.length_cons, ih]
+
+theorem bonusSpec (k : Nat) (xs : List Nat) :
+    bonus k xs = xs.map (fun x =&gt; x + k) := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x tail ih =&gt; simp only [bonus, List.map_cons, ih]
+
+theorem bonusZero (xs : List Nat) : bonus 0 xs = xs := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x tail ih =&gt; simp only [bonus, Nat.add_zero, ih]
+
+#print axioms bonusLength
+#print axioms bonusSpec
+#print axioms bonusZero</code></pre>
+<p>第二条一般性规格用 <code>map</code> 保留每个位置对应的输入。对 <code>[2, 4]</code> 取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k=3</annotation></semantics></math>，</span>输出应为 <code>[5, 7]</code>，倒序的 <code>[7, 5]</code> 会违反这条规格。第一条长度规格仍然成立。</p>
+</details>
+<div class="note">
+<p>项目根据讲义第 3.12–3.15 节编写。至此完成从自然语言陈述、编写程序到审查形式证明的整条 A 类路线。</p>
+</div>
+
+</article>
+<div id="bottom"><button id="done" class="primary" type="button" data-lesson="A16" aria-pressed="false">标记为学完</button><a class="outline" href="A.html">返回本类大纲</a></div>
+<footer>内容依据《数学形式化与 Lean 证明》§3.12、§3.13、§3.14、§3.15（PDF 第 42–45 页）。学习进度只保存在本机浏览器里。</footer>
+</main></div>
+<script src="assets/shell.js"></script>
+<script src="assets/lesson.js"></script>
+</body>
+</html>

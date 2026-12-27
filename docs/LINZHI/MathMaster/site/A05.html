@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A05 集合论与依赖类型论 · 数谱</title>
+<meta name="theme-color" content="#101b27">
+<link rel="icon" href="../../KnowledgeGrove/assets/prismind-icon.svg">
+<script src="../../KnowledgeGrove/assets/theme.js"></script>
+<link rel="stylesheet" href="../../KnowledgeGrove/assets/theme.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/A.css">
+</head>
+<body class="lesson">
+<header><div class="top">
+<a class="prism" aria-label="返回知谱首页" href="../../KnowledgeGrove/index.html#home"><img class="brandSign" width="56" src="../../KnowledgeGrove/assets/prismind.svg" alt=""><b>知谱</b></a><a class="brand" href="index.html">数谱 <span>Sumphony</span></a>
+<span class="courseName">数学语言与形式化证明</span>
+<a class="topbtn" href="index.html">全部大类</a>
+<button class="themeSwitch" data-theme-toggle type="button" aria-label="切换到浅色模式"></button></div></header>
+<div class="frame"><div id="shade"></div><aside id="side" aria-label="课程目录"><div class="summary"><div><b>学习进度</b><span class="count" data-count="A">0 / 16 课</span><button id="close" type="button" aria-label="关闭目录"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div><div class="meter"><div data-bar="A"></div></div></div><nav id="nav"><details open><summary><small>单元 1</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式语言与逻辑</b></summary><a class="navrow" data-id="A01" href="A01.html"><i>01</i><span>从自然语言到形式系统</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A02" href="A02.html"><i>02</i><span>项、公式与变量绑定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A03" href="A03.html"><i>03</i><span>联结词、量词与边界情形</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A04" href="A04.html"><i>04</i><span>理论、模型与两种完备性</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow here" aria-current="page" data-id="A05" href="A05.html"><i>05</i><span>集合论与依赖类型论</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A06" href="A06.html"><i>06</i><span>写出可检查的规格</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 2</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>Lean 语言入门</b></summary><a class="navrow" data-id="A07" href="A07.html"><i>07</i><span>工具链、文件与观察命令</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A08" href="A08.html"><i>08</i><span>类型、数与函数</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A09" href="A09.html"><i>09</i><span>模式匹配、列表与递归</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A10" href="A10.html"><i>10</i><span>多态、依赖类型与类型类</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A11" href="A11.html"><i>11</i><span>定理声明、证明状态与报错</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 3</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式化证明</b></summary><a class="navrow" data-id="A12" href="A12.html"><i>12</i><span>证明状态与基本策略</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A13" href="A13.html"><i>13</i><span>析取、存在与否定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A14" href="A14.html"><i>14</i><span>等式重写与自然数归纳</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A15" href="A15.html"><i>15</i><span>列表性质、单射与集合分配律</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A16" href="A16.html"><i>16</i><span>自动化、调试与小项目</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details></nav></aside>
+<main>
+<div class="crumbs"><button id="open" type="button" aria-controls="side" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H21M9 12H21M9 18H21M3 6H4M3 12H4M3 18H4"/></svg> 课程目录</button><span class="trail">单元 1　/　形式语言与逻辑</span><div class="jump"><a href="A04.html" aria-label="上一课：理论、模型与两种完备性">上一课</a><a href="A06.html" aria-label="下一课：写出可检查的规格">下一课</a></div></div>
+<section class="hero"><svg viewBox="0 0 400 200" aria-hidden="true">
+<defs><linearGradient id="mt" x2="0" y2="1"><stop stop-color="#84b7a4"/><stop offset="1" stop-color="#4a8779"/></linearGradient><g id="pine"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 0V-56"/><path fill="currentColor" d="M0 -69L-11 -43L-4 -45L-17 -28L-6 -30L-22 -9Q0 -14 22 -9L6 -30L17 -28L4 -45L11 -43Z"/></g><path id="bird" d="M0 0Q7 -3 10 3Q13 -5 21 -6" fill="none" stroke="#f6e0b1" stroke-width="1.7" stroke-linecap="round"/></defs>
+<circle cx="237" cy="87" r="57" fill="#f1c68b"/><text x="237" y="83" text-anchor="middle" font-size="46" fill="#6b4a2c">∀</text><path d="M75 145Q130 104 166 120L223 95L271 120L361 62L420 119V205H56Z" fill="url(#mt)"/>
+<path d="M0 201Q80 184 140 126Q168 114 245 150Q320 90 348 114Q390 129 423 104V211H0Z" fill="#367666"/>
+<path d="M48 205Q101 130 161 157T298 108Q332 78 415 146V208Z" fill="#205748"/>
+<g color="#12453c"><use href="#pine" x="343" y="153"/><use href="#pine" x="370" y="171"/><use href="#pine" x="318" y="164"/><use href="#pine" x="156" y="203"/></g>
+<path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
+<g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
+<div><small>第 A05 课</small><h1>集合论与依赖类型论</h1><p>读懂冒号右边，就知道左边要交出一份怎样的证明</p></div></section>
+<nav id="tabs" aria-label="本课小节"><a href="#成员命题与类型判断">成员命题与类型判断</a><a href="#命题即类型证明即项">命题即类型，证明即项</a><a href="#真值和证明">真值和证明</a><a href="#哪些等式能直接算出来">哪些等式能直接算出来</a><a href="#练习">练习</a></nav>
+<article class="prose">
+<div class="tip"><b>这一课讲</b><div><ul><li>x ∈ S 是命题，a : A 是类型判断</li><li>命题即类型，证明即项；Prop 与 Bool</li><li>定义相等与命题相等</li></ul><p>先修：<a href="A03.html">A03 联结词、量词与边界情形</a></p><p class="sample"><details class="prismCode"><summary>展开示例代码　A05.lean</summary><pre><code>example (P Q : Prop) (h : P ∧ Q) : Q ∧ P :=
+  ⟨h.right, h.left⟩
+
+def double (n : Nat) : Nat := n + n
+
+example : double 3 = 6 := rfl
+
+example (n : Nat) : double n = n + n := rfl
+example (m n : Nat) : m + n = n + m := Nat.add_comm m n
+
+example (P Q : Prop) (h : P ∧ (P → Q)) : Q ∧ P :=
+  ⟨h.right h.left, h.left⟩
+</code></pre></details></p></div></div>
+<p>假设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> 是所有小于 5 的自然数组成的集合。把 3 换成 8，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">3\in S</annotation></semantics></math> 变成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">8\in S</annotation></semantics></math>，</span>一句真话就变成了假话。但 3 和 8 都是自然数，在 Lean 里都可以写在 <code>: Nat</code> 的左边。这两个检查有什么区别？</p>
+<h2 id="成员命题与类型判断">成员命题与类型判断</h2>
+<p>集合论用集合和成员关系组织对象。给定集合 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>，</span>写 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">x\in S</annotation></semantics></math> 就提出了一个<strong>命题</strong>，可以问在给定前提下能否证明它，或能否证明它的否定。正如 <a href="A04.html">A04 理论、模型与两种完备性</a> 所示，前提也可能不足以决定答案。</p>
+<p>类型论先给表达式分类。一个表达式叫作<strong>项</strong>，可以是一个数、一个函数，也可以是一份证明。写 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>:</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">a:A</annotation></semantics></math>，</span>读作“项 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> 的类型是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>”。这是一个<strong>类型判断</strong>。例如 <code>3 : Nat</code> 说 3 具有自然数类型。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>A</mi><mo>→</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">f:A\to B</annotation></semantics></math> 且 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>:</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">a:A</annotation></semantics></math>，</span>那么 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">f(a):B</annotation></semantics></math>。</span>给函数传入不匹配的参数时，检查器就要指出问题。</p>
+<div class="example">
+<p><strong>例 1</strong> 用同一个集合看两种检查。</p>
+<p>在自然数类型上，把集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> 写成一个逐个描述成员条件的<strong>谓词</strong>：</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>:</mo><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow><mo>→</mo><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mtext mathvariant="normal">表示</mtext><mspace width="0.222em"></mspace><mi>n</mi><mo>&lt;</mo><mn>5</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">S:\mathrm{Nat}\to\mathrm{Prop},\qquad S(n)\ \text{表示}\ n&lt;5.</annotation></semantics></math></span></p>
+<p>这里 <code>Prop</code> 表示命题所在的类型。给 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> 一个自然数，得到一句话。写 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">n\in S</annotation></semantics></math> 就是在说 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(n)</annotation></semantics></math>。</span></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">取值</th>
+<th style="text-align: left;">类型检查</th>
+<th style="text-align: left;">成员命题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;"><code>3 : Nat</code> 通过</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>&lt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">3&lt;5</annotation></semantics></math> 为真</td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;"><code>8 : Nat</code> 通过</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>&lt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">8&lt;5</annotation></semantics></math> 为假</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果把字符串 <code>"8"</code> 直接传给这个只接收自然数的 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>，</span>检查器会先报告类型不匹配。连合适的命题都还没组成，谈不上真假。</p>
+</div>
+<p>集合语言和类型语言可以一起用。先规定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 是自然数，再讨论它在不在某个集合中。Lean 把已经声明的变量、类型和假设记在<strong>上下文</strong>里。例如：</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>:</mo><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>S</mi><mo>:</mo><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow><mo>→</mo><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>h</mi><mo>:</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">n:\mathrm{Nat},\quad S:\mathrm{Nat}\to\mathrm{Prop},\quad h:S(n).</annotation></semantics></math></span></p>
+<p>前两项告诉我们怎样读 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(n)</annotation></semantics></math>。</span>最后一项多给了一份证据，名字叫 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>，</span>证明 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 确实满足条件。</p>
+<h2 id="命题即类型证明即项">命题即类型，证明即项</h2>
+<p>来读三行冒号。每行都把左边当作一个项来检查。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">写法</th>
+<th style="text-align: left;">左边是什么</th>
+<th style="text-align: left;">这行说了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Nat : Type</code></td>
+<td style="text-align: left;">自然数类型</td>
+<td style="text-align: left;">它是一种数据类型</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>(2 = 2) : Prop</code></td>
+<td style="text-align: left;">一个等式</td>
+<td style="text-align: left;">它是一个命题</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>h : 2 = 2</code></td>
+<td style="text-align: left;">一份证明</td>
+<td style="text-align: left;">它证明了这个等式</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>:</mo><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></mrow><annotation encoding="application/x-tex">P:\mathrm{Prop}</annotation></semantics></math>，</span>就可以把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 本身当作一种类型。要证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>，</span>就要构造一个类型为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 的项。这叫 <strong>Curry–Howard 对应</strong>。<a href="A03.html">A03 联结词、量词与边界情形</a> 里的证明任务，现在都能从目标的形状读出来。</p>
+<ul>
+<li><strong>合取</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∧</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P\land Q</annotation></semantics></math> 要两份证明，放在一起。已经拿到它，就能分别取出两份。</li>
+<li><strong>蕴含</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>→</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P\to Q</annotation></semantics></math> 要一个函数，无论交给它哪一份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 的证明，都能给出一份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 的证明。</li>
+<li><strong>全称</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>n</mi><mo>:</mo><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow><mo>,</mo><mspace width="0.222em"></mspace><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\forall n:\mathrm{Nat},\ R(n)</annotation></semantics></math> 也要一个函数。这回输入自然数 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>，</span>输出一份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">R(n)</annotation></semantics></math> 的证明。输出的类型里出现了输入的 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>，</span>这叫<strong>依赖函数</strong>。</li>
+</ul>
+<p>点下面的符号，试着使用每份证明。Lean 把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math> 写成 <code>f x</code>，即把参数直接写在函数名后面。</p>
+<div class="widget" data-widget="proof-cards">
+<p>（这里是命题与类型对照卡，需要启用 JavaScript。）</p>
+</div>
+<p>试一试：</p>
+<ol type="1">
+<li>选“合取”，先取右边，再取左边。怎样用这两份证明组成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>∧</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">Q\land P</annotation></semantics></math>？</span></li>
+<li>选“蕴含”，把 <code>hq : Q</code> 交给 <code>f</code>。为什么不能借此证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>？</span></li>
+<li>选“全称”，把 2 换成 5。两次输入都是自然数，输出的证明各自证明哪条不等式？</li>
+</ol>
+<div class="example">
+<p><strong>例 2</strong> 将 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∧</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P\land Q</annotation></semantics></math> 的证明改装成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>∧</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">Q\land P</annotation></semantics></math> 的证明。</p>
+<p>已知 <code>h : P ∧ Q</code>。目标的左边是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>，</span>从 <code>h.right</code> 取。右边是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>，</span>从 <code>h.left</code> 取。按这个顺序装进尖括号，就得到了完整的证明项。</p>
+<pre class="lean"><code>example (P Q : Prop) (h : P ∧ Q) : Q ∧ P :=
+  ⟨h.right, h.left⟩</code></pre>
+<p>第一行先声明两个命题和一份已知证明，最后一个冒号后面给出目标。<code>:=</code> 后面交出证明项。交换两份证明就够了，整个过程都不用知道 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 具体说的是什么。</p>
+</div>
+<p>依赖还可以出现在数据里。例如把长度为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 的向量记作 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{Vector}(A,n)</annotation></semantics></math>，</span>其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 是每个分量的类型。长度 2 和长度 3 给出不同类型。想把两支向量逐项相加，可以把“长度相同”直接写进函数的参数类型。</p>
+<h2 id="真值和证明">真值和证明</h2>
+<p>程序常常需要根据一次比较决定往哪走。Lean 有一种数据类型 <code>Bool</code>，只有 <code>true</code> 和 <code>false</code> 两个值。命题和布尔值的区别，在同一次比较里就看得见。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">表达式</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">能做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>(3 : Nat) == 3</code></td>
+<td style="text-align: left;"><code>Bool</code></td>
+<td style="text-align: left;">计算，结果是 <code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>(3 : Nat) = 3</code></td>
+<td style="text-align: left;"><code>Prop</code></td>
+<td style="text-align: left;">提出等式，等待证明</td>
+</tr>
+</tbody>
+</table></div>
+<p>对自然数相等这样的<strong>可判定命题</strong>，有一个能判明正反的过程。Lean 可以用 <code>decide</code> 把判定结果转成布尔值，也可以用判定过程构造证明。若换成自己写的比较程序，还要说明程序返回 <code>true</code> 和数学命题成立之间有什么关系。</p>
+<div class="care">
+<p><strong>命题写对了，还要交出证明。</strong> <code>(2 = 3) : Prop</code> 这项类型检查能够通过，因为它确实是个命题。也别把 <code>true</code> 直接当成任意真命题的证明，它本身是个布尔值。</p>
+<p>同样，证明“存在一个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>”和编写“返回一个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>”的程序有不同的要求。Lean 限制从 <code>Prop</code> 中直接取出计算数据的方式。要让程序实际返回见证，设计返回类型时就应把见证作为数据保留下来。</p>
+</div>
+<h2 id="哪些等式能直接算出来">哪些等式能直接算出来</h2>
+<p>定义一个把自然数翻倍的函数，再用它写一道等式。</p>
+<pre class="lean"><code>def double (n : Nat) : Nat := n + n
+
+example : double 3 = 6 := rfl</code></pre>
+<p>检查器展开定义，先把 <code>double 3</code> 变成 <code>3 + 3</code>，再算到 <code>6</code>。等式两边通过展开、计算就能对上，这叫<strong>定义相等</strong>。<code>rfl</code> 是自反性证明，在这里相当于交出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">6=6</annotation></semantics></math> 的证明。</p>
+<p>把 3 换成未知数 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>，</span><code>double n = n + n</code> 仍然可以用 <code>rfl</code>，因为只展开一层就对上了。再试另一种等式：</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><mi>n</mi><mo>=</mo><mi>n</mi><mo>+</mo><mi>m</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">m+n=n+m.</annotation></semantics></math></span></p>
+<p>当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>,</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m,n</annotation></semantics></math> 都是任意自然数时，交换两边的加数需要用到加法交换律。仅靠计算，一般无法把两边化成同一个表达式。</p>
+<div class="example">
+<p><strong>例 3</strong> 两个等式都是真的，证明方式却不同。</p>
+<pre class="lean"><code>example (n : Nat) : double n = n + n := rfl
+example (m n : Nat) : m + n = n + m := Nat.add_comm m n</code></pre>
+<p>第二行把已经证明的加法交换律 <code>Nat.add_comm</code> 用在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>,</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m,n</annotation></semantics></math> 上，得到目标需要的证明。</p>
+</div>
+<p>写 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a=b</annotation></semantics></math> 提出的是<strong>命题相等</strong>，即把相等作为一个命题来证明。定义相等足以让 <code>rfl</code> 完成这类目标。遇到 <code>rfl</code> 不能完成的目标，还可以找定理、做归纳或用已知等式改写，见 <a href="A14.html">A14 等式重写与自然数归纳</a>。</p>
+<h2 id="练习">练习</h2>
+<div class="quiz" data-answer="3">
+<p><strong>1.</strong> 已知 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>:</mo><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></mrow><annotation encoding="application/x-tex">n:\mathrm{Nat}</annotation></semantics></math> 且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> 是所有小于 5 的自然数组成的集合。还要补上什么，才能断定 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">n\in S</annotation></semantics></math>？</span></p>
+<ol type="1">
+<li><code>Nat : Type</code></li>
+<li>一份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n=n</annotation></semantics></math> 的证明</li>
+<li>一份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&lt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">n&lt;5</annotation></semantics></math> 的证明</li>
+</ol>
+<div class="why">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 的类型只规定它是自然数。8 也有这个类型，却不满足成员条件。把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(n)</annotation></semantics></math> 展开，恰好要证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&lt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">n&lt;5</annotation></semantics></math>。</span></p>
+</div>
+</div>
+<div class="quiz" data-answer="2">
+<p><strong>2.</strong> 已知 <code>h : P ∧ Q</code> 和 <code>f : Q → R</code>。哪一项给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> 的证明？</p>
+<ol type="1">
+<li><code>h.left</code></li>
+<li><code>f h.right</code></li>
+<li><code>f h.left</code></li>
+</ol>
+<div class="why">
+<p><code>h.right</code> 的类型是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>，</span>正好能交给 <code>f</code>。<code>h.left</code> 只证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>，</span>题目没有告诉我们如何把它转为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 的证明。</p>
+</div>
+</div>
+<div class="quiz" data-answer="1">
+<p><strong>3.</strong> 在 Lean 里，<code>(2 : Nat) == 3</code> 的类型和结果是什么？</p>
+<ol type="1">
+<li>类型是 <code>Bool</code>，结果是 <code>false</code></li>
+<li>类型是 <code>Prop</code>，还需要证明</li>
+<li>两个数不等，无法通过类型检查</li>
+</ol>
+<div class="why">
+<p><code>==</code> 在这里执行自然数的布尔比较，两个输入都符合要求。写单个等号才会得到等式命题。</p>
+</div>
+</div>
+<div class="quiz" data-answer="2">
+<p><strong>4.</strong> 沿用本课的 <code>double</code>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>,</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m,n</annotation></semantics></math> 为任意自然数。哪一个目标只靠 <code>rfl</code> 就能完成？</p>
+<ol type="1">
+<li><code>m + n = n + m</code></li>
+<li><code>double n = n + n</code></li>
+<li><code>double n = n</code></li>
+</ol>
+<div class="why">
+<p>第二项左边展开定义就和右边一样。第一项需要证明加法交换律。第三项取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math> 就失败。</p>
+</div>
+</div>
+<div class="question">
+<p><strong>5.</strong> 已知 <code>h : P ∧ (P → Q)</code>。请先写出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 的证明，再写出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>∧</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">Q\land P</annotation></semantics></math> 的证明。每一步都标出所用证明的类型。</p>
+<details>
+<summary>
+看解答
+</summary>
+<p>先取左边 <code>h.left : P</code>。再取右边 <code>h.right : P → Q</code>，它需要的正好是刚取出的那份证明。</p>
+<p>把右边的函数用在左边的证明上，得到 <code>h.right h.left : Q</code>。最后按目标的顺序，把它和原来那份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 的证明配在一起。</p>
+<pre class="lean"><code>example (P Q : Prop) (h : P ∧ (P → Q)) : Q ∧ P :=
+  ⟨h.right h.left, h.left⟩</code></pre>
+</details>
+</div>
+<div class="question">
+<p><strong>6.</strong> 假设 <code>R : Nat → Prop</code>，<code>g : ∀ n : Nat, R n</code>。怎样构造 <code>R 2 ∧ R 5</code> 的证明？反过来，只给你这两份证明，能否恢复对所有自然数的证明？</p>
+<details>
+<summary>
+看解答
+</summary>
+<p>分别代入 2 和 5，得到 <code>g 2 : R 2</code> 与 <code>g 5 : R 5</code>，合起来是 <code>⟨g 2, g 5⟩</code>。这里同一个函数给出了两种类型的证明，因为输出类型依赖输入。</p>
+<p>反过来通常做不到。取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">R(n)</annotation></semantics></math> 为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&lt;</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">n&lt;6</annotation></semantics></math>，</span>则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>&lt;</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">2&lt;6</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>&lt;</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">5&lt;6</annotation></semantics></math> 都能证明，但代入 6 就要证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>&lt;</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">6&lt;6</annotation></semantics></math>，</span>这是假的。两个特例没法代替对任意输入都适用的方法。</p>
+</details>
+</div>
+<div class="note">
+<p>命题与类型对照卡、练习为新编。翻倍函数沿用讲义中的定义。</p>
+</div>
+
+</article>
+<div id="bottom"><button id="done" class="primary" type="button" data-lesson="A05" aria-pressed="false">标记为学完</button><a class="outline" href="A06.html">下一课：A06 写出可检查的规格</a></div>
+<footer>内容依据《数学形式化与 Lean 证明》§1.6（PDF 第 10–12 页）。学习进度只保存在本机浏览器里。</footer>
+</main></div>
+<script src="assets/shell.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/plane.js"></script>
+<script src="assets/widgets/proof-cards.js"></script>
+</body>
+</html>

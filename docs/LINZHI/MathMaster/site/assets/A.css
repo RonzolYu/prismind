@@ -1,0 +1,218 @@
+/* A 类 Lean 代码 */
+.prose pre.lean, .number-inputs ~ details pre { color: #f1fcf6; background: #163e35; border-color: #163e35; }
+.prose pre.lean::before { content: "Lean 4"; display: block; color: #a0debd; margin-bottom: 7px; font: 600 12px/1.5 var(--sans); letter-spacing: .6px; }
+
+/* A02 变量绑定、A03 量词对局 */
+.logic-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.logic-tools .presets { margin-bottom: 0; }
+.logic-tools .outline { padding: 6px 14px; font-size: 14px; }
+.logic-tools .outline:hover { background: var(--mint); }
+.logic-math { font: clamp(21px, 3vw, 27px)/1.45 var(--math); color: var(--ink); }
+.logic-box { background: var(--bg); border-radius: 12px; padding: 16px; }
+.logic-box + .logic-tools { margin-top: 20px; }
+.logic-formula, .logic-part { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 5px; }
+.logic-part { gap: 3px; border-bottom: 2px solid transparent; padding: 6px 0; }
+.logic-part button { min-height: 38px; min-width: 34px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); padding: 0 6px; }
+.logic-part button:hover { border-color: var(--g); }
+.logic-part button.matched { background: var(--mint); border-color: var(--g); color: var(--g); }
+.logic-part button[aria-pressed="true"] { background: var(--g); color: var(--on-g); border-color: var(--g); }
+.logic-part button.free[aria-pressed="true"] { background: var(--tan); color: var(--orange); border-color: var(--orange); }
+.logic-box .logic-info { margin: 10px 0 0; color: var(--text); }
+.logic-results, .logic-round { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.logic-card { min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 14px; overflow-wrap: anywhere; }
+.logic-card[data-tone="good"] { background: var(--good-bg); border-color: var(--good-line); color: var(--good); }
+.logic-card[data-tone="bad"] { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad); }
+.logic-card .logic-math { display: block; margin: 8px 0; color: inherit; }
+.logic-card .logic-math em { font-style: normal; border-bottom: 2px solid currentColor; }
+.logic-card .outline { padding: 6px 14px; border-color: currentColor; font-size: 14px; color: inherit; }
+.logic-card .outline:hover { background: var(--surface); }
+.logic-turn { display: flex; align-items: center; gap: 10px; }
+.logic-turn > span { border-radius: 50%; background: var(--mint); color: var(--g); flex: none; width: 29px; line-height: 29px; text-align: center; font-weight: 640; }
+.logic-round [aria-current="step"] { background: var(--mint); border-color: var(--good-line); }
+.logic-round [aria-current="step"] .logic-turn > span { background: var(--g); color: var(--on-g); }
+.logic-round .logic-math { margin: 10px 0 0; }
+.logic-play { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 12px; }
+.logic-play input { width: 9em; max-width: 40vw; padding: 8px 10px; font: inherit; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); border-radius: 10px; }
+.logic-play .primary { padding: 9px 18px; }
+.logic-round + .logic-box { margin-top: 14px; overflow-wrap: anywhere; }
+.logic-box[data-tone="bad"] { background: var(--bad-bg); }
+.logic-box[data-tone="good"] { background: var(--good-bg); }
+@media (max-width: 560px) {
+  .logic-results { grid-template-columns: 1fr; }
+  .logic-box, .logic-card { padding: 12px; }
+  .logic-round { gap: 8px; }
+  .logic-turn { gap: 6px; font-size: 14px; flex-wrap: wrap; }
+  .logic-turn > span { width: 23px; line-height: 23px; }
+}
+
+/* A04：上下两条路线，箭头方向分别对应可靠性和演算完备性。 */
+.logic-map { margin: 22px 0; padding: 18px; border-radius: var(--rad); background: var(--surface); border: 1px solid var(--line); font-size: 15px; text-align: center; line-height: 1.55; }
+.logic-map figcaption { margin-bottom: 14px; font-weight: 600; color: var(--ink); }
+.logic-lane { display: grid; align-items: center; grid-template-columns: auto 1fr 1.6fr auto; gap: 12px; padding: 14px 18px; color: var(--g); background: var(--mint); border-radius: 11px; }
+.logic-lane:last-child { background: var(--tan); color: var(--orange); }
+.logic-lane b { padding-right: 14px; border-right: 1px solid currentColor; }
+.logic-lane i { font: italic 23px/1.4 var(--math); white-space: nowrap; }
+.logic-lane span { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.logic-lane span::after { content: "→"; font: 22px var(--math); }
+.logic-bridges { display: flex; justify-content: space-evenly; gap: 12px; padding: 14px 0; }
+.logic-bridges > div { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; align-items: center; text-align: left; }
+.logic-bridges span { grid-row: 1 / 3; font: 34px var(--math); }
+.logic-bridges b { color: var(--ink); }
+@media (max-width: 690px) {
+  .logic-map { padding: 12px; }
+  .logic-lane { grid-template-columns: auto 1fr; gap: 3px 12px; text-align: left; padding: 12px 14px; }
+  .logic-lane b { justify-self: start; }
+  .logic-lane i { grid-area: 1 / 2; }
+  .logic-lane span { grid-column: 1 / -1; justify-content: flex-start; }
+  .logic-lane span::after { content: none; }
+  .logic-lane span + span::before { content: "↳"; }
+  .logic-bridges > div { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 3px; }
+  .logic-bridges span { grid-row: 1; line-height: 1; }
+  .logic-bridges small { text-wrap: balance; }
+}
+
+/* A05：命题与类型对照卡 */
+.proof-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.proof-kinds button { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 7px 3px; min-height: 44px; }
+.proof-kinds button span { font: 21px/1.2 var(--math); }
+.proof-form { padding: 14px 16px; border-radius: 11px; background: var(--bg); text-align: center; }
+.proof-form code { display: block; margin: 6px 0; color: var(--g); font: 22px/1.5 var(--math); }
+.proof-form p { margin: 0; text-wrap: balance; color: var(--text); }
+.proof-try { margin: 18px 0 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; }
+.proof-try > div { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.proof-try button { border-radius: 9px; border: 1px solid var(--line); color: var(--g); padding: 9px 16px; min-height: 44px; }
+.proof-try button:hover, .proof-try button[aria-pressed="true"] { background: var(--mint); border-color: var(--g); }
+.proof-out { display: grid; gap: 4px; background: var(--mint); color: var(--g); border-radius: 11px; padding: 13px 16px; text-wrap: pretty; }
+.proof-out b { font: 20px/1.4 var(--math); }
+.proof-out.proof-error { background: var(--tan); color: var(--tan-ink); }
+.proof-out.proof-error b { font: 600 16px/1.6 var(--sans); color: var(--orange); }
+@media (max-width: 440px) {
+  .proof-kinds button { gap: 4px; }
+  .proof-form code { font-size: 19px; }
+}
+
+/* A06 精度与阈值 */
+.limit-input { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
+.widget .limit-input label { display: flex; flex-wrap: wrap; font-weight: 600; flex: 1 1 230px; }
+.widget .limit-input input { flex: 1 1 90px; max-width: 310px; min-width: 76px; }
+.limit-input output { color: var(--g); min-width: 42px; font-variant-numeric: tabular-nums; }
+.limit-input button { padding: 6px 14px; font-size: 14px; border: 1px solid var(--line); border-radius: 40px; color: var(--g); }
+.limit-input button:hover { background: var(--mint); }
+.widget[data-widget="epsilon-n"] figure { margin: 18px 0 10px; }
+.widget[data-widget="epsilon-n"] figcaption { color: var(--mut); font-size: 14px; }
+.widget[data-widget="epsilon-n"] svg { width: 100%; height: 264px; font: 13px var(--sans); }
+.limit-result { display: grid; gap: 4px; background: var(--mint); color: var(--good); border-radius: 11px; padding: 13px 16px; }
+.limit-result.failed { color: var(--tan-ink); background: var(--tan); }
+.limit-result.failed b { color: var(--orange); }
+
+/* A08 四种数值类型 */
+.number-inputs { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.number-inputs select { font: inherit; font-size: 18px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 4px 7px; }
+.number-inputs input { text-align: center; }
+.number-results { margin: 16px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 10px; }
+.number-results > div { padding: 12px 14px; background: var(--mint); border-radius: 10px; }
+.number-results dt { font-weight: 650; }
+.number-results small { font-weight: 400; margin-left: 3px; }
+.number-results dd { font-size: 20px; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--g); margin: 5px 0 0; }
+.widget .number-reason { margin: 16px 0 12px; }
+@media (max-width: 690px) {
+  .number-results { grid-template-columns: 1fr; gap: 6px; }
+  .number-results > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; padding: 8px 11px; }
+  .number-results dd { font-size: 17px; margin: 0; }
+}
+
+/* A09 列表求和 */
+.sum-trace { container-type: inline-size; }
+.sum-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.sum-top b { color: var(--g); font-size: 16px; }
+.sum-expression { padding: 15px 5px; margin: 12px 0 16px; text-align: center; border-radius: 12px; background: var(--bg); font: 500 clamp(14px, 3.7cqi, 22px)/1.6 ui-monospace, monospace; }
+.sum-expression strong { padding: 3px 6px; border-radius: 7px; color: var(--on-g); background: var(--g); white-space: nowrap; }
+.sum-calls { display: grid; gap: 6px; }
+.sum-row { display: grid; grid-template-columns: minmax(0, 1.3fr) 1fr 5em; gap: 6px; align-items: center; padding: 10px 14px; border-radius: 10px; color: var(--mut); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.sum-row[data-state="waiting"] { color: var(--tan-ink); background: var(--tan); border-color: transparent; }
+.sum-row[data-state="now"] { color: var(--g); background: var(--mint); border-color: var(--g); font-weight: 650; }
+.sum-call { font-family: ui-monospace, monospace; }
+.sum-tag { text-align: right; font-size: 14px; }
+.sum-tag::before { content: "• "; }
+.sum-row[data-state="done"] .sum-tag::before { content: "✓ "; }
+.widget .sum-caption { margin: 14px 0 0; min-height: 3.2em; }
+@container (max-width: 425px) {
+  .sum-row { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 4px; padding: 7px 11px; }
+  .sum-op { grid-column: 1; font-size: 14px; }
+  .sum-tag { grid-row: 1 / 3; grid-column: 2; }
+  .sum-expression { display: grid; align-items: center; min-height: 4.8em; padding: 7px; text-wrap: balance; }
+  .widget .sum-caption { min-height: 4.8em; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sum-row { transition: background-color .22s, border-color .22s, color .22s; }
+}
+
+/* A12 两列显示同一时刻的上下文与目标 */
+.proof-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 16px; border-radius: 11px; background: #163e35; padding: 12px 16px; }
+.proof-line span { font-size: 13px; color: #a0debd; }
+.proof-line strong, .proof-state span { font: 15px/1.6 ui-monospace, "SFMono-Regular", Consolas, monospace; overflow-wrap: anywhere; }
+.proof-line strong { color: #f1fcf6; }
+.proof-state { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+.proof-state > div { border-radius: 11px; padding: 12px; border: 1px solid var(--line); min-height: 215px; }
+.proof-state b { display: block; padding: 0 6px 8px; color: var(--mut); font-weight: 560; font-size: 14px; }
+.proof-state > div > div { color: var(--g); padding: 3px 0; }
+.proof-state > div > div > div { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; justify-content: space-between; padding: 3px 6px; border-radius: 6px; color: var(--ink); }
+.proof-state .proof-highlight { background: var(--mint); }
+.proof-highlight small { color: var(--g); font-weight: 650; }
+.proof-replay p { margin: 0 0 15px; min-height: 3.2em; color: var(--text); }
+@media (max-width: 560px) {
+  .proof-state { gap: 6px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .proof-state > div { padding: 9px 5px; }
+  .proof-state span { font-size: 13px; }
+  .proof-state small { font-size: 12px; }
+  .proof-state > div > div > div { padding: 3px 4px; gap: 0 4px; }
+}
+
+/* A14：定向重写和归纳 */
+.rw-choices button { min-height: 42px; }
+.rw-board { container-type: inline-size; }
+.rw-track { display: flex; justify-content: center; align-items: center; gap: clamp(3px, 1.4cqi, 13px); padding: 12px 0 18px; font: clamp(15px, 5.4cqi, 22px)/1.4 var(--math); }
+.rw-node { display: grid; place-items: center; color: var(--mut); min-width: 2.3em; padding: 0 .23em; height: 2.3em; border: 1px solid var(--line); border-radius: 12px; }
+.rw-node[data-state="done"] { color: var(--g); background: var(--mint); }
+.rw-node[data-state="now"] { color: var(--on-g); background: var(--g); border-color: var(--g); }
+.rw-link { display: grid; place-items: center; color: var(--mut); }
+.rw-link small { color: var(--g); font: 14px/1.25 ui-monospace, monospace; }
+.rw-action { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.rw-action b { color: var(--ink); }
+.rw-action span { font: 15px/1.6 ui-monospace, monospace; color: var(--g); }
+.rw-expression { padding: 18px 4px; border-radius: 12px; margin: 10px 0; background: var(--bg); text-align: center; font: clamp(21px, 6.9cqi, 30px)/1.55 var(--math); }
+.rw-hit, .rw-put { display: inline-block; padding: 0 .18em; margin: 0 -.04em; border-radius: 6px; }
+.rw-hit { background: var(--tan); color: var(--orange); box-shadow: inset 0 -2px currentColor; }
+.rw-put { background: var(--g); color: var(--on-g); }
+.rw-stage p { margin: 0; min-height: 3.2em; color: var(--text); }
+@container (max-width: 390px) {
+  .rw-track { gap: 2px; }
+  .rw-node { min-width: 2.15em; padding: 0 .1em; border-radius: 9px; }
+  .rw-stage p { min-height: 4.8em; }
+  .rw-action span { font-size: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rw-put { animation: rw-in .28s ease-out; }
+  @keyframes rw-in { from { transform: translateY(-.32em); opacity: .6; } to { transform: translateY(0); opacity: 1; } }
+}
+
+/* A15 三集合维恩图 */
+.venn-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 302px), 1fr)); align-items: center; gap: 20px 24px; }
+.venn-layout figure { margin: 0; min-width: 0; }
+.venn-layout svg { width: 100%; border-radius: 14px; background: var(--bg); user-select: none; cursor: crosshair; }
+.venn-layout svg text { font: italic 24px var(--math); }
+.venn-layout svg text:not(:last-child) { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.venn-layout figcaption { text-align: center; color: var(--mut); margin-top: 7px; font-size: 13px; }
+.venn-data .presets { gap: 6px; margin-bottom: 12px; }
+.venn-data .presets button { padding: 8px 11px; }
+.venn-values { display: grid; gap: 4px; }
+.venn-values > div { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; padding-top: 9px; border-top: 1px solid var(--line); }
+.venn-values > b, .venn-values small { padding-bottom: 5px; }
+.venn-values > div span { font: 19px/1.5 var(--math); }
+.venn-values > div strong { color: var(--orange); }
+.venn-values p { background: var(--tan); color: var(--tan-ink); margin: 3px 0 10px; border-radius: 10px; padding: 9px 13px; min-height: 4.4em; }
+.venn-values[data-accepted="true"] strong { color: var(--g); }
+.venn-values[data-accepted="true"] p { background: var(--mint); color: var(--good); }
+.venn-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.venn-actions .outline { font-size: 14px; padding: 7px 13px; }
+.venn-actions small { margin-left: auto; }

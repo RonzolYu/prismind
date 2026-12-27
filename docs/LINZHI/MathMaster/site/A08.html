@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A08 类型、数与函数 · 数谱</title>
+<meta name="theme-color" content="#101b27">
+<link rel="icon" href="../../KnowledgeGrove/assets/prismind-icon.svg">
+<script src="../../KnowledgeGrove/assets/theme.js"></script>
+<link rel="stylesheet" href="../../KnowledgeGrove/assets/theme.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/A.css">
+</head>
+<body class="lesson">
+<header><div class="top">
+<a class="prism" aria-label="返回知谱首页" href="../../KnowledgeGrove/index.html#home"><img class="brandSign" width="56" src="../../KnowledgeGrove/assets/prismind.svg" alt=""><b>知谱</b></a><a class="brand" href="index.html">数谱 <span>Sumphony</span></a>
+<span class="courseName">数学语言与形式化证明</span>
+<a class="topbtn" href="index.html">全部大类</a>
+<button class="themeSwitch" data-theme-toggle type="button" aria-label="切换到浅色模式"></button></div></header>
+<div class="frame"><div id="shade"></div><aside id="side" aria-label="课程目录"><div class="summary"><div><b>学习进度</b><span class="count" data-count="A">0 / 16 课</span><button id="close" type="button" aria-label="关闭目录"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div><div class="meter"><div data-bar="A"></div></div></div><nav id="nav"><details><summary><small>单元 1</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式语言与逻辑</b></summary><a class="navrow" data-id="A01" href="A01.html"><i>01</i><span>从自然语言到形式系统</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A02" href="A02.html"><i>02</i><span>项、公式与变量绑定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A03" href="A03.html"><i>03</i><span>联结词、量词与边界情形</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A04" href="A04.html"><i>04</i><span>理论、模型与两种完备性</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A05" href="A05.html"><i>05</i><span>集合论与依赖类型论</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A06" href="A06.html"><i>06</i><span>写出可检查的规格</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details open><summary><small>单元 2</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>Lean 语言入门</b></summary><a class="navrow" data-id="A07" href="A07.html"><i>07</i><span>工具链、文件与观察命令</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow here" aria-current="page" data-id="A08" href="A08.html"><i>08</i><span>类型、数与函数</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A09" href="A09.html"><i>09</i><span>模式匹配、列表与递归</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A10" href="A10.html"><i>10</i><span>多态、依赖类型与类型类</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A11" href="A11.html"><i>11</i><span>定理声明、证明状态与报错</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 3</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式化证明</b></summary><a class="navrow" data-id="A12" href="A12.html"><i>12</i><span>证明状态与基本策略</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A13" href="A13.html"><i>13</i><span>析取、存在与否定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A14" href="A14.html"><i>14</i><span>等式重写与自然数归纳</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A15" href="A15.html"><i>15</i><span>列表性质、单射与集合分配律</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A16" href="A16.html"><i>16</i><span>自动化、调试与小项目</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details></nav></aside>
+<main>
+<div class="crumbs"><button id="open" type="button" aria-controls="side" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H21M9 12H21M9 18H21M3 6H4M3 12H4M3 18H4"/></svg> 课程目录</button><span class="trail">单元 2　/　Lean 语言入门</span><div class="jump"><a href="A07.html" aria-label="上一课：工具链、文件与观察命令">上一课</a><a href="A09.html" aria-label="下一课：模式匹配、列表与递归">下一课</a></div></div>
+<section class="hero"><svg viewBox="0 0 400 200" aria-hidden="true">
+<defs><linearGradient id="mt" x2="0" y2="1"><stop stop-color="#84b7a4"/><stop offset="1" stop-color="#4a8779"/></linearGradient><g id="pine"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 0V-56"/><path fill="currentColor" d="M0 -69L-11 -43L-4 -45L-17 -28L-6 -30L-22 -9Q0 -14 22 -9L6 -30L17 -28L4 -45L11 -43Z"/></g><path id="bird" d="M0 0Q7 -3 10 3Q13 -5 21 -6" fill="none" stroke="#f6e0b1" stroke-width="1.7" stroke-linecap="round"/></defs>
+<circle cx="237" cy="87" r="57" fill="#f1c68b"/><text x="237" y="83" text-anchor="middle" font-size="46" fill="#6b4a2c">∀</text><path d="M75 145Q130 104 166 120L223 95L271 120L361 62L420 119V205H56Z" fill="url(#mt)"/>
+<path d="M0 201Q80 184 140 126Q168 114 245 150Q320 90 348 114Q390 129 423 104V211H0Z" fill="#367666"/>
+<path d="M48 205Q101 130 161 157T298 108Q332 78 415 146V208Z" fill="#205748"/>
+<g color="#12453c"><use href="#pine" x="343" y="153"/><use href="#pine" x="370" y="171"/><use href="#pine" x="318" y="164"/><use href="#pine" x="156" y="203"/></g>
+<path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
+<g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
+<div><small>第 A08 课</small><h1>类型、<wbr>数与函数</h1><p>7 除以 2，什么时候得 3，什么时候得 3.5？</p></div></section>
+<nav id="tabs" aria-label="本课小节"><a href="#先选数的类型">先选数的类型</a><a href="#比较四种结果">比较四种结果</a><a href="#三种等">三种“等”</a><a href="#动手写翻倍函数">动手写翻倍函数</a><a href="#一次给一个参数">一次给一个参数</a><a href="#练习">练习</a></nav>
+<article class="prose">
+<div class="tip"><b>这一课讲</b><div><ul><li>:=、=、== 三种“等”</li><li>Nat 的截断减法与整除</li><li>柯里化、部分应用、匿名函数；实操 double</li></ul><p>先修：<a href="A07.html">A07 工具链、文件与观察命令</a></p><p class="sample"><details class="prismCode"><summary>展开示例代码　A08.lean</summary><pre><code>import Std
+
+#eval (7 : Nat) / 2
+#eval (7 : Nat) % 2
+#eval (7 : Float) / 2
+
+#eval (2 : Nat) - 5
+#eval (2 : Int) - 5
+
+#eval (1 : Std.Internal.Rat) / 3
+#eval (1 : Float) / 3
+
+#eval (1 : Float) / 10 + 2 / 10
+#eval (3 : Float) / 10
+#eval ((1 : Float) / 10 + 2 / 10 == 3 / 10)
+
+def tickets : Nat := 7
+#check (tickets / 2 = 3)
+#check (tickets / 2 == 3)
+#eval (tickets / 2 == 3)
+#eval decide (tickets / 2 = 3)
+
+#check true
+#check True
+example : tickets / 2 = 3 := by rfl
+
+def double (n : Nat) : Nat := n + n
+
+#check double
+#eval double 7
+#eval double 0
+#eval double 1
+#eval double 20
+example : double 0 = 0 := by rfl
+
+#eval double (3 + 4)
+#eval double 3 + 4
+
+def quadruple (n : Nat) : Nat := double (double n)
+#eval quadruple 5
+
+def addThree (x y z : Nat) : Nat := x + y + z
+
+#check addThree 1
+#check addThree 1 2
+#eval addThree 1 2 3
+
+#eval (fun n : Nat =&gt; n + n) 5
+#eval List.map (addThree 1 2) [4, 5, 6]
+#eval List.map (fun n =&gt; n + 3) [4, 5, 6]
+
+def issue (n : Nat) : Nat :=
+  let need := double n
+  if need &lt;= 10 then need else 10
+
+#eval issue 4
+#eval issue 6
+
+#eval List.map issue [4, 5, 6]
+
+def triple (n : Nat) : Nat := n + n + n
+
+#eval triple 0
+#eval triple 4
+#eval triple 10
+example : triple 0 = 0 := by rfl
+
+def framedArea (n : Nat) : Nat :=
+  let side := n + 2
+  side * side
+
+#eval framedArea 3
+#eval List.map framedArea [1, 2, 3]
+</code></pre></details></p></div></div>
+<p>把 7 张车票平均分给两个人，每人可以拿 3 张，还剩 1 张。把 7 米长的绳子平分成两段，每段却有 3.5 米。同样写成 <code>7 / 2</code>，Lean 怎么知道你分的是车票还是绳子？</p>
+<h2 id="先选数的类型">先选数的类型</h2>
+<p>在 <a href="A07.html">A07 工具链、文件与观察命令</a> 的工程根目录保存本课的 <code>A08.lean</code>，用 <code>lake env lean A08.lean</code> 运行。也可以自己新建这个文件，逐段加入下面的代码。</p>
+<pre class="lean"><code>import Std
+
+#eval (7 : Nat) / 2
+#eval (7 : Nat) % 2
+#eval (7 : Float) / 2</code></pre>
+<p>三行依次得到 <code>3</code>、<code>1</code>、<code>3.500000</code>。<code>(7 : Nat)</code> 中的冒号给数字 7 加上<strong>类型注解</strong>，要求按自然数解释它。Lean 会据此推断这里另一个数和运算的类型。</p>
+<p>每轮给两个人各发 1 张票，可以发 3 轮，余下 1 张。写成等式就是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">7=2\times3+1</annotation></semantics></math>。</span>在自然数里，除数为正时，<code>/</code> 只取整数商，<code>%</code> 取余数。换成分绳子的问题，用浮点类型 <code>Float</code> 计算，每段的长度就是 3.5 米。</p>
+<p>还有一种差别藏在减号里。原有 2 张票，计划发 5 张。要表示手里还剩几张，最少只能剩 0 张。要表示收支差额，得记成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">-3</annotation></semantics></math>。</span></p>
+<pre class="lean"><code>#eval (2 : Nat) - 5
+#eval (2 : Int) - 5</code></pre>
+<p>上面分别得到 <code>0</code> 和 <code>-3</code>。<strong>自然数减法在 0 截断</strong>，计算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a-b</annotation></semantics></math> 时，只要 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a&lt;b</annotation></semantics></math>，</span>结果就取 0。<code>Int</code> 允许负数，但两个整数做除法仍然取整数商。</p>
+<div class="care">
+<p><strong>运算顺序会留下痕迹。</strong> 在自然数里，<span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>5</mn><mo>=</mo><mn>0</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">(2-5)+5=0+5=5</annotation></semantics></math>，</span>已经回不到 2。要保留负差额，得在减法之前就选好 <code>Int</code>。同理，先算自然数的 <code>7 / 2</code> 再把 3 写成 <code>3.0</code>，也找不回丢掉的那半米。</p>
+</div>
+<h2 id="比较四种结果">比较四种结果</h2>
+<p>下面把两个数都限制在 0 到 99 的整数内，让四种类型都能接收相同的输入。任选一个示例，或改两边的数和中间的运算符。展开“在 Lean 中复算”，就能看到对应的代码。</p>
+<div class="widget" data-widget="number-types">
+<p>（这里是四种数值类型的运算对照，需要启用 JavaScript。）</p>
+</div>
+<p>先试 <code>7 ÷ 2</code>，再试 <code>1 ÷ 3</code>。第一次 <code>Float</code> 可以精确存下 3.5，因为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.5</mn><mo>=</mo><mn>3</mn><mo>+</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">3.5=3+1/2</annotation></semantics></math>。</span>第二次 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math> 在二进制里也会无限循环，只能取近似值。屏幕上显示的六位小数也只是输出格式。</p>
+<p>要保留精确的分数，可以用有理数。对照框的 <code>Rat</code> 一栏用最简分数展示结果。为了只用配套的 Lean 4.19.0 和 <code>Std</code> 就能复算，这里借用标准库内部的 <code>Std.Internal.Rat</code>，它与数学库里常用的 <code>Rat</code> 是不同的类型。</p>
+<pre class="lean"><code>#eval (1 : Std.Internal.Rat) / 3
+#eval (1 : Float) / 3</code></pre>
+<p>第一行会显示 <code>(1 : Rat)/3</code>，表示精确的 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math>。</span>第二行显示 <code>0.333333</code>。数学上研究任意实数时，通常还会用到 mathlib 的 <code>Real</code>。能够写出一个实数表达式，并不保证能用 <code>#eval</code> 算出它的值。</p>
+<div class="example">
+<p><strong>例 1　写着一样，算出来就相等吗？</strong> 数学上有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn><mo>+</mo><mn>2</mn><mi>/</mi><mn>10</mn><mo>=</mo><mn>3</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10+2/10=3/10</annotation></semantics></math>。</span>比较两边的浮点计算结果。</p>
+<pre class="lean"><code>#eval (1 : Float) / 10 + 2 / 10
+#eval (3 : Float) / 10
+#eval ((1 : Float) / 10 + 2 / 10 == 3 / 10)</code></pre>
+<p>前两行都显示 <code>0.300000</code>，最后一行却得到 <code>false</code>。十分之一和五分之一在二进制里都无法精确存下。两条计算路径得到的近似值有微小差别，打印到小数点后六位时看不出来。</p>
+</div>
+<div class="care">
+<p><strong>除数为 0 时，先看题意。</strong> 在对照框中试 <code>1 ÷ 0</code>，再把 1 改成 0。前面三种类型在这里都约定返回 0，浮点数则分别显示 <code>inf</code> 和 <code>NaN</code>。若题目讨论普通分数，必须把“分母非零”写进条件，见 <a href="A06.html">A06 写出可检查的规格</a>。</p>
+</div>
+<h2 id="三种等">三种“等”</h2>
+<p>名字、命题和比较结果在 Lean 里各有自己的写法。仍以分车票为例。</p>
+<pre class="lean"><code>def tickets : Nat := 7
+#check (tickets / 2 = 3)
+#check (tickets / 2 == 3)
+#eval (tickets / 2 == 3)
+#eval decide (tickets / 2 = 3)</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">写法</th>
+<th style="text-align: left;">读法</th>
+<th style="text-align: left;">在这里的作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>:=</code></td>
+<td style="text-align: left;">定义为</td>
+<td style="text-align: left;">给 7 取名 <code>tickets</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>=</code></td>
+<td style="text-align: left;">等于</td>
+<td style="text-align: left;">写出一个命题，类型为 <code>Prop</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>==</code></td>
+<td style="text-align: left;">比较是否相同</td>
+<td style="text-align: left;">对两个自然数做比较，结果类型为 <code>Bool</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>两个 <code>#eval</code> 都给出 <code>true</code>。第一条直接算布尔比较。第二条把等式命题交给 <code>decide</code>。自然数相等有判定方法，<code>decide</code> 能把判定结果变成布尔值。一般的数学命题未必有可执行的判定方法。</p>
+<p><code>true</code> 和 <code>false</code> 是两个布尔值。大写的 <code>True</code> 和 <code>False</code> 分别是恒真命题和恒假命题。用 <code>#check</code> 一看就能分辨。</p>
+<pre class="lean"><code>#check true
+#check True
+example : tickets / 2 = 3 := by rfl</code></pre>
+<p>前两行分别显示 <code>Bool.true : Bool</code>、<code>True : Prop</code>。第一行里 <code>Bool.true</code> 是 <code>true</code> 的全名。最后一行请 Lean 检查一份证明。<code>example</code> 后面先写要证的等式，再用 <code>:=</code> 给出证明。<code>rfl</code> 能成功，因为左边展开定义、算出自然数的商以后，和右边都变成了 3。这种靠展开和计算就能对齐的关系叫<strong>定义相等</strong>，见 <a href="A05.html">A05 集合论与依赖类型论</a>。</p>
+<h2 id="动手写翻倍函数">动手写翻倍函数</h2>
+<p>有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 个人，每人发两张票。把所需票数写成函数 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>↦</mo><mi>n</mi><mo>+</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n\mapsto n+n</annotation></semantics></math>，</span>取名 <code>double</code>。</p>
+<pre class="lean"><code>def double (n : Nat) : Nat := n + n
+
+#check double
+#eval double 7
+#eval double 0
+#eval double 1
+#eval double 20
+example : double 0 = 0 := by rfl</code></pre>
+<p>从左向右读第一行。名字是 <code>double</code>，括号内的 <code>n : Nat</code> 声明输入参数，右括号后的 <code>: Nat</code> 指明输出类型，<code>:=</code> 右边是计算规则。</p>
+<p><code>#check</code> 显示 <code>double (n : Nat) : Nat</code>。将它写成箭头形式就是 <code>Nat → Nat</code>，读作“输入一个自然数，返回一个自然数”。后面四次求值依次得到 <code>14</code>、<code>0</code>、<code>2</code>、<code>40</code>。</p>
+<p>最后一行没有新输出。检查通过的理由是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">double</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{double}(0)</annotation></semantics></math> 展开为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0+0</annotation></semantics></math>，</span>再算得 0。这证明了输入为 0 的情形。要说明所有输入的性质，还需要对任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 给出证明。</p>
+<div class="example">
+<p><strong>例 2　哪一部分被翻倍？</strong> Lean 用空格把函数和参数隔开。要把整个和交给函数，给和加上括号。</p>
+<pre class="lean"><code>#eval double (3 + 4)
+#eval double 3 + 4
+
+def quadruple (n : Nat) : Nat := double (double n)
+#eval quadruple 5</code></pre>
+<p>第一行先算 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">3+4</annotation></semantics></math>，</span>再翻倍得到 14。第二行先算 <code>double 3</code>，再加 4 得到 10。最后把翻倍的结果再翻倍，5 就变成了 20。</p>
+</div>
+<div class="care">
+<p><strong>遇到类型不匹配时，先找实际类型和期望类型。</strong> 试想把定义体换成 <code>"n + n"</code>。引号里面是一段文字，类型为 <code>String</code>。函数承诺返回 <code>Nat</code>，所以 Lean 会拒绝这个定义。去掉引号，才会对输入执行加法。</p>
+</div>
+<h2 id="一次给一个参数">一次给一个参数</h2>
+<p>假设有三组人，要把三组人数相加。先只知道第一组有 1 人，能不能先把这个数填进去，等另外两个数来了再继续算？</p>
+<pre class="lean"><code>def addThree (x y z : Nat) : Nat := x + y + z
+
+#check addThree 1
+#check addThree 1 2
+#eval addThree 1 2 3</code></pre>
+<p>看每一步还缺几个参数。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">已经写下的表达式</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">还需要什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>addThree</code></td>
+<td style="text-align: left;"><code>Nat → Nat → Nat → Nat</code></td>
+<td style="text-align: left;">三组的人数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>addThree 1</code></td>
+<td style="text-align: left;"><code>Nat → Nat → Nat</code></td>
+<td style="text-align: left;">第二、三组人数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>addThree 1 2</code></td>
+<td style="text-align: left;"><code>Nat → Nat</code></td>
+<td style="text-align: left;">第三组人数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>addThree 1 2 3</code></td>
+<td style="text-align: left;"><code>Nat</code></td>
+<td style="text-align: left;">已经得到 6</td>
+</tr>
+</tbody>
+</table></div>
+<p>把多参数函数写成一次接收一个参数、再返回下一个函数的形式，叫<strong>柯里化</strong>。类型箭头向右结合，<code>Nat → Nat → Nat</code> 就是 <code>Nat → (Nat → Nat)</code>。调用时从左往右填，<code>addThree 1 2</code> 等于 <code>(addThree 1) 2</code>。只填一部分参数，得到一个新函数，叫<strong>部分应用</strong>。</p>
+<p>有时只用一次的函数无需起名。下面的 <code>fun n : Nat =&gt; n + n</code> 直接写出了输入和输出规则，叫<strong>匿名函数</strong>。</p>
+<pre class="lean"><code>#eval (fun n : Nat =&gt; n + n) 5
+#eval List.map (addThree 1 2) [4, 5, 6]
+#eval List.map (fun n =&gt; n + 3) [4, 5, 6]</code></pre>
+<p>第一行得到 10。后两行都得到 <code>[7, 8, 9]</code>。<code>List.map</code> 接收一个函数，把它逐个用在列表的元素上。能接收函数或返回函数的函数叫<strong>高阶函数</strong>。在 <a href="A09.html">A09 模式匹配、列表与递归</a> 里，我们会自己写一个这样的列表函数。</p>
+<p>函数里还可以先给中间结果取名，再按条件选择返回的值。假设每人要两张票，但最多只能提供 10 张。</p>
+<pre class="lean"><code>def issue (n : Nat) : Nat :=
+  let need := double n
+  if need &lt;= 10 then need else 10
+
+#eval issue 4
+#eval issue 6</code></pre>
+<p><code>let</code> 把所需张数在函数体里暂时命名为 <code>need</code>。4 人需要 8 张，走 <code>then</code> 这一支。6 人需要 12 张，走 <code>else</code> 这一支，实际发出 10 张。两个分支都要能给出函数承诺的自然数。</p>
+<div class="example">
+<p><strong>例 3　票数上限从哪里开始起作用？</strong> 把 4、5、6 三组人数一次交给刚写的规则。</p>
+<pre class="lean"><code>#eval List.map issue [4, 5, 6]</code></pre>
+<p>得到 <code>[8, 10, 10]</code>。5 人时需求恰好是 10，仍走 <code>then</code> 分支。6 人时需求是 12，才由 <code>else</code> 分支把结果限制到 10。输出相同，两次执行的分支却不同。</p>
+</div>
+<h2 id="练习">练习</h2>
+<div class="quiz" data-answer="3">
+<p><strong>1.</strong> 想写一个可以交给 Lean 证明的等式，应该用哪个符号？</p>
+<ol type="1">
+<li><code>:=</code></li>
+<li><code>==</code></li>
+<li><code>=</code></li>
+</ol>
+<div class="why">
+<p><code>=</code> 形成等式命题。<code>:=</code> 引出定义体或证明，<code>==</code> 产生布尔比较结果。比如 <code>example : double 0 = 0 := by rfl</code> 中两个符号分工不同。</p>
+</div>
+</div>
+<div class="quiz" data-answer="1">
+<p><strong>2.</strong> <code>#eval ((2 : Nat) - 5) + 7 / 2</code> 得到什么？</p>
+<ol type="1">
+<li>3</li>
+<li>0</li>
+<li>3.5</li>
+</ol>
+<div class="why">
+<p>自然数减法给出 0，除法取整数商 3，和为 3。若把第一个差算成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">-3</annotation></semantics></math>，</span>就误用了整数减法。</p>
+</div>
+</div>
+<div class="quiz" data-answer="2">
+<p><strong>3.</strong> <code>addThree 4 5</code> 的类型是什么？</p>
+<ol type="1">
+<li><code>Nat</code></li>
+<li><code>Nat → Nat</code></li>
+<li><code>Nat → Nat → Nat</code></li>
+</ol>
+<div class="why">
+<p>三个参数已经给了两个，还缺最后一个。给它 6，才会得到自然数 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">4+5+6=15</annotation></semantics></math>。</span></p>
+</div>
+</div>
+<div class="quiz" data-answer="3">
+<p><strong>4.</strong> 哪段代码会把列表 <code>[1, 2, 3]</code> 变成 <code>[2, 4, 6]</code>？</p>
+<ol type="1">
+<li><code>List.map (fun n =&gt; n + 1) [1, 2, 3]</code></li>
+<li><code>List.map (double 2) [1, 2, 3]</code></li>
+<li><code>List.map double [1, 2, 3]</code></li>
+</ol>
+<div class="why">
+<p><code>double</code> 本身就是逐项翻倍所需的函数。<code>double 2</code> 已经算出一个数，不能拿来当函数。每项加一则会得到 <code>[2, 3, 4]</code>。</p>
+</div>
+</div>
+<div class="question">
+<p><strong>5.</strong> 模仿 <code>double</code> 写一个三倍函数 <code>triple</code>。输入 0、4、10，检查结果，再证明 <code>triple 0 = 0</code>。哪一步给出了证明？</p>
+<details>
+<summary>
+看解答
+</summary>
+<pre class="lean"><code>def triple (n : Nat) : Nat := n + n + n
+
+#eval triple 0
+#eval triple 4
+#eval triple 10
+example : triple 0 = 0 := by rfl</code></pre>
+<p>三次求值依次得到 0、12、30。最后一行给出证明。把 <code>triple 0</code> 展开成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0+0+0</annotation></semantics></math> 后，左右两边都化为 0，因此 <code>rfl</code> 足够。</p>
+</details>
+</div>
+<div class="question">
+<p><strong>6.</strong> 每张正方形画纸的边长是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 厘米。四周各留 1 厘米宽的边框，求加上边框后的总面积。用 <code>let</code> 命名新的边长，再把函数用到边长为 1、2、3 的三张画纸上。</p>
+<details>
+<summary>
+看解答
+</summary>
+<p>沿一条边的方向，左、右各增加 1 厘米，故新边长为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n+2</annotation></semantics></math>。</span></p>
+<pre class="lean"><code>def framedArea (n : Nat) : Nat :=
+  let side := n + 2
+  side * side
+
+#eval framedArea 3
+#eval List.map framedArea [1, 2, 3]</code></pre>
+<p>边长为 3 时，新边长为 5，面积为 25 平方厘米。三张纸依次得到 <code>[9, 16, 25]</code>。传给 <code>List.map</code> 的是函数 <code>framedArea</code>，每张纸的边长由列表提供。</p>
+</details>
+</div>
+<div class="note">
+<p>本课根据配套讲义的翻倍函数实操和习题改编。四种数值的对照在浏览器中计算，展开后可复制代码到独立的 Lean 文件核对。</p>
+</div>
+
+</article>
+<div id="bottom"><button id="done" class="primary" type="button" data-lesson="A08" aria-pressed="false">标记为学完</button><a class="outline" href="A09.html">下一课：A09 模式匹配、列表与递归</a></div>
+<footer>内容依据《数学形式化与 Lean 证明》§2.4、§2.5、§2.10（PDF 第 20–23、28 页）。学习进度只保存在本机浏览器里。</footer>
+</main></div>
+<script src="assets/shell.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/plane.js"></script>
+<script src="assets/widgets/number-types.js"></script>
+</body>
+</html>

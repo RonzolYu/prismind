@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B16 共轭梯度法 · 数谱</title>
+<meta name="theme-color" content="#101b27">
+<link rel="icon" href="../../KnowledgeGrove/assets/prismind-icon.svg">
+<script src="../../KnowledgeGrove/assets/theme.js"></script>
+<link rel="stylesheet" href="../../KnowledgeGrove/assets/theme.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/B.css">
+</head>
+<body class="lesson">
+<header><div class="top">
+<a class="prism" aria-label="返回知谱首页" href="../../KnowledgeGrove/index.html#home"><img class="brandSign" width="56" src="../../KnowledgeGrove/assets/prismind.svg" alt=""><b>知谱</b></a><a class="brand" href="index.html">数谱 <span>Sumphony</span></a>
+<span class="courseName">矩阵计算与数值线性代数</span>
+<a class="topbtn" href="index.html">全部大类</a>
+<button class="themeSwitch" data-theme-toggle type="button" aria-label="切换到浅色模式"></button></div></header>
+<div class="frame"><div id="shade"></div><aside id="side" aria-label="课程目录"><div class="summary"><div><b>学习进度</b><span class="count" data-count="B">0 / 21 课</span><button id="close" type="button" aria-label="关闭目录"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div><div class="meter"><div data-bar="B"></div></div></div><nav id="nav"><details><summary><small>单元 1</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>问题、误差与代价</b></summary><a class="navrow" data-id="B01" href="B01.html"><i>01</i><span>矩阵在做什么</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B02" href="B02.html"><i>02</i><span>条件数、稳定性与残差</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B03" href="B03.html"><i>03</i><span>矩阵乘法、分块与 Schur 补</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 2</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>直接法与最小二乘</b></summary><a class="navrow" data-id="B04" href="B04.html"><i>04</i><span>LU 分解与部分主元</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B05" href="B05.html"><i>05</i><span>Cholesky、LDLᵀ 与稀疏填充</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B06" href="B06.html"><i>06</i><span>投影与最小二乘</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B07" href="B07.html"><i>07</i><span>三种正交化</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 3</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>奇异值与低秩</b></summary><a class="navrow" data-id="B08" href="B08.html"><i>08</i><span>SVD 与最优低秩近似</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B09" href="B09.html"><i>09</i><span>伪逆、正则化与逆问题</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B10" href="B10.html"><i>10</i><span>随机 SVD 与 sketching</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 4</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>特征值</b></summary><a class="navrow" data-id="B11" href="B11.html"><i>11</i><span>Rayleigh 商与幂法</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B12" href="B12.html"><i>12</i><span>Lanczos 与对称 QR 算法</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B13" href="B13.html"><i>13</i><span>Hessenberg、Schur 与 Arnoldi</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B14" href="B14.html"><i>14</i><span>非正规矩阵与伪谱</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details open><summary><small>单元 5</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>迭代法与大规模计算</b></summary><a class="navrow" data-id="B15" href="B15.html"><i>15</i><span>定常迭代与 Krylov 子空间</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow here" aria-current="page" data-id="B16" href="B16.html"><i>16</i><span>共轭梯度法</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B17" href="B17.html"><i>17</i><span>GMRES、预条件与方法选择</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B18" href="B18.html"><i>18</i><span>稀疏、结构化与并行</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 6</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>矩阵函数、优化与工程实践</b></summary><a class="navrow" data-id="B19" href="B19.html"><i>19</i><span>矩阵指数与矩阵函数</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B20" href="B20.html"><i>20</i><span>梯度法、Newton 法与 Newton–Krylov</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B21" href="B21.html"><i>21</i><span>误差清单与方法总览</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details></nav></aside>
+<main>
+<div class="crumbs"><button id="open" type="button" aria-controls="side" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H21M9 12H21M9 18H21M3 6H4M3 12H4M3 18H4"/></svg> 课程目录</button><span class="trail">单元 5　/　迭代法与大规模计算</span><div class="jump"><a href="B15.html" aria-label="上一课：定常迭代与 Krylov 子空间">上一课</a><a href="B17.html" aria-label="下一课：GMRES、预条件与方法选择">下一课</a></div></div>
+<section class="hero"><svg viewBox="0 0 400 200" aria-hidden="true">
+<defs><linearGradient id="mt" x2="0" y2="1"><stop stop-color="#84b7a4"/><stop offset="1" stop-color="#4a8779"/></linearGradient><g id="pine"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 0V-56"/><path fill="currentColor" d="M0 -69L-11 -43L-4 -45L-17 -28L-6 -30L-22 -9Q0 -14 22 -9L6 -30L17 -28L4 -45L11 -43Z"/></g><path id="bird" d="M0 0Q7 -3 10 3Q13 -5 21 -6" fill="none" stroke="#f6e0b1" stroke-width="1.7" stroke-linecap="round"/></defs>
+<circle cx="237" cy="87" r="57" fill="#f1c68b"/><text x="237" y="83" text-anchor="middle" font-size="46" fill="#6b4a2c">λ</text><path d="M75 145Q130 104 166 120L223 95L271 120L361 62L420 119V205H56Z" fill="url(#mt)"/>
+<path d="M0 201Q80 184 140 126Q168 114 245 150Q320 90 348 114Q390 129 423 104V211H0Z" fill="#367666"/>
+<path d="M48 205Q101 130 161 157T298 108Q332 78 415 146V208Z" fill="#205748"/>
+<g color="#12453c"><use href="#pine" x="343" y="153"/><use href="#pine" x="370" y="171"/><use href="#pine" x="318" y="164"/><use href="#pine" x="156" y="203"/></g>
+<path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
+<g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
+<div><small>第 B16 课</small><h1>共轭梯度法</h1><p>沿最陡方向反复折返，怎样借上一步的方向直接走到谷底？</p></div></section>
+<nav id="tabs" aria-label="本课小节"><a href="#把解写成最低点">把解写成最低点</a><a href="#最速下降为什么折返">最速下降为什么折返</a><a href="#让新方向保住旧成果">让新方向保住旧成果</a><a href="#写出-cg-的循环">写出 CG 的循环</a><a href="#有限步与收敛界">有限步与收敛界</a><a href="#练习">练习</a></nav>
+<article class="prose">
+<div class="tip"><b>这一课讲</b><div><ul><li>解方程等价于最小化能量</li><li>A-共轭方向与有限步终止</li><li>收敛界由 √κ 控制</li></ul><p>先修：<a href="B15.html">B15 定常迭代与 Krylov 子空间</a></p><p class="sample"><details class="prismCode"><summary>展开示例代码　matrix_lab.py</summary><pre><code>&quot;&quot;&quot;数林 B 类实验。Python 3.9+，只用标准库。在本文件所在目录运行
+python3 matrix_lab.py           运行全部小实验
+python3 matrix_lab.py B02 B16   只复算选定课时
+
+面向小型实矩阵，向量和矩阵用列表表示。迭代法只调用算子 A(v)。
+使用小算例核对推导，生产计算请用经过验证的数值库。
+&quot;&quot;&quot;
+import math
+import platform
+import sys
+from fractions import Fraction
+
+
+def dot(x, y):
+    return sum(a * b for a, b in zip(x, y))
+
+
+def norm(x):
+    return math.hypot(*x)
+
+
+def scale(a, x):
+    return [a * xi for xi in x]
+
+
+def add(x, a, y):
+    return [xi + a * yi for xi, yi in zip(x, y)]
+
+
+def mv(A, x):
+    return [dot(row, x) for row in A]
+
+
+def transpose(A):
+    return [list(col) for col in zip(*A)]
+
+
+def product(A, B):
+    return [mv(transpose(B), row) for row in A]
+
+
+def difference(A, B):
+    &quot;&quot;&quot;矩阵之差的 Frobenius 范数。&quot;&quot;&quot;
+    return norm([norm(add(x, -1, y)) for x, y in zip(A, B)])
+
+
+def eye(n):
+    return [[int(i == j) for j in range(n)] for i in range(n)]
+
+
+def triangular(T, b, lower=False):
+    x = list(b)
+    for i in (range(len(x)) if lower else reversed(range(len(x)))):
+        js = range(i) if lower else range(i + 1, len(x))
+        for j in js:
+            x[i] -= T[i][j] * x[j]
+        if T[i][i] == 0:
+            raise ValueError(&quot;零对角元，无法唯一回代&quot;)
+        x[i] /= T[i][i]
+    return x
+
+
+def lu(A):
+    &quot;&quot;&quot;B04 部分主元消元，A[p, :] = L U。&quot;&quot;&quot;
+    n = len(A)
+    U, L, p = [row[:] for row in A], eye(n), list(range(n))
+    for k in range(n):
+        r = max(range(k, n), key=lambda i: abs(U[i][k]))
+        if U[r][k] == 0:
+            raise ValueError(&quot;出现零主元&quot;)
+        U[k], U[r] = U[r], U[k]
+        p[k], p[r] = p[r], p[k]
+        L[k][:k], L[r][:k] = L[r][:k], L[k][:k]
+        for i in range(k + 1, n):
+            L[i][k] = U[i][k] / U[k][k]
+            U[i][k] = 0
+            for j in range(k + 1, n):
+                U[i][j] -= L[i][k] * U[k][j]
+    return p, L, U
+
+
+def solve(factors, b):
+    p, L, U = factors
+    y = triangular(L, [b[i] for i in p], lower=True)
+    return triangular(U, y)
+
+
+def qr(A):
+    &quot;&quot;&quot;B07 Householder QR，m ≥ n，返回完整 Q 与矩形 R。&quot;&quot;&quot;
+    m, n = len(A), len(A[0])
+    if m &lt; n:
+        raise ValueError(&quot;本例要求行数至少等于列数&quot;)
+    R, Qt = [row[:] for row in A], eye(m)
+    for k in range(n):
+        v = [row[k] for row in R[k:]]
+        if norm(v) == 0:
+            continue
+        v[0] += math.copysign(norm(v), v[0])
+        v = scale(1 / norm(v), v)
+        for T, start in [(R, k), (Qt, 0)]:
+            for j in range(start, len(T[0])):
+                coeff = 2 * dot(v, [row[j] for row in T[k:]])
+                for i, vi in enumerate(v, k):
+                    T[i][j] -= coeff * vi
+    return transpose(Qt), R
+
+
+def least_squares(A, b):
+    &quot;&quot;&quot;仅用于满列秩问题。&quot;&quot;&quot;
+    Q, R = qr(A)
+    n = len(A[0])
+    return triangular(R[:n], mv(transpose(Q), b)[:n])
+
+
+def lanczos(A, start, steps):
+    &quot;&quot;&quot;B12 实对称算子。三项递推，未做重正交化。&quot;&quot;&quot;
+    if not norm(start):
+        raise ValueError(&quot;初向量不能为零&quot;)
+    q, old, beta = scale(1 / norm(start), start), [0.] * len(start), 0.
+    basis, diagonal, off = [], [], []
+    for j in range(min(steps, len(start))):
+        basis.append(q)
+        z = add(A(q), -beta, old)
+        alpha = dot(q, z)
+        diagonal.append(alpha)
+        z = add(z, -alpha, q)
+        beta = norm(z)
+        if beta &lt; 1e-14 or j + 1 == min(steps, len(start)):
+            break
+        off.append(beta)
+        old, q = q, scale(1 / beta, z)
+    T = [[0.] * len(basis) for _ in basis]
+    for i, d in enumerate(diagonal):
+        T[i][i] = d
+        if i:
+            T[i-1][i] = T[i][i-1] = off[i-1]
+    return transpose(basis), T
+
+
+def cg(A, b, rtol=1e-12, limit=100):
+    &quot;&quot;&quot;B16 对称正定问题，零初值。终止前复核真实残差。&quot;&quot;&quot;
+    x, r, p = [0.] * len(b), list(b), list(b)
+    rr = dot(r, r)
+    if rr == 0:
+        return x, 0
+    for k in range(1, limit + 1):
+        Ap = A(p)
+        denom = dot(p, Ap)
+        if denom &lt;= 0:
+            raise ValueError(&quot;检测到非正曲率&quot;)
+        alpha = rr / denom
+        x, r = add(x, alpha, p), add(r, -alpha, Ap)
+        if norm(r) &lt;= rtol * norm(b):
+            r = add(b, -1, A(x))
+            if norm(r) &lt;= rtol * norm(b):
+                return x, k
+            p, rr = r, dot(r, r)
+            continue
+        new = dot(r, r)
+        p, rr = add(r, new / rr, p), new
+    raise ArithmeticError(&quot;CG 未达到指定相对残差&quot;)
+
+
+def gmres(A, b, rtol=1e-12):
+    &quot;&quot;&quot;B17 非奇异方阵，零初值。为便于核对，每步重新做小矩阵 QR。&quot;&quot;&quot;
+    beta = norm(b)
+    if not beta:
+        return [0.] * len(b), 0
+    basis, columns = [scale(1 / beta, b)], []
+    for k in range(len(b)):
+        w, h = A(basis[k]), []
+        for q in basis:
+            h.append(dot(q, w))
+            w = add(w, -h[-1], q)
+        tail = norm(w)
+        columns.append(h + [tail])
+        H = transpose([c + [0.] * (k + 2 - len(c)) for c in columns])
+        y = least_squares(H, [beta] + [0.] * (k + 1))
+        x = mv(transpose(basis), y)
+        if norm(add(b, -1, A(x))) &lt;= rtol * beta:
+            return x, k + 1
+        if tail == 0:
+            break
+        basis.append(scale(1 / tail, w))
+    raise ArithmeticError(&quot;GMRES 未达到指定相对残差&quot;)
+
+
+def hilbert(n=10):
+    &quot;&quot;&quot;B02 以精确有理数构造原题，先各自舍入到 binary64，再消元。&quot;&quot;&quot;
+    H = [[Fraction(1, i+j+1) for j in range(n)] for i in range(n)]
+    b = [sum(row) for row in H]
+    x = solve(lu([list(map(float, row)) for row in H]), list(map(float, b)))
+    # 幂法估计最大、最小特征值。仅为检查小题，消元和回代用分数完成。
+    exact = lu(H)
+    def dominant(action):
+        v = [1.] * n
+        for _ in range(30):
+            y = action(v)
+            v = scale(1 / norm(y), y)
+        return norm(y)
+    size = dominant(lambda v: mv(H, v))
+    inv_size = dominant(lambda v: list(map(float, solve(exact, list(map(Fraction, v))))))
+    r = add(b, -1, mv(H, list(map(Fraction, x))))
+    eta = norm(r) / (size * norm(x) + norm(b))
+    forward = norm([xi - 1 for xi in x]) / math.sqrt(n)
+    print(f&quot;Hilbert({n})  κ₂≈{size*inv_size:.6g}  η={eta:.6g}  相对前向误差={forward:.6g}&quot;)
+    return eta, forward
+
+
+def demo_lu():
+    A = [[0., 2., 1.], [2., 1., 1.], [1., 4., 2.]]
+    factors = lu(A)
+    p, L, U = factors
+    err = difference([A[i] for i in p], product(L, U))
+    print(&quot;行次序（从 0 编号）&quot;, p, &quot;重构误差&quot;, err)
+    assert err &lt; 1e-12
+    for b in ([1, 2, 3], [4, 5, 6]):
+        x = solve(factors, b)
+        print(&quot;右端&quot;, b, &quot;解&quot;, x)
+        assert norm(add(b, -1, mv(A, x))) &lt; 1e-12
+
+
+def demo_qr():
+    A, b = [[1., 0.], [1., 1.], [1., 2.]], [1., 2., 2.]
+    Q, R = qr(A)
+    err, orth = difference(A, product(Q, R)), difference(product(transpose(Q), Q), eye(3))
+    x = least_squares(A, b)
+    grad = mv(transpose(A), add(b, -1, mv(A, x)))
+    print(&quot;截距与斜率&quot;, x, &quot;重构误差&quot;, err, &quot;正交性误差&quot;, orth)
+    assert max(err, orth, norm(grad)) &lt; 1e-12
+
+
+def poisson(v):
+    &quot;&quot;&quot;一维二阶差分，边界固定为零。&quot;&quot;&quot;
+    w = [0.] + v + [0.]
+    return [2*w[i] - w[i-1] - w[i+1] for i in range(1, len(w)-1)]
+
+
+def demo_lanczos():
+    Q, T = lanczos(poisson, [1., 0., 0., 0.], 4)
+    AQ = transpose([poisson(v) for v in transpose(Q)])
+    err = difference(AQ, product(Q, T))
+    orth = difference(product(transpose(Q), Q), eye(4))
+    print(&quot;三对角矩阵&quot;, T, &quot;递推误差&quot;, err, &quot;正交性误差&quot;, orth)
+    assert max(err, orth) &lt; 1e-12
+
+
+def iterative(method):
+    def A(x):
+        return poisson(x) if method == cg else add(poisson(x), .5, x[1:] + [0.])
+    ref = [1., 2., 3., 4.]
+    b = A(ref)
+    x, k = method(A, b)
+    rel = norm(add(b, -1, A(x))) / norm(b)
+    print(method.__name__, &quot;步数&quot;, k, &quot;相对残差&quot;, rel, &quot;解&quot;, x)
+    assert rel &lt; 1e-12 and norm(add(x, -1, ref)) &lt; 1e-10
+
+
+if __name__ == &quot;__main__&quot;:
+    demos = {&quot;B02&quot;: hilbert, &quot;B04&quot;: demo_lu, &quot;B07&quot;: demo_qr, &quot;B12&quot;: demo_lanczos,
+             &quot;B16&quot;: lambda: iterative(cg), &quot;B17&quot;: lambda: iterative(gmres)}
+    print(&quot;Python&quot;, platform.python_version(), platform.system(), platform.machine())
+    for name in sys.argv[1:] or demos:
+        if name not in demos:
+            sys.exit(&quot;可选课号 &quot; + &quot; &quot;.join(demos))
+        print(&quot;\n&quot; + name)
+        demos[name]()
+</code></pre></details></p><p>将代码按文件名保存，在同一目录中运行 <code>python3 matrix_lab.py B16</code></p></div></div>
+<p>想在狭长的山谷里走到最低点。第一步沿最陡的方向下坡，一直走到这条直线上的最低点。第二步再选最陡的方向，你可能又横穿了一次山谷。为什么每一步都走到这一方向上最好的位置，合起来却很慢？</p>
+<p>这节课把山谷画成一族椭圆。我们会用一个二维方程算出每一步，看看共轭梯度法（CG）怎样利用已经走过的方向。</p>
+<h2 id="把解写成最低点">把解写成最低点</h2>
+<p>设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 为实对称正定矩阵，即 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>T</mi></msup><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">A^T=A</annotation></semantics></math>，</span>且对任意非零向量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> 都有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mi>T</mi></msup><mi>A</mi><mi>v</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v^TAv&gt;0</annotation></semantics></math>。</span>定义能量函数</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>x</mi><mi>T</mi></msup><mi>A</mi><mi>x</mi><mo>−</mo><msup><mi>b</mi><mi>T</mi></msup><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\phi(x)=\tfrac12 x^TAx-b^Tx.</annotation></semantics></math></span></p>
+<p>沿任意方向 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> 走一步，把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>α</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">x+\alpha p</annotation></semantics></math> 代进去，利用对称性合并交叉项：</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>α</mi><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>α</mi><msup><mi>p</mi><mi>T</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mi>x</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>α</mi><mn>2</mn></msup><msup><mi>p</mi><mi>T</mi></msup><mi>A</mi><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\phi(x+\alpha p)=\phi(x)+\alpha p^T(Ax-b)+\tfrac12\alpha^2p^TAp.</annotation></semantics></math></span></p>
+<p>所以梯度是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax-b</annotation></semantics></math>，</span>负梯度就是熟悉的残差 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>b</mi><mo>−</mo><mi>A</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">r=b-Ax</annotation></semantics></math>。</span>设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mo>*</mo></msub><annotation encoding="application/x-tex">x_*</annotation></semantics></math> 满足 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>x</mi><mo>*</mo></msub><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax_*=b</annotation></semantics></math>，</span>从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mo>*</mo></msub><annotation encoding="application/x-tex">x_*</annotation></semantics></math> 出发走到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>，</span>中间的一次项为零，得到</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mo>*</mo></msub><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msubsup><mrow><mo stretchy="false" form="prefix">‖</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">‖</mo></mrow><mi>A</mi><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">\phi(x)-\phi(x_*)=\tfrac12(x-x_*)^TA(x-x_*)=\tfrac12\lVert x-x_*\rVert_A^2.</annotation></semantics></math></span></p>
+<p>这里 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="false" form="prefix">‖</mo><mi>v</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mi>A</mi></msub><mo>=</mo><msqrt><mrow><msup><mi>v</mi><mi>T</mi></msup><mi>A</mi><mi>v</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\lVert v\rVert_A=\sqrt{v^TAv}</annotation></semantics></math> 叫<strong>能量范数</strong>。只要 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><msub><mi>x</mi><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">x\ne x_*</annotation></semantics></math>，</span>能量差就严格为正。因此解方程等价于找唯一最低点，在任何指定的搜索范围内，最小化能量也等价于最小化能量范数误差。</p>
+<div class="example">
+<p><strong>例 1　同样离原点一米，能量相同吗？</strong> 取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A=\operatorname{diag}(1,4)</annotation></semantics></math>、</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b=0</annotation></semantics></math>，</span>于是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><mn>4</mn><msubsup><mi>x</mi><mn>2</mn><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\phi(x)=\tfrac12(x_1^2+4x_2^2)</annotation></semantics></math>，</span>真解在原点。</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1)</annotation></semantics></math> 到原点的距离都是 1，能量却分别为 0.5 和 2。固定能量后，水平方向能走出的距离是竖直方向的两倍，所以等高线是椭圆。</p>
+</div>
+<h2 id="最速下降为什么折返">最速下降为什么折返</h2>
+<p>沿一个非零方向 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> 搜索，上式是关于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 的开口向上抛物线。令导数为零，得到这条直线上最好的步长</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mfrac><mrow><msup><mi>p</mi><mi>T</mi></msup><mi>r</mi></mrow><mrow><msup><mi>p</mi><mi>T</mi></msup><mi>A</mi><mi>p</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha=\frac{p^Tr}{p^TAp}.</annotation></semantics></math></span></p>
+<p><strong>最速下降法</strong>每次都取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">p=r</annotation></semantics></math>。</span>走完后，新残差为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mo>+</mo></msub><mo>=</mo><mi>r</mi><mo>−</mo><mi>α</mi><mi>A</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">r_+=r-\alpha Ap</annotation></semantics></math>，</span>所以 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>T</mi></msup><msub><mi>r</mi><mo>+</mo></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p^Tr_+=0</annotation></semantics></math>。</span>也就是说，若还没到最低点，下一次最陡的方向与刚走过的方向垂直。</p>
+<div class="example">
+<p><strong>例 2　算两条互相垂直的线段。</strong> 仍用例 1 的矩阵，取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0.5</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">x_0=(2,0.5)^T</annotation></semantics></math>。</span>于是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo>,</mo><mi>−</mi><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">r_0=(-2,-2)^T</annotation></semantics></math>，</span>第一步有</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>8</mn><mrow><mn>4</mn><mo>+</mo><mn>16</mn></mrow></mfrac><mo>=</mo><mn>0.4</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1.2</mn><mo>,</mo><mi>−</mi><mn>0.3</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha_0=\frac{8}{4+16}=0.4,\qquad x_1=(1.2,-0.3)^T.</annotation></semantics></math></span></p>
+<p>此时 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1.2</mn><mo>,</mo><mn>1.2</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">r_1=(-1.2,1.2)^T</annotation></semantics></math>，</span>确实有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>r</mi><mn>0</mn><mi>T</mi></msubsup><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r_0^Tr_1=0</annotation></semantics></math>。</span>沿 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mn>1</mn></msub><annotation encoding="application/x-tex">r_1</annotation></semantics></math> 再做一次最速下降，步长仍为 0.4，得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.72</mn><mo>,</mo><mn>0.18</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">x_2=(0.72,0.18)^T</annotation></semantics></math>。</span>两步后又回到与起点相同的射线上，离原点还很远。</p>
+</div>
+<h2 id="让新方向保住旧成果">让新方向保住旧成果</h2>
+<p>沿 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mn>0</mn></msub><annotation encoding="application/x-tex">p_0</annotation></semantics></math> 走到直线最低点后，<span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>p</mi><mn>0</mn><mi>T</mi></msubsup><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_0^Tr_1=0</annotation></semantics></math>。</span>第二步若沿 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mn>1</mn></msub><annotation encoding="application/x-tex">p_1</annotation></semantics></math> 走，新残差变成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mn>2</mn></msub><mo>=</mo><msub><mi>r</mi><mn>1</mn></msub><mo>−</mo><msub><mi>α</mi><mn>1</mn></msub><mi>A</mi><msub><mi>p</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">r_2=r_1-\alpha_1Ap_1</annotation></semantics></math>，</span>所以</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>p</mi><mn>0</mn><mi>T</mi></msubsup><msub><mi>r</mi><mn>2</mn></msub><mo>=</mo><mi>−</mi><msub><mi>α</mi><mn>1</mn></msub><msubsup><mi>p</mi><mn>0</mn><mi>T</mi></msubsup><mi>A</mi><msub><mi>p</mi><mn>1</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">p_0^Tr_2=-\alpha_1p_0^TAp_1.</annotation></semantics></math></span></p>
+<p>要让原来方向上的最优条件继续成立，最好使 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>p</mi><mn>0</mn><mi>T</mi></msubsup><mi>A</mi><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_0^TAp_1=0</annotation></semantics></math>。</span>满足这个关系的两个方向叫 <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>-共轭</strong>。可以把它理解为用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><mi>v</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>A</mi></msub><mo>=</mo><msup><mi>u</mi><mi>T</mi></msup><mi>A</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">\langle u,v\rangle_A=u^TAv</annotation></semantics></math> 衡量的正交。</p>
+<p>在新的负梯度上加一点旧方向，取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><msub><mi>r</mi><mn>1</mn></msub><mo>+</mo><msub><mi>β</mi><mn>0</mn></msub><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">p_1=r_1+\beta_0p_0</annotation></semantics></math>。</span>代进共轭条件，就能解出</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>0</mn></msub><mo>=</mo><mi>−</mi><mfrac><mrow><msubsup><mi>p</mi><mn>0</mn><mi>T</mi></msubsup><mi>A</mi><msub><mi>r</mi><mn>1</mn></msub></mrow><mrow><msubsup><mi>p</mi><mn>0</mn><mi>T</mi></msubsup><mi>A</mi><msub><mi>p</mi><mn>0</mn></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\beta_0=-\frac{p_0^TAr_1}{p_0^TAp_0}.</annotation></semantics></math></span></p>
+<p>这里 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>r</mi><mn>0</mn></msub><mo>−</mo><msub><mi>r</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>α</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">Ap_0=(r_0-r_1)/\alpha_0</annotation></semantics></math>，</span>又有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>r</mi><mn>0</mn><mi>T</mi></msubsup><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r_0^Tr_1=0</annotation></semantics></math>，</span>所以 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>0</mn></msub><mo>=</mo><msubsup><mi>r</mi><mn>1</mn><mi>T</mi></msubsup><msub><mi>r</mi><mn>1</mn></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>r</mi><mn>0</mn><mi>T</mi></msubsup><msub><mi>r</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\beta_0=r_1^Tr_1/(r_0^Tr_0)</annotation></semantics></math>。</span>后续各步也能用相同的残差平方比。</p>
+<div class="example">
+<p><strong>例 3　把第二步改成共轭方向。</strong> 从例 2 的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math> 继续。</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><msup><mn>1.2</mn><mn>2</mn></msup><mo>+</mo><msup><mn>1.2</mn><mn>2</mn></msup></mrow><mn>8</mn></mfrac><mo>=</mo><mn>0.36</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1.92</mn><mo>,</mo><mn>0.48</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\beta_0=\frac{1.2^2+1.2^2}{8}=0.36,\qquad
+p_1=(-1.92,0.48)^T.</annotation></semantics></math></span></p>
+<p>检验一下，<span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1.92</mn><mo>,</mo><mn>1.92</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">Ap_1=(-1.92,1.92)^T</annotation></semantics></math>，</span>与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo>,</mo><mi>−</mi><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">p_0=(-2,-2)^T</annotation></semantics></math> 的内积为零。新的步长为</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>2.88</mn><mrow><msup><mn>1.92</mn><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo>×</mo><msup><mn>0.48</mn><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>0.625</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha_1=\frac{2.88}{1.92^2+4\times0.48^2}=0.625.</annotation></semantics></math></span></p>
+<p>把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.625</mn><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1.2</mn><mo>,</mo><mn>0.3</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">0.625p_1=(-1.2,0.3)^T</annotation></semantics></math> 加到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math> 上，恰好走到原点。</p>
+</div>
+<div class="widget" data-widget="cg-path">
+<p>请启用 JavaScript 查看椭圆等高线与两条迭代路径。默认矩阵为 diag(1,4)，两种方法共用第一次搜索。</p>
+</div>
+<p>图中 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>κ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A=\operatorname{diag}(1,\kappa)</annotation></semantics></math>，</span>起点选为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mi>/</mi><mi>κ</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">(2,2/\kappa)^T</annotation></semantics></math>，</span>这样初始负梯度始终是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo>,</mo><mi>−</mi><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">(-2,-2)^T</annotation></semantics></math>。</span>读数显示 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="false" form="prefix">‖</mo><msub><mi>x</mi><mi>k</mi></msub><mo>−</mo><msub><mi>x</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">‖</mo></mrow><mi>A</mi></msub><mi>/</mi><msub><mrow><mo stretchy="false" form="prefix">‖</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><msub><mi>x</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">‖</mo></mrow><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">\lVert x_k-x_*\rVert_A/\lVert x_0-x_*\rVert_A</annotation></semantics></math>。</span></p>
+<ol type="1">
+<li>先把步数拉到 0，再依次改成 1 和 2。哪一步开始，两条路径不再重合？</li>
+<li>固定 8 步，把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi><annotation encoding="application/x-tex">\kappa</annotation></semantics></math> 从 2 改成 16。两种方法各自还剩多少相对误差？</li>
+<li>取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\kappa=4</annotation></semantics></math>，</span>把图里的头两步与例 2、例 3 逐个对照。</li>
+</ol>
+<h2 id="写出-cg-的循环">写出 CG 的循环</h2>
+<p>回忆 <a href="B15.html">B15 定常迭代与 Krylov 子空间</a> 的 Krylov 子空间。第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 步，CG 在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><msub><mi mathvariant="script">𝒦</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>,</mo><msub><mi>r</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x_0+\mathcal K_k(A,r_0)</annotation></semantics></math> 里选能量最低的点。只要已经沿一组两两共轭的方向分别做到最优，换到新方向时就不会破坏旧条件，因此能把多维的最小化拆成多次一维搜索。</p>
+<p>为什么只加上<strong>上一步</strong>的方向就够了？在精确算术中，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>k</mi></msub><annotation encoding="application/x-tex">r_k</annotation></semantics></math> 与先前的搜索空间正交。对更早的 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>j</mi></msub><annotation encoding="application/x-tex">p_j</annotation></semantics></math>，</span>若 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≤</mo><mi>k</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">j\le k-2</annotation></semantics></math>，</span>就有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>p</mi><mi>j</mi></msub><mo>∈</mo><msub><mi mathvariant="script">𝒦</mi><mrow><mi>j</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>⊆</mo><msub><mi mathvariant="script">𝒦</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">Ap_j\in\mathcal K_{j+2}\subseteq\mathcal K_k</annotation></semantics></math>，</span>故 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>p</mi><mi>j</mi><mi>T</mi></msubsup><mi>A</mi><msub><mi>r</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_j^TAr_k=0</annotation></semantics></math>。</span>只剩相邻方向需要修正。这也说明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>p</mi><mi>k</mi><mi>T</mi></msubsup><msub><mi>r</mi><mi>k</mi></msub><mo>=</mo><msubsup><mi>r</mi><mi>k</mi><mi>T</mi></msubsup><msub><mi>r</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">p_k^Tr_k=r_k^Tr_k</annotation></semantics></math>，</span>步长的分子能直接用残差平方。</p>
+<p>下面的伪代码用一次矩阵向量积 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>A</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">v=Ap</annotation></semantics></math> 同时计算分母和更新残差。设停止阈值 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><msub><mi>τ</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><msub><mi>τ</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi></mrow></msub><msub><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\delta=\tau_{\mathrm{abs}}+\tau_{\mathrm{rel}}\lVert b\rVert_2</annotation></semantics></math>，</span>并给定最大步数。</p>
+<pre class="text"><code>r ← b − A x
+若 ‖r‖₂ ≤ δ，返回当前解
+p ← r
+γ ← rᵀr
+重复至多 maxSteps 次
+    v ← A p
+    若 pᵀv ≤ 0，停止并检查正定性与舍入误差
+    α ← γ / (pᵀv)
+    x ← x + α p
+    r ← r − α v
+    η ← rᵀr
+    若 √η ≤ δ
+        重算 r ← b − A x
+        若 ‖r‖₂ ≤ δ，返回当前解
+        p ← r，γ ← rᵀr，进入下一轮
+    β ← η / γ
+    p ← r + β p
+    γ ← η
+报告未在规定步数内达到容差，并给出真实残差</code></pre>
+<p>临近停止时，用原方程重算残差。如果递推残差看起来已经够小，真实残差却还不合格，上面的写法从新残差重新开始搜索。这样会丢掉积累的方向信息，适合用作简单的保护措施。</p>
+<div class="care">
+<p><strong>先检查初值。</strong> 若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math> 已是真解，<span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><msub><mi>r</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_0=r_0=0</annotation></semantics></math>，</span>继续计算步长就会遇到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mi>/</mi><mn>0</mn></mrow><annotation encoding="application/x-tex">0/0</annotation></semantics></math>。</span>若非零方向上 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>T</mi></msup><mi>A</mi><mi>p</mi><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p^TAp\le0</annotation></semantics></math>，</span>也不能照原公式继续。对于对称不定问题，见 <a href="B17.html">B17 GMRES、预条件与方法选择</a> 的 MINRES。</p>
+</div>
+<h2 id="有限步与收敛界">有限步与收敛界</h2>
+<p>非零的两两 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>-共轭方向必线性无关。若它们的线性组合为零，对等式两边左乘 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>p</mi><mi>i</mi><mi>T</mi></msubsup><mi>A</mi></mrow><annotation encoding="application/x-tex">p_i^TA</annotation></semantics></math>，</span>只剩第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> 项，因 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>p</mi><mi>i</mi><mi>T</mi></msubsup><mi>A</mi><msub><mi>p</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_i^TAp_i&gt;0</annotation></semantics></math>，</span>它的系数必须为零。每个系数都如此。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 维空间装不下超过 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 个这样的方向，所以<strong>精确算术下 CG 至多走 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 步</strong>。浮点计算会逐渐失去共轭性，实际步数可能超过 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>。</span></p>
+<p>对大问题，更关心走几十步能缩小多少。设 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub><mi>/</mi><msub><mi>λ</mi><mi mathvariant="normal">min</mi></msub></mrow><annotation encoding="application/x-tex">\kappa=\lambda_{\max}/\lambda_{\min}</annotation></semantics></math>。</span>把 <a href="B15.html">B15 定常迭代与 Krylov 子空间</a> 的多项式限制在区间 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>λ</mi><mi mathvariant="normal">min</mi></msub><mo>,</mo><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[\lambda_{\min},\lambda_{\max}]</annotation></semantics></math> 上，用缩放的切比雪夫多项式估计，可得经典上界</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mrow><mo stretchy="false" form="prefix">‖</mo><msub><mi>x</mi><mi>k</mi></msub><mo>−</mo><msub><mi>x</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">‖</mo></mrow><mi>A</mi></msub><msub><mrow><mo stretchy="false" form="prefix">‖</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><msub><mi>x</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">‖</mo></mrow><mi>A</mi></msub></mfrac><mo>≤</mo><mn>2</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msqrt><mi>κ</mi></msqrt><mo>−</mo><mn>1</mn></mrow><mrow><msqrt><mi>κ</mi></msqrt><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{\lVert x_k-x_*\rVert_A}{\lVert x_0-x_*\rVert_A}
+\le 2\left(\frac{\sqrt{\kappa}-1}{\sqrt{\kappa}+1}\right)^k.</annotation></semantics></math></span></p>
+<p>初始误差非零时才写这个比值。取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">\kappa=9</annotation></semantics></math>，</span>括号内为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>，</span>走 8 步的上界为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>256</mn><mo>≈</mo><mn>0.0078</mn></mrow><annotation encoding="application/x-tex">2/256\approx0.0078</annotation></semantics></math>。</span>图里的二维问题只用两步就到了原点，因为上界只用到了谱的端点，没利用特征值只有两个的额外信息。预条件能改善有效条件数，有时还让特征值聚成少数几组。</p>
+<h2 id="练习">练习</h2>
+<div class="quiz" data-answer="1">
+<p><strong>1.</strong> <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>x</mi><mi>T</mi></msup><mi>A</mi><mi>x</mi><mo>−</mo><msup><mi>b</mi><mi>T</mi></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">\phi(x)=\tfrac12x^TAx-b^Tx</annotation></semantics></math>，</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 实对称正定。负梯度是什么？</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>−</mo><mi>A</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">b-Ax</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax-b</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>b</mi></mrow><annotation encoding="application/x-tex">A^{-1}b</annotation></semantics></math></li>
+</ol>
+<div class="why">
+<p>沿方向 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> 的一次项为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>T</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mi>x</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p^T(Ax-b)</annotation></semantics></math>。</span>所以梯度为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax-b</annotation></semantics></math>，</span>取负得到残差。</p>
+</div>
+</div>
+<div class="quiz" data-answer="3">
+<p><strong>2.</strong> 哪个式子恰好表示两个搜索方向 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>-共轭？</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>p</mi><mi>i</mi><mi>T</mi></msubsup><msub><mi>p</mi><mi>j</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_i^Tp_j=0</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><msub><mi>p</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mi>A</mi><msub><mi>p</mi><mi>j</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(Ap_i)^TAp_j=0</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>p</mi><mi>i</mi><mi>T</mi></msubsup><mi>A</mi><msub><mi>p</mi><mi>j</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_i^TAp_j=0</annotation></semantics></math></li>
+</ol>
+<div class="why">
+<p>用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 定义的内积只在中间出现一次 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>。</span>第二项在对称情形相当于中间放了 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>2</mn></msup><annotation encoding="application/x-tex">A^2</annotation></semantics></math>。</span></p>
+</div>
+</div>
+<div class="quiz" data-answer="2">
+<p><strong>3.</strong> 用标准 CG 计算一步，已经保存 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>A</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">v=Ap</annotation></semantics></math>。</span>更新递推残差应写成什么？</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>+</mo><mi>α</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">r+\alpha v</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mi>α</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">r-\alpha v</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mi>α</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">r-\alpha p</annotation></semantics></math></li>
+</ol>
+<div class="why">
+<p>新解是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>α</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">x+\alpha p</annotation></semantics></math>，</span>所以新残差为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>−</mo><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>α</mi><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>r</mi><mo>−</mo><mi>α</mi><mi>A</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">b-A(x+\alpha p)=r-\alpha Ap</annotation></semantics></math>。</span></p>
+</div>
+</div>
+<div class="quiz" data-answer="3">
+<p><strong>4.</strong> “至多 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 步”需要怎样理解？</p>
+<ol type="1">
+<li>任意方阵都能保证</li>
+<li>浮点计算也绝不超出</li>
+<li>对称正定且精确算术下成立</li>
+</ol>
+<div class="why">
+<p>证明依赖非零方向两两共轭且线性无关。舍入会损伤共轭性，因此仍要设置容差和最大步数。</p>
+</div>
+</div>
+<div class="question">
+<p><strong>5.</strong> 取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A=\operatorname{diag}(1,4)</annotation></semantics></math>、</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">b=(1,4)^T</annotation></semantics></math>、</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x_0=0</annotation></semantics></math>。</span>计算 CG 的第一步，验证 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>r</mi><mn>0</mn><mi>T</mi></msubsup><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r_0^Tr_1=0</annotation></semantics></math>。</span></p>
+<details>
+<summary>
+看解答
+</summary>
+<p><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mn>0</mn></msub><mo>=</mo><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">r_0=p_0=(1,4)^T</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>16</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">Ap_0=(1,16)^T</annotation></semantics></math>，</span>所以</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>16</mn></mrow><mrow><mn>1</mn><mo>+</mo><mn>64</mn></mrow></mfrac><mo>=</mo><mfrac><mn>17</mn><mn>65</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>65</mn></mfrac><mo stretchy="false" form="prefix">(</mo><mn>17</mn><mo>,</mo><mn>68</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha_0=\frac{1+16}{1+64}=\frac{17}{65},
+\qquad x_1=\frac1{65}(17,68)^T.</annotation></semantics></math></span></p>
+<p>用递推式算得</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mo>−</mo><mstyle displaystyle="false"><mfrac><mn>17</mn><mn>65</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>16</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>65</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><mn>48</mn><mo>,</mo><mi>−</mi><mn>12</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">r_1=(1,4)^T-\tfrac{17}{65}(1,16)^T
+=\tfrac1{65}(48,-12)^T.</annotation></semantics></math></span></p>
+<p>于是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>r</mi><mn>0</mn><mi>T</mi></msubsup><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>48</mn><mo>−</mo><mn>48</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>65</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r_0^Tr_1=(48-48)/65=0</annotation></semantics></math>。</span>这说明沿第一条搜索直线已经达到最低点。</p>
+</details>
+</div>
+<div class="question">
+<p><strong>6.</strong> 若某个正定问题的 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">\kappa=25</annotation></semantics></math>，</span>用本课的误差界估计，多少步能保证能量范数误差不超过初始误差的 1%？这一定是实际所需步数吗？</p>
+<details>
+<summary>
+看解答
+</summary>
+<p><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>κ</mi></msqrt><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\sqrt{\kappa}=5</annotation></semantics></math>，</span>于是要求 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>3</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mo>≤</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">2(2/3)^k\le0.01</annotation></semantics></math>。</span>取对数得</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mfrac><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0.005</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>≈</mo><mn>13.07</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">k\ge\frac{\log(0.005)}{\log(2/3)}\approx13.07.</annotation></semantics></math></span></p>
+<p>取 14 步即可满足这个充分条件。实际可能早得多。例如矩阵只有 1 和 25 两个不同特征值时，二次多项式 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mi>/</mi><mn>25</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1-t)(1-t/25)</annotation></semantics></math> 就能在整个谱上消失。在精确算术下，CG 最多两步已得到解。</p>
+</details>
+</div>
+<div class="note">
+<p>图中 CG 与最速下降都按各自递推式计算。能量范数误差需要真解，实际求解时还应按 <a href="B02.html">B02 条件数、稳定性与残差</a> 的方法检查残差和条件数。</p>
+</div>
+
+</article>
+<div id="bottom"><button id="done" class="primary" type="button" data-lesson="B16" aria-pressed="false">标记为学完</button><a class="outline" href="B17.html">下一课：B17 GMRES、预条件与方法选择</a></div>
+<footer>内容依据《矩阵计算理论》第 42–43 页。学习进度只保存在本机浏览器里。</footer>
+</main></div>
+<script src="assets/shell.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/plane.js"></script>
+<script src="assets/widgets/cg-path.js"></script>
+</body>
+</html>

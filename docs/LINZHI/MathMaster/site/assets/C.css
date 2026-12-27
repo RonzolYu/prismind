@@ -1,0 +1,137 @@
+/* 微分几何课。较长的表格、公式在各自的区域内滚动。 */
+.prose .table td:first-child { white-space: normal; }
+.prose .widget :is(svg,canvas) { max-width:100%; }
+.prose .widget .presets button { min-height:36px; }
+.prose .widget button:focus-visible { outline:2px solid var(--c1); outline-offset:3px; }
+.prose .widget .cg-explain:last-child { margin-bottom:0; }
+@media(max-width:690px) {
+  .prose .table table { min-width:400px; }
+}
+
+/* C01–C04 斜基、立体投影、水平集、切向分解 */
+.cf-split, .cf-atlas, .cf-twins { display:grid; align-items:center; gap:18px; }
+.cf-split { grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr); }
+.cf-twins { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+.cf-atlas { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; text-align:center; }
+.cf-split figure,.cf-atlas figure,.cf-twins figure { margin:0; }
+.cf-split figcaption, .cf-twins figcaption { font-size:14px; color:var(--mut); margin:6px 0; }
+.cf-atlas figcaption { font-weight:600; }
+.cf-atlas small { display:block; min-height:1.8em; font-variant-numeric:tabular-nums; }
+.cf-legend,.cf-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin:12px 0; }
+.cf-legend span, .cf-atlas figcaption { display:flex; align-items:center; justify-content:center; gap:6px; }
+.cf-legend span::before,.cf-atlas i { content:""; width:10px; height:10px; flex:none; border-radius:50%; background:var(--c1); }
+.cf-legend span:nth-child(2)::before,.cf-atlas .cf-dot-2 { background:var(--c2); }
+.cf-legend span:nth-child(3)::before { background:var(--c3); }
+.cf-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; text-align:center; }
+.cf-pair > div { background:var(--mint); border-radius:10px; padding:9px 4px; font-size:14px; }
+.cf-pair b { display:block; color:var(--g); font-size:22px; }
+.cf-note { min-height:3.5em; padding:12px 16px; margin-top:14px; border-radius:10px; background:var(--mint); overflow-wrap:anywhere; }
+.cf-values { display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 12px; margin:12px 0; }
+.cf-values dt { color:var(--mut); }
+.cf-values dd { margin:0; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.widget .cf-controls label { flex:1 1 210px; min-width:0; }
+.widget .cf-controls input[type="range"] { min-width:46px; flex:1; width:100%; }
+.cf-controls output { color:var(--g); min-width:4em; font-weight:600; text-align:right; font-variant-numeric:tabular-nums; }
+.cf-globe,.cf-chart,.cf-eight,.cf-parabola { display:block; width:100%; user-select:none; -webkit-user-select:none; }
+.cf-globe,.cf-parabola { cursor:grab; touch-action:none; }
+.cf-globe:active,.cf-parabola:active { cursor:grabbing; }
+.cf-globe text,.cf-chart text,.cf-eight text,.cf-parabola text { font:14px var(--sans); fill:var(--ink); paint-order:stroke; stroke:var(--surface); stroke-width:4px; stroke-linejoin:round; }
+.cf-parabola text { font-size:20px; }
+.cf-eight,.cf-parabola { border:1px solid var(--line); border-radius:10px; }
+.cf-twins .presets { margin:10px 0; gap:6px; }
+.cf-twins .presets button { padding:6px 11px; }
+@media (max-width:735px), (min-width:901px) and (max-width:1020px) {
+  .cf-split,.cf-twins { grid-template-columns:minmax(0,1fr); }
+  .cf-atlas { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+  .cf-atlas figure:first-child { grid-column:1/-1; width:min(100%,280px); justify-self:center; }
+  .cf-split figure,.cf-twins figure { max-width:410px; margin:auto; }
+  .cf-twins section + section { border-top:1px solid var(--line); padding-top:14px; }
+}
+@media (max-width:400px) {
+  .cf-atlas { gap:10px 4px; }
+  .cf-atlas figcaption,.cf-atlas small { font-size:13px; }
+  .cf-legend { gap:6px 10px; font-size:14px; }
+}
+
+/* C06—C09：坐标分量和球面演示 */
+.cm-duo, .cm-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; justify-items:stretch; gap:14px; }
+.cm-duo figure { margin:0; text-align:center; }
+.cm-duo figcaption { font-size:14px; color:var(--mut); }
+.cm-duo svg, .cm-pair svg { display:block; width:100%; max-width:350px; height:auto; margin:auto; }
+.cm-duo text, .cm-pair text { text-anchor:middle; fill:var(--ink); font:13px var(--sans); paint-order:stroke; stroke:var(--surface); stroke-width:3px; }
+.cm-duo .cm-axes { font-size:14px; fill:var(--g); }
+.cm-controls { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; margin:15px 0; font-variant-numeric:tabular-nums; }
+.cm-controls label { flex:1 1 255px; min-width:0; flex-wrap:wrap; }
+.cm-controls input[type="range"] { flex:1 1 74px; width:auto; min-width:46px; max-width:250px; }
+.cm-controls output { min-width:3.5em; text-align:right; font-weight:620; color:var(--g); }
+.cm-info { display:grid; justify-items:start; gap:6px; justify-content:center; }
+.cm-info b { color:var(--g); font-variant-numeric:tabular-nums; }
+.cm-key { display:flex; align-items:center; gap:9px; }
+.cm-key i { width:25px; border-top:3px dashed var(--c1); }
+.cm-key + .cm-key i { border-top:3px solid var(--c2); }
+.cm-key + .cm-key { margin-bottom:12px; }
+.cm-matrix { display:grid; grid-template-columns:repeat(2,minmax(3.3em,auto)); margin:3px 0 7px; padding:3px 5px; gap:5px 8px; border-inline:2px solid var(--ink); border-radius:6px; text-align:center; font-variant-numeric:tabular-nums; }
+.cm-dial { max-width:152px; width:100%; justify-self:center; }
+.cm-note { margin-top:12px; padding:12px 16px; color:var(--g); background:var(--mint); border-radius:10px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.cm-tip { margin-top:8px; font-size:14px; color:var(--mut); }
+.cm-transport .cm-leg { font-size:16px; }
+@media(max-width:590px) {
+  .cm-duo, .cm-pair { grid-template-columns:minmax(0,1fr); gap:8px; }
+  .cm-duo svg { max-width:245px; }
+  .cm-pair svg { max-width:275px; }
+  .cm-info { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; font-size:14px; justify-items:center; }
+  .cm-key { gap:5px; }
+  .cm-key i { width:15px; flex-shrink:0; }
+  .cm-key + .cm-key { margin-bottom:0; }
+  .cm-transport .cm-leg { grid-column:1; }
+  .cm-transport .cm-dial { grid-column:2; grid-row:2 / 5; }
+  .cm-transport .cm-coord { text-align:center; }
+  .cm-note { padding:11px 12px; }
+}
+@media (max-width:370px) {
+  .cm-info { font-size:13px; }
+  .cm-matrix { gap:4px; padding:3px; grid-template-columns:repeat(2,minmax(2.9em,auto)); }
+}
+
+/* C10–C16 共用图框、控件及读数 */
+.cg-stage { width: 100%; max-width: 420px; display: block; margin: auto; height: auto; }
+.cg-stage text { font: 13px var(--sans); fill: var(--mut); }
+.cg-stage text.cg-bold { font-weight: 650; fill: var(--ink); }
+.cg-panels { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(190px, 1fr); gap: 16px; align-items: center; }
+.cg-numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 9px; margin: 12px 0; }
+.cg-numbers > div { padding: 10px 13px; border-radius: 11px; background: var(--bg); font-variant-numeric: tabular-nums; }
+.cg-numbers dd { margin: 0; color: var(--g); font-size: 18px; line-height: 1.45; font-weight: 640; overflow-wrap: anywhere; }
+.cg-numbers dt { color: var(--mut); font-size: 13px; }
+.cg-key { display: flex; gap: 6px 14px; flex-wrap: wrap; align-items: center; color: var(--mut); font-size: 14px; margin: 10px 0; }
+.cg-key span { display: inline-flex; gap: 6px; align-items: center; }
+.cg-key i { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+.cg-key .cg-blue { background: var(--c1); }
+.cg-key .cg-red { background: var(--c2); }
+.cg-key .cg-green { background: var(--g); }
+.cg-key .cg-dash { height: 0; width: 17px; border-top: 2px dashed var(--axis); border-radius: 0; }
+.cg-help { font-size: 14px; line-height: 1.65; color: var(--mut); }
+.cg-explain { color: var(--text); background: var(--mint); padding: 12px 15px; border-radius: 11px; margin: 12px 0; }
+.cg-explain.cg-warn { background: var(--tan); color: var(--tan-ink); }
+.cg-pick { outline: none; cursor: grab; touch-action: none; }
+.cg-pick:active { cursor: grabbing; }
+.cg-pick:focus-visible circle:last-child, .cg-pick:hover circle:last-child { stroke: var(--ink); stroke-width: 3px; }
+.cg-stage:focus-visible { border-radius: 11px; outline: 3px solid var(--orange); }
+.cg-draw { background: var(--bg); border-radius: 12px; cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
+.cg-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,245px),1fr)); gap: 8px 18px; margin: 14px 0; }
+.widget .cg-sliders label { display: flex; font-size: 14px; min-width: 0; font-weight: 550; }
+.widget .cg-sliders input[type="range"] { flex: 1; width: auto; min-width: 54px; }
+.cg-sliders output { min-width: 39px; font-variant-numeric: tabular-nums; text-align: right; color: var(--g); }
+.cg-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 282px),1fr)); gap: 14px; }
+.cg-pair figure { background: var(--bg); border: 1px solid var(--line); border-radius: 11px; min-width: 0; padding: 8px; margin: 0; }
+.cg-pair figcaption { font-size: 14px; margin: 3px 5px 0; color: var(--ink); font-weight: 600; }
+.cg-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin: 10px 0; }
+.cg-tools .outline { padding: 6px 13px; font-size: 14px; }
+.cg-tools .outline:hover { background: var(--mint); }
+.cg-tools button:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 700px), (min-width: 901px) and (max-width: 990px) {
+  .cg-panels { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .cg-numbers { gap: 6px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .cg-numbers > div { padding: 8px 10px; }
+  .cg-numbers dd { font-size: 16px; }
+  .cg-key { font-size: 13px; }
+}

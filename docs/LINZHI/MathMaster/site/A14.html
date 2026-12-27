@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A14 等式重写与自然数归纳 · 数谱</title>
+<meta name="theme-color" content="#101b27">
+<link rel="icon" href="../../KnowledgeGrove/assets/prismind-icon.svg">
+<script src="../../KnowledgeGrove/assets/theme.js"></script>
+<link rel="stylesheet" href="../../KnowledgeGrove/assets/theme.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/A.css">
+</head>
+<body class="lesson">
+<header><div class="top">
+<a class="prism" aria-label="返回知谱首页" href="../../KnowledgeGrove/index.html#home"><img class="brandSign" width="56" src="../../KnowledgeGrove/assets/prismind.svg" alt=""><b>知谱</b></a><a class="brand" href="index.html">数谱 <span>Sumphony</span></a>
+<span class="courseName">数学语言与形式化证明</span>
+<a class="topbtn" href="index.html">全部大类</a>
+<button class="themeSwitch" data-theme-toggle type="button" aria-label="切换到浅色模式"></button></div></header>
+<div class="frame"><div id="shade"></div><aside id="side" aria-label="课程目录"><div class="summary"><div><b>学习进度</b><span class="count" data-count="A">0 / 16 课</span><button id="close" type="button" aria-label="关闭目录"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div><div class="meter"><div data-bar="A"></div></div></div><nav id="nav"><details><summary><small>单元 1</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式语言与逻辑</b></summary><a class="navrow" data-id="A01" href="A01.html"><i>01</i><span>从自然语言到形式系统</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A02" href="A02.html"><i>02</i><span>项、公式与变量绑定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A03" href="A03.html"><i>03</i><span>联结词、量词与边界情形</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A04" href="A04.html"><i>04</i><span>理论、模型与两种完备性</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A05" href="A05.html"><i>05</i><span>集合论与依赖类型论</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A06" href="A06.html"><i>06</i><span>写出可检查的规格</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 2</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>Lean 语言入门</b></summary><a class="navrow" data-id="A07" href="A07.html"><i>07</i><span>工具链、文件与观察命令</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A08" href="A08.html"><i>08</i><span>类型、数与函数</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A09" href="A09.html"><i>09</i><span>模式匹配、列表与递归</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A10" href="A10.html"><i>10</i><span>多态、依赖类型与类型类</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A11" href="A11.html"><i>11</i><span>定理声明、证明状态与报错</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details open><summary><small>单元 3</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式化证明</b></summary><a class="navrow" data-id="A12" href="A12.html"><i>12</i><span>证明状态与基本策略</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A13" href="A13.html"><i>13</i><span>析取、存在与否定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow here" aria-current="page" data-id="A14" href="A14.html"><i>14</i><span>等式重写与自然数归纳</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A15" href="A15.html"><i>15</i><span>列表性质、单射与集合分配律</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A16" href="A16.html"><i>16</i><span>自动化、调试与小项目</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details></nav></aside>
+<main>
+<div class="crumbs"><button id="open" type="button" aria-controls="side" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H21M9 12H21M9 18H21M3 6H4M3 12H4M3 18H4"/></svg> 课程目录</button><span class="trail">单元 3　/　形式化证明</span><div class="jump"><a href="A13.html" aria-label="上一课：析取、存在与否定">上一课</a><a href="A15.html" aria-label="下一课：列表性质、单射与集合分配律">下一课</a></div></div>
+<section class="hero"><svg viewBox="0 0 400 200" aria-hidden="true">
+<defs><linearGradient id="mt" x2="0" y2="1"><stop stop-color="#84b7a4"/><stop offset="1" stop-color="#4a8779"/></linearGradient><g id="pine"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 0V-56"/><path fill="currentColor" d="M0 -69L-11 -43L-4 -45L-17 -28L-6 -30L-22 -9Q0 -14 22 -9L6 -30L17 -28L4 -45L11 -43Z"/></g><path id="bird" d="M0 0Q7 -3 10 3Q13 -5 21 -6" fill="none" stroke="#f6e0b1" stroke-width="1.7" stroke-linecap="round"/></defs>
+<circle cx="237" cy="87" r="57" fill="#f1c68b"/><text x="237" y="83" text-anchor="middle" font-size="46" fill="#6b4a2c">∀</text><path d="M75 145Q130 104 166 120L223 95L271 120L361 62L420 119V205H56Z" fill="url(#mt)"/>
+<path d="M0 201Q80 184 140 126Q168 114 245 150Q320 90 348 114Q390 129 423 104V211H0Z" fill="#367666"/>
+<path d="M48 205Q101 130 161 157T298 108Q332 78 415 146V208Z" fill="#205748"/>
+<g color="#12453c"><use href="#pine" x="343" y="153"/><use href="#pine" x="370" y="171"/><use href="#pine" x="318" y="164"/><use href="#pine" x="156" y="203"/></g>
+<path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
+<g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
+<div><small>第 A14 课</small><h1>等式重写与自然数归纳</h1><p>为什么 n + 0 能直接化简，0 + n 却要多走一步</p></div></section>
+<nav id="tabs" aria-label="本课小节"><a href="#计算重写和简化">计算、重写和简化</a><a href="#看见匹配的位置">看见匹配的位置</a><a href="#两个偶数相加">两个偶数相加</a><a href="#从零走到任意自然数">从零走到任意自然数</a><a href="#练习">练习</a></nav>
+<article class="prose">
+<div class="tip"><b>这一课讲</b><div><ul><li>rfl、rw、simp 处理的三个层次</li><li>偶数加法封闭：拆见证、合见证</li><li>归纳假设是什么、不是什么</li></ul><p>先修：<a href="A12.html">A12 证明状态与基本策略</a></p><p class="sample"><details class="prismCode"><summary>展开示例代码　A14.lean</summary><pre><code>import Std
+
+example (a : Nat) : a + 0 = a := by
+  rfl
+
+example (a k : Nat) : a + Nat.succ k = Nat.succ (a + k) := by
+  rfl
+
+example (n : Nat) : 0 + n = n := by
+  exact Nat.zero_add n
+
+example (a b c : Nat) (hab : a = b) (hcb : c = b) :
+    a + a = c + c := by
+  rw [hab, ← hcb]
+
+example (n : Nat) : (0 + n) + (0 + 0) = n := by
+  simp
+
+example (n : Nat) : (0 + n) + (0 + 0) = n := by
+  simp only [Nat.zero_add, Nat.add_zero]
+
+def EvenN (n : Nat) : Prop := ∃ k : Nat, n = 2 * k
+
+theorem evenAdd (m n : Nat) (hm : EvenN m) (hn : EvenN n) :
+    EvenN (m + n) := by
+  obtain ⟨a, ha⟩ := hm
+  obtain ⟨b, hb⟩ := hn
+  refine ⟨a + b, ?_⟩
+  calc
+    m + n = 2 * a + 2 * b := by rw [ha, hb]
+    _ = 2 * (a + b) := (Nat.mul_add 2 a b).symm
+
+theorem zeroAddInduction (n : Nat) : 0 + n = n := by
+  induction n with
+  | zero =&gt; rfl
+  | succ k ih =&gt;
+      calc
+        0 + Nat.succ k = Nat.succ (0 + k) := rfl
+        _ = Nat.succ k := by rw [ih]
+
+example : EvenN 0 := by
+  exact ⟨0, rfl⟩
+
+example (a b c : Nat) (ha : EvenN a) (hb : EvenN b) (hc : EvenN c) :
+    EvenN (a + b + c) := by
+  have hab : EvenN (a + b) := evenAdd a b ha hb
+  exact evenAdd (a + b) c hab hc
+
+def climb : Nat → Nat
+  | 0 =&gt; 0
+  | k + 1 =&gt; Nat.succ (climb k)
+
+example (n : Nat) : climb n = n := by
+  induction n with
+  | zero =&gt; rfl
+  | succ k ih =&gt;
+      calc
+        climb (Nat.succ k) = Nat.succ (climb k) := rfl
+        _ = Nat.succ k := by rw [ih]
+</code></pre></details></p></div></div>
+<p>在纸上写 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>0</mn><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n+0=n</annotation></semantics></math> 和 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mi>n</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">0+n=n</annotation></semantics></math>，</span>两行看起来一样简单。把它们交给 Lean，第一行只要 <code>rfl</code> 就能完成，第二行却要借助定理或自己做一次归纳。区别藏在加法的定义里。</p>
+<p>这一课先练习在一个式子里找出可以替换的部分，再用同样的办法，把两个偶数的证明合起来，最后回到开头的加法问题。</p>
+<h2 id="计算重写和简化">计算、重写和简化</h2>
+<p><a href="A05.html">A05 集合论与依赖类型论</a> 里讲过，等式两边经过展开和计算能够对齐时，可以用 <code>rfl</code>。自然数加法按<strong>第二个参数</strong>递归。记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(k)</annotation></semantics></math> 为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 的后继，在 Lean 中写作 <code>Nat.succ k</code>。先看加法的两条计算规则。</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mn>0</mn><mo>=</mo><mi>a</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mo>+</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">a+0=a,\qquad a+S(k)=S(a+k).</annotation></semantics></math></span></p>
+<p>当右边的加数已经是 0，或者能看见它最外面的一层后继时，检查器就知道该用哪条规则。</p>
+<pre class="lean"><code>import Std
+
+example (a : Nat) : a + 0 = a := by
+  rfl
+
+example (a k : Nat) : a + Nat.succ k = Nat.succ (a + k) := by
+  rfl</code></pre>
+<p>若目标是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mi>n</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">0+n=n</annotation></semantics></math>，</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 还是个未知的自然数。仅凭计算，无法决定它属于哪一条规则。可以先复用标准库的 <code>Nat.zero_add</code>，后面我们会亲自证明它。</p>
+<pre class="lean"><code>example (n : Nat) : 0 + n = n := by
+  exact Nat.zero_add n</code></pre>
+<p>有时等式两边要靠题目里的条件才能对齐。这时需要<strong>重写</strong>。假设 <code>h : a = b</code>，执行 <code>rw [h]</code> 会沿等式从左到右，把匹配的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> 换成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>。</span>若想把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> 换回 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>，</span>写 <code>rw [← h]</code>。</p>
+<div class="example">
+<p><strong>例 1　两条等式，两个方向。</strong> 已知 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a=b</annotation></semantics></math>、</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">c=b</annotation></semantics></math>，</span>证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>a</mi><mo>=</mo><mi>c</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a+a=c+c</annotation></semantics></math>。</span></p>
+<pre class="lean"><code>example (a b c : Nat) (hab : a = b) (hcb : c = b) :
+    a + a = c + c := by
+  rw [hab, ← hcb]</code></pre>
+<ol type="1">
+<li>用 <code>hab</code> 把两处 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> 同时换成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>，</span>目标变为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>+</mo><mi>b</mi><mo>=</mo><mi>c</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">b+b=c+c</annotation></semantics></math>。</span></li>
+<li>反向用 <code>hcb</code>，把两处 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> 换成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>。</span>两边都是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">c+c</annotation></semantics></math>，</span><code>rw</code> 会尝试用自反性收尾。</li>
+</ol>
+<p>第二步顺着 <code>hcb</code> 也能做成，这时改动的是右边，最后得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>+</mo><mi>b</mi><mo>=</mo><mi>b</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">b+b=b+b</annotation></semantics></math>。</span>要读懂一行重写，先找它匹配的是哪一个子式。</p>
+</div>
+<h2 id="看见匹配的位置">看见匹配的位置</h2>
+<p>先选“等式重写”，逐步看哪些字母带下划线，下一步又换成什么。读到归纳法时，切换到“自然数归纳”，同样的操作会发生在后继符号的括号里面。</p>
+<div class="widget" data-widget="rewrite">
+<p>（这里是等式重写与自然数归纳的分步演示，需要启用 JavaScript。）</p>
+</div>
+<p>当式子里到处都有可以去掉的零，逐一指定位置就显得麻烦。<code>simp</code> 会在子式中反复使用合适的简化规则。下面两段代码处理的是同一道题。</p>
+<pre class="lean"><code>example (n : Nat) : (0 + n) + (0 + 0) = n := by
+  simp
+
+example (n : Nat) : (0 + n) + (0 + 0) = n := by
+  simp only [Nat.zero_add, Nat.add_zero]</code></pre>
+<p>手算时，左边先化成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n+0</annotation></semantics></math>，</span>再化为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>。</span>第二段用 <code>simp only</code> 把使用的简化引理限制在列出的两条里，便于核对每一步的依据。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">工具</th>
+<th style="text-align: left;">先问自己</th>
+<th style="text-align: left;">这里的例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>rfl</code></td>
+<td style="text-align: left;">两边按定义计算后能对上吗？</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>0</mn><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n+0=n</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rw</code></td>
+<td style="text-align: left;">手上哪条等式能替换这个子式？</td>
+<td style="text-align: left;">用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a=b</annotation></semantics></math> 改写 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">a+a</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>simp</code></td>
+<td style="text-align: left;">能否反复使用现成规则化简？</td>
+<td style="text-align: left;">去掉内外几层加法里的 0</td>
+</tr>
+</tbody>
+</table></div>
+<div class="care">
+<p><strong>把等式当作有方向的工具。</strong> 若目标中只有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>，</span>用 <code>rw [← h]</code> 却要找 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>，</span>就可能提示找不到匹配。遇到分配律或结合律，连括号也要看清。需要主动选择中间式时，可以用下面的 <code>calc</code>，让每一步都留下依据。</p>
+</div>
+<h2 id="两个偶数相加">两个偶数相加</h2>
+<p>定义 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">EvenN</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{EvenN}(n)</annotation></semantics></math> 表示存在自然数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 使 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">n=2k</annotation></semantics></math>。</span>要证明一个数是偶数，得交出这个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 和对应的等式，见 <a href="A13.html">A13 析取、存在与否定</a>。</p>
+<pre class="lean"><code>def EvenN (n : Nat) : Prop := ∃ k : Nat, n = 2 * k</code></pre>
+<div class="example">
+<p><strong>例 2　从 8 和 14 找出见证。</strong> 由 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">8=2\times4</annotation></semantics></math>、</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">14=2\times7</annotation></semantics></math>，</span>得到</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>+</mo><mn>14</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>4</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>7</mn><mo>=</mo><mn>2</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>+</mo><mn>7</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">8+14=2\times4+2\times7=2\times(4+7).</annotation></semantics></math></span></p>
+<p>要交出的见证是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">4+7=11</annotation></semantics></math>。</span>把 8、14 换成任意两个偶数，仍能沿用“把两份见证相加”这个办法。</p>
+</div>
+<p>具体地，若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">m=2a</annotation></semantics></math> 且 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn><mi>b</mi></mrow><annotation encoding="application/x-tex">n=2b</annotation></semantics></math>，</span>取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a+b</annotation></semantics></math> 为新见证。剩下的等式分两步：</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><mi>n</mi><mo>=</mo><mn>2</mn><mi>a</mi><mo>+</mo><mn>2</mn><mi>b</mi><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">m+n=2a+2b=2(a+b).</annotation></semantics></math></span></p>
+<pre class="lean"><code>theorem evenAdd (m n : Nat) (hm : EvenN m) (hn : EvenN n) :
+    EvenN (m + n) := by
+  obtain ⟨a, ha⟩ := hm
+  obtain ⟨b, hb⟩ := hn
+  refine ⟨a + b, ?_⟩
+  calc
+    m + n = 2 * a + 2 * b := by rw [ha, hb]
+    _ = 2 * (a + b) := (Nat.mul_add 2 a b).symm</code></pre>
+<ul>
+<li><strong>拆见证。</strong> 前两行把两个存在证明拆开，得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>，</span>还有 <code>ha : m = 2 * a</code>、<code>hb : n = 2 * b</code>。</li>
+<li><strong>合见证。</strong> 填入 <code>a + b</code> 后，<code>?_</code> 代表的目标变成了 <code>m + n = 2 * (a + b)</code>。</li>
+<li><strong>排等式链。</strong> <code>calc</code> 的第一行用两条已知等式代入。下一行行首的 <code>_</code> 接着上一行的右端，也就是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo>+</mo><mn>2</mn><mi>b</mi></mrow><annotation encoding="application/x-tex">2a+2b</annotation></semantics></math>。</span></li>
+<li><strong>核对方向。</strong> <code>Nat.mul_add 2 a b</code> 给出 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>a</mi><mo>+</mo><mn>2</mn><mi>b</mi></mrow><annotation encoding="application/x-tex">2(a+b)=2a+2b</annotation></semantics></math>。</span>眼前要从展开式回到乘积，用 <code>.symm</code> 把这个等式证明反过来。</li>
+</ul>
+<div class="care">
+<p><strong>见证和要证明为偶数的数要分清。</strong> 例 2 中 22 是待检查的数，11 才是见证。若草率地把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m+n</annotation></semantics></math> 填进尖括号，剩下的目标就变成了 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><mi>n</mi><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>+</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">m+n=2(m+n)</annotation></semantics></math>，</span>一般没有这样的证明。</p>
+</div>
+<h2 id="从零走到任意自然数">从零走到任意自然数</h2>
+<p>回到开头的问题。记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(n)</annotation></semantics></math> 为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mi>n</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">0+n=n</annotation></semantics></math>。</span>自然数从 0 开始，每次取一次后继。要让 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 覆盖全部自然数，归纳原理给出两个证明任务：</p>
+<ol type="1">
+<li><strong>起点</strong>，证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(0)</annotation></semantics></math>。</span></li>
+<li><strong>归纳步</strong>，任取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>，</span>假设 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(k)</annotation></semantics></math>，</span>证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(S(k))</annotation></semantics></math>。</span></li>
+</ol>
+<div class="example">
+<p><strong>例 3　证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mi>n</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">0+n=n</annotation></semantics></math>。</span></strong> 起点是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mn>0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0+0=0</annotation></semantics></math>，</span>可直接计算。归纳步已经有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mi>k</mi><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">0+k=k</annotation></semantics></math>，</span>要证 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">0+S(k)=S(k)</annotation></semantics></math>。</span>把第二个加数的后继移到外面：</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>+</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">0+S(k)=S(0+k)=S(k).</annotation></semantics></math></span></p>
+<p>第一步用加法定义，第二步在括号内用归纳假设。这里才看出选择 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 做归纳的好处，它正好占据加法递归的那个位置。</p>
+<pre class="lean"><code>theorem zeroAddInduction (n : Nat) : 0 + n = n := by
+  induction n with
+  | zero =&gt; rfl
+  | succ k ih =&gt;
+      calc
+        0 + Nat.succ k = Nat.succ (0 + k) := rfl
+        _ = Nat.succ k := by rw [ih]</code></pre>
+</div>
+<p>在上面的动图里选“自然数归纳”。停在 <code>rw [ih]</code> 前，试着指出整行里哪一小段正好是 <code>ih</code> 的左边。再继续播放，看同一个归纳步怎样从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(0)</annotation></semantics></math> 推出 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(1)</annotation></semantics></math>，</span>从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(1)</annotation></semantics></math> 推出 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(2)</annotation></semantics></math>。</span></p>
+<p><strong>归纳假设的范围</strong>可以通过比较两种写法来检查。两者的零分支都要证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(0)</annotation></semantics></math>，</span>差别出现在后继分支。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">写法</th>
+<th style="text-align: left;">后继分支能用什么</th>
+<th style="text-align: left;">还要证什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>cases n</code></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(S(k))</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>induction n</code></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 和 <code>ih : P k</code></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(S(k))</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>ih</code> 只保证当前这个较小输入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 的性质。不能拿它直接假定 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(S(k))</annotation></semantics></math>，</span>也不能由它单独推出对任意输入都成立。归纳步对任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 都有效，再配合起点，才覆盖了所有自然数。在 <a href="A15.html">A15 列表性质、单射与集合分配律</a> 里，列表的尾部也会扮演这里较小输入的角色。</p>
+<h2 id="练习">练习</h2>
+<div class="quiz" data-answer="2">
+<p><strong>1.</strong> 对未知自然数 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>，</span>为什么 <code>rfl</code> 能证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>0</mn><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n+0=n</annotation></semantics></math>？</span></p>
+<ol type="1">
+<li>自动调用了加法交换律</li>
+<li>加法按第二个参数递归，0 对应起始规则</li>
+<li>已经对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 做完归纳</li>
+</ol>
+<div class="why">
+<p>计算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n+0</annotation></semantics></math> 时，无需知道 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 是几。换成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">0+n</annotation></semantics></math>，</span>第二个参数的构造形式未知，单靠同一条规则就走不下去。</p>
+</div>
+</div>
+<div class="quiz" data-answer="3">
+<p><strong>2.</strong> 已知 <code>h : a = b</code>，目标是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>+</mo><mi>b</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">b+b=c</annotation></semantics></math>，</span>三个字母是不同的变量。要把左边的两个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> 都换成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>，</span>用哪条命令？</p>
+<ol type="1">
+<li><code>rw [h]</code></li>
+<li><code>rfl</code></li>
+<li><code>rw [← h]</code></li>
+</ol>
+<div class="why">
+<p>反向使用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a=b</annotation></semantics></math> 就会匹配 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>，</span>目标变成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>a</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a+a=c</annotation></semantics></math>。</span>正向使用则会寻找目标中没有出现的 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>。</span></p>
+</div>
+</div>
+<div class="quiz" data-answer="1">
+<p><strong>3.</strong> 已得 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">m=2a</annotation></semantics></math>、</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn><mi>b</mi></mrow><annotation encoding="application/x-tex">n=2b</annotation></semantics></math>，</span>为 <code>EvenN (m + n)</code> 选哪个见证对所有输入都适用？</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a+b</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo>+</mo><mn>2</mn><mi>b</mi></mrow><annotation encoding="application/x-tex">2a+2b</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">ab</annotation></semantics></math></li>
+</ol>
+<div class="why">
+<p>见证 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 要满足 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><mi>n</mi><mo>=</mo><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">m+n=2k</annotation></semantics></math>，</span>由分配律取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">k=a+b</annotation></semantics></math>。</span>第二项是和本身。第三项取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a=1,b=0</annotation></semantics></math> 就失败。</p>
+</div>
+</div>
+<div class="quiz" data-answer="3">
+<p><strong>4.</strong> 在例 3 的 <code>succ k ih</code> 分支里，<code>ih</code> 的类型是什么？</p>
+<ol type="1">
+<li><code>0 + Nat.succ k = Nat.succ k</code></li>
+<li><code>∀ n : Nat, 0 + n = n</code></li>
+<li><code>0 + k = k</code></li>
+</ol>
+<div class="why">
+<p><code>ih</code> 只给出 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(k)</annotation></semantics></math>。</span>第一项是这一分支要证的 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(S(k))</annotation></semantics></math>，</span>第二项是整个归纳证明想要得到的全称结论。</p>
+</div>
+</div>
+<div class="question">
+<p><strong>5.</strong> 先给出 0 是偶数的见证，再证明三个偶数相加仍为偶数。第二问能否只调用两次 <code>evenAdd</code>，不再拆开三个存在证明？</p>
+<details>
+<summary>
+看解答
+</summary>
+<p>0 可以写成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">2\times0</annotation></semantics></math>，</span>所以取见证 0。三个数的和按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">(a+b)+c</annotation></semantics></math> 结合，先用一次 <code>evenAdd</code> 证明 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a+b</annotation></semantics></math> 的偶性，再把这份证明交给第二次调用。</p>
+<pre class="lean"><code>example : EvenN 0 := by
+  exact ⟨0, rfl⟩
+
+example (a b c : Nat) (ha : EvenN a) (hb : EvenN b) (hc : EvenN c) :
+    EvenN (a + b + c) := by
+  have hab : EvenN (a + b) := evenAdd a b ha hb
+  exact evenAdd (a + b) c hab hc</code></pre>
+<p>第一步得到的 <code>hab</code> 已经包含见证及其等式。第二步只需要它的类型对得上，就可以复用。</p>
+</details>
+</div>
+<div class="question">
+<p><strong>6.</strong> 定义一个函数，从 0 出发，输入每增加一，就把输出也增加一。证明它对所有自然数都返回输入本身。在哪一步能看出只用 <code>cases</code> 会缺一条假设？</p>
+<details>
+<summary>
+看解答
+</summary>
+<p>用模式匹配写出起点和递归规则。记函数为 <code>climb</code>，归纳命题就是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">climb</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\operatorname{climb}(n)=n</annotation></semantics></math>。</span></p>
+<pre class="lean"><code>def climb : Nat → Nat
+  | 0 =&gt; 0
+  | k + 1 =&gt; Nat.succ (climb k)
+
+example (n : Nat) : climb n = n := by
+  induction n with
+  | zero =&gt; rfl
+  | succ k ih =&gt;
+      calc
+        climb (Nat.succ k) = Nat.succ (climb k) := rfl
+        _ = Nat.succ k := by rw [ih]</code></pre>
+<p>在后继分支展开一次定义，目标成为 <code>Nat.succ (climb k) = Nat.succ k</code>。此时需要把 <code>climb k</code> 改写成 <code>k</code>，正好用到 <code>ih</code>。只用 <code>cases</code> 虽然也能揭开最外层后继，却不会给出这条等式。</p>
+</details>
+</div>
+<div class="note">
+<p>偶数加法、自然数归纳和第 5 题改编自讲义。分步演示和第 6 题为新编。</p>
+</div>
+
+</article>
+<div id="bottom"><button id="done" class="primary" type="button" data-lesson="A14" aria-pressed="false">标记为学完</button><a class="outline" href="A15.html">下一课：A15 列表性质、单射与集合分配律</a></div>
+<footer>内容依据《数学形式化与 Lean 证明》§3.6、§3.7、§3.8（PDF 第 37–40 页）。学习进度只保存在本机浏览器里。</footer>
+</main></div>
+<script src="assets/shell.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/plane.js"></script>
+<script src="assets/widgets/rewrite.js"></script>
+</body>
+</html>

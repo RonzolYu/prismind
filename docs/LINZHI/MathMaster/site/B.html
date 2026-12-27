@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>矩阵计算与数值线性代数 · 数谱</title>
+<meta name="theme-color" content="#101b27">
+<link rel="icon" href="../../KnowledgeGrove/assets/prismind-icon.svg">
+<script src="../../KnowledgeGrove/assets/theme.js"></script>
+<link rel="stylesheet" href="../../KnowledgeGrove/assets/theme.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="category">
+<header><div class="top">
+<a class="prism" aria-label="返回知谱首页" href="../../KnowledgeGrove/index.html#home"><img class="brandSign" width="56" src="../../KnowledgeGrove/assets/prismind.svg" alt=""><b>知谱</b></a><a class="brand" href="index.html">数谱 <span>Sumphony</span></a>
+<span class="courseName">矩阵计算与数值线性代数</span>
+<a class="topbtn" href="index.html">全部大类</a>
+<button class="themeSwitch" data-theme-toggle type="button" aria-label="切换到浅色模式"></button></div></header>
+<div class="frame"><div id="shade"></div><aside id="side" aria-label="课程目录"><div class="summary"><div><b>学习进度</b><span class="count" data-count="B">0 / 21 课</span><button id="close" type="button" aria-label="关闭目录"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div><div class="meter"><div data-bar="B"></div></div></div><nav id="nav"><details open><summary><small>单元 1</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>问题、误差与代价</b></summary><a class="navrow" data-id="B01" href="B01.html"><i>01</i><span>矩阵在做什么</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B02" href="B02.html"><i>02</i><span>条件数、稳定性与残差</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B03" href="B03.html"><i>03</i><span>矩阵乘法、分块与 Schur 补</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 2</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>直接法与最小二乘</b></summary><a class="navrow" data-id="B04" href="B04.html"><i>04</i><span>LU 分解与部分主元</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B05" href="B05.html"><i>05</i><span>Cholesky、LDLᵀ 与稀疏填充</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B06" href="B06.html"><i>06</i><span>投影与最小二乘</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B07" href="B07.html"><i>07</i><span>三种正交化</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 3</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>奇异值与低秩</b></summary><a class="navrow" data-id="B08" href="B08.html"><i>08</i><span>SVD 与最优低秩近似</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B09" href="B09.html"><i>09</i><span>伪逆、正则化与逆问题</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B10" href="B10.html"><i>10</i><span>随机 SVD 与 sketching</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 4</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>特征值</b></summary><a class="navrow" data-id="B11" href="B11.html"><i>11</i><span>Rayleigh 商与幂法</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B12" href="B12.html"><i>12</i><span>Lanczos 与对称 QR 算法</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B13" href="B13.html"><i>13</i><span>Hessenberg、Schur 与 Arnoldi</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B14" href="B14.html"><i>14</i><span>非正规矩阵与伪谱</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 5</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>迭代法与大规模计算</b></summary><a class="navrow" data-id="B15" href="B15.html"><i>15</i><span>定常迭代与 Krylov 子空间</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B16" href="B16.html"><i>16</i><span>共轭梯度法</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B17" href="B17.html"><i>17</i><span>GMRES、预条件与方法选择</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B18" href="B18.html"><i>18</i><span>稀疏、结构化与并行</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 6</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>矩阵函数、优化与工程实践</b></summary><a class="navrow" data-id="B19" href="B19.html"><i>19</i><span>矩阵指数与矩阵函数</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B20" href="B20.html"><i>20</i><span>梯度法、Newton 法与 Newton–Krylov</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B21" href="B21.html"><i>21</i><span>误差清单与方法总览</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details></nav></aside>
+<main>
+<div class="crumbs"><button id="open" type="button" aria-controls="side" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H21M9 12H21M9 18H21M3 6H4M3 12H4M3 18H4"/></svg> 课程目录</button><span class="trail">大纲</span></div>
+<section class="hero"><svg viewBox="0 0 400 200" aria-hidden="true">
+<defs><linearGradient id="mt" x2="0" y2="1"><stop stop-color="#84b7a4"/><stop offset="1" stop-color="#4a8779"/></linearGradient><g id="pine"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 0V-56"/><path fill="currentColor" d="M0 -69L-11 -43L-4 -45L-17 -28L-6 -30L-22 -9Q0 -14 22 -9L6 -30L17 -28L4 -45L11 -43Z"/></g><path id="bird" d="M0 0Q7 -3 10 3Q13 -5 21 -6" fill="none" stroke="#f6e0b1" stroke-width="1.7" stroke-linecap="round"/></defs>
+<circle cx="237" cy="87" r="57" fill="#f1c68b"/><text x="237" y="83" text-anchor="middle" font-size="46" fill="#6b4a2c">λ</text><path d="M75 145Q130 104 166 120L223 95L271 120L361 62L420 119V205H56Z" fill="url(#mt)"/>
+<path d="M0 201Q80 184 140 126Q168 114 245 150Q320 90 348 114Q390 129 423 104V211H0Z" fill="#367666"/>
+<path d="M48 205Q101 130 161 157T298 108Q332 78 415 146V208Z" fill="#205748"/>
+<g color="#12453c"><use href="#pine" x="343" y="153"/><use href="#pine" x="370" y="171"/><use href="#pine" x="318" y="164"/><use href="#pine" x="156" y="203"/></g>
+<path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
+<g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
+<div><small>大类 B</small><h1>矩阵计算与数值线性代数</h1><p>围绕 Ax=b、最小二乘、特征值和矩阵函数四类问题，学会选算法并判断结果可不可信。</p></div></section>
+<div class="tip"><b>学完能做到</b><p>能根据矩阵结构选算法，用残差、条件数和正交性检查结果，并自己实现 LU、QR、CG、Lanczos。</p></div><div class="tip"><b>先修</b><p>线性代数；会读伪代码。</p></div>
+<div class="tip"><b>配套代码</b><p><details class="prismCode"><summary>展开示例代码　matrix_lab.py</summary><pre><code>&quot;&quot;&quot;数林 B 类实验。Python 3.9+，只用标准库。在本文件所在目录运行
+python3 matrix_lab.py           运行全部小实验
+python3 matrix_lab.py B02 B16   只复算选定课时
+
+面向小型实矩阵，向量和矩阵用列表表示。迭代法只调用算子 A(v)。
+使用小算例核对推导，生产计算请用经过验证的数值库。
+&quot;&quot;&quot;
+import math
+import platform
+import sys
+from fractions import Fraction
+
+
+def dot(x, y):
+    return sum(a * b for a, b in zip(x, y))
+
+
+def norm(x):
+    return math.hypot(*x)
+
+
+def scale(a, x):
+    return [a * xi for xi in x]
+
+
+def add(x, a, y):
+    return [xi + a * yi for xi, yi in zip(x, y)]
+
+
+def mv(A, x):
+    return [dot(row, x) for row in A]
+
+
+def transpose(A):
+    return [list(col) for col in zip(*A)]
+
+
+def product(A, B):
+    return [mv(transpose(B), row) for row in A]
+
+
+def difference(A, B):
+    &quot;&quot;&quot;矩阵之差的 Frobenius 范数。&quot;&quot;&quot;
+    return norm([norm(add(x, -1, y)) for x, y in zip(A, B)])
+
+
+def eye(n):
+    return [[int(i == j) for j in range(n)] for i in range(n)]
+
+
+def triangular(T, b, lower=False):
+    x = list(b)
+    for i in (range(len(x)) if lower else reversed(range(len(x)))):
+        js = range(i) if lower else range(i + 1, len(x))
+        for j in js:
+            x[i] -= T[i][j] * x[j]
+        if T[i][i] == 0:
+            raise ValueError(&quot;零对角元，无法唯一回代&quot;)
+        x[i] /= T[i][i]
+    return x
+
+
+def lu(A):
+    &quot;&quot;&quot;B04 部分主元消元，A[p, :] = L U。&quot;&quot;&quot;
+    n = len(A)
+    U, L, p = [row[:] for row in A], eye(n), list(range(n))
+    for k in range(n):
+        r = max(range(k, n), key=lambda i: abs(U[i][k]))
+        if U[r][k] == 0:
+            raise ValueError(&quot;出现零主元&quot;)
+        U[k], U[r] = U[r], U[k]
+        p[k], p[r] = p[r], p[k]
+        L[k][:k], L[r][:k] = L[r][:k], L[k][:k]
+        for i in range(k + 1, n):
+            L[i][k] = U[i][k] / U[k][k]
+            U[i][k] = 0
+            for j in range(k + 1, n):
+                U[i][j] -= L[i][k] * U[k][j]
+    return p, L, U
+
+
+def solve(factors, b):
+    p, L, U = factors
+    y = triangular(L, [b[i] for i in p], lower=True)
+    return triangular(U, y)
+
+
+def qr(A):
+    &quot;&quot;&quot;B07 Householder QR，m ≥ n，返回完整 Q 与矩形 R。&quot;&quot;&quot;
+    m, n = len(A), len(A[0])
+    if m &lt; n:
+        raise ValueError(&quot;本例要求行数至少等于列数&quot;)
+    R, Qt = [row[:] for row in A], eye(m)
+    for k in range(n):
+        v = [row[k] for row in R[k:]]
+        if norm(v) == 0:
+            continue
+        v[0] += math.copysign(norm(v), v[0])
+        v = scale(1 / norm(v), v)
+        for T, start in [(R, k), (Qt, 0)]:
+            for j in range(start, len(T[0])):
+                coeff = 2 * dot(v, [row[j] for row in T[k:]])
+                for i, vi in enumerate(v, k):
+                    T[i][j] -= coeff * vi
+    return transpose(Qt), R
+
+
+def least_squares(A, b):
+    &quot;&quot;&quot;仅用于满列秩问题。&quot;&quot;&quot;
+    Q, R = qr(A)
+    n = len(A[0])
+    return triangular(R[:n], mv(transpose(Q), b)[:n])
+
+
+def lanczos(A, start, steps):
+    &quot;&quot;&quot;B12 实对称算子。三项递推，未做重正交化。&quot;&quot;&quot;
+    if not norm(start):
+        raise ValueError(&quot;初向量不能为零&quot;)
+    q, old, beta = scale(1 / norm(start), start), [0.] * len(start), 0.
+    basis, diagonal, off = [], [], []
+    for j in range(min(steps, len(start))):
+        basis.append(q)
+        z = add(A(q), -beta, old)
+        alpha = dot(q, z)
+        diagonal.append(alpha)
+        z = add(z, -alpha, q)
+        beta = norm(z)
+        if beta &lt; 1e-14 or j + 1 == min(steps, len(start)):
+            break
+        off.append(beta)
+        old, q = q, scale(1 / beta, z)
+    T = [[0.] * len(basis) for _ in basis]
+    for i, d in enumerate(diagonal):
+        T[i][i] = d
+        if i:
+            T[i-1][i] = T[i][i-1] = off[i-1]
+    return transpose(basis), T
+
+
+def cg(A, b, rtol=1e-12, limit=100):
+    &quot;&quot;&quot;B16 对称正定问题，零初值。终止前复核真实残差。&quot;&quot;&quot;
+    x, r, p = [0.] * len(b), list(b), list(b)
+    rr = dot(r, r)
+    if rr == 0:
+        return x, 0
+    for k in range(1, limit + 1):
+        Ap = A(p)
+        denom = dot(p, Ap)
+        if denom &lt;= 0:
+            raise ValueError(&quot;检测到非正曲率&quot;)
+        alpha = rr / denom
+        x, r = add(x, alpha, p), add(r, -alpha, Ap)
+        if norm(r) &lt;= rtol * norm(b):
+            r = add(b, -1, A(x))
+            if norm(r) &lt;= rtol * norm(b):
+                return x, k
+            p, rr = r, dot(r, r)
+            continue
+        new = dot(r, r)
+        p, rr = add(r, new / rr, p), new
+    raise ArithmeticError(&quot;CG 未达到指定相对残差&quot;)
+
+
+def gmres(A, b, rtol=1e-12):
+    &quot;&quot;&quot;B17 非奇异方阵，零初值。为便于核对，每步重新做小矩阵 QR。&quot;&quot;&quot;
+    beta = norm(b)
+    if not beta:
+        return [0.] * len(b), 0
+    basis, columns = [scale(1 / beta, b)], []
+    for k in range(len(b)):
+        w, h = A(basis[k]), []
+        for q in basis:
+            h.append(dot(q, w))
+            w = add(w, -h[-1], q)
+        tail = norm(w)
+        columns.append(h + [tail])
+        H = transpose([c + [0.] * (k + 2 - len(c)) for c in columns])
+        y = least_squares(H, [beta] + [0.] * (k + 1))
+        x = mv(transpose(basis), y)
+        if norm(add(b, -1, A(x))) &lt;= rtol * beta:
+            return x, k + 1
+        if tail == 0:
+            break
+        basis.append(scale(1 / tail, w))
+    raise ArithmeticError(&quot;GMRES 未达到指定相对残差&quot;)
+
+
+def hilbert(n=10):
+    &quot;&quot;&quot;B02 以精确有理数构造原题，先各自舍入到 binary64，再消元。&quot;&quot;&quot;
+    H = [[Fraction(1, i+j+1) for j in range(n)] for i in range(n)]
+    b = [sum(row) for row in H]
+    x = solve(lu([list(map(float, row)) for row in H]), list(map(float, b)))
+    # 幂法估计最大、最小特征值。仅为检查小题，消元和回代用分数完成。
+    exact = lu(H)
+    def dominant(action):
+        v = [1.] * n
+        for _ in range(30):
+            y = action(v)
+            v = scale(1 / norm(y), y)
+        return norm(y)
+    size = dominant(lambda v: mv(H, v))
+    inv_size = dominant(lambda v: list(map(float, solve(exact, list(map(Fraction, v))))))
+    r = add(b, -1, mv(H, list(map(Fraction, x))))
+    eta = norm(r) / (size * norm(x) + norm(b))
+    forward = norm([xi - 1 for xi in x]) / math.sqrt(n)
+    print(f&quot;Hilbert({n})  κ₂≈{size*inv_size:.6g}  η={eta:.6g}  相对前向误差={forward:.6g}&quot;)
+    return eta, forward
+
+
+def demo_lu():
+    A = [[0., 2., 1.], [2., 1., 1.], [1., 4., 2.]]
+    factors = lu(A)
+    p, L, U = factors
+    err = difference([A[i] for i in p], product(L, U))
+    print(&quot;行次序（从 0 编号）&quot;, p, &quot;重构误差&quot;, err)
+    assert err &lt; 1e-12
+    for b in ([1, 2, 3], [4, 5, 6]):
+        x = solve(factors, b)
+        print(&quot;右端&quot;, b, &quot;解&quot;, x)
+        assert norm(add(b, -1, mv(A, x))) &lt; 1e-12
+
+
+def demo_qr():
+    A, b = [[1., 0.], [1., 1.], [1., 2.]], [1., 2., 2.]
+    Q, R = qr(A)
+    err, orth = difference(A, product(Q, R)), difference(product(transpose(Q), Q), eye(3))
+    x = least_squares(A, b)
+    grad = mv(transpose(A), add(b, -1, mv(A, x)))
+    print(&quot;截距与斜率&quot;, x, &quot;重构误差&quot;, err, &quot;正交性误差&quot;, orth)
+    assert max(err, orth, norm(grad)) &lt; 1e-12
+
+
+def poisson(v):
+    &quot;&quot;&quot;一维二阶差分，边界固定为零。&quot;&quot;&quot;
+    w = [0.] + v + [0.]
+    return [2*w[i] - w[i-1] - w[i+1] for i in range(1, len(w)-1)]
+
+
+def demo_lanczos():
+    Q, T = lanczos(poisson, [1., 0., 0., 0.], 4)
+    AQ = transpose([poisson(v) for v in transpose(Q)])
+    err = difference(AQ, product(Q, T))
+    orth = difference(product(transpose(Q), Q), eye(4))
+    print(&quot;三对角矩阵&quot;, T, &quot;递推误差&quot;, err, &quot;正交性误差&quot;, orth)
+    assert max(err, orth) &lt; 1e-12
+
+
+def iterative(method):
+    def A(x):
+        return poisson(x) if method == cg else add(poisson(x), .5, x[1:] + [0.])
+    ref = [1., 2., 3., 4.]
+    b = A(ref)
+    x, k = method(A, b)
+    rel = norm(add(b, -1, A(x))) / norm(b)
+    print(method.__name__, &quot;步数&quot;, k, &quot;相对残差&quot;, rel, &quot;解&quot;, x)
+    assert rel &lt; 1e-12 and norm(add(x, -1, ref)) &lt; 1e-10
+
+
+if __name__ == &quot;__main__&quot;:
+    demos = {&quot;B02&quot;: hilbert, &quot;B04&quot;: demo_lu, &quot;B07&quot;: demo_qr, &quot;B12&quot;: demo_lanczos,
+             &quot;B16&quot;: lambda: iterative(cg), &quot;B17&quot;: lambda: iterative(gmres)}
+    print(&quot;Python&quot;, platform.python_version(), platform.system(), platform.machine())
+    for name in sys.argv[1:] or demos:
+        if name not in demos:
+            sys.exit(&quot;可选课号 &quot; + &quot; &quot;.join(demos))
+        print(&quot;\n&quot; + name)
+        demos[name]()
+</code></pre></details>　包含 Hilbert 矩阵误差实验与五种算法。用 Python 3.9 或以上版本运行，无需安装第三方库。</p></div>
+<section class="unit"><h2>单元 1　问题、误差与代价</h2>
+<div class="lesson-row"><i>B01</i><b><a href="B01.html">矩阵在做什么</a></b><span class="tag">交互</span><p>方程、最小二乘、谱问题、矩阵函数四类任务；列空间与零空间的几何含义；正交变换为什么是稳定算法的基本部件。</p></div>
+<div class="lesson-row"><i>B02</i><b><a href="B02.html">条件数、稳定性与残差</a></b><span class="tag">交互</span><p>浮点模型；前向误差与后向误差；κ(A) 衡量问题，稳定性衡量算法；残差小不等于误差小；停止准则。</p></div>
+<div class="lesson-row"><i>B03</i><b><a href="B03.html">矩阵乘法、分块与 Schur 补</a></b><span class="tag">动图</span><p>同样的运算量，访存不同，速度不同；Schur 补是递归消元的核心；BLAS 与 LAPACK 的分层。</p></div>
+</section>
+<section class="unit"><h2>单元 2　直接法与最小二乘</h2>
+<div class="lesson-row"><i>B04</i><b><a href="B04.html">LU 分解与部分主元</a></b><span class="tag">交互</span><p>消元过程等于 LU 分解；一次分解服务多个右端；不选主元时的增长因子；工作量与后向误差。</p></div>
+<div class="lesson-row"><i>B05</i><b><a href="B05.html">Cholesky、LDLᵀ 与稀疏填充</a></b><span class="tag">交互</span><p>正定矩阵不需要选主元；对称不定问题用 LDLᵀ；重排序与消元树。</p></div>
+<div class="lesson-row"><i>B06</i><b><a href="B06.html">投影与最小二乘</a></b><span class="tag">交互</span><p>正规方程的几何来源；正规方程使条件数平方，因此优先用 QR 或 SVD；秩亏时的最小范数解。</p></div>
+<div class="lesson-row"><i>B07</i><b><a href="B07.html">三种正交化</a></b><span class="tag">动图</span><p>修正 Gram–Schmidt 为何更稳；Householder 用反射一次消去一列；Givens 旋转适合稀疏与在线更新。</p></div>
+</section>
+<section class="unit"><h2>单元 3　奇异值与低秩</h2>
+<div class="lesson-row"><i>B08</i><b><a href="B08.html">SVD 与最优低秩近似</a></b><span class="tag">交互</span><p>输入方向、输出方向与伸缩率；Eckart–Young 定理；双对角化算法；PCA 不必形成 XᵀX。</p></div>
+<div class="lesson-row"><i>B09</i><b><a href="B09.html">伪逆、正则化与逆问题</a></b><span class="tag">交互</span><p>小奇异值为什么放大噪声；截断 SVD 是硬滤波，Tikhonov 是软滤波；用噪声水平或交叉验证选参数。</p></div>
+<div class="lesson-row"><i>B10</i><b><a href="B10.html">随机 SVD 与 sketching</a></b><p>随机投影怎样抓住主要列空间；过采样与幂迭代的作用；sketching 最小二乘要用原始残差复核。</p></div>
+</section>
+<section class="unit"><h2>单元 4　特征值</h2>
+<div class="lesson-row"><i>B11</i><b><a href="B11.html">Rayleigh 商与幂法</a></b><span class="tag">动图</span><p>特征值的极值刻画；幂法、反幂法、位移反幂法各找哪个特征值。</p></div>
+<div class="lesson-row"><i>B12</i><b><a href="B12.html">Lanczos 与对称 QR 算法</a></b><span class="tag">动图</span><p>三项递推得到三对角矩阵；失去正交性与幽灵特征值；求全部谱与求少数特征值的不同选择。</p></div>
+<div class="lesson-row"><i>B13</i><b><a href="B13.html">Hessenberg、Schur 与 Arnoldi</a></b><p>非对称问题先化 Hessenberg 再迭代；Schur 形式为何比特征向量稳定；大规模问题用 Arnoldi 取少数特征值。</p></div>
+<div class="lesson-row"><i>B14</i><b><a href="B14.html">非正规矩阵与伪谱</a></b><span class="tag">交互</span><p>特征值接近不代表问题稳定；谱半径小于 1 时仍可能先增长。</p></div>
+</section>
+<section class="unit"><h2>单元 5　迭代法与大规模计算</h2>
+<div class="lesson-row"><i>B15</i><b><a href="B15.html">定常迭代与 Krylov 子空间</a></b><span class="tag">交互</span><p>收敛当且仅当迭代矩阵谱半径小于 1；Krylov 方法是在谱上选小多项式。</p></div>
+<div class="lesson-row"><i>B16</i><b><a href="B16.html">共轭梯度法</a></b><span class="tag">交互</span><p>解方程等价于最小化能量；A-共轭方向与有限步终止；收敛界由 √κ 控制。</p></div>
+<div class="lesson-row"><i>B17</i><b><a href="B17.html">GMRES、预条件与方法选择</a></b><span class="tag">交互</span><p>GMRES、MINRES、BiCGStab 的适用矩阵；预条件改变谱，不改变解；残差停滞的常见原因。</p></div>
+<div class="lesson-row"><i>B18</i><b><a href="B18.html">稀疏、结构化与并行</a></b><span class="tag">动图</span><p>CSR 与 CSC 存储；Toeplitz、Kronecker 结构与 FFT；通信量和内存带宽常是瓶颈。</p></div>
+</section>
+<section class="unit"><h2>单元 6　矩阵函数、优化与工程实践</h2>
+<div class="lesson-row"><i>B19</i><b><a href="B19.html">矩阵指数与矩阵函数</a></b><span class="tag">交互</span><p>矩阵指数解线性动力系统；缩放平方与 Schur–Parlett；只算 e^{tA}v 的 Krylov 方法；验证方式。</p></div>
+<div class="lesson-row"><i>B20</i><b><a href="B20.html">梯度法、Newton 法与 Newton–Krylov</a></b><span class="tag">交互</span><p>二次优化就是解线性方程组；步长上界与条件数；只用 Hessian–向量积求 Newton 方向；约束资格。</p></div>
+<div class="lesson-row"><i>B21</i><b><a href="B21.html">误差清单与方法总览</a></b><p>缩放、混合精度与可复现记录；五条诊断问题；分解家族对照表与自测题。</p></div>
+</section>
+</main></div>
+<script src="assets/shell.js"></script>
+</body>
+</html>

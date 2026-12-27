@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B02 条件数、稳定性与残差 · 数谱</title>
+<meta name="theme-color" content="#101b27">
+<link rel="icon" href="../../KnowledgeGrove/assets/prismind-icon.svg">
+<script src="../../KnowledgeGrove/assets/theme.js"></script>
+<link rel="stylesheet" href="../../KnowledgeGrove/assets/theme.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/B.css">
+</head>
+<body class="lesson">
+<header><div class="top">
+<a class="prism" aria-label="返回知谱首页" href="../../KnowledgeGrove/index.html#home"><img class="brandSign" width="56" src="../../KnowledgeGrove/assets/prismind.svg" alt=""><b>知谱</b></a><a class="brand" href="index.html">数谱 <span>Sumphony</span></a>
+<span class="courseName">矩阵计算与数值线性代数</span>
+<a class="topbtn" href="index.html">全部大类</a>
+<button class="themeSwitch" data-theme-toggle type="button" aria-label="切换到浅色模式"></button></div></header>
+<div class="frame"><div id="shade"></div><aside id="side" aria-label="课程目录"><div class="summary"><div><b>学习进度</b><span class="count" data-count="B">0 / 21 课</span><button id="close" type="button" aria-label="关闭目录"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div><div class="meter"><div data-bar="B"></div></div></div><nav id="nav"><details open><summary><small>单元 1</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>问题、误差与代价</b></summary><a class="navrow" data-id="B01" href="B01.html"><i>01</i><span>矩阵在做什么</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow here" aria-current="page" data-id="B02" href="B02.html"><i>02</i><span>条件数、稳定性与残差</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B03" href="B03.html"><i>03</i><span>矩阵乘法、分块与 Schur 补</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 2</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>直接法与最小二乘</b></summary><a class="navrow" data-id="B04" href="B04.html"><i>04</i><span>LU 分解与部分主元</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B05" href="B05.html"><i>05</i><span>Cholesky、LDLᵀ 与稀疏填充</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B06" href="B06.html"><i>06</i><span>投影与最小二乘</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B07" href="B07.html"><i>07</i><span>三种正交化</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 3</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>奇异值与低秩</b></summary><a class="navrow" data-id="B08" href="B08.html"><i>08</i><span>SVD 与最优低秩近似</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B09" href="B09.html"><i>09</i><span>伪逆、正则化与逆问题</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B10" href="B10.html"><i>10</i><span>随机 SVD 与 sketching</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 4</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>特征值</b></summary><a class="navrow" data-id="B11" href="B11.html"><i>11</i><span>Rayleigh 商与幂法</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B12" href="B12.html"><i>12</i><span>Lanczos 与对称 QR 算法</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B13" href="B13.html"><i>13</i><span>Hessenberg、Schur 与 Arnoldi</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B14" href="B14.html"><i>14</i><span>非正规矩阵与伪谱</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 5</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>迭代法与大规模计算</b></summary><a class="navrow" data-id="B15" href="B15.html"><i>15</i><span>定常迭代与 Krylov 子空间</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B16" href="B16.html"><i>16</i><span>共轭梯度法</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B17" href="B17.html"><i>17</i><span>GMRES、预条件与方法选择</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B18" href="B18.html"><i>18</i><span>稀疏、结构化与并行</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 6</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>矩阵函数、优化与工程实践</b></summary><a class="navrow" data-id="B19" href="B19.html"><i>19</i><span>矩阵指数与矩阵函数</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B20" href="B20.html"><i>20</i><span>梯度法、Newton 法与 Newton–Krylov</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B21" href="B21.html"><i>21</i><span>误差清单与方法总览</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details></nav></aside>
+<main>
+<div class="crumbs"><button id="open" type="button" aria-controls="side" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H21M9 12H21M9 18H21M3 6H4M3 12H4M3 18H4"/></svg> 课程目录</button><span class="trail">单元 1　/　问题、误差与代价</span><div class="jump"><a href="B01.html" aria-label="上一课：矩阵在做什么">上一课</a><a href="B03.html" aria-label="下一课：矩阵乘法、分块与 Schur 补">下一课</a></div></div>
+<section class="hero"><svg viewBox="0 0 400 200" aria-hidden="true">
+<defs><linearGradient id="mt" x2="0" y2="1"><stop stop-color="#84b7a4"/><stop offset="1" stop-color="#4a8779"/></linearGradient><g id="pine"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 0V-56"/><path fill="currentColor" d="M0 -69L-11 -43L-4 -45L-17 -28L-6 -30L-22 -9Q0 -14 22 -9L6 -30L17 -28L4 -45L11 -43Z"/></g><path id="bird" d="M0 0Q7 -3 10 3Q13 -5 21 -6" fill="none" stroke="#f6e0b1" stroke-width="1.7" stroke-linecap="round"/></defs>
+<circle cx="237" cy="87" r="57" fill="#f1c68b"/><text x="237" y="83" text-anchor="middle" font-size="46" fill="#6b4a2c">λ</text><path d="M75 145Q130 104 166 120L223 95L271 120L361 62L420 119V205H56Z" fill="url(#mt)"/>
+<path d="M0 201Q80 184 140 126Q168 114 245 150Q320 90 348 114Q390 129 423 104V211H0Z" fill="#367666"/>
+<path d="M48 205Q101 130 161 157T298 108Q332 78 415 146V208Z" fill="#205748"/>
+<g color="#12453c"><use href="#pine" x="343" y="153"/><use href="#pine" x="370" y="171"/><use href="#pine" x="318" y="164"/><use href="#pine" x="156" y="203"/></g>
+<path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
+<g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
+<div><small>第 B02 课</small><h1>条件数、<wbr>稳定性与残差</h1><p>答案不准时，先分清是问题敏感，还是算法不好</p></div></section>
+<nav id="tabs" aria-label="本课小节"><a href="#误差从哪里来">误差从哪里来</a><a href="#条件数问题有多敏感">条件数：问题有多敏感</a><a href="#后向误差算法有多好">后向误差：算法有多好</a><a href="#残差小不等于误差小">残差小不等于误差小</a><a href="#迭代什么时候停">迭代什么时候停</a><a href="#练习">练习</a></nav>
+<article class="prose">
+<div class="tip"><b>这一课讲</b><div><ul><li>浮点模型；前向误差与后向误差</li><li>κ(A) 衡量问题，稳定性衡量算法</li><li>残差小不等于误差小；停止准则</li></ul><p>先修：<a href="B01.html">B01 矩阵在做什么</a></p><p class="sample"><details class="prismCode"><summary>展开示例代码　matrix_lab.py</summary><pre><code>&quot;&quot;&quot;数林 B 类实验。Python 3.9+，只用标准库。在本文件所在目录运行
+python3 matrix_lab.py           运行全部小实验
+python3 matrix_lab.py B02 B16   只复算选定课时
+
+面向小型实矩阵，向量和矩阵用列表表示。迭代法只调用算子 A(v)。
+使用小算例核对推导，生产计算请用经过验证的数值库。
+&quot;&quot;&quot;
+import math
+import platform
+import sys
+from fractions import Fraction
+
+
+def dot(x, y):
+    return sum(a * b for a, b in zip(x, y))
+
+
+def norm(x):
+    return math.hypot(*x)
+
+
+def scale(a, x):
+    return [a * xi for xi in x]
+
+
+def add(x, a, y):
+    return [xi + a * yi for xi, yi in zip(x, y)]
+
+
+def mv(A, x):
+    return [dot(row, x) for row in A]
+
+
+def transpose(A):
+    return [list(col) for col in zip(*A)]
+
+
+def product(A, B):
+    return [mv(transpose(B), row) for row in A]
+
+
+def difference(A, B):
+    &quot;&quot;&quot;矩阵之差的 Frobenius 范数。&quot;&quot;&quot;
+    return norm([norm(add(x, -1, y)) for x, y in zip(A, B)])
+
+
+def eye(n):
+    return [[int(i == j) for j in range(n)] for i in range(n)]
+
+
+def triangular(T, b, lower=False):
+    x = list(b)
+    for i in (range(len(x)) if lower else reversed(range(len(x)))):
+        js = range(i) if lower else range(i + 1, len(x))
+        for j in js:
+            x[i] -= T[i][j] * x[j]
+        if T[i][i] == 0:
+            raise ValueError(&quot;零对角元，无法唯一回代&quot;)
+        x[i] /= T[i][i]
+    return x
+
+
+def lu(A):
+    &quot;&quot;&quot;B04 部分主元消元，A[p, :] = L U。&quot;&quot;&quot;
+    n = len(A)
+    U, L, p = [row[:] for row in A], eye(n), list(range(n))
+    for k in range(n):
+        r = max(range(k, n), key=lambda i: abs(U[i][k]))
+        if U[r][k] == 0:
+            raise ValueError(&quot;出现零主元&quot;)
+        U[k], U[r] = U[r], U[k]
+        p[k], p[r] = p[r], p[k]
+        L[k][:k], L[r][:k] = L[r][:k], L[k][:k]
+        for i in range(k + 1, n):
+            L[i][k] = U[i][k] / U[k][k]
+            U[i][k] = 0
+            for j in range(k + 1, n):
+                U[i][j] -= L[i][k] * U[k][j]
+    return p, L, U
+
+
+def solve(factors, b):
+    p, L, U = factors
+    y = triangular(L, [b[i] for i in p], lower=True)
+    return triangular(U, y)
+
+
+def qr(A):
+    &quot;&quot;&quot;B07 Householder QR，m ≥ n，返回完整 Q 与矩形 R。&quot;&quot;&quot;
+    m, n = len(A), len(A[0])
+    if m &lt; n:
+        raise ValueError(&quot;本例要求行数至少等于列数&quot;)
+    R, Qt = [row[:] for row in A], eye(m)
+    for k in range(n):
+        v = [row[k] for row in R[k:]]
+        if norm(v) == 0:
+            continue
+        v[0] += math.copysign(norm(v), v[0])
+        v = scale(1 / norm(v), v)
+        for T, start in [(R, k), (Qt, 0)]:
+            for j in range(start, len(T[0])):
+                coeff = 2 * dot(v, [row[j] for row in T[k:]])
+                for i, vi in enumerate(v, k):
+                    T[i][j] -= coeff * vi
+    return transpose(Qt), R
+
+
+def least_squares(A, b):
+    &quot;&quot;&quot;仅用于满列秩问题。&quot;&quot;&quot;
+    Q, R = qr(A)
+    n = len(A[0])
+    return triangular(R[:n], mv(transpose(Q), b)[:n])
+
+
+def lanczos(A, start, steps):
+    &quot;&quot;&quot;B12 实对称算子。三项递推，未做重正交化。&quot;&quot;&quot;
+    if not norm(start):
+        raise ValueError(&quot;初向量不能为零&quot;)
+    q, old, beta = scale(1 / norm(start), start), [0.] * len(start), 0.
+    basis, diagonal, off = [], [], []
+    for j in range(min(steps, len(start))):
+        basis.append(q)
+        z = add(A(q), -beta, old)
+        alpha = dot(q, z)
+        diagonal.append(alpha)
+        z = add(z, -alpha, q)
+        beta = norm(z)
+        if beta &lt; 1e-14 or j + 1 == min(steps, len(start)):
+            break
+        off.append(beta)
+        old, q = q, scale(1 / beta, z)
+    T = [[0.] * len(basis) for _ in basis]
+    for i, d in enumerate(diagonal):
+        T[i][i] = d
+        if i:
+            T[i-1][i] = T[i][i-1] = off[i-1]
+    return transpose(basis), T
+
+
+def cg(A, b, rtol=1e-12, limit=100):
+    &quot;&quot;&quot;B16 对称正定问题，零初值。终止前复核真实残差。&quot;&quot;&quot;
+    x, r, p = [0.] * len(b), list(b), list(b)
+    rr = dot(r, r)
+    if rr == 0:
+        return x, 0
+    for k in range(1, limit + 1):
+        Ap = A(p)
+        denom = dot(p, Ap)
+        if denom &lt;= 0:
+            raise ValueError(&quot;检测到非正曲率&quot;)
+        alpha = rr / denom
+        x, r = add(x, alpha, p), add(r, -alpha, Ap)
+        if norm(r) &lt;= rtol * norm(b):
+            r = add(b, -1, A(x))
+            if norm(r) &lt;= rtol * norm(b):
+                return x, k
+            p, rr = r, dot(r, r)
+            continue
+        new = dot(r, r)
+        p, rr = add(r, new / rr, p), new
+    raise ArithmeticError(&quot;CG 未达到指定相对残差&quot;)
+
+
+def gmres(A, b, rtol=1e-12):
+    &quot;&quot;&quot;B17 非奇异方阵，零初值。为便于核对，每步重新做小矩阵 QR。&quot;&quot;&quot;
+    beta = norm(b)
+    if not beta:
+        return [0.] * len(b), 0
+    basis, columns = [scale(1 / beta, b)], []
+    for k in range(len(b)):
+        w, h = A(basis[k]), []
+        for q in basis:
+            h.append(dot(q, w))
+            w = add(w, -h[-1], q)
+        tail = norm(w)
+        columns.append(h + [tail])
+        H = transpose([c + [0.] * (k + 2 - len(c)) for c in columns])
+        y = least_squares(H, [beta] + [0.] * (k + 1))
+        x = mv(transpose(basis), y)
+        if norm(add(b, -1, A(x))) &lt;= rtol * beta:
+            return x, k + 1
+        if tail == 0:
+            break
+        basis.append(scale(1 / tail, w))
+    raise ArithmeticError(&quot;GMRES 未达到指定相对残差&quot;)
+
+
+def hilbert(n=10):
+    &quot;&quot;&quot;B02 以精确有理数构造原题，先各自舍入到 binary64，再消元。&quot;&quot;&quot;
+    H = [[Fraction(1, i+j+1) for j in range(n)] for i in range(n)]
+    b = [sum(row) for row in H]
+    x = solve(lu([list(map(float, row)) for row in H]), list(map(float, b)))
+    # 幂法估计最大、最小特征值。仅为检查小题，消元和回代用分数完成。
+    exact = lu(H)
+    def dominant(action):
+        v = [1.] * n
+        for _ in range(30):
+            y = action(v)
+            v = scale(1 / norm(y), y)
+        return norm(y)
+    size = dominant(lambda v: mv(H, v))
+    inv_size = dominant(lambda v: list(map(float, solve(exact, list(map(Fraction, v))))))
+    r = add(b, -1, mv(H, list(map(Fraction, x))))
+    eta = norm(r) / (size * norm(x) + norm(b))
+    forward = norm([xi - 1 for xi in x]) / math.sqrt(n)
+    print(f&quot;Hilbert({n})  κ₂≈{size*inv_size:.6g}  η={eta:.6g}  相对前向误差={forward:.6g}&quot;)
+    return eta, forward
+
+
+def demo_lu():
+    A = [[0., 2., 1.], [2., 1., 1.], [1., 4., 2.]]
+    factors = lu(A)
+    p, L, U = factors
+    err = difference([A[i] for i in p], product(L, U))
+    print(&quot;行次序（从 0 编号）&quot;, p, &quot;重构误差&quot;, err)
+    assert err &lt; 1e-12
+    for b in ([1, 2, 3], [4, 5, 6]):
+        x = solve(factors, b)
+        print(&quot;右端&quot;, b, &quot;解&quot;, x)
+        assert norm(add(b, -1, mv(A, x))) &lt; 1e-12
+
+
+def demo_qr():
+    A, b = [[1., 0.], [1., 1.], [1., 2.]], [1., 2., 2.]
+    Q, R = qr(A)
+    err, orth = difference(A, product(Q, R)), difference(product(transpose(Q), Q), eye(3))
+    x = least_squares(A, b)
+    grad = mv(transpose(A), add(b, -1, mv(A, x)))
+    print(&quot;截距与斜率&quot;, x, &quot;重构误差&quot;, err, &quot;正交性误差&quot;, orth)
+    assert max(err, orth, norm(grad)) &lt; 1e-12
+
+
+def poisson(v):
+    &quot;&quot;&quot;一维二阶差分，边界固定为零。&quot;&quot;&quot;
+    w = [0.] + v + [0.]
+    return [2*w[i] - w[i-1] - w[i+1] for i in range(1, len(w)-1)]
+
+
+def demo_lanczos():
+    Q, T = lanczos(poisson, [1., 0., 0., 0.], 4)
+    AQ = transpose([poisson(v) for v in transpose(Q)])
+    err = difference(AQ, product(Q, T))
+    orth = difference(product(transpose(Q), Q), eye(4))
+    print(&quot;三对角矩阵&quot;, T, &quot;递推误差&quot;, err, &quot;正交性误差&quot;, orth)
+    assert max(err, orth) &lt; 1e-12
+
+
+def iterative(method):
+    def A(x):
+        return poisson(x) if method == cg else add(poisson(x), .5, x[1:] + [0.])
+    ref = [1., 2., 3., 4.]
+    b = A(ref)
+    x, k = method(A, b)
+    rel = norm(add(b, -1, A(x))) / norm(b)
+    print(method.__name__, &quot;步数&quot;, k, &quot;相对残差&quot;, rel, &quot;解&quot;, x)
+    assert rel &lt; 1e-12 and norm(add(x, -1, ref)) &lt; 1e-10
+
+
+if __name__ == &quot;__main__&quot;:
+    demos = {&quot;B02&quot;: hilbert, &quot;B04&quot;: demo_lu, &quot;B07&quot;: demo_qr, &quot;B12&quot;: demo_lanczos,
+             &quot;B16&quot;: lambda: iterative(cg), &quot;B17&quot;: lambda: iterative(gmres)}
+    print(&quot;Python&quot;, platform.python_version(), platform.system(), platform.machine())
+    for name in sys.argv[1:] or demos:
+        if name not in demos:
+            sys.exit(&quot;可选课号 &quot; + &quot; &quot;.join(demos))
+        print(&quot;\n&quot; + name)
+        demos[name]()
+</code></pre></details></p><p>将代码按文件名保存，在同一目录中运行 <code>python3 matrix_lab.py B02</code></p></div></div>
+<p>下面两个方程组只差一个数：</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mn>1.01</mn><mspace width="0.167em"></mspace><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>2.01</mn></mtd></mtr></mtable></mrow><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mn>1.01</mn><mspace width="0.167em"></mspace><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>2.02</mn></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\begin{cases}x_1+x_2=2\\x_1+1.01\,x_2=2.01\end{cases}\qquad\begin{cases}x_1+x_2=2\\x_1+1.01\,x_2=2.02\end{cases}</annotation></semantics></math></span></p>
+<p>左边的解是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math>，</span>右边的解是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,2)</annotation></semantics></math>。</span>右端只改了 0.01，解就完全变了，而且两边都没有算错。</p>
+<p>所以答案不准时要问两件事：问题本身有多敏感，算法又带来多少误差。这一课给出衡量它们的量。</p>
+<p>本课讨论实方阵，涉及逆和相对误差时假设矩阵可逆、右端非零。 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">‖</mo><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow><annotation encoding="application/x-tex">\lVert x\rVert</annotation></semantics></math> 表示向量的欧氏长度，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">‖</mo><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow><annotation encoding="application/x-tex">\lVert A\rVert</annotation></semantics></math> 是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 对长度的最大伸长倍数，也就是 <a href="B01.html">B01 矩阵在做什么</a> 第一张图里圆变形后的最长半轴。</p>
+<h2 id="误差从哪里来">误差从哪里来</h2>
+<p>二进制浮点数只保留有限位数字。假设按最近值舍入，实数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 为零或落在正规数范围内，存储结果满足</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">fl</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>δ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">|</mo><mi>δ</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mi>u</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{fl}(x)=x(1+\delta),\qquad |\delta|\le u .</annotation></semantics></math></span></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> 是单位舍入误差，本课称为机器精度。双精度的 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msup><mn>2</mn><mrow><mi>−</mi><mn>53</mn></mrow></msup><mo>≈</mo><mn>1.1</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">u=2^{-53}\approx1.1\times10^{-16}</annotation></semantics></math>，</span>约 16 位有效数字；单精度的 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msup><mn>2</mn><mrow><mi>−</mi><mn>24</mn></mrow></msup><mo>≈</mo><mn>6</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">u=2^{-24}\approx6\times10^{-8}</annotation></semantics></math>，</span>约 7 位。加减乘除的精确结果也满足上述范围条件时，正确舍入的运算同样适用这个式子。非常接近零的次正规数需要另作误差分析。</p>
+<p>单独一次舍入微不足道，麻烦在于它可能被后面的计算放大。</p>
+<div class="example">
+<p><strong>例 1</strong> 用双精度计算 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(1+10^{-15})-1</annotation></semantics></math>，</span>得到约 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.11\times10^{-15}</annotation></semantics></math>，</span>比正确值大 11%。</p>
+<p>这一步减法没有误差。误差来自存入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1+10^{-15}</annotation></semantics></math> 的时候，只有约 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.1</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.1\times10^{-16}</annotation></semantics></math>。</span>两个接近的数相减，前面的数字全部抵消，剩下的结果很小，这点偏差就占了 11%。</p>
+</div>
+<h2 id="条件数问题有多敏感">条件数：问题有多敏感</h2>
+<p>两个未知数、两个方程，每个方程是一条直线，解是交点。下图的交点原本在 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math>。</span>把右端 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> 改动 5%，往哪个方向改由你选。左图的小圆是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> 改动后可能到达的位置，右图的椭圆是对应的解。</p>
+<div class="widget" data-widget="line-angle">
+<p>（这里是交互图，需要启用 JavaScript。）</p>
+</div>
+<p>试一试：</p>
+<ol type="1">
+<li>夹角调到 90°，转动改动方向。交点会离开多远？</li>
+<li>夹角调到 10°，找出把交点推得最远的方向。这时放大倍数与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\kappa(A)</annotation></semantics></math> 是什么关系？</li>
+<li>保持这个方向，把夹角减到 3°。虚线与实线几乎重合，交点却离得很远。</li>
+</ol>
+<p>放大倍数有一个不依赖方向的上限。设 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax=b</annotation></semantics></math>，</span>右端变成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>+</mo><mi>δ</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">b+\delta b</annotation></semantics></math> 后，解变成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x+\delta x</annotation></semantics></math>。</span>两式相减得 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mspace width="0.167em"></mspace><mi>δ</mi><mi>x</mi><mo>=</mo><mi>δ</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">A\,\delta x=\delta b</annotation></semantics></math>，</span>所以</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>δ</mi><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mo>≤</mo><mrow><mo stretchy="false" form="prefix">‖</mo><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">‖</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="false" form="prefix">‖</mo><mi>δ</mi><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mo>≤</mo><mrow><mo stretchy="false" form="prefix">‖</mo><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="false" form="prefix">‖</mo><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\lVert\delta x\rVert\le\lVert A^{-1}\rVert\,\lVert\delta b\rVert,\qquad \lVert b\rVert\le\lVert A\rVert\,\lVert x\rVert .</annotation></semantics></math></span></p>
+<p>两式相乘，再除以 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">\lVert x\rVert\,\lVert b\rVert</annotation></semantics></math>：</span></p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mo stretchy="false" form="prefix">‖</mo><mi>δ</mi><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mfrac><mo>≤</mo><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mfrac><mrow><mo stretchy="false" form="prefix">‖</mo><mi>δ</mi><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="false" form="prefix">‖</mo><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="false" form="prefix">‖</mo><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">‖</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{\lVert\delta x\rVert}{\lVert x\rVert}\le\kappa(A)\,\frac{\lVert\delta b\rVert}{\lVert b\rVert},\qquad \kappa(A)=\lVert A\rVert\,\lVert A^{-1}\rVert .</annotation></semantics></math></span></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\kappa(A)</annotation></semantics></math> 叫<strong>条件数</strong>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 把单位圆变成椭圆，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">‖</mo><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow><annotation encoding="application/x-tex">\lVert A\rVert</annotation></semantics></math> 是最长半轴，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">‖</mo><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">‖</mo></mrow><annotation encoding="application/x-tex">\lVert A^{-1}\rVert</annotation></semantics></math> 是最短半轴的倒数，所以</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mtext mathvariant="normal">最长半轴</mtext><mtext mathvariant="normal">最短半轴</mtext></mfrac><mo>=</mo><mfrac><msub><mi>σ</mi><mi mathvariant="normal">max</mi></msub><msub><mi>σ</mi><mi mathvariant="normal">min</mi></msub></mfrac><mo>≥</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\kappa(A)=\frac{\text{最长半轴}}{\text{最短半轴}}=\frac{\sigma_{\max}}{\sigma_{\min}}\ge1 .</annotation></semantics></math></span></p>
+<p>圆被压得越扁，问题越敏感。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 不可逆时，规定 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">\kappa(A)=\infty</annotation></semantics></math>。</span>若只改矩阵，令 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mrow><mo stretchy="false" form="prefix">‖</mo><mi mathvariant="normal">Δ</mi><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mi>/</mi><mrow><mo stretchy="false" form="prefix">‖</mo><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">d=\lVert\Delta A\rVert/\lVert A\rVert</annotation></semantics></math>。</span>从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>δ</mi><mi>x</mi><mo>=</mo><mi>−</mi><mi mathvariant="normal">Δ</mi><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>δ</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A\delta x=-\Delta A(x+\delta x)</annotation></semantics></math> 出发，取范数并把含 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\delta x</annotation></semantics></math> 的项移到左边。当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\kappa(A)d&lt;1</annotation></semantics></math> 时得到</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mo stretchy="false" form="prefix">‖</mo><mi>δ</mi><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mfrac><mo>≤</mo><mfrac><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{\lVert\delta x\rVert}{\lVert x\rVert}\le \frac{\kappa(A)d}{1-\kappa(A)d}.</annotation></semantics></math></span></p>
+<p>当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">\kappa(A)d</annotation></semantics></math> 远小于 1，右端才接近 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">\kappa(A)d</annotation></semantics></math>。</span>常说条件数约为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mi>k</mi></msup><annotation encoding="application/x-tex">10^k</annotation></semantics></math> 时可能损失约 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 位有效数字，这是估计量级的经验法则。</p>
+<div class="example">
+<p><strong>例 2</strong> 回到开头的方程组，<span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1.01</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{bmatrix}1&amp;1\\1&amp;1.01\end{bmatrix}</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>402</mn></mrow><annotation encoding="application/x-tex">\kappa(A)\approx402</annotation></semantics></math>。</span></p>
+<p>右端的相对改动是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.01</mn><mi>/</mi><mrow><mo stretchy="false" form="prefix">‖</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2.01</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">‖</mo></mrow><mo>≈</mo><mn>0.35</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">0.01/\lVert(2,2.01)\rVert\approx0.35\%</annotation></semantics></math>，</span>解的相对改动是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">‖</mo></mrow><mi>/</mi><mrow><mo stretchy="false" form="prefix">‖</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">‖</mo></mrow><mo>=</mo><mn>100</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\lVert(-1,1)\rVert/\lVert(1,1)\rVert=100\%</annotation></semantics></math>。</span>放大约 284 倍，没有超过 402。</p>
+<p>这两条直线的夹角只有约 0.29°。</p>
+</div>
+<div class="care">
+<p><strong>行列式和特征值代替不了条件数</strong></p>
+<ul>
+<li>行列式小，不等于敏感。二阶矩阵 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.01</mn><mspace width="0.167em"></mspace><msub><mi>I</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">0.01\,I_2</annotation></semantics></math> 的行列式是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math>，</span>但它只是整体缩小，<span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\kappa=1</annotation></semantics></math>。</span></li>
+<li>特征值正常，不等于不敏感。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>100</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\begin{bmatrix}1&amp;100\\0&amp;1\end{bmatrix}</annotation></semantics></math> 的行列式是 1，特征值都是 1，<span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>≈</mo><msup><mn>10</mn><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">\kappa\approx10^4</annotation></semantics></math>。</span></li>
+</ul>
+</div>
+<h2 id="后向误差算法有多好">后向误差：算法有多好</h2>
+<p>设算法给出 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat x</annotation></semantics></math>，</span>真解是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>。</span>衡量误差有两种办法。</p>
+<ul>
+<li><strong>前向误差</strong>：<span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mi>/</mi><mrow><mo stretchy="false" form="prefix">‖</mo><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">\lVert\hat x-x\rVert/\lVert x\rVert</annotation></semantics></math>，</span>答案离真解多远。</li>
+<li><strong>后向误差</strong>：把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat x</annotation></semantics></math> 看成另一个方程组 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>b</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">(A+\Delta A)\hat x=b+\Delta b</annotation></semantics></math> 的精确解，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> 的相对改动最少要多大。</li>
+</ul>
+<p>如果后向误差总是只有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> 的不大的倍数，这个算法就叫<strong>后向稳定</strong>。它给出的答案，相当于先把数据轻微改动，再精确求解。这种改动与一般输入舍入的误差上界同量级。</p>
+<p>把矩阵和右端的相对改动都限制在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math> 以内，且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>η</mi></mrow><annotation encoding="application/x-tex">\kappa(A)\eta</annotation></semantics></math> 远小于 1。沿用上一节的扰动估计（具体推导见本课的停止准则），得到</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">前向误差</mtext><mspace width="0.278em"></mspace><mo>≲</mo><mspace width="0.278em"></mspace><mtext mathvariant="normal">条件数</mtext><mo>×</mo><mtext mathvariant="normal">后向误差</mtext><mo>,</mo></mrow><annotation encoding="application/x-tex">\text{前向误差}\;\lesssim\;\text{条件数}\times\text{后向误差},</annotation></semantics></math></span></p>
+<p>其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≲</mo><annotation encoding="application/x-tex">\lesssim</annotation></semantics></math> 表示略去不大的常数和高阶小量。<strong>条件数属于问题，后向误差属于算法。</strong></p>
+<div class="example">
+<p><strong>例 3</strong> 用双精度算两个方程组，答案都有明显误差，原因却相反。</p>
+<p><strong>甲</strong>：<span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msup><mn>10</mn><mrow><mi>−</mi><mn>20</mn></mrow></msup></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\begin{bmatrix}10^{-20}&amp;1\\1&amp;1\end{bmatrix}x=\begin{bmatrix}1\\2\end{bmatrix}</annotation></semantics></math>，</span>直接用左上角的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>20</mn></mrow></msup><annotation encoding="application/x-tex">10^{-20}</annotation></semantics></math> 消元。真解约为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math>。</span>消元后，第二个方程应是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mn>10</mn><mn>20</mn></msup><mo stretchy="false" form="postfix">)</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn><mo>−</mo><msup><mn>10</mn><mn>20</mn></msup></mrow><annotation encoding="application/x-tex">(1-10^{20})x_2=2-10^{20}</annotation></semantics></math>，</span>舍入把其中的 1 和 2 都丢掉，于是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x_2=1</annotation></semantics></math>，</span>回代得 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x_1=0</annotation></semantics></math>。</span></p>
+<p><strong>乙</strong>　取 10 阶 Hilbert 矩阵 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>+</mo><mi>j</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H_{ij}=1/(i+j-1)</annotation></semantics></math>，</span>下标从 1 起。设真解 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 的十个分量都是 1，用精确分数算出 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>H</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">b=Hx</annotation></semantics></math>。</span>把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">H,b</annotation></semantics></math> 分别舍入为双精度，按列选绝对值最大的主元做消元。比较时回到原来的分数数据，用精确分数求残差，再算二范数。下表的后向误差允许矩阵与右端同时改变，公式见练习 6。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">条件数</th>
+<th style="text-align: left;">后向误差</th>
+<th style="text-align: left;">前向误差</th>
+<th style="text-align: left;">该怎么办</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">甲</td>
+<td style="text-align: left;">2.6</td>
+<td style="text-align: left;">0.26</td>
+<td style="text-align: left;">0.71</td>
+<td style="text-align: left;">换算法</td>
+</tr>
+<tr>
+<td style="text-align: left;">乙</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.6</mn><mo>×</mo><msup><mn>10</mn><mn>13</mn></msup></mrow><annotation encoding="application/x-tex">1.6\times10^{13}</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.19</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>17</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.19\times10^{-17}</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.03</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.03\times10^{-4}</annotation></semantics></math></td>
+<td style="text-align: left;">检查精度和数据</td>
+</tr>
+</tbody>
+</table></div>
+<p>甲的问题并不敏感，是算法不好。先交换两行再消元，就得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math>，</span>见 <a href="B04.html">B04 LU 分解与部分主元</a>。</p>
+<p>乙的后向误差很小，问题本身却很敏感。可尝试更高精度或改进模型，先核对数据究竟有几位可靠。用课头的实验文件执行 <code>python3 matrix_lab.py B02</code> 可复算乙。程序用幂法估计矩阵和逆的二范数，见 <a href="B11.html">B11 Rayleigh 商与幂法</a>。运算顺序会影响病态算例的结果。</p>
+</div>
+<p>所以次序是<strong>先看条件数，再评价算法</strong>。</p>
+<h2 id="残差小不等于误差小">残差小不等于误差小</h2>
+<p>实际计算时不知道真解，能算的是<strong>残差</strong> <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>b</mi><mo>−</mo><mi>A</mi><mover><mi>x</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">r=b-A\hat x</annotation></semantics></math>。</span>移项得到</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>b</mi><mo>−</mo><mi>r</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">A\hat x=b-r ,</annotation></semantics></math></span></p>
+<p>可见 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat x</annotation></semantics></math> 精确满足右端为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">b-r</annotation></semantics></math> 的方程组。如果只允许改动右端，相对残差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>r</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mi>/</mi><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">\lVert r\rVert/\lVert b\rVert</annotation></semantics></math> 就是相应的后向误差。它与相对前向误差的关系是</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mspace width="0.167em"></mspace><mfrac><mrow><mo stretchy="false" form="prefix">‖</mo><mi>r</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mfrac><mspace width="0.278em"></mspace><mo>≤</mo><mspace width="0.278em"></mspace><mfrac><mrow><mo stretchy="false" form="prefix">‖</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mfrac><mspace width="0.278em"></mspace><mo>≤</mo><mspace width="0.278em"></mspace><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mfrac><mrow><mo stretchy="false" form="prefix">‖</mo><mi>r</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{1}{\kappa(A)}\,\frac{\lVert r\rVert}{\lVert b\rVert}\;\le\;\frac{\lVert\hat x-x\rVert}{\lVert x\rVert}\;\le\;\kappa(A)\,\frac{\lVert r\rVert}{\lVert b\rVert} .</annotation></semantics></math></span></p>
+<p>右边就是上一节的不等式。左边来自 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>r</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mo>=</mo><mrow><mo stretchy="false" form="prefix">‖</mo><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">‖</mo></mrow><mo>≤</mo><mrow><mo stretchy="false" form="prefix">‖</mo><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="false" form="prefix">‖</mo><mi>x</mi><mo>−</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">\lVert r\rVert=\lVert A(x-\hat x)\rVert\le\lVert A\rVert\,\lVert x-\hat x\rVert</annotation></semantics></math> 和 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mo>≤</mo><mrow><mo stretchy="false" form="prefix">‖</mo><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">‖</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">\lVert x\rVert\le\lVert A^{-1}\rVert\,\lVert b\rVert</annotation></semantics></math>。</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\kappa(A)</annotation></semantics></math> 接近 1 时，两端靠拢，残差能代表误差；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\kappa(A)</annotation></semantics></math> 很大时，只看残差几乎说不出误差有多大。</p>
+<p>下图可以拖动 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat x</annotation></semantics></math>。</span>椭圆上每一点的残差长度都与当前的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat x</annotation></semantics></math> 相同。</p>
+<div class="widget" data-widget="residual-error">
+<p>（这里是交互图，需要启用 JavaScript。）</p>
+</div>
+<p>试一试：</p>
+<ol type="1">
+<li>夹角 10°，先把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat x</annotation></semantics></math> 放在 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,2)</annotation></semantics></math>，</span>再放到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1.25</mn><mo>,</mo><mn>1.25</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1.25,1.25)</annotation></semantics></math>。</span>哪个残差小？哪个离真解近？</li>
+<li>换成 3°，看椭圆伸得多长。</li>
+<li>换成 90°。椭圆变成圆，残差与误差同步变化。</li>
+</ol>
+<h2 id="迭代什么时候停">迭代什么时候停</h2>
+<p>迭代法从一个初值出发，一步步改进 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>k</mi></msub><annotation encoding="application/x-tex">x_k</annotation></semantics></math>，</span>需要一条停止准则。常用的是</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><msub><mi>r</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">‖</mo></mrow><mo>≤</mo><mi>τ</mi><mspace width="0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="false" form="prefix">(</mo><mrow><mo stretchy="false" form="prefix">‖</mo><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="false" form="prefix">‖</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">‖</mo></mrow><mo>+</mo><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>r</mi><mi>k</mi></msub><mo>=</mo><mi>b</mi><mo>−</mo><mi>A</mi><msub><mi>x</mi><mi>k</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\lVert r_k\rVert\le\tau\,\bigl(\lVert A\rVert\,\lVert x_k\rVert+\lVert b\rVert\bigr),\qquad r_k=b-Ax_k .</annotation></semantics></math></span></p>
+<p>它的含义很明确：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>k</mi></msub><annotation encoding="application/x-tex">x_k</annotation></semantics></math> 的后向误差不超过 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>（证明见练习 6）。它没有说前向误差不超过 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>。</span></p>
+<div class="example">
+<p><strong>例 4</strong> 取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.99</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.99</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{bmatrix}1&amp;0.99\\0.99&amp;1\end{bmatrix}</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>1.98</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b=(2,\,1.98)</annotation></semantics></math>，</span>真解是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,0)</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>199</mn></mrow><annotation encoding="application/x-tex">\kappa(A)=199</annotation></semantics></math>。</span>从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x_0=0</annotation></semantics></math> 开始，每步做 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>x</mi><mi>k</mi></msub><mo>+</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>r</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">x_{k+1}=x_k+\tfrac12r_k</annotation></semantics></math>。</span></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">步数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></th>
+<th style="text-align: left;">后向误差</th>
+<th style="text-align: left;">前向误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">100%</td>
+<td style="text-align: left;">100%</td>
+</tr>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">0.35%</td>
+<td style="text-align: left;">70%</td>
+</tr>
+<tr>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">0.15%</td>
+<td style="text-align: left;">43%</td>
+</tr>
+<tr>
+<td style="text-align: left;">500</td>
+<td style="text-align: left;">0.017%</td>
+<td style="text-align: left;">5.8%</td>
+</tr>
+<tr>
+<td style="text-align: left;">1000</td>
+<td style="text-align: left;">0.0014%</td>
+<td style="text-align: left;">0.47%</td>
+</tr>
+</tbody>
+</table></div>
+<p>取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>1</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\tau=1\%</annotation></semantics></math>，</span>第 1 步就会停下，而答案还差 70%。</p>
+</div>
+<p><strong>想保证前向精度时该怎么做？</strong> 先试最简单的标量方程 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A=b=1</annotation></semantics></math>。</span>若 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>1.02</mn></mrow><annotation encoding="application/x-tex">\hat x=1.02</annotation></semantics></math>，</span>后向误差为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.02</mn><mi>/</mi><mn>2.02</mn><mo>≈</mo><mn>0.99</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">0.02/2.02\approx0.99\%</annotation></semantics></math>。</span>虽然条件数只有 1，前向误差却达到 2%。仅把目标精度除以条件数，可能过早停止。</p>
+<p>若有可信的上界 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>≥</mo><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">K\ge\kappa(A)</annotation></semantics></math>，</span>可以用上一节的相对残差不等式。目标相对前向误差为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> 时，一个充分条件是</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mfrac><mrow><mo stretchy="false" form="prefix">‖</mo><msub><mi>r</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">‖</mo></mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mfrac><mo>≤</mo><mi>ε</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">K\frac{\lVert r_k\rVert}{\lVert b\rVert}\le\varepsilon.</annotation></semantics></math></span></p>
+<p>若沿用本节开头的后向误差准则，记 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mrow><mo stretchy="false" form="prefix">‖</mo><msub><mi>x</mi><mi>k</mi></msub><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mi>/</mi><mrow><mo stretchy="false" form="prefix">‖</mo><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">e=\lVert x_k-x\rVert/\lVert x\rVert</annotation></semantics></math>。</span>代入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">‖</mo></mrow><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="false" form="prefix">‖</mo><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">\lVert x_k\rVert\le (1+e)\lVert x\rVert</annotation></semantics></math> 和 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mo>≤</mo><mrow><mo stretchy="false" form="prefix">‖</mo><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">\lVert b\rVert\le\lVert A\rVert\lVert x\rVert</annotation></semantics></math>，</span>得到</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>≤</mo><mfrac><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">‖</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="false" form="prefix">‖</mo><msub><mi>r</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">‖</mo></mrow></mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mfrac><mo>≤</mo><mi>K</mi><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">e\le\frac{\lVert A^{-1}\rVert\,\lVert r_k\rVert}{\lVert x\rVert}\le K\tau(2+e).</annotation></semantics></math></span></p>
+<p>当 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>τ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K\tau&lt;1</annotation></semantics></math>，</span>移项得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>≤</mo><mn>2</mn><mi>K</mi><mi>τ</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>K</mi><mi>τ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e\le 2K\tau/(1-K\tau)</annotation></semantics></math>。</span>所以取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>≤</mo><mi>ε</mi><mi>/</mi><mo stretchy="false" form="prefix">[</mo><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>ε</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\tau\le\varepsilon/[K(2+\varepsilon)]</annotation></semantics></math> 也足够。两条保证都假设所用残差可靠。若手里只有条件数的估计，结论也只能作估计。</p>
+<p>实际计算要考虑数据本身的精度。靠近舍入误差水平时，用更高精度重新计算残差，监测停滞并设最大迭代步数。达到步数上限时，单独报告是否达到了精度要求。</p>
+<h2 id="练习">练习</h2>
+<div class="quiz" data-answer="3">
+<p><strong>1.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{bmatrix}10&amp;0\\0&amp;0.1\end{bmatrix}</annotation></semantics></math> 的条件数是多少？</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math></li>
+</ol>
+<div class="why">
+<p>单位圆变成半轴为 10 和 0.1 的椭圆，比值是 100。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> 是行列式，它不反映敏感程度。</p>
+</div>
+</div>
+<div class="quiz" data-answer="2">
+<p><strong>2.</strong> <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><msup><mn>10</mn><mn>10</mn></msup></mrow><annotation encoding="application/x-tex">\kappa(A)\approx10^{10}</annotation></semantics></math>，</span>用后向稳定的算法和双精度求解。解大约有几位可靠？</p>
+<ol type="1">
+<li>16 位</li>
+<li>按量级估计约 6 位</li>
+<li>一位也没有</li>
+</ol>
+<div class="why">
+<p>后向误差约为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup><annotation encoding="application/x-tex">10^{-16}</annotation></semantics></math>，</span>乘以 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>10</mn></msup><annotation encoding="application/x-tex">10^{10}</annotation></semantics></math>，</span>前向误差大约不超过 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math>。</span>这里忽略了常数，实际位数与扰动方向、问题规模和实现有关。</p>
+</div>
+</div>
+<div class="quiz" data-answer="2">
+<p><strong>3.</strong> 某程序用双精度求解一个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\kappa(A)=5</annotation></semantics></math> 的小型方程组，与同一份输入的真解相比，前向误差是 30%。最合理的判断是什么？</p>
+<ol type="1">
+<li>问题太敏感，换算法没有用</li>
+<li>优先检查算法、停止准则和程序实现</li>
+<li>这是正常的舍入误差</li>
+</ol>
+<div class="why">
+<p>由前面的不等式，相对残差至少为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.30</mn><mi>/</mi><mn>5</mn><mo>=</mo><mn>6</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">0.30/5=6\%</annotation></semantics></math>，</span>远超正常的双精度舍入量级。可以先复查迭代是否过早停止，再核对算法和实现。</p>
+</div>
+</div>
+<div class="quiz" data-answer="1">
+<p><strong>4.</strong> 只知道 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>r</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mi>/</mi><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\lVert r\rVert/\lVert b\rVert=10^{-12}</annotation></semantics></math>，</span>不知道条件数。能断定什么？</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat x</annotation></semantics></math> 精确满足一个右端相对改动为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math> 的方程组</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat x</annotation></semantics></math> 的相对误差约为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat x</annotation></semantics></math> 至少有 12 位可靠数字</li>
+</ol>
+<div class="why">
+<p>由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>b</mi><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">A\hat x=b-r</annotation></semantics></math> 直接得到第一句。后两句说的是前向误差，还要乘上条件数才能判断。</p>
+</div>
+</div>
+<div class="question">
+<p><strong>5.</strong> 仍取开头左边的方程组，真解 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math>。</span>比较两个近似解 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,-1)</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1.01</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>1.01</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1.01,\,1.01)</annotation></semantics></math> 的相对残差与相对误差。</p>
+<details>
+<summary>
+看解答
+</summary>
+<p>对 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,-1)</annotation></semantics></math>：</span>残差是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>,</mo><mspace width="0.278em"></mspace><mn>2.01</mn><mo>−</mo><mn>1.99</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>0.02</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2-2,\;2.01-1.99)=(0,\,0.02)</annotation></semantics></math>，</span>相对残差约 0.71%；误差是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,-2)</annotation></semantics></math>，</span>相对误差是 200%。</p>
+<p>对 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1.01</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>1.01</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1.01,\,1.01)</annotation></semantics></math>：</span>残差是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.02</mn><mo>,</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>0.0201</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.02,\,-0.0201)</annotation></semantics></math>，</span>相对残差是 1%；误差是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.01</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>0.01</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.01,\,0.01)</annotation></semantics></math>，</span>相对误差也是 1%。</p>
+<p>残差较小的那个，误差反而是另一个的 200 倍。前者的误差几乎沿着两条直线的方向，代入方程时看不出来。</p>
+</details>
+</div>
+<div class="question">
+<p><strong>6.</strong> 设 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>b</mi><mo>−</mo><mi>A</mi><mover><mi>x</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">r=b-A\hat x</annotation></semantics></math>。</span>证明 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat x</annotation></semantics></math> 的后向误差恰好是</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">‖</mo><mi>r</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="false" form="prefix">‖</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">‖</mo></mrow><mo>+</mo><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\eta=\frac{\lVert r\rVert}{\lVert A\rVert\,\lVert\hat x\rVert+\lVert b\rVert} .</annotation></semantics></math></span></p>
+<p>也就是说，满足 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>b</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">(A+\Delta A)\hat x=b+\Delta b</annotation></semantics></math>、</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi mathvariant="normal">Δ</mi><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mo>≤</mo><mi>ε</mi><mrow><mo stretchy="false" form="prefix">‖</mo><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">\lVert\Delta A\rVert\le\varepsilon\lVert A\rVert</annotation></semantics></math>、</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi mathvariant="normal">Δ</mi><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mo>≤</mo><mi>ε</mi><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">\lVert\Delta b\rVert\le\varepsilon\lVert b\rVert</annotation></semantics></math> 的最小 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> 等于 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>。</span></p>
+<details>
+<summary>
+看解答
+</summary>
+<p><strong>不能更小。</strong>由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>b</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">(A+\Delta A)\hat x=b+\Delta b</annotation></semantics></math> 得 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>A</mi><mspace width="0.167em"></mspace><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">r=\Delta A\,\hat x-\Delta b</annotation></semantics></math>，</span>所以</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>r</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mo>≤</mo><mrow><mo stretchy="false" form="prefix">‖</mo><mi mathvariant="normal">Δ</mi><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="false" form="prefix">‖</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">‖</mo></mrow><mo>+</mo><mrow><mo stretchy="false" form="prefix">‖</mo><mi mathvariant="normal">Δ</mi><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mo>≤</mo><mi>ε</mi><mspace width="0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mrow><mo stretchy="false" form="prefix">‖</mo><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="false" form="prefix">‖</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">‖</mo></mrow><mo>+</mo><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\lVert r\rVert\le\lVert\Delta A\rVert\,\lVert\hat x\rVert+\lVert\Delta b\rVert\le\varepsilon\,\bigl(\lVert A\rVert\,\lVert\hat x\rVert+\lVert b\rVert\bigr),</annotation></semantics></math></span></p>
+<p>即 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>≥</mo><mi>η</mi></mrow><annotation encoding="application/x-tex">\varepsilon\ge\eta</annotation></semantics></math>。</span></p>
+<p><strong>可以达到。</strong> 若 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\hat x=0</annotation></semantics></math>，</span>有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">r=b</annotation></semantics></math>、</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\eta=1</annotation></semantics></math>，</span>取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>A</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta A=0</annotation></semantics></math>、</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>b</mi><mo>=</mo><mi>−</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">\Delta b=-b</annotation></semantics></math> 即可。以下设 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\hat x\ne0</annotation></semantics></math>。</span>记 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mrow><mo stretchy="false" form="prefix">‖</mo><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="false" form="prefix">‖</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">‖</mo></mrow><mo>+</mo><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">s=\lVert A\rVert\,\lVert\hat x\rVert+\lVert b\rVert</annotation></semantics></math>，</span>取</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>A</mi><mo>=</mo><mfrac><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="false" form="prefix">‖</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">‖</mo></mrow></mrow><mi>s</mi></mfrac><mspace width="0.167em"></mspace><mfrac><mrow><mi>r</mi><mspace width="0.167em"></mspace><msup><mover><mi>x</mi><mo accent="true">̂</mo></mover><mi>T</mi></msup></mrow><msup><mrow><mo stretchy="false" form="prefix">‖</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">‖</mo></mrow><mn>2</mn></msup></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="normal">Δ</mi><mi>b</mi><mo>=</mo><mi>−</mi><mfrac><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mi>s</mi></mfrac><mspace width="0.167em"></mspace><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta A=\frac{\lVert A\rVert\,\lVert\hat x\rVert}{s}\,\frac{r\,\hat x^T}{\lVert\hat x\rVert^2},\qquad \Delta b=-\frac{\lVert b\rVert}{s}\,r .</annotation></semantics></math></span></p>
+<p>那么 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>A</mi><mspace width="0.167em"></mspace><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>b</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="false" form="prefix">‖</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">‖</mo></mrow><mo>+</mo><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mrow><mi>s</mi></mfrac></mstyle><mspace width="0.167em"></mspace><mi>r</mi><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">\Delta A\,\hat x-\Delta b=\dfrac{\lVert A\rVert\,\lVert\hat x\rVert+\lVert b\rVert}{s}\,r=r</annotation></semantics></math>，</span>方程成立。又因为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi>r</mi><mspace width="0.167em"></mspace><msup><mover><mi>x</mi><mo accent="true">̂</mo></mover><mi>T</mi></msup><mo stretchy="false" form="postfix">‖</mo></mrow><mo>=</mo><mrow><mo stretchy="false" form="prefix">‖</mo><mi>r</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="false" form="prefix">‖</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">\lVert r\,\hat x^T\rVert=\lVert r\rVert\,\lVert\hat x\rVert</annotation></semantics></math>，</span>所以 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi mathvariant="normal">Δ</mi><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mo>=</mo><mi>η</mi><mrow><mo stretchy="false" form="prefix">‖</mo><mi>A</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">\lVert\Delta A\rVert=\eta\lVert A\rVert</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="false" form="prefix">‖</mo><mi mathvariant="normal">Δ</mi><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mo>=</mo><mi>η</mi><mrow><mo stretchy="false" form="prefix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">\lVert\Delta b\rVert=\eta\lVert b\rVert</annotation></semantics></math>。</span></p>
+</details>
+</div>
+<div class="note">
+<p>例题、交互图和练习为新编。讲义第 5 页把误差写成几项相加，第 62 页写成条件数与后向误差相乘；本课按后者讲，它可以从定义推出。</p>
+</div>
+
+</article>
+<div id="bottom"><button id="done" class="primary" type="button" data-lesson="B02" aria-pressed="false">标记为学完</button><a class="outline" href="B03.html">下一课：B03 矩阵乘法、分块与 Schur 补</a></div>
+<footer>内容依据《矩阵计算理论》第 5–8、62 页。学习进度只保存在本机浏览器里。</footer>
+</main></div>
+<script src="assets/shell.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/plane.js"></script>
+<script src="assets/widgets/line-angle.js"></script>
+<script src="assets/widgets/residual-error.js"></script>
+</body>
+</html>

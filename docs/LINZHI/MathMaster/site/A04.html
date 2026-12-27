@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A04 理论、模型与两种完备性 · 数谱</title>
+<meta name="theme-color" content="#101b27">
+<link rel="icon" href="../../KnowledgeGrove/assets/prismind-icon.svg">
+<script src="../../KnowledgeGrove/assets/theme.js"></script>
+<link rel="stylesheet" href="../../KnowledgeGrove/assets/theme.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/A.css">
+</head>
+<body class="lesson">
+<header><div class="top">
+<a class="prism" aria-label="返回知谱首页" href="../../KnowledgeGrove/index.html#home"><img class="brandSign" width="56" src="../../KnowledgeGrove/assets/prismind.svg" alt=""><b>知谱</b></a><a class="brand" href="index.html">数谱 <span>Sumphony</span></a>
+<span class="courseName">数学语言与形式化证明</span>
+<a class="topbtn" href="index.html">全部大类</a>
+<button class="themeSwitch" data-theme-toggle type="button" aria-label="切换到浅色模式"></button></div></header>
+<div class="frame"><div id="shade"></div><aside id="side" aria-label="课程目录"><div class="summary"><div><b>学习进度</b><span class="count" data-count="A">0 / 16 课</span><button id="close" type="button" aria-label="关闭目录"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div><div class="meter"><div data-bar="A"></div></div></div><nav id="nav"><details open><summary><small>单元 1</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式语言与逻辑</b></summary><a class="navrow" data-id="A01" href="A01.html"><i>01</i><span>从自然语言到形式系统</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A02" href="A02.html"><i>02</i><span>项、公式与变量绑定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A03" href="A03.html"><i>03</i><span>联结词、量词与边界情形</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow here" aria-current="page" data-id="A04" href="A04.html"><i>04</i><span>理论、模型与两种完备性</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A05" href="A05.html"><i>05</i><span>集合论与依赖类型论</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A06" href="A06.html"><i>06</i><span>写出可检查的规格</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 2</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>Lean 语言入门</b></summary><a class="navrow" data-id="A07" href="A07.html"><i>07</i><span>工具链、文件与观察命令</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A08" href="A08.html"><i>08</i><span>类型、数与函数</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A09" href="A09.html"><i>09</i><span>模式匹配、列表与递归</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A10" href="A10.html"><i>10</i><span>多态、依赖类型与类型类</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A11" href="A11.html"><i>11</i><span>定理声明、证明状态与报错</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 3</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式化证明</b></summary><a class="navrow" data-id="A12" href="A12.html"><i>12</i><span>证明状态与基本策略</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A13" href="A13.html"><i>13</i><span>析取、存在与否定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A14" href="A14.html"><i>14</i><span>等式重写与自然数归纳</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A15" href="A15.html"><i>15</i><span>列表性质、单射与集合分配律</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A16" href="A16.html"><i>16</i><span>自动化、调试与小项目</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details></nav></aside>
+<main>
+<div class="crumbs"><button id="open" type="button" aria-controls="side" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H21M9 12H21M9 18H21M3 6H4M3 12H4M3 18H4"/></svg> 课程目录</button><span class="trail">单元 1　/　形式语言与逻辑</span><div class="jump"><a href="A03.html" aria-label="上一课：联结词、量词与边界情形">上一课</a><a href="A05.html" aria-label="下一课：集合论与依赖类型论">下一课</a></div></div>
+<section class="hero"><svg viewBox="0 0 400 200" aria-hidden="true">
+<defs><linearGradient id="mt" x2="0" y2="1"><stop stop-color="#84b7a4"/><stop offset="1" stop-color="#4a8779"/></linearGradient><g id="pine"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 0V-56"/><path fill="currentColor" d="M0 -69L-11 -43L-4 -45L-17 -28L-6 -30L-22 -9Q0 -14 22 -9L6 -30L17 -28L4 -45L11 -43Z"/></g><path id="bird" d="M0 0Q7 -3 10 3Q13 -5 21 -6" fill="none" stroke="#f6e0b1" stroke-width="1.7" stroke-linecap="round"/></defs>
+<circle cx="237" cy="87" r="57" fill="#f1c68b"/><text x="237" y="83" text-anchor="middle" font-size="46" fill="#6b4a2c">∀</text><path d="M75 145Q130 104 166 120L223 95L271 120L361 62L420 119V205H56Z" fill="url(#mt)"/>
+<path d="M0 201Q80 184 140 126Q168 114 245 150Q320 90 348 114Q390 129 423 104V211H0Z" fill="#367666"/>
+<path d="M48 205Q101 130 161 157T298 108Q332 78 415 146V208Z" fill="#205748"/>
+<g color="#12453c"><use href="#pine" x="343" y="153"/><use href="#pine" x="370" y="171"/><use href="#pine" x="318" y="164"/><use href="#pine" x="156" y="203"/></g>
+<path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
+<g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
+<div><small>第 A04 课</small><h1>理论、<wbr>模型与两种完备性</h1><p>同一个句子，为什么在两个模型里会有不同的答案</p></div></section>
+<nav id="tabs" aria-label="本课小节"><a href="#从公理走到结论">从公理走到结论</a><a href="#到模型里找反例">到模型里找反例</a><a href="#两个箭头">两个箭头</a><a href="#理论能决定每一句话吗">理论能决定每一句话吗</a><a href="#练习">练习</a></nav>
+<article class="prose">
+<div class="tip"><b>这一课讲</b><div><ul><li>推导关系与语义后承；用模型构造反例</li><li>可靠性、演算的完备性、理论的完备性</li><li>哥德尔第一不完备性定理需要的全部条件</li></ul><p>先修：<a href="A03.html">A03 联结词、量词与边界情形</a></p></div></div>
+<p>“每个数都有比它大的数。”在自然数里，给 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 加 1 就行。把范围换成一副扑克牌上的点数，约定 A 最小、K 最大，这句话到了 K 就失败了。</p>
+<p>两边的“小于”都满足传递律。要是只知道一些比较大小的规则，究竟能推出什么？我们可以沿两条路找答案，一条写证明，一条找模型。</p>
+<h2 id="从公理走到结论">从公理走到结论</h2>
+<p>在 <a href="A03.html">A03 联结词、量词与边界情形</a> 里，量词告诉我们要考虑哪些对象。现在把量词的范围暂时留给解释这套语言的人。我们只写一个关系符号 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≺</mo><annotation encoding="application/x-tex">\prec</annotation></semantics></math>，</span>读作“排在……之前”。</p>
+<p>本课用<strong>理论</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 表示固定语言里作为前提的一组句子。句子就是没有自由变量的公式。给 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 两条公理：</p>
+<ol type="1">
+<li>没有对象排在自己之前，<span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>x</mi><mo>,</mo><mspace width="0.222em"></mspace><mo>¬</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>≺</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\forall x,\ \neg(x\prec x)</annotation></semantics></math>。</span></li>
+<li>先后关系可以传递，<span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo>,</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>≺</mo><mi>y</mi><mo>∧</mo><mi>y</mi><mo>≺</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mi>x</mi><mo>≺</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">\forall x,y,z,\ (x\prec y\land y\prec z)\to x\prec z</annotation></semantics></math>。</span></li>
+</ol>
+<p>能不能有两个对象互相排在对方之前？试着证明下面这个句子 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math>：</span></p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>x</mi><mo>≺</mo><mi>y</mi><mo>→</mo><mo>¬</mo><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>≺</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\forall x,y,\ x\prec y\to\neg(y\prec x).</annotation></semantics></math></span></p>
+<div class="example">
+<p><strong>例 1</strong> 把证明拆成每一步都能检查的推导。</p>
+<ol type="1">
+<li>任取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>，</span>假设 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≺</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\prec b</annotation></semantics></math>。</span>现在要证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>≺</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\neg(b\prec a)</annotation></semantics></math>。</span></li>
+<li>再假设 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≺</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b\prec a</annotation></semantics></math>。</span>将第二条公理里的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x,y,z</annotation></semantics></math> 依次换成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">a,b,a</annotation></semantics></math>，</span>得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>≺</mo><mi>b</mi><mo>∧</mo><mi>b</mi><mo>≺</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mi>a</mi><mo>≺</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">(a\prec b\land b\prec a)\to a\prec a</annotation></semantics></math>。</span></li>
+<li>合起两个假设，用上一步的蕴含推出 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≺</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">a\prec a</annotation></semantics></math>。</span>第一条公理却给出 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>≺</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\neg(a\prec a)</annotation></semantics></math>，</span>矛盾。</li>
+<li>撤去第二个假设，得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>≺</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\neg(b\prec a)</annotation></semantics></math>。</span>再撤去第一个假设，得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≺</mo><mi>b</mi><mo>→</mo><mo>¬</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>≺</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a\prec b\to\neg(b\prec a)</annotation></semantics></math>。</span>由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math> 是任取的，就有了全称结论。</li>
+</ol>
+</div>
+<p>这里的传递律来自 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>。</span>把全称句用在具体对象上、把两个结论合取、由前提和蕴含得到结论，这些步骤来自<strong>推理规则</strong>。规定了如何组织这些规则，就有了一套证明演算。</p>
+<p>写 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>⊢</mo><mi>φ</mi></mrow><annotation encoding="application/x-tex">T\vdash\varphi</annotation></semantics></math>，</span>读作“从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 能推出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math>”。它说的是存在一份按规则写成的有限推导。即使理论有无穷多条公理，一份具体证明也只用到有限多条。</p>
+<h2 id="到模型里找反例">到模型里找反例</h2>
+<p>给出对象的范围，再解释语言里的常量、函数和关系符号，就得到一个<strong>结构</strong> <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℳ</mi><annotation encoding="application/x-tex">\mathcal M</annotation></semantics></math>。</span>在这里，选好一群对象，再指定哪些有序对满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≺</mo><annotation encoding="application/x-tex">\prec</annotation></semantics></math> 就够了。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 的公理在这个结构中全部为真，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℳ</mi><annotation encoding="application/x-tex">\mathcal M</annotation></semantics></math> 就是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 的一个<strong>模型</strong>，记作 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℳ</mi><mo>⊨</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">\mathcal M\models T</annotation></semantics></math>。</span></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℳ</mi><mo>⊨</mo><mi>φ</mi></mrow><annotation encoding="application/x-tex">\mathcal M\models\varphi</annotation></semantics></math> 表示 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math> 在这个结构里为真。把左边换成理论，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>⊨</mo><mi>φ</mi></mrow><annotation encoding="application/x-tex">T\models\varphi</annotation></semantics></math> 的含义就变成了<strong>每一个</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 的模型都使 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math> 为真。这叫<strong>语义后承</strong>。如果连前提也不需要，句子在所有结构中都为真，就写 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⊨</mo><mi>φ</mi></mrow><annotation encoding="application/x-tex">\models\varphi</annotation></semantics></math>，</span>称它逻辑有效。</p>
+<div class="example">
+<p><strong>例 2</strong> 回到开头的问题。写 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math> 表示“每个对象后面都还有对象”。</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mspace width="1.0em"></mspace><mo>=</mo><mspace width="1.0em"></mspace><mo>∀</mo><mi>x</mi><mspace width="0.167em"></mspace><mo>∃</mo><mi>y</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>x</mi><mo>≺</mo><mi>y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\psi\quad=\quad\forall x\,\exists y,\ x\prec y.</annotation></semantics></math></span></p>
+<p>下面两行都把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≺</mo><annotation encoding="application/x-tex">\prec</annotation></semantics></math> 解释成平常的小于号。它们都满足两条公理，因为没有数小于自己，而且小于关系可以传递。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">模型的论域</th>
+<th style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math> 的真值</th>
+<th style="text-align: left;">检查方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">全体自然数</td>
+<td style="text-align: left;">真</td>
+<td style="text-align: left;">任取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>，</span>用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=x+1</annotation></semantics></math> 作见证</td>
+</tr>
+<tr>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,1\}</annotation></semantics></math></td>
+<td style="text-align: left;">假</td>
+<td style="text-align: left;">取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math>，</span>范围里找不到更大的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>第二行反驳了 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>⊨</mo><mi>ψ</mi></mrow><annotation encoding="application/x-tex">T\models\psi</annotation></semantics></math>。</span>第一行反过来又反驳了 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>⊨</mo><mo>¬</mo><mi>ψ</mi></mrow><annotation encoding="application/x-tex">T\models\neg\psi</annotation></semantics></math>。</span>两条公理给了我们先后关系的规则，却没有规定是否总能往后走。</p>
+</div>
+<div class="care">
+<p><strong>反例要过两关。</strong> 先检查结构满足全部前提，再检查结论为假。例如把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≺</mo><annotation encoding="application/x-tex">\prec</annotation></semantics></math> 解释成“小于或等于”，确实能让例 1 的结论失败，但 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0\le 0</annotation></semantics></math> 也破坏了第一条公理。这个结构不能反驳例 1。</p>
+</div>
+<h2 id="两个箭头">两个箭头</h2>
+<p>把同一组前提 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 和同一句话 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math> 放进下图。上面看推导，下面看模型。中间的箭头说明什么时候可以从一条路转到另一条路。</p>
+<figure class="logic-map">
+  <figcaption>经典一阶逻辑的标准演算</figcaption>
+  <div class="logic-lane">
+    <b>语法</b><span>从公理出发</span><span>按规则有限步推出结论</span><i>T ⊢ φ</i>
+  </div>
+  <div class="logic-bridges">
+    <div><span aria-hidden="true">↓</span><b>可靠性</b><small>可证就成立于所有模型</small></div>
+    <div><span aria-hidden="true">↑</span><b>演算完备性</b><small>成立于所有模型就可证</small></div>
+  </div>
+  <div class="logic-lane">
+    <b>语义</b><span>考察所有结构</span><span>凡满足前提的都满足结论</span><i>T ⊨ φ</i>
+  </div>
+</figure>
+<ul>
+<li><strong>向下读，可靠性。</strong> 若 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>⊢</mo><mi>φ</mi></mrow><annotation encoding="application/x-tex">T\vdash\varphi</annotation></semantics></math>，</span>就有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>⊨</mo><mi>φ</mi></mrow><annotation encoding="application/x-tex">T\models\varphi</annotation></semantics></math>。</span>由此也能反推，找到一个满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 却使 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math> 为假的模型，就排除了从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 证明 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math> 的可能。</li>
+<li><strong>向上读，演算的完备性。</strong> 若 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>⊨</mo><mi>φ</mi></mrow><annotation encoding="application/x-tex">T\models\varphi</annotation></semantics></math>，</span>就有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>⊢</mo><mi>φ</mi></mrow><annotation encoding="application/x-tex">T\vdash\varphi</annotation></semantics></math>。</span>它保证这样的证明存在，至于如何找到、要花多久，还得另行研究。</li>
+</ul>
+<p>这两个方向都是关于演算的数学定理。例 1 写出了推导，凭可靠性便知道结论在所有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 的模型中成立。例 2 用一真一假两个模型，凭可靠性就能知道 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 既推不出 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>，</span>也推不出 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\neg\psi</annotation></semantics></math>。</span></p>
+<h2 id="理论能决定每一句话吗">理论能决定每一句话吗</h2>
+<p>固定一个理论 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>，</span>对它的语言里的每个句子 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> 都问一遍，能证明 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> 或者能证明 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\neg\theta</annotation></semantics></math> 吗？如果每次都能证明至少一边，我们说这个<strong>理论完备</strong>。若推不出矛盾，则称理论<strong>一致</strong>。在经典逻辑里，一致性保证两边不会同时可证。</p>
+<p>例 2 的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 有模型，凭可靠性可以确认它一致。可遇到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math> 时，两边都不可证，因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 不完备。演算依然完备，因为这两边都没有在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 的所有模型里成立，向上的箭头对它们都没有提出证明要求。</p>
+<p>给 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 再添一条公理 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>，</span>就决定了这一句。能不能用一套有明确生成规则的公理，把所有算术句子也一并决定？</p>
+<p><strong>哥德尔第一不完备性定理</strong>的一种现代形式说，一个经典一阶理论如果同时满足下面三项，就一定有它决定不了的句子。</p>
+<ol type="1">
+<li><strong>一致</strong>，无法推出矛盾。</li>
+<li><strong>可有效公理化</strong>，可以用算法逐条列出一组生成该理论的公理。公理可以有无穷多条。</li>
+<li><strong>足够表达初等算术</strong>，例如包含 Robinson 算术 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>。</span>这是一组规定自然数后继、加法、乘法等基本性质的公理。</li>
+</ol>
+<p>例 2 只靠先后关系就演示了理论不完备。哥德尔定理更进一步说明，满足上述条件的算术理论即使继续加公理，只要新理论仍满足这些条件，总还有新的句子无法决定。</p>
+<div class="care">
+<p><strong>定理没有点名某一道难题。</strong> 暂时找不到证明，不能据此断言它不可证。说一个句子“真”也要指明在哪个结构里为真。下一课的 Lean 采用依赖类型论，一阶逻辑的完备性定理也不能直接用来保证 Lean 会自动证明每个真命题。</p>
+</div>
+<div class="example">
+<p><strong>例 3　能决定一句话，却决定不了另一句。</strong> 在只有等号的语言中，令理论只含一条公理“至少有两个不同对象”。问它能否决定“恰好有两个对象”？</p>
+<p>有两个元素的集合和有三个元素的集合都满足公理。前者满足“恰好有两个对象”，后者使它为假。根据可靠性，理论既证明不了这句话，也证明不了它的否定。它却能直接否定“只有一个对象”，因为这句话与公理矛盾。</p>
+</div>
+<h2 id="练习">练习</h2>
+<div class="quiz" data-answer="2">
+<p><strong>1.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>⊨</mo><mi>φ</mi></mrow><annotation encoding="application/x-tex">T\models\varphi</annotation></semantics></math> 说的是什么？</p>
+<ol type="1">
+<li>在我选的一个模型中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math> 为真</li>
+<li>每个满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 的结构都满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math></li>
+<li>已写出从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math> 的推导</li>
+</ol>
+<div class="why">
+<p>左边是理论 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>，</span>所以要考察它的所有模型。一个模型中的真值记作 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℳ</mi><mo>⊨</mo><mi>φ</mi></mrow><annotation encoding="application/x-tex">\mathcal M\models\varphi</annotation></semantics></math>。</span>推导关系用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⊢</mo><annotation encoding="application/x-tex">\vdash</annotation></semantics></math> 表示。</p>
+</div>
+</div>
+<div class="quiz" data-answer="3">
+<p><strong>2.</strong> 要反驳例 2 的 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>⊨</mo><mi>ψ</mi></mrow><annotation encoding="application/x-tex">T\models\psi</annotation></semantics></math>，</span>以下哪个结构可用？</p>
+<ol type="1">
+<li>自然数上的小于关系</li>
+<li>整数上的小于或等于关系</li>
+<li>集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{3,4,5\}</annotation></semantics></math> 上的小于关系</li>
+</ol>
+<div class="why">
+<p>第三个结构满足两条公理，但 5 后面没有更大的数。第一项中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math> 为真，第二项连第一条公理都不满足。</p>
+</div>
+</div>
+<div class="quiz" data-answer="1">
+<p><strong>3.</strong> 已找到满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 且使 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math> 为假的结构。要断定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 推不出 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math>，</span>用到哪条性质就够了？</p>
+<ol type="1">
+<li>演算的可靠性</li>
+<li>演算的完备性</li>
+<li>理论的完备性</li>
+</ol>
+<div class="why">
+<p>若能推出，可靠性就保证在这个结构中也为真，和已知冲突。这是图中向下箭头的逆否推理。</p>
+</div>
+</div>
+<div class="quiz" data-answer="2">
+<p><strong>4.</strong> 已知某个经典一阶理论一致、可有效公理化。要按本课表述使用第一不完备性定理，还需要确认什么？</p>
+<ol type="1">
+<li>公理只有有限多条</li>
+<li>理论足够表达初等算术</li>
+<li>过去没人找到完整的证明</li>
+</ol>
+<div class="why">
+<p>例如确认该理论扩充了 Robinson 算术 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>。</span>公理条数和人们寻找证明的经历都不能替代这一条件。</p>
+</div>
+</div>
+<div class="question">
+<p><strong>5.</strong> 给例 2 的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 补上公理 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>，</span>得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>T</mi><mo>′</mo></msup><annotation encoding="application/x-tex">T&#39;</annotation></semantics></math>。</span>它能否决定“每个对象前面都有对象”这句话？请在自然数和整数中各检查一次。</p>
+<details>
+<summary>
+看解答
+</summary>
+<p>把这句话写成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>χ</mi><mo>=</mo><mo>∀</mo><mi>x</mi><mspace width="0.167em"></mspace><mo>∃</mo><mi>y</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>y</mi><mo>≺</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\chi=\forall x\,\exists y,\ y\prec x</annotation></semantics></math>。</span>两个结构都取通常的小于关系，都满足原来两条公理。对任意 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>，</span>在两边都能取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x+1</annotation></semantics></math>，</span>所以新增的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math> 也都成立。</p>
+<p>在自然数中，0 前面没有自然数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>χ</mi><annotation encoding="application/x-tex">\chi</annotation></semantics></math> 为假。在整数中，可以取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=x-1</annotation></semantics></math>，</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>χ</mi><annotation encoding="application/x-tex">\chi</annotation></semantics></math> 为真。由可靠性，前一个模型排除了 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mo>′</mo></msup><mo>⊢</mo><mi>χ</mi></mrow><annotation encoding="application/x-tex">T&#39;\vdash\chi</annotation></semantics></math>，</span>后一个排除了 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mo>′</mo></msup><mo>⊢</mo><mo>¬</mo><mi>χ</mi></mrow><annotation encoding="application/x-tex">T&#39;\vdash\neg\chi</annotation></semantics></math>。</span>因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>T</mi><mo>′</mo></msup><annotation encoding="application/x-tex">T&#39;</annotation></semantics></math> 仍不完备。</p>
+</details>
+</div>
+<div class="question">
+<p><strong>6.</strong> 有人说“一阶逻辑有完备演算，所以给定任意算术理论和任意句子，总能证明它或它的否定”。这一步漏掉了什么条件？</p>
+<details>
+<summary>
+看解答
+</summary>
+<p>要用演算的完备性证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>，</span>先得知道所有模型都使 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> 为真。要改证它的否定，又得知道所有模型都使 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> 为假。</p>
+<p>每个模型各自都给出真或假，答案却可能因模型而异。例 2 正好给出了这样的分歧。理论完备性要求固定理论对每个句子都能决定一边，这个要求更换了讨论对象。对一致、可有效公理化且扩充 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 的经典一阶理论，第一不完备性定理保证这样的要求做不到。</p>
+</details>
+</div>
+<div class="note">
+<p>先后关系的例子和图示为新编。第 6 题改编自讲义 §1.9 第 6 题。</p>
+</div>
+
+</article>
+<div id="bottom"><button id="done" class="primary" type="button" data-lesson="A04" aria-pressed="false">标记为学完</button><a class="outline" href="A05.html">下一课：A05 集合论与依赖类型论</a></div>
+<footer>内容依据《数学形式化与 Lean 证明》§1.5（PDF 第 9–10 页）。学习进度只保存在本机浏览器里。</footer>
+</main></div>
+<script src="assets/shell.js"></script>
+<script src="assets/lesson.js"></script>
+</body>
+</html>

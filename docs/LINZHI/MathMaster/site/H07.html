@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H07 远期、期货与期权 · 数谱</title>
+<meta name="theme-color" content="#101b27">
+<link rel="icon" href="../../KnowledgeGrove/assets/prismind-icon.svg">
+<script src="../../KnowledgeGrove/assets/theme.js"></script>
+<link rel="stylesheet" href="../../KnowledgeGrove/assets/theme.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/H.css">
+</head>
+<body class="lesson">
+<header><div class="top">
+<a class="prism" aria-label="返回知谱首页" href="../../KnowledgeGrove/index.html#home"><img class="brandSign" width="56" src="../../KnowledgeGrove/assets/prismind.svg" alt=""><b>知谱</b></a><a class="brand" href="index.html">数谱 <span>Sumphony</span></a>
+<span class="courseName">金融数学</span>
+<a class="topbtn" href="index.html">全部大类</a>
+<button class="themeSwitch" data-theme-toggle type="button" aria-label="切换到浅色模式"></button></div></header>
+<div class="frame"><div id="shade"></div><aside id="side" aria-label="课程目录"><div class="summary"><div><b>学习进度</b><span class="count" data-count="H">0 / 20 课</span><button id="close" type="button" aria-label="关闭目录"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div><div class="meter"><div data-bar="H"></div></div></div><nav id="nav"><details><summary><small>单元 1</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>经济与金融常识</b></summary><a class="navrow" data-id="H01" href="H01.html"><i>01</i><span>选择、价格与风险厌恶</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="H02" href="H02.html"><i>02</i><span>宏观、货币与汇率</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="H03" href="H03.html"><i>03</i><span>机构、市场与杠杆</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="H04" href="H04.html"><i>04</i><span>货币时间价值与公司金融</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details open><summary><small>单元 2</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>离散时间定价</b></summary><a class="navrow" data-id="H05" href="H05.html"><i>05</i><span>投资组合与有效前沿</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="H06" href="H06.html"><i>06</i><span>切点组合与 CAPM</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow here" aria-current="page" data-id="H07" href="H07.html"><i>07</i><span>远期、期货与期权</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="H08" href="H08.html"><i>08</i><span>单期市场：无套利与复制</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="H09" href="H09.html"><i>09</i><span>完备性与价格区间</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="H10" href="H10.html"><i>10</i><span>多期二叉树与动态对冲</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="H11" href="H11.html"><i>11</i><span>美式期权与最优停止</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 3</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>连续时间定价</b></summary><a class="navrow" data-id="H12" href="H12.html"><i>12</i><span>Black–Scholes 方程的推导</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="H13" href="H13.html"><i>13</i><span>测度变换与定价公式</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="H14" href="H14.html"><i>14</i><span>Greeks 与隐含波动率</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 4</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>利率、风险与投资</b></summary><a class="navrow" data-id="H15" href="H15.html"><i>15</i><span>贴现因子、远期利率与互换</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="H16" href="H16.html"><i>16</i><span>久期、凸性与短期利率模型</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="H17" href="H17.html"><i>17</i><span>VaR、ES 与回测</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="H18" href="H18.html"><i>18</i><span>树、Monte Carlo 与有限差分</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="H19" href="H19.html"><i>19</i><span>离散对冲误差</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="H20" href="H20.html"><i>20</i><span>最优投资比例</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details></nav></aside>
+<main>
+<div class="crumbs"><button id="open" type="button" aria-controls="side" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H21M9 12H21M9 18H21M3 6H4M3 12H4M3 18H4"/></svg> 课程目录</button><span class="trail">单元 2　/　离散时间定价</span><div class="jump"><a href="H06.html" aria-label="上一课：切点组合与 CAPM">上一课</a><a href="H08.html" aria-label="下一课：单期市场：无套利与复制">下一课</a></div></div>
+<section class="hero"><svg viewBox="0 0 400 200" aria-hidden="true">
+<defs><linearGradient id="mt" x2="0" y2="1"><stop stop-color="#84b7a4"/><stop offset="1" stop-color="#4a8779"/></linearGradient><g id="pine"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 0V-56"/><path fill="currentColor" d="M0 -69L-11 -43L-4 -45L-17 -28L-6 -30L-22 -9Q0 -14 22 -9L6 -30L17 -28L4 -45L11 -43Z"/></g><path id="bird" d="M0 0Q7 -3 10 3Q13 -5 21 -6" fill="none" stroke="#f6e0b1" stroke-width="1.7" stroke-linecap="round"/></defs>
+<circle cx="237" cy="87" r="57" fill="#f1c68b"/><text x="237" y="83" text-anchor="middle" font-size="46" fill="#6b4a2c">σ</text><path d="M75 145Q130 104 166 120L223 95L271 120L361 62L420 119V205H56Z" fill="url(#mt)"/>
+<path d="M0 201Q80 184 140 126Q168 114 245 150Q320 90 348 114Q390 129 423 104V211H0Z" fill="#367666"/>
+<path d="M48 205Q101 130 161 157T298 108Q332 78 415 146V208Z" fill="#205748"/>
+<g color="#12453c"><use href="#pine" x="343" y="153"/><use href="#pine" x="370" y="171"/><use href="#pine" x="318" y="164"/><use href="#pine" x="156" y="203"/></g>
+<path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
+<g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
+<div><small>第 H07 课</small><h1>远期、<wbr>期货与期权</h1><p>到期能用 100 买到值 108 的股票，为什么这笔交易还是亏了？</p></div></section>
+<nav id="tabs" aria-label="本课小节"><a href="#新远期的交割价">新远期的交割价</a><a href="#旧合同今天值多少">旧合同今天值多少</a><a href="#逐日结算改变了什么">逐日结算改变了什么</a><a href="#权利支付与损益">权利、支付与损益</a><a href="#叠加几份期权">叠加几份期权</a><a href="#用两种办法保住底价">用两种办法保住底价</a><a href="#实值时要立刻执行吗">实值时要立刻执行吗</a><a href="#练习">练习</a></nav>
+<article class="prose">
+<div class="tip"><b>这一课讲</b><div><ul><li>远期交割价与存续期价值</li><li>逐日盯市与现金流时点</li><li>看涨看跌平价；何时不该提前执行</li></ul><p>先修：<a href="H04.html">H04 货币时间价值与公司金融</a></p></div></div>
+<p>你花 10 买了一张凭证，一年后可以用 100 买一股，也可以放弃。到期股价是 108。行使权利，立刻转卖，能拿到 8。若当初的 10 是借来的，还清本息后剩多少？假如当初签的是一份必须买入的合同，股价跌到 80 又会怎样？</p>
+<p>这类合同的现金流由股票等<strong>标的资产</strong>决定，称为<strong>衍生品</strong>。本课只用教学假设数据，默认每份合约对应一股，股价非负，现金流都从持有者一侧记账。先假设按约履行，允许分割头寸、按同一利率借贷和无成本卖空，不计税费、价差与保证金的资金成本。<a href="H03.html">H03 机构、市场与杠杆</a> 提醒过，这些条件会影响交易能否实际完成。</p>
+<h2 id="新远期的交割价">新远期的交割价</h2>
+<p><strong>远期</strong>多头承诺在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 时按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> 买入，空头承诺按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> 卖出。若改成现金结算，多头在到期日收到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>T</mi></msub><mo>−</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">S_T-K</annotation></semantics></math>，</span>负数就要付钱，空头收到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>−</mo><msub><mi>S</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">K-S_T</annotation></semantics></math>。</span>若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">K=100</annotation></semantics></math> 而 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>T</mi></msub><mo>=</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">S_T=80</annotation></semantics></math>，</span>多头要支付 20。双方都没有单方面放弃的权利。</p>
+<p>现在站在时刻 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>。</span>新签合同时，哪个交割价能让双方今天都不必付钱？把这个数记作<strong>远期价格</strong> <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mrow><mi>t</mi><mo>,</mo><mi>T</mi></mrow></msub><annotation encoding="application/x-tex">F_{t,T}</annotation></semantics></math>。</span>设 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mi>T</mi><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">\tau=T-t</annotation></semantics></math>，</span>沿用 <a href="H04.html">H04 货币时间价值与公司金融</a> 的贴现因子 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(t,T)</annotation></semantics></math>。</span>先假设无股利，比较两种取到一股的办法。</p>
+<div class="h07-table">
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">头寸</th>
+<th style="text-align: left;">今天的成本</th>
+<th style="text-align: left;">到期收到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">买入股票</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>t</mi></msub><annotation encoding="application/x-tex">S_t</annotation></semantics></math></td>
+<td style="text-align: left;">一股</td>
+</tr>
+<tr>
+<td style="text-align: left;">远期加存款</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>t</mi><mo>,</mo><mi>T</mi></mrow></msub><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_{t,T}P(t,T)</annotation></semantics></math></td>
+<td style="text-align: left;">一股</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>第二行的存款恰好够支付交割款。如果第一种更便宜，就借钱买股票，卖出远期，到期收交割款还债，留下确定差额。若第二种更便宜，就卖空股票、存够交割款并买入远期，到期拿股还券，今天已能留下差额。因此无套利要求</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>t</mi><mo>,</mo><mi>T</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>S</mi><mi>t</mi></msub><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">F_{t,T}=\frac{S_t}{P(t,T)}.</annotation></semantics></math></span></p>
+<p>这里比较的是能相互替代的交易。关于股价究竟会涨多少，还没有用到任何概率预测。</p>
+<h2 id="旧合同今天值多少">旧合同今天值多少</h2>
+<p>原合同的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> 在签约时已经锁定。再以今天的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mrow><mi>t</mi><mo>,</mo><mi>T</mi></mrow></msub><annotation encoding="application/x-tex">F_{t,T}</annotation></semantics></math> 做一份同到期日、相同数量的新远期空头。到期的两笔现金流加起来，</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>T</mi></msub><mo>−</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mrow><mi>t</mi><mo>,</mo><mi>T</mi></mrow></msub><mo>−</mo><msub><mi>S</mi><mi>T</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>F</mi><mrow><mi>t</mi><mo>,</mo><mi>T</mi></mrow></msub><mo>−</mo><mi>K</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">(S_T-K)+(F_{t,T}-S_T)=F_{t,T}-K.</annotation></semantics></math></span></p>
+<p>新合约现在价值为零，所以原多头今天的价值是</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>t</mi></msub><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mrow><mi>t</mi><mo>,</mo><mi>T</mi></mrow></msub><mo>−</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">V_t=P(t,T)(F_{t,T}-K).</annotation></semantics></math></span></p>
+<p>当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">t=T</annotation></semantics></math> 时，<span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>T</mi><mo>,</mo><mi>T</mi></mrow></msub><mo>=</mo><msub><mi>S</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">F_{T,T}=S_T</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">P(T,T)=1</annotation></semantics></math>，</span>恢复原合同的支付。远期价格是到期交割的单价，合同价值是今天转手该头寸的金额。</p>
+<p>若股票按确定连续股息率 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> 分红，股息立即再投资，股数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> 按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>N</mi><mo>=</mo><mi>q</mi><mi>N</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">dN=qN\,dt</annotation></semantics></math> 增长。今天只要买 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>q</mi><mi>τ</mi></mrow></msup><annotation encoding="application/x-tex">e^{-q\tau}</annotation></semantics></math> 股，到期便有一股。这个组合的成本叫<strong>预付远期价格</strong>。在恒定连续复利年利率 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> 下，</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>r</mi><mi>τ</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>F</mi><mrow><mi>t</mi><mo>,</mo><mi>T</mi></mrow></msub><mo>=</mo><msub><mi>S</mi><mi>t</mi></msub><msup><mi>e</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>−</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mi>τ</mi></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">P(t,T)=e^{-r\tau},\qquad
+F_{t,T}=S_t e^{(r-q)\tau},</annotation></semantics></math></span></p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>t</mi></msub><mo>=</mo><msub><mi>S</mi><mi>t</mi></msub><msup><mi>e</mi><mrow><mi>−</mi><mi>q</mi><mi>τ</mi></mrow></msup><mo>−</mo><mi>K</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>r</mi><mi>τ</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">V_t=S_te^{-q\tau}-K e^{-r\tau}.</annotation></semantics></math></span></p>
+<p>这里的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> 表示股息率。<a href="H08.html">H08 单期市场：无套利与复制</a> 的无股利二叉模型会用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> 表示上行的定价概率。若给的是确定金额的现金股利，要从现货价中减去交割前各笔股利的<strong>现值</strong>，第 5 题会算一次。</p>
+<div class="example">
+<p><strong>例 1　股价涨了 8，远期合约也值 8 吗</strong></p>
+<p>取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>0</mn></msub><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">S_0=100</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>4</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">r=4\%</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>1</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">q=1\%</annotation></semantics></math>，</span>一年后交割。新远期锁定的 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>100</mn><msup><mi>e</mi><mn>0.03</mn></msup><mo>≈</mo><mn>103.04545</mn></mrow><annotation encoding="application/x-tex">K=100e^{0.03}\approx103.04545</annotation></semantics></math>，</span>签约价值为零。</p>
+<p>半年后股价为 108。这时新签、仍在原日期交割的价格为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>108</mn><msup><mi>e</mi><mn>0.015</mn></msup><mo>≈</mo><mn>109.63221</mn></mrow><annotation encoding="application/x-tex">108e^{0.015}\approx109.63221</annotation></semantics></math>。</span>把两份合同对冲，到期能收到约 6.58676。还要等半年，所以原多头今天值</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>−</mi><mn>0.02</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>108</mn><msup><mi>e</mi><mn>0.015</mn></msup><mo>−</mo><mn>100</mn><msup><mi>e</mi><mn>0.03</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>6.45633</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">e^{-0.02}(108e^{0.015}-100e^{0.03})\approx6.45633.</annotation></semantics></math></span></p>
+<p>也可直接算 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>108</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>0.005</mn></mrow></msup><mo>−</mo><mi>K</mi><msup><mi>e</mi><mrow><mi>−</mi><mn>0.02</mn></mrow></msup></mrow><annotation encoding="application/x-tex">108e^{-0.005}-Ke^{-0.02}</annotation></semantics></math>。</span>持有远期没有收到这半年的股息，也没有在期初付出整股价款，价值变化自然与股票不同。</p>
+</div>
+<p>商品还可能产生仓储费，持有实物也可能带来随时满足生产需求的好处。实物短缺时若无法借来卖空，开头的反向交易就未必做得成。场外远期还要考察对手能否按约履行。</p>
+<h2 id="逐日结算改变了什么">逐日结算改变了什么</h2>
+<p><strong>期货</strong>通常采用标准条款并通过清算机构结算。设连续几个结算日的期货价为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>f</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">f_0,\ldots,f_n</annotation></semantics></math>。</span>一单位多头在第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> 个结算日收到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>j</mi></msub><mo>−</mo><msub><mi>f</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">f_j-f_{j-1}</annotation></semantics></math>，</span>立即记入保证金账户。这叫<strong>逐日盯市</strong>。初始保证金用于担保履约，余额低于约定标准时可能要追加。</p>
+<p>若一直持有一单位，直接把各日收付款加起来，中间项相消，结果为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>n</mi></msub><mo>−</mo><msub><mi>f</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">f_n-f_0</annotation></semantics></math>。</span>但若把每笔收付款都换成到期金额，利率确定时结果为</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mfrac><mrow><msub><mi>f</mi><mi>j</mi></msub><mo>−</mo><msub><mi>f</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>j</mi></msub><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{j=1}^n\frac{f_j-f_{j-1}}{P(t_j,T)}.</annotation></semantics></math></span></p>
+<div class="example">
+<p><strong>例 2　两条路径的首尾都一样</strong></p>
+<p>结算价可以先从 100 降到 88，再涨到 106，也可以先到 112，再回到 106。假设第一天结算到第二天结算的借贷增长因子为 1.001，数字特意放大以看清差别。</p>
+<p>第一条路径先付 12，第二天收 18，折成第二天为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>12</mn><mo>×</mo><mn>1.001</mn><mo>+</mo><mn>18</mn><mo>=</mo><mn>5.988</mn></mrow><annotation encoding="application/x-tex">-12\times1.001+18=5.988</annotation></semantics></math>。</span>第二条路径先收 12，第二天付 6，合计 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>×</mo><mn>1.001</mn><mo>−</mo><mn>6</mn><mo>=</mo><mn>6.012</mn></mrow><annotation encoding="application/x-tex">12\times1.001-6=6.012</annotation></semantics></math>。</span>两者不计息都赚 6，但第一条路径还需要中途筹到 12。若无法及时补足保证金，即使终点有利也未必能持有到最后。</p>
+</div>
+<p>那为什么常在确定利率模型里看到期货和远期报价相同？在第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> 个结算区间开始时，持有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>j</mi></msub><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(t_j,T)</annotation></semantics></math> 单位期货，结算时把收付款存入或借到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>。</span>到期这笔恰好变成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>j</mi></msub><mo>−</mo><msub><mi>f</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">f_j-f_{j-1}</annotation></semantics></math>。</span>逐段相加，若最后一期货价收敛到交割现货价，得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>T</mi></msub><mo>−</mo><msub><mi>f</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">S_T-f_0</annotation></semantics></math>。</span>这就用每天调整数量的零初始成本策略做出了远期，故 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><msub><mi>F</mi><mrow><mn>0</mn><mo>,</mo><mi>T</mi></mrow></msub></mrow><annotation encoding="application/x-tex">f_0=F_{0,T}</annotation></semantics></math>。</span>若利率随机，开始时未必知道结算日的贴现因子，这个论证就断了。</p>
+<p>利率<strong>互换</strong>也要逐期列日期。以名义本金 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>、</span>收浮动付固定为例，若第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> 期年长为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\delta_j</annotation></semantics></math>，</span>期初确定浮动年率 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">L_{j-1}</annotation></semantics></math>，</span>则期末净收 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><msub><mi>δ</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>L</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N\delta_j(L_{j-1}-K)</annotation></semantics></math>。</span>同币种普通互换通常只交换利息差。怎样从各期的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><msub><mi>T</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(t,T_j)</annotation></semantics></math> 求使初始价值为零的固定年率，留到 <a href="H15.html">H15 贴现因子、远期利率与互换</a>。</p>
+<h2 id="权利支付与损益">权利、支付与损益</h2>
+<p>看涨期权给买方按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> 买入的权利，看跌期权给买方按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> 卖出的权利。买方付<strong>期权费</strong>取得选择权，卖方收期权费并承担对应义务。欧式只允许到期执行，美式可在合同约定的期间内提前执行。</p>
+<p>记 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo>+</mo></msup><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x^+=\max(x,0)</annotation></semantics></math>。</span>从买方考虑，看涨执行能获得 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>T</mi></msub><mo>−</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">S_T-K</annotation></semantics></math>，</span>放弃得到零，取较大的一个。同样处理看跌，再将支付取反得到卖方的账。</p>
+<div class="h07-table">
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">到期支付</th>
+<th style="text-align: left;">多头</th>
+<th style="text-align: left;">空头</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">看涨</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>T</mi></msub><mo>−</mo><mi>K</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">(S_T-K)^+</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>T</mi></msub><mo>−</mo><mi>K</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">-(S_T-K)^+</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">看跌</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>−</mo><msub><mi>S</mi><mi>T</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">(K-S_T)^+</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>−</mo><msub><mi>S</mi><mi>T</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">-(K-S_T)^+</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>实值</strong>表示若立刻执行会有正支付，虚值表示执行反会吃亏，平值表示标的价格等于或接近执行价。还没到期的虚值期权也可能有价格，因为股价仍有改变的机会。若股价可任意高，看涨空头的损失没有上界。若股价非负，看跌空头到期最多支付 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>。</span></p>
+<p>设看涨期权费为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math>，</span>以借款支付。今天借的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math> 到期要还 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub><mi>/</mi><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_0/P(0,T)</annotation></semantics></math>。</span>所以一年期看涨多头在恒定连续利率 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> 下的到期损益为</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Π</mi><mi>T</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>T</mi></msub><mo>−</mo><mi>K</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msup><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mi>r</mi><mi>T</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>T</mi><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\Pi_T=(S_T-K)^+-C_0e^{rT},\qquad T=1.</annotation></semantics></math></span></p>
+<p>即使用自有资金，也可以用同一利率衡量占用资金的机会成本。空头若将期权费存入同一个账户，到期损益正好相反。</p>
+<div class="example">
+<p><strong>例 3　开头的凭证要不要执行</strong></p>
+<p>取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">K=100</annotation></semantics></math>、</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">C_0=10</annotation></semantics></math>、</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">r=5\%</annotation></semantics></math>、</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T=1</annotation></semantics></math>。</span>期权费到期本息为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><msup><mi>e</mi><mn>0.05</mn></msup><mo>≈</mo><mn>10.51271</mn></mrow><annotation encoding="application/x-tex">10e^{0.05}\approx10.51271</annotation></semantics></math>。</span>股价为 108 时执行可得 8，损益为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>−</mo><mn>10.51271</mn><mo>≈</mo><mi>−</mi><mn>2.51271</mn></mrow><annotation encoding="application/x-tex">8-10.51271\approx-2.51271</annotation></semantics></math>。</span>若放弃，损失反而扩大到约 10.51271。是否执行只比较<strong>此刻</strong>两种行动带来的现金流，见 <a href="H01.html">H01 选择、价格与风险厌恶</a>。</p>
+<p>要整笔交易不亏，股价须达到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>+</mo><mn>10</mn><msup><mi>e</mi><mn>0.05</mn></msup><mo>≈</mo><mn>110.51271</mn></mrow><annotation encoding="application/x-tex">100+10e^{0.05}\approx110.51271</annotation></semantics></math>。</span>若到期涨到 120，支付为 20，损益约为 9.48729。若跌至 80，买方放弃，支付为零，融资款仍要还。</p>
+</div>
+<h2 id="叠加几份期权">叠加几份期权</h2>
+<p>组合中的一项头寸称为一条腿。第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> 条腿持有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>j</mi></msub><annotation encoding="application/x-tex">n_j</annotation></semantics></math> 份，买入为正，卖出为负。设每份多头支付为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>T</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H_j(S_T)</annotation></semantics></math>，</span>期权费为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>j</mi></msub><annotation encoding="application/x-tex">a_j</annotation></semantics></math>。</span>净成本 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>n</mi><mi>j</mi></msub><msub><mi>a</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">A_0=\sum_j n_ja_j</annotation></semantics></math> 若为负，表示开仓收到钱。到期损益可逐项计算再合并，</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Π</mi><mi>T</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>n</mi><mi>j</mi></msub><msub><mi>H</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>T</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>A</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mi>r</mi><mi>T</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\Pi_T=\sum_j n_j H_j(S_T)-A_0e^{rT}.</annotation></semantics></math></span></p>
+<p>每条腿的支付都是分段直线，斜率只在执行价处变化。组合只需对齐所有折点。融资把整条支付曲线竖直移动，不改变斜率。</p>
+<div class="example">
+<p><strong>例 4　用一部分上涨收益换较低的成本</strong></p>
+<p>零利率下，买一份执行价 100 的看涨花 10，卖一份执行价 120 的看涨收 4。到期股价为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> 时，总支付为</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>−</mo><mn>100</mn><msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>−</mo><mn>120</mn><msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>s</mi><mo>≤</mo><mn>100</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>s</mi><mo>−</mo><mn>100</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mn>100</mn><mo>&lt;</mo><mi>s</mi><mo>&lt;</mo><mn>120</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>20</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>s</mi><mo>≥</mo><mn>120</mn><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">H(s)=(s-100)^+-(s-120)^+
+=\begin{cases}
+0,&amp;s\le100,\\
+s-100,&amp;100&lt;s&lt;120,\\
+20,&amp;s\ge120.
+\end{cases}</annotation></semantics></math></span></p>
+<p>开仓只花 6，所以损益最低为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">-6</annotation></semantics></math>，</span>最高为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>−</mo><mn>6</mn><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">20-6=14</annotation></semantics></math>，</span>在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>106</mn></mrow><annotation encoding="application/x-tex">s=106</annotation></semantics></math> 时打平。股价超过 120 后，每多涨 1，第一条腿多收 1，第二条腿也多付 1。这个<strong>牛市价差</strong>把上行收益封顶了。</p>
+</div>
+<div class="widget" data-widget="h07-options">
+<p>启用 JavaScript 后可以增减看涨、看跌头寸，调整执行价、期权费、利率和到期股价。例 4 的组合在股价 106 时打平。</p>
+</div>
+<ol type="1">
+<li>选“看涨多头”，把股价从 108 移到 120，再把利率改为零。对照例 3，哪条曲线移动了？</li>
+<li>选“牛市价差”，移除卖出的看涨，再比较最大损失和上行收益。图中只画到股价 200，右边的直线还会继续延伸。</li>
+<li>选“跨式多头”。同一执行价 100 的看涨和看跌各买一份，零利率下共花 14。核对损益 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>S</mi><mi>T</mi></msub><mo>−</mo><mn>100</mn><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mn>14</mn></mrow><annotation encoding="application/x-tex">|S_T-100|-14</annotation></semantics></math> 在 86 和 114 两处为零。若把两条腿都改成空头，哪些数会变号？</li>
+</ol>
+<p>图中期权费是可自行填写的教学报价。改变利率时保持报价不动，只研究融资和结算。各腿报价是否彼此相容，还需要下一步检验。</p>
+<h2 id="用两种办法保住底价">用两种办法保住底价</h2>
+<p>记同一标的、同一到期日、同一执行价的欧式看涨和看跌价格为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>t</mi></msub><annotation encoding="application/x-tex">C_t</annotation></semantics></math>、</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>t</mi></msub><annotation encoding="application/x-tex">P_t</annotation></semantics></math>。</span>看跌价格只有下标，贴现因子写作 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(t,T)</annotation></semantics></math>。</span>零息债到期支付 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>，</span>预付远期到期交付一股。把两组头寸并排看。</p>
+<div class="h07-table">
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">到期持有</th>
+<th style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>T</mi></msub><mo>&lt;</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">S_T&lt;K</annotation></semantics></math></th>
+<th style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>T</mi></msub><mo>≥</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">S_T\ge K</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">看涨加零息债</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>T</mi></msub><annotation encoding="application/x-tex">S_T</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">看跌加预付远期</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>T</mi></msub><annotation encoding="application/x-tex">S_T</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>两组都给 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>T</mi></msub><mo>,</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\max(S_T,K)</annotation></semantics></math>。</span>在前面的交易条件下，成本也应相同。移项得<strong>看涨看跌平价</strong></p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>t</mi></msub><mo>−</mo><msub><mi>P</mi><mi>t</mi></msub><mo>=</mo><msub><mi>S</mi><mi>t</mi></msub><msup><mi>e</mi><mrow><mi>−</mi><mi>q</mi><mi>τ</mi></mrow></msup><mo>−</mo><mi>K</mi><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>V</mi><mi>t</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">C_t-P_t=S_te^{-q\tau}-KP(t,T)=V_t.</annotation></semantics></math></span></p>
+<p>左边买看涨、卖看跌，到期支付 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>T</mi></msub><mo>−</mo><mi>K</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>−</mo><msub><mi>S</mi><mi>T</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msup><mo>=</mo><msub><mi>S</mi><mi>T</mi></msub><mo>−</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">(S_T-K)^+-(K-S_T)^+=S_T-K</annotation></semantics></math>，</span>正是相同交割价的远期多头。也可以在图中选“合成远期”，观察两个折点怎样抵消。</p>
+<p>两种期权都不会给买方带来负的到期支付。再利用看涨到期支付不超过一股、看跌不超过 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>，</span>令 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><msub><mi>S</mi><mi>t</mi></msub><msup><mi>e</mi><mrow><mi>−</mi><mi>q</mi><mi>τ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">U=S_te^{-q\tau}</annotation></semantics></math>、</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mi>K</mi><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z=KP(t,T)</annotation></semantics></math>，</span>可得</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>−</mo><mi>Z</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msup><mo>≤</mo><msub><mi>C</mi><mi>t</mi></msub><mo>≤</mo><mi>U</mi><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>−</mo><mi>U</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msup><mo>≤</mo><msub><mi>P</mi><mi>t</mi></msub><mo>≤</mo><mi>Z</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">(U-Z)^+\le C_t\le U,\qquad
+(Z-U)^+\le P_t\le Z.</annotation></semantics></math></span></p>
+<p>单个报价落在上下界内，仍可能与另一份合约冲突。</p>
+<div class="example">
+<p><strong>例 5　两个报价都在界内，合起来却能套利</strong></p>
+<p>无股利，<span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>0</mn></msub><mo>=</mo><mi>K</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">S_0=K=100</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">r=5\%</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T=1</annotation></semantics></math>。</span>看涨报价 10，看跌报价 8。债券成本为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>0.05</mn></mrow></msup><mo>≈</mo><mn>95.12294</mn></mrow><annotation encoding="application/x-tex">100e^{-0.05}\approx95.12294</annotation></semantics></math>。</span>平价要求价差约为 4.87706，实际只有 2。</p>
+<p>买入看涨和债券，付约 105.12294。卖出看跌并卖空一股，收 108。今天共净收约 2.87706。若到期股价低于 100，看跌的买方要求你用 100 接股，用债券兑付的钱买股还券。若高于 100，执行看涨，用这 100 买股还券。恰好等于 100 时直接按市价还券即可。两边未来收支完全抵消，今天的差额还可以存入银行。</p>
+</div>
+<p>在 <a href="H08.html">H08 单期市场：无套利与复制</a> 中改用一步增长因子 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>1.05</mn></mrow><annotation encoding="application/x-tex">R=1.05</annotation></semantics></math>，</span>则一年期 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>/</mi><mn>1.05</mn></mrow><annotation encoding="application/x-tex">P(0,1)=1/1.05</annotation></semantics></math>，</span>等价连续年利率为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>1.05</mn></mrow><annotation encoding="application/x-tex">\log 1.05</annotation></semantics></math>。</span>无股利且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>0</mn></msub><mo>=</mo><mi>K</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">S_0=K=100</annotation></semantics></math> 时，平价只给出价差约 4.76190。若再知道到期只可能是 120 或 80，就能分别算出两种价格。</p>
+<h2 id="实值时要立刻执行吗">实值时要立刻执行吗</h2>
+<p>美式看涨在时刻 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&lt;</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">t&lt;T</annotation></semantics></math> 若放弃今天的执行机会，至少还可以一直等到到期，得到欧式看涨的支付。无股利、利率非负时，由平价下界，</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>C</mi><mi>t</mi><mi mathvariant="normal">E</mi></msubsup><mo>≥</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>t</mi></msub><mo>−</mo><mi>K</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>r</mi><mi>τ</mi></mrow></msup><msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msup><mo>≥</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>t</mi></msub><mo>−</mo><mi>K</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">C_t^{\mathrm E}\ge (S_t-Ke^{-r\tau})^+
+\ge (S_t-K)^+.</annotation></semantics></math></span></p>
+<p>最右边是立即执行的<strong>内在价值</strong>。在任何候选执行时刻，继续持有至到期这一选择的当时价值至少与立即执行相同。在标准无摩擦模型下，可以逐次排除提前执行的严格优势，美式与欧式看涨同价。利率为零时可以出现无差别的情形。</p>
+<div class="example">
+<p><strong>例 6　延付执行款值多少钱</strong></p>
+<p>无股利，股价为 110，执行价为 100，还剩一年，有效年利率为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">5\%</annotation></semantics></math>。</span>立即执行得到 10。继续持有的价值至少为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>110</mn><mo>−</mo><mn>100</mn><mi>/</mi><mn>1.05</mn><mo>≈</mo><mn>14.762</mn></mrow><annotation encoding="application/x-tex">110-100/1.05\approx14.762</annotation></semantics></math>。</span>仅仅延付执行款就多保留了约 4.762 的价值。</p>
+<p>换成美式看跌，若股价已为零并将保持为零，立即执行能得到 100，等一年只能拿到现值约 95.238 的同一笔钱。这时提前执行更好。</p>
+</div>
+<div class="care">
+<p><strong>先检查股利和利率。</strong> 持有股票能收到股利，持有看涨却收不到。若除息在即，等待可能有代价。负利率也会改变延付执行款的好处。美式看跌同样要单独比较。<a href="H11.html">H11 美式期权与最优停止</a> 会逐个时点计算继续持有和立即执行的价值。</p>
+</div>
+<h2 id="练习">练习</h2>
+<div class="quiz" data-answer="3">
+<p><strong>1.</strong> 原远期多头的交割价为 90。今天同到期的新远期价格为 96，贴现因子为 0.95。原多头现在值多少？</p>
+<ol type="1">
+<li>96</li>
+<li>6</li>
+<li>5.7</li>
+</ol>
+<div class="why">
+<p>做一份新空头锁住到期差额 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>96</mn><mo>−</mo><mn>90</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">96-90=6</annotation></semantics></math>，</span>今天的价值为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>0.95</mn><mo>=</mo><mn>5.7</mn></mrow><annotation encoding="application/x-tex">6\times0.95=5.7</annotation></semantics></math>。</span>96 是新合同约定的未来单价。</p>
+</div>
+</div>
+<div class="quiz" data-answer="1">
+<p><strong>2.</strong> 一单位期货多头，连续三次结算价为 102、97、104。忽略利息，两次结算的收付款分别是多少？</p>
+<ol type="1">
+<li>付 5，收 7</li>
+<li>先不收付，最后收 2</li>
+<li>收 5，付 7</li>
+</ol>
+<div class="why">
+<p>逐日按新价减旧价，先有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>97</mn><mo>−</mo><mn>102</mn><mo>=</mo><mi>−</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">97-102=-5</annotation></semantics></math>，</span>再有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>104</mn><mo>−</mo><mn>97</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">104-97=7</annotation></semantics></math>。</span>净额虽为 2，仍然要先拿出 5，若做空则两笔符号都反转。</p>
+</div>
+</div>
+<div class="quiz" data-answer="2">
+<p><strong>3.</strong> 零利率下卖出执行价 100 的看跌，收到期权费 6。股价到期为 80，卖方的支付和损益各是多少？</p>
+<ol type="1">
+<li>支付 20，损益 14</li>
+<li>支付 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>20</mn></mrow><annotation encoding="application/x-tex">-20</annotation></semantics></math>，</span>损益 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>14</mn></mrow><annotation encoding="application/x-tex">-14</annotation></semantics></math></li>
+<li>支付 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>20</mn></mrow><annotation encoding="application/x-tex">-20</annotation></semantics></math>，</span>损益 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>26</mn></mrow><annotation encoding="application/x-tex">-26</annotation></semantics></math></li>
+</ol>
+<div class="why">
+<p>买方可以用 100 卖出价值 80 的股票，卖方净付 20。卖方开仓已收 6，故到期损益为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>20</mn><mo>+</mo><mn>6</mn><mo>=</mo><mi>−</mi><mn>14</mn></mrow><annotation encoding="application/x-tex">-20+6=-14</annotation></semantics></math>。</span>第一项站在买方一侧，第三项把收入又当成支出。</p>
+</div>
+</div>
+<div class="quiz" data-answer="3">
+<p><strong>4.</strong> 哪种条件足以保证本课模型中的美式期权提前执行没有严格优势？</p>
+<ol type="1">
+<li>有大额现金股利的看涨，利率为正</li>
+<li>无股利的看跌，利率为正</li>
+<li>无股利的看涨，利率非负</li>
+</ol>
+<div class="why">
+<p>第三种情形中，欧式看涨下界已覆盖立即执行价值。第一种情形要比较股利，第二种可能因提前收到执行款而受益。</p>
+</div>
+</div>
+<div class="question">
+<p><strong>5.</strong> 股票现价 50，半年后确定支付现金股利 1，除此之外不分红。连续复利年利率为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">6\%</annotation></semantics></math>。</span>求一年期远期价格。若有人愿以 53 买入一年期远期，怎样利用该报价？</p>
+<details>
+<summary>
+看解答
+</summary>
+<p>现在买一股，半年后会收到 1。若另借入 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mn>0.03</mn></mrow></msup><annotation encoding="application/x-tex">e^{-0.03}</annotation></semantics></math>，</span>正好用半年后的股利还清。这样今天的净支出为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>0.03</mn></mrow></msup></mrow><annotation encoding="application/x-tex">50-e^{-0.03}</annotation></semantics></math>，</span>以后除到期交出股票外没有现金流。将这笔净支出滚存一年，得到</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>50</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>0.03</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><msup><mi>e</mi><mn>0.06</mn></msup><mo>=</mo><mn>50</mn><msup><mi>e</mi><mn>0.06</mn></msup><mo>−</mo><msup><mi>e</mi><mn>0.03</mn></msup><mo>≈</mo><mn>52.06137</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">F_{0,1}=(50-e^{-0.03})e^{0.06}
+=50e^{0.06}-e^{0.03}\approx52.06137.</annotation></semantics></math></span></p>
+<p>若直接减 1，等于把半年后才收到的股利提前到了今天。</p>
+<p>对方愿出 53，就卖出远期。今天借 50 买股票，半年后将股利 1 存到年末。到期交股收 53，连同股利本息 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mn>0.03</mn></msup><annotation encoding="application/x-tex">e^{0.03}</annotation></semantics></math>，</span>偿还 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><msup><mi>e</mi><mn>0.06</mn></msup></mrow><annotation encoding="application/x-tex">50e^{0.06}</annotation></semantics></math> 后约余 0.93863。期初净投入为零，结论依赖可借款、股利确定和对方履约。</p>
+</details>
+</div>
+<div class="question">
+<p><strong>6.</strong> 零利率、无股利，<span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>0</mn></msub><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">S_0=100</annotation></semantics></math>，</span>同到期欧式看涨和看跌的执行价为 95，报价分别为 12、4。逐项写出能在今天收到钱、到期净支付为零的头寸。再把交易改成今天净支出也为零。</p>
+<details>
+<summary>
+看解答
+</summary>
+<p>平价要求看涨减看跌等于 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>−</mo><mn>95</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">100-95=5</annotation></semantics></math>，</span>实际为 8。看涨加债券这边贵，卖出这一边，买入看跌与股票。</p>
+<div class="h07-table">
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">交易</th>
+<th style="text-align: right;">今天收付</th>
+<th style="text-align: left;">到期收付</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">卖出看涨</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>T</mi></msub><mo>−</mo><mn>95</mn><msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">-(S_T-95)^+</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">借入 95</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>95</mn></mrow><annotation encoding="application/x-tex">-95</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">买入看跌</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-4</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>95</mn><mo>−</mo><msub><mi>S</mi><mi>T</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">(95-S_T)^+</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">买入股票</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>100</mn></mrow><annotation encoding="application/x-tex">-100</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>T</mi></msub><annotation encoding="application/x-tex">S_T</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>今天净收 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>+</mo><mn>95</mn><mo>−</mo><mn>4</mn><mo>−</mo><mn>100</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">12+95-4-100=3</annotation></semantics></math>。</span>到期若股价不低于 95，净额为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>T</mi></msub><mo>−</mo><mn>95</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>95</mn><mo>+</mo><msub><mi>S</mi><mi>T</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-(S_T-95)-95+S_T=0</annotation></semantics></math>。</span>若低于 95，净额为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>95</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>95</mn><mo>−</mo><msub><mi>S</mi><mi>T</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>S</mi><mi>T</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-95+(95-S_T)+S_T=0</annotation></semantics></math>。</span></p>
+<p>将今天的 3 也存入银行，等价于把借款减为 92。今天便不再有净收付，到期任何股价下都净收 3。</p>
+</details>
+</div>
+<div class="note">
+<p>据《金融数学》§6.1–6.4 和附录 A.2，练习取材于 §6.5–6.6。图中统一为一年期欧式现金结算合约，允许自设报价。支付图与损益图只做合同记账，不估计未来股价的概率。</p>
+</div>
+
+</article>
+<div id="bottom"><button id="done" class="primary" type="button" data-lesson="H07" aria-pressed="false">标记为学完</button><a class="outline" href="H08.html">下一课：H08 单期市场：无套利与复制</a></div>
+<footer>内容依据《金融数学》§6.1、§6.2、§6.3、§6.4（PDF 第 30–32 页）。学习进度只保存在本机浏览器里。</footer>
+</main></div>
+<script src="assets/shell.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/plane.js"></script>
+<script src="assets/widgets/h07-options.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+/* Used by both offline and public editions. */
+html[data-theme=dark]{color-scheme:dark;background-color:#101b27}
+html[data-theme=light]{color-scheme:light}
+img.brandSign{display:block;object-fit:contain;flex:none;height:auto}
+button.themeSwitch{
+  box-sizing:border-box;display:inline-grid;place-items:center;vertical-align:middle;flex:none;
+  width:40px;height:40px;padding:0;margin:0;border:1px solid transparent;border-radius:50%;
+  background:none;color:#315469;cursor:pointer;line-height:1;touch-action:manipulation;
+}
+button.themeSwitch:before{
+  content:"";width:17px;height:17px;border-radius:50%;position:relative;top:-2px;left:2px;
+  box-shadow:-4px 4px 0 .2px currentColor;transform:rotate(-12deg)
+}
+button.themeSwitch:hover{color:#174a62;background:#31546910;border-color:#31546926}
+html[data-theme=dark] button.themeSwitch{color:#b8dce6}
+html[data-theme=dark] button.themeSwitch:before{
+  box-sizing:border-box;width:11px;height:11px;top:auto;left:auto;transform:none;border:1.55px solid currentColor;
+  box-shadow:0 -9px 0 -4.4px,0 9px 0 -4.4px,9px 0 0 -4.4px,-9px 0 0 -4.4px,
+    6.45px 6.45px 0 -4.4px,-6.45px -6.45px 0 -4.4px,-6.45px 6.45px 0 -4.4px,6.45px -6.45px 0 -4.4px;
+}
+html[data-theme=dark] button.themeSwitch:hover{color:#f4d3a6;background:#b8dce614;border-color:#b8dce62e}
+button.themeSwitch:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media print{html[data-theme]{background:#fff;color-scheme:light}button.themeSwitch{display:none!important}img.brandSign{filter:brightness(.28)}}
+@media(forced-colors:active){button.themeSwitch:before,html[data-theme=dark] button.themeSwitch:before{border:0;box-shadow:none;top:0;left:0;width:auto;height:auto;transform:none;content:"☾";font-size:19px}html[data-theme=dark] button.themeSwitch:before{content:"☀"}}

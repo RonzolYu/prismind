@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f6ef">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>家庭料理、咖啡与饮品 · 知林 P10</title>
+<style>:root{--paper:#f8f6ef;--card:#fffdf8;--ink:#292922;--muted:#6b695f;--line:#dedace;--red:#a44127;--green:#254e43;--serif:"Songti SC",STSong,"Noto Serif SC","Source Han Serif SC",SimSun,serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-padding-block:22px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.4;letter-spacing:.018em}
+h1{font-size:clamp(31px,3.3vw,47px)}
+h2{font-size:clamp(24px,2.1vw,30px)}
+h3{font-size:21px}
+i{font-family:Georgia,serif;font-weight:400}
+small,.hint,.subtle,.source{color:var(--muted);font-size:14px}
+.hint{margin:10px 0}
+p,small,strong,b,h3{overflow-wrap:anywhere}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit;color:inherit;accent-color:var(--red);min-width:0;max-width:100%}
+button,.btn,.text,.subtle{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button{padding:0;border:0;background:none}
+button,select,summary,input[type=checkbox],label:has([type=checkbox]){cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}
+a:hover,button:not(:disabled):hover,summary:hover{color:var(--red)}
+:focus-visible{outline:3px solid #c76439;outline-offset:3px}
+main:focus{outline:none}
+[hidden]{display:none!important}
+.ico{flex:none;vertical-align:-.2em}
+.skip{position:fixed;z-index:5;top:-80px;left:10px;padding:10px;background:white}
+.skip:focus{top:8px}
+.wrap{width:min(1216px,89.5%);margin-inline:auto}
+main{min-height:72vh;padding-top:clamp(26px,3vw,46px)}
+.between,.row,.crumb,#mast,.brand,nav,nav a,.actions a,.eyebrow,.lineLink,.lessonRow,.actionLink,.portion,.search,.heat{display:flex;align-items:center;gap:12px}
+.row{flex-wrap:wrap}
+.between,.crumb,#mast,.actionLink{justify-content:space-between}
+header{border-bottom:1px solid var(--line)}
+#mast{height:80px}
+.brand{gap:11px}
+.brand b{font:900 32px var(--serif);letter-spacing:.08em}
+.brand i{font-size:23px;color:var(--red);margin-top:5px}
+nav{height:100%;gap:clamp(20px,3vw,48px)}
+nav a,.actions a{height:100%;white-space:nowrap;position:relative}
+[aria-current]{color:var(--red);font-weight:600}
+nav [aria-current]:after{content:'';position:absolute;bottom:-1px;inset-inline:0;height:3px;background:var(--red)}
+.actions{font-size:14px;gap:18px}
+.actions a{gap:6px}
+.actions a:last-child{border-left:1px solid #d8d2c6;padding-left:18px}
+.actions b{font:600 13px var(--mono);color:var(--red)}
+.btn,.chip{font-size:15px;min-height:44px;padding:7px 16px;background:var(--card);border:1px solid #d4cec0;border-radius:6px}
+.btn.primary{background:var(--red);color:white;border-color:var(--red)}
+.btn:not(:disabled):hover,.btn[aria-pressed=true]{border-color:var(--red);color:var(--red);background:#fbefe5}
+.btn.primary:not(:disabled):hover{background:#82311d;color:#fff}
+.text,.subtle{min-height:34px;font-size:14px}
+.text{color:var(--red);font-weight:550}
+.text:hover,.subtle:hover,.source a,.go:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{display:grid;grid-template-columns:1fr 1.06fr;align-items:center;gap:5%}
+.intro{padding:15px 0}
+.eyebrow{font-size:14px;letter-spacing:.09em;color:var(--red);font-weight:600}
+.eyebrow span{width:35px;height:2px;background:currentColor}
+.intro h1{margin:19px 0 14px;font-size:clamp(30px,3.42vw,48px);letter-spacing:0}
+.intro p,.pagehead p{max-width:48em;font-size:17px;line-height:1.9;color:#58554b}
+.intro .row{margin-top:26px}
+.intro .btn{padding:9px 20px}
+.progress{margin:36px 0 9px;background:#e5dfd1;height:4px}
+.progress span{display:block;background:var(--red);height:100%}
+#demo{color:#fffbef;background:#1f443d;border-radius:12px;padding:22px 30px 0;box-shadow:0 4px 8px #2d362a0a}
+#demo small,#demo .eyebrow{color:#d4e3d7;font-weight:400}
+.demoBody{display:flex;align-items:center;justify-content:space-around;gap:14px;padding:14px 0 18px}
+.demoBody h2{font-size:clamp(27px,2.6vw,36px);margin-bottom:10px}
+.totals{margin:12px 0 10px;font-size:14px;color:#e2ebe5}
+.totals b{color:#fff;font:500 16px var(--mono);margin-left:8px;white-space:nowrap}
+.go{display:inline-flex;color:#ffdb9f;align-items:center;gap:10px;font-size:15px}
+.portions{display:inline-flex;align-items:center;gap:3px;border:1px solid #d4cec0;border-radius:6px;white-space:nowrap;flex:none}
+.portions button{width:37px;height:36px}
+.portions strong{font-size:15px;min-width:58px;text-align:center;font-weight:500}
+#demo .portions{border-color:#ffffff50}
+#demo button:hover,#demo a:hover{color:#ffd289}
+.clockside{display:grid;justify-items:center;gap:13px}
+.dial{width:clamp(165px,15vw,222px);aspect-ratio:1;border-radius:50%;background:conic-gradient(#efba72 0 var(--p),#87b8a2 var(--p) 100%);position:relative;display:grid;place-items:center}
+.dial:before,.dial:after,.dial>div{content:"";position:absolute;inset:7%;border-radius:50%;background:#1f443d}
+.dial:after{inset:10%;background:repeating-conic-gradient(#ffffff67 0 1deg,transparent 1deg 6deg)}
+.dial>div{inset:13%;z-index:1;display:grid;justify-items:center;align-content:center;line-height:1.12}
+.dial b{font:normal clamp(52px,5vw,72px)/1.03 Georgia,serif;letter-spacing:-.045em;font-variant-numeric:lining-nums}
+.dial span{font-size:13px;color:#d4e3d7;margin-top:6px}
+.legend{display:flex;gap:16px;font-size:14px;color:#e7efe7}
+.legend span:before{content:'';display:inline-block;background:#efba72;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.legend span+span:before{background:#87b8a2}
+.choices{border-top:1px solid #ffffff40;gap:0}
+.choices button{flex:1;position:relative;color:#d0ded7;padding:13px 0;font-size:15px}
+.choices [aria-pressed=true]{color:#ffdb9f}
+.choices [aria-pressed=true]:before{content:'';height:3px;position:absolute;inset:-2px 12% auto;background:currentColor}
+.section{margin:36px 0 18px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.module,.card,.sheet,.empty,.task,.brew{background:var(--card);border:1px solid var(--line);padding:23px;border-radius:9px;min-width:0}
+.module{display:flex;align-items:center;gap:16px;position:relative;padding:24px 18px}
+.module:hover,.card:hover{border-color:#b8a798}
+.letter{color:var(--tone);font:italic 43px Georgia,serif;background:color-mix(in srgb,var(--tone) 9%,var(--card));width:60px;height:68px;display:grid;place-items:center;border-radius:32px 32px 6px 6px;flex:none}
+.module h3{font-size:20px}
+.module p,.lessonRow p,.food p{color:var(--muted);font-size:14px;margin-top:5px}
+.module .meta{position:absolute;right:16px;top:15px;font-size:13px;color:var(--muted)}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);padding:24px 0;gap:18px}
+.weeks>div:not(:first-child){border-left:1px solid var(--line);padding-left:25px}
+.weeks i,.reading i{color:var(--red)}
+.weeks h3{margin-bottom:12px}
+.weeks .lineLink{font-size:15px;border:0;padding:4px 0}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:22px 0 42px;font-size:14px;color:var(--muted)}
+footer.row{gap:24px}
+footer span{margin-left:auto}
+.pagehead{margin-bottom:24px}
+.pagehead h1{margin:9px 0}
+.crumb{margin-bottom:24px;flex-wrap:wrap}
+.source{font-family:var(--mono)}
+.search,input:not([type=checkbox]),textarea,select{background:var(--card);border:1px solid #d4cec0;border-radius:6px;padding:9px 13px}
+input:not([type=checkbox]),textarea{display:block;width:100%}
+input[type=checkbox]{width:18px;height:18px;vertical-align:-4px}
+.search{flex:1;max-width:720px;gap:10px;padding:1px 15px;color:var(--muted)}
+.search input[type=search]{border:0;background:none;color:var(--ink);padding-inline:0}
+.search:focus-within{outline:2px solid var(--red)}
+.search input:focus{outline:none}
+.searchline label{font-size:15px}
+.chips{margin:20px 0;gap:8px}
+.chip{font-size:14px;border-radius:30px;min-height:38px;padding:5px 16px}
+.chip[aria-pressed=true],.chip[aria-pressed=true]:hover,.stepnums button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.tally{margin:16px 0}
+.empty{text-align:center;padding:56px 24px}
+.empty a{margin-top:16px}
+.tag{font:600 14px/1.2 var(--mono);padding:5px 8px;border-radius:4px;background:color-mix(in srgb,var(--tone) 9%,var(--card));color:var(--tone);white-space:nowrap}
+.card.food{display:flex;flex-direction:column;padding:16px 22px 20px}
+.food .between:first-child{font-size:14px;color:var(--tone)}
+.food h3{margin-top:12px;font-size:23px}
+.food p{margin-bottom:15px;flex:1}
+.heart:not(.btn){height:38px;width:38px}
+.heart[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
+.chapter{margin-top:36px}
+.chapter .between{color:var(--tone);border-bottom:2px solid;padding-bottom:14px}
+.lessonRow,.lineLink{border-bottom:1px solid var(--line);padding:19px 0}
+.lessonRow{gap:22px}
+.lessonRow>div{flex:1}
+.lessonRow h3{font-size:20px}
+.study,.cookGrid,.shopping{display:grid;gap:clamp(24px,4vw,64px);align-items:start;grid-template-columns:minmax(0,1fr) minmax(305px,32%)}
+.study article{max-width:790px}
+.lineLink{padding:12px 0;font-size:15px}
+.lineLink:last-child{border:0}
+.active{color:var(--red)}
+.inset,.safe,.observe{background:#f2ebde;border-radius:5px;line-height:1.85;padding:14px 18px}
+.safe{margin-bottom:23px;border-left:3px solid #b3613b}
+.safe .row{gap:4px 18px}
+.safe a{text-decoration:underline;text-underline-offset:4px}
+.reading{margin:29px 0}
+.reading h2{margin-bottom:12px;font-size:25px}
+.reading i{margin-right:14px}
+.reading p,.step p{font-size:17px;line-height:1.95}
+.reading p+p{margin-top:8px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.task,.observe{background:#e6eee6;border-color:#cfdbce}
+.actionLink{padding:10px 14px;background:var(--card);border:1px solid #d8d7c9;border-radius:6px;color:var(--green)}
+.actionLink small,.materials small,.grocery small{display:block}
+.answers{display:grid;gap:9px}
+.answers button{justify-content:start;text-align:left;padding:11px 15px;border-radius:5px;border:1px solid var(--line)}
+.answers i{width:25px;flex:none}
+.answers .wrong{border-color:var(--red);color:var(--red);background:#fbede8}
+.answers .ok{border-color:var(--green);color:var(--green);background:#e6eee6}
+label>textarea,label>input:not([type=checkbox]){margin-top:5px}
+textarea{resize:vertical}
+#entry,details.sheet{margin-top:22px}
+.cookGrid,.shopping{grid-template-columns:minmax(330px,.78fr) minmax(0,1.42fr);gap:26px}
+.materials{list-style:none;margin-bottom:19px}
+.materials li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px}
+.materials strong,.grocery b{font:600 16px/1.7 var(--mono);white-space:nowrap;color:var(--green)}
+.tools{margin-top:22px}
+.tools p{margin-top:10px}
+.quick{margin:0 0 22px;gap:clamp(9px,2.5vw,25px)}.stepnums{gap:8px;margin:15px 0 12px}
+.stepnums button{height:40px;min-width:40px;border:1px solid var(--line);border-radius:50%;font:15px var(--mono)}
+.step h3{font-size:25px;margin-top:-8px}
+.step{margin-bottom:20px}
+.heat{color:var(--red);font-size:15px;gap:5px}
+.brew{margin-bottom:20px;background:#efe8dc}
+summary{font-weight:600}
+details[open]>summary{margin-bottom:12px}
+.problem,.grocery,.order{padding:13px 0;border-bottom:1px solid var(--line)}
+.grocery label{display:flex;align-items:center;gap:10px}
+.grocery b{margin-left:auto}
+.grocery details{color:var(--muted);font-size:14px;padding-left:34px}
+.grocery summary{font-size:13px;font-weight:400}
+.grocery input:checked+span{text-decoration:line-through;color:var(--muted)}
+.duo,.notes{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.compareCol{min-width:0}
+.compareCol label{display:flex;gap:12px;align-items:center;color:var(--red);margin-bottom:20px}
+.compareCol label b{font-size:23px;font-family:var(--serif)}
+.compareCol select{flex:1}
+.compareCol+div label{color:var(--green)}
+.chart{display:grid;gap:9px}
+.axis{display:grid;align-items:center;gap:8px;grid-template-columns:18px 1fr 65px 1fr 18px;text-align:center;font-size:14px}
+.axis div{height:12px;background:#eeeae1;border-radius:2px}
+.axis i{background:var(--red);height:100%;display:block;border-radius:2px;margin-left:auto}
+.axis b+div i{background:var(--green);margin:0}
+.notes p{white-space:pre-wrap}
+.highlight{border:2px solid var(--red)}
+#warning,#toast{text-align:center;background:#72341e;color:white;padding:12px}
+#toast{position:fixed;z-index:10;top:16px;left:50%;transform:translateX(-50%);font-size:15px;width:max-content;max-width:92vw;border-radius:6px;pointer-events:none}
+#timers{position:fixed;z-index:4;bottom:0;left:0;right:0;max-height:28vh;overflow:auto;color:white;background:var(--green);padding-bottom:env(safe-area-inset-bottom)}
+#timers:empty{display:none}
+.timer{display:flex;justify-content:center;align-items:center;gap:14px;padding:6px 12px;border-top:1px solid #ffffff38}
+.timer button{color:white;font-size:14px;min-height:40px}
+.timer button:hover{color:#ffdcaa!important}
+.timer b{font:600 20px var(--mono);white-space:nowrap}
+.timer.expired{background:var(--red)}
+@media(max-width:1200px){
+.module .meta{display:none}.module{padding:18px 14px;gap:12px}.letter{width:46px;height:58px;font-size:36px}
+.module h3{font-size:18px}.module p{font-size:13px}#demo{padding:20px 22px 0}
+}
+@media(max-width:1020px){
+.wrap{width:92%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{gap:3%}
+.wide{display:none}.intro .btn{padding:8px 12px}.intro h1{font-size:3.68vw}
+nav{gap:18px}.actions{gap:10px}.actions a:last-child{padding-left:11px}
+.weeks{grid-template-columns:repeat(2,1fr)}.weeks>div:nth-child(3){padding-left:0;border:0}
+.study,.shopping,.cookGrid{gap:18px}.cookGrid{grid-template-columns:310px minmax(0,1fr)}
+.sheet,.card.food{padding:18px}.timer{gap:10px}
+}
+@media(max-width:830px){
+#mast{height:auto;flex-wrap:wrap;gap:0;padding-top:12px}.brand b{font-size:27px}.brand i{font-size:19px}
+nav{order:3;width:100%;justify-content:space-between;height:50px;gap:5px;font-size:15px}
+.hero,.study,.cookGrid,.shopping{display:flex;flex-direction:column;align-items:stretch;gap:23px}
+.intro{padding:0}.intro h1{font-size:clamp(25px,7.8vw,42px);margin:13px 0}.intro p{font-size:16px}
+.intro .row{margin-top:17px}.progress{margin-top:22px}.dial{width:180px}
+.side{position:static}.study article{max-width:100%}.side,.cookGrid>*,.shopping>*{min-width:0}
+.backup{flex-wrap:wrap}.searchline .search{flex-basis:100%}
+}
+@media(max-width:640px){
+.wrap{width:91%}.grid,.notes{grid-template-columns:1fr;gap:12px}
+.module{padding:15px;gap:14px}.letter{width:47px;height:55px}.module .meta{display:flex;align-items:center;gap:4px}
+.module p{font-size:14px}.module h3{font-size:19px}.quick .btn{padding-inline:8px}.quick .text{font-size:13px}.week{font-size:13px}
+#demo{padding:16px 18px 0}.dial{width:clamp(116px,36vw,168px)}.dial b{font-size:41px}.dial span{font-size:10px}
+.legend{gap:7px;font-size:12px}.legend span:before{width:7px;height:7px;margin-right:3px}
+.demoBody{justify-content:space-between;gap:7px}.demoBody h2{font-size:24px}.totals b{font-size:14px}
+.choices button{font-size:14px}.pagehead h1{font-size:30px}.pagehead p{font-size:16px}.cooktitle{align-items:flex-start;flex-wrap:wrap;gap:0;margin-bottom:15px}
+.section{margin:27px 0 14px}.weeks>div:not(:first-child){padding-left:10px}.weeks>div:nth-child(3){padding-left:0}
+.weeks{gap:12px}.weeks a{overflow-wrap:anywhere}.weeks .lineLink{font-size:14px}
+.lessonRow{align-items:flex-start;gap:10px;flex-wrap:wrap}.lessonRow .ico{display:none}.lessonRow small{font-size:12px}.lessonRow h3{font-size:18px}
+.actions{font-size:13px;gap:8px}.actions a{gap:4px}.actions a:last-child{padding-left:8px}
+.sheet,.task,.safe,.brew{padding:16px}.chip{padding:5px 12px}
+.reading h2{font-size:22px}.reading p{font-size:16px}.btn{padding:8px 12px;font-size:14px}.tag{font-size:13px}
+.duo{gap:13px}.compareCol label{display:block;margin-bottom:10px}.compareCol select{display:block;width:100%;font-size:14px;padding:9px 4px}
+.compareCol p{font-size:14px}.compareCol p b{display:block}.compareCol .text{font-size:13px}.compareCol .ico{display:none}.axis{grid-template-columns:15px 1fr 36px 1fr 15px}
+footer.row{gap:8px 16px}footer span{margin-left:0;flex-basis:100%}
+.timer{gap:9px;flex-wrap:wrap;padding:4px 10px}.timer b{font-size:16px}.timer button:first-child{flex:1;line-height:1.35;text-align:left;font-size:13px}.timer button{font-size:13px}
+}
+@media(max-width:380px){.module .meta{display:none}.actions .ico{display:none}.hero .btn{padding:8px 10px}.intro .row{gap:6px}.hero .portions button{width:30px}.hero .portions strong{min-width:50px}.totals{font-size:12px}.choices button{font-size:13px}.axis{gap:4px}.lessonRow small{display:none}.legend{font-size:11px}.demoBody h2{font-size:22px}.intro small{font-size:12px}}
+@media print{header,footer,#timers,button,.btn,.side,#toast,.crumb a{display:none!important}body,main,.wrap{background:white;width:100%;margin:0}.cookGrid,.shopping,.study{display:block}.sheet,.reading,.step{break-inside:avoid}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到内容</a>
+<header><div class="wrap" id="mast"></div></header>
+<div id="warning" role="alert" hidden></div>
+<main class="wrap" id="main" tabindex="-1"></main>
+<div id="timers"></div><div id="toast" hidden role="status"></div>
+<footer class="wrap row"><a href="#home">知林　<i>P10</i></a><a href="#safety">安全与资料来源</a><a href="#journal">记录与备份</a><span id="offline"></span></footer>
+<noscript>请用支持 JavaScript 的浏览器打开课程。</noscript>
+<script>
+'use strict';
+const DATA={"lessons":[{"id":"A01","title":"两个人的晚餐，先做哪一道","lead":"温土豆沙拉和柠檬煎鸡要一起上桌。你会先切鸡，还是先让土豆下锅？","goal":"排出一顿晚餐的备料顺序，给测温和清洁留出时间。","sections":[["从最后五分钟往前排","拆开菜名，找出主料、加热方式和调味。柠檬黄油煎鸡要趁热用锅底做汁，土豆沙拉却能先拌好。先量好鸡汤、柠檬汁和黄油，备好蔬菜。只用一口灶，就先完成 C02，再做 C04，给自己约 55 分钟。"],["双灶练习 · 约 45 分钟","0–8 分钟，切土豆，冷水下锅。8–15 分钟，水开后转小火，另调油醋汁。15–23 分钟，试土豆、拌沙拉，再另板处理鸡肉。23–38 分钟，煎鸡，逐块测温。38–45 分钟，收汁、装盘。鸡肉未到 74 °C 就推迟开饭。两道菜的用量与各步做法见 C02、C04。"],["把生熟区分开","动手前、接触生肉或生蛋后，都用肥皂和流水搓手至少 20 秒。先用流水洗蔬果，生鸡肉不要洗。肉类密封置冰箱下层，冷藏解冻和腌制。刀板、夹子和盘子生熟分开，用热肥皂水洗净。有过敏需求时，向本人核实主料、汤底和复合酱料，检查共用油锅和盛勺，无法排除交叉接触就不供应。"],["用温度计决定何时出锅","从最厚处测到中心，薄片从侧面插入，避开骨和锅底，探针前后清洁。禽肉 74 °C，鱼柳 63 °C，蛋类菜肴 71 °C，煎整蛋要蛋白蛋黄都凝固。整切牛排 63 °C 后至少静置 3 分钟，绞牛肉 71 °C。时间只提示何时检查。"],["最后一项是收好剩菜","易腐食物分小份装浅盒，2 小时内冷藏，环境超过 32 °C 缩为 1 小时。冷藏室保持 4 °C 或以下，剩菜复热至中心 74 °C。米饭尽快冷却，争取 1 小时内冷藏，24 小时内吃完，最多复热一次。久放超时就丢弃。"]],"task":"把 C02 和 C04 加入清单。倒推计划开饭时间，记下你会在哪一步洗手、换夹子和测温。下次按 B、C、D、E 四周路线，每周只练一个观察点。","quiz":{"q":"已到计划装盘时间，最厚的鸡腿中心只有 69 °C，下一步怎么做？","options":["切片后直接淋热汁","继续加热，逐块复测到 74 °C","关火静置三分钟就装盘"],"answer":1,"why":"禽肉要达到 74 °C。牛排的静置规则不能套在鸡腿上。检查最厚处，确认探针没有碰到锅底。"},"recipes":[]},{"id":"A02","title":"胡萝卜的片、丝、丁","lead":"同一锅蔬菜，一口太软，下一口却有硬芯。先把最厚和最薄的两片放在一起。","goal":"切出三种均匀的形状，用试煮结果决定下锅次序。","sections":[["先找一个平面","圆柱形的胡萝卜容易滚。先分成短段，再沿长边切出一面，翻过来贴着砧板。扶菜手像半握拳，指尖和拇指都收好。"],["厚度决定下一刀","切丝时，第一轮片厚就是丝的一条边。想要近方形截面，第二轮的刀距就要接近片厚。想要 5 mm 丁，从切片开始就得按 5 mm 走。"],["先测量，再安排","给每种形状同样的水温和试吃间隔。若小丁比细丝晚一分钟变软，下次同锅时让小丁先走一分钟，再看锅中变化。换成拌饭里的胡萝卜丝时，留下能夹起的长度。"]],"task":"用漏勺每半分钟取样一次。记下三种切法的转软时间，把结论带到 E02 的拌饭里。","quiz":{"q":"要切边长约 5 mm 的小丁，第一刀怎样决定？","options":["先切 5 mm 厚的片","先切 2 mm 薄片","整根直接切成 5 mm 圆片就完成了"],"answer":0,"why":"片厚、条宽、最后横切的间距一起决定三条边。第一步切薄了，后面两刀补不回来。"},"recipes":["A02-1"]},{"id":"A03","title":"蘑菇为什么煎成了一锅汤","lead":"同一只锅、同样的油，有时闻到焦香，有时只看到一层水。试试只改变菇片之间的距离。","goal":"用水汽、声音和颜色判断锅里正在发生什么。","sections":[["从白汽到煎响","湿表面的热量先用来加热和蒸发水分。表面干一些后，接触锅底的部分才容易继续升温。氨基化合物和还原糖参与的美拉德反应会带来褐色和烘烤香。"],["为什么留空隙","平铺可增加接触锅底的面积，水汽也容易散去。堆叠时上层流下的汁会让底层继续浸在水中。这时先减小投料量，比盲目加火更容易看清变化。"],["有时也要留水","煎菇要敞锅。清蒸鱼要保持蒸汽，水面低于蒸盘。炖根茎则需要液体持续微沸，等筷子容易穿过。给拌饭配菜时可以先盛出菇片，收去多余的水，再回锅。"]],"task":"同锅分两批煎，写下哪批先变褐。再把结论用于 E04 的分批煎肉。","quiz":{"q":"菇片堆成两层，锅底已经积水，想练习焦香该改什么？","options":["先盖紧锅盖","加冷水没过蘑菇","减小投料量，擦干后单层铺开"],"answer":2,"why":"目标是让水汽散出，让更多菇片直接接触锅底。保持同样的火力，才容易比较铺法。"},"recipes":["A03-1"]},{"id":"A04","title":"同一颗土豆，四种口感","lead":"炒丝要把淀粉洗掉，煎饼却要把沉淀捞回来。两种做法各自解决了什么问题？","goal":"在同一批土豆上比较冲洗、压碎、浸煮与保留淀粉的效果。","sections":[["把样品分开","选同一品种，每次取 150 g 去皮土豆。四样都做共需净重 600 g，也可以先比炒丝和煎饼。每做完一份先观察，再准备下一份。"],["要分离还是要结合","土豆丝切开后表面有游离淀粉，漂洗能减少丝与丝之间的黏连。薯茸要彼此黏住，滤出的浆水静置后，沉下的淀粉正好能拌回去，受热后帮助成形。"],["把软分成两种","土豆泥趁热压散，牛奶分次加。煮物却要保持轮廓，切块略大，汤只微沸，筷子穿透就关火浸味。用同一把叉子压两份，比较棱角消失的快慢。"]],"task":"先挑两份做。分别写一句夹起时、叉压时和入口后的变化，避免只写“好吃”。","quiz":{"q":"筛过的土豆茸容易散，煎饼前该把哪一部分加回去？","options":["整碗浆水","静置后沉底的白色淀粉","再冲洗两遍"],"answer":1,"why":"沉淀淀粉受热后帮助黏合。把水全部倒回去会让浆太稀，冲洗则会带走更多黏合所需的淀粉。"},"recipes":["A04-1","A04-2","A04-3","A04-4"]},{"id":"B01","title":"从菜名到火候，读懂中餐","lead":"糖醋鲤鱼和松鼠鳜鱼都酸甜。只看外形，你能从一桌菜里认出它们吗？","goal":"用刀工、加热和调汁三条线索读菜，遇到锅里积水能决定下一步。","sections":[["从形状和香气找线索","鲁菜糖醋鲤鱼常留整鱼轮廓，苏菜松鼠鳜鱼剞花刀后炸出蓬松花纹，湘菜剁椒鱼头顶着一层椒，尝的是蒸出的鲜汁。再试着分辨川菜麻婆豆腐里花椒的麻与辣椒的辣，或比较粤菜红烧乳鸽的皮和肉。"],["一席菜还可以怎么读","闽菜佛跳墙可闻同煨的层次，浙菜龙井虾仁可比茶香和虾的鲜甜，徽菜腌鲜鳜鱼可观察腌后肉质。八大菜系只提供观察入口。家里配一餐，先选一道有汁下饭的菜，再用脆嫩蔬菜补口感。"],["听锅里是炒还是煮","炒要切小、铺开、翻动，滑炒多一步薄浆护住表面，爆要备好调料、旺火快合。蒸靠水汽，厚处要摊平。烧常先煎炒再添汁慢煮。若炒菜声变成咕嘟声，可能是冷料太多、锅温下降。先让水汽散去，下次沥干并分批。"],["给酱汁选一条路","尝一小勺已煮熟、稍放凉的汁。汁多又淡，可先盛出已软的食材，开盖蒸发水分。咸淡合适却挂不住，改用冷水调开的淀粉，分次加热至冒泡发亮。若已过咸，先舀走部分汁换等量热水，煮开再判断。生抽和老抽的颜色不能替你判断盐量。"]],"task":"给“豆腐已软，汤多偏淡”和“豆腐已软，汤稀偏咸”各排一个操作顺序。写下你会在什么时候把豆腐盛出、何时再尝汤。","quiz":{"q":"豆腐汤汁稀，咸味已合适，怎样让汁挂在豆腐上？","options":["多加老抽再收干","分次加水淀粉，推至冒泡后再看","加糖并一直开盖煮"],"answer":1,"why":"淀粉糊化能增加稠度。长时间收汁会使盐集中，加糖也带不走盐。"},"recipes":[]},{"id":"B02","title":"番茄炒蛋","lead":"番茄炒得越久，汁越多，蛋块却越容易碎。怎样让盘里同时有汁、有块？","goal":"把同一个番茄切成两种大小，让鸡蛋在合炒前就达到安全熟度。","sections":[["用大小决定出场顺序","小丁接触热锅的面积大，先压软成汁。大块晚下锅，外缘软了，中心还能夹起。切完先分开放，临锅才好控制。"],["盯住蛋液的边缘","外圈先凝固，用铲子向中间轻推，空出的锅底接住生蛋液。动作越碎，越难留下大片柔软的蛋。"],["给蛋块腾出时间","第一轮蛋熟就盛出。只有番茄在锅里时，才方便把多余水分煮掉。最后合炒只为挂汁，别让蛋块一直陪着收汁。"]],"task":"夹起一块番茄，再用勺子托一块蛋。记录番茄是否完整、蛋是否裹汁、盘底还有多少水。下次只改大块下锅的时机。","quiz":{"q":"番茄已经够软，汁却还像水，蛋块正在盘中等候。此时怎么做？","options":["先倒回蛋块，用力翻炒","加满备用水","把番茄推到锅边，先让中央的汁多沸腾片刻"],"answer":2,"why":"让水分先蒸发，铲过短暂见底再合炒。这样可以保住番茄形状，也缩短蛋块第二次受热的时间。"},"recipes":["B02-1"]},{"id":"B03","title":"少油鱼香茄子","lead":"茄子要软，盘底又不想留一层油。先用蒸汽帮忙，再决定需要多少芡。","goal":"把蒸软、炒香、挂汁分开，依据锅底余汁决定是否勾芡。","sections":[["鱼香从哪来","这版配方用豆瓣酱、姜蒜葱、糖和醋调出鱼香味。原料表中没有鱼。若涉及过敏，还要逐项查看酱料配料和共用器具。"],["用皮保形，用蒸汽软化","长茄子带皮切条，蒸到厚处可以扎透，茄皮仍托得住果肉。先倒掉盘中积水，避免把已经调好的咸甜比例冲淡。"],["把醋留到两个时机","一部分醋先参与调味，和糖一起形成酸甜底味。另一部分临关火才淋入，香气更清楚。最后加的醋与备用水淀粉要分开放。"]],"task":"记下蒸了多久、锅底还剩多少汁、最终用了几成水淀粉。夹起一条茄子，观察是薄薄挂汁还是厚厚结块。","quiz":{"q":"调味汁已快收干，茄条均匀上色。剩下的水淀粉怎么用？","options":["跳过勾芡，补醋香后起锅","全部倒入，继续收干","再加干淀粉吸汁"],"answer":0,"why":"茄条已经带汁，再加淀粉容易结成厚糊。只有锅底仍有稀汁时，才需要分次试加。"},"recipes":["B03-1"]},{"id":"B04","title":"姜葱清蒸鱼柳","lead":"两片鱼同样重，一片薄而宽，另一片厚而窄。你会同时把它们端出蒸锅吗？","goal":"根据厚度分批蒸，逐片从侧面测中心温度，用另煮的汁保持鱼肉本味。","sections":[["排位置比称重量多一步","蒸汽先接触鱼表面，热量再向中心传递。厚处重叠就相当于加厚。先看侧面，厚片先蒸，薄片后放，计时起点分别记。"],["让探针到达中心","薄片从上方容易一插到底。用适合薄食材的细探针从侧面水平进入最厚位置，避开盘底，等读数稳定。每片单独判断。"],["分两次使用姜葱","盘底一半姜葱伴鱼蒸，另一半留在干净备料区做热汁。热汁沿盘边放，先尝原味熟鱼，再蘸汁比较咸鲜和葱香。"]],"task":"记录两片鱼各自的厚度、第一次测温时间和最终达温时间。尝一口原味熟鱼，再蘸盘边汁，写下香气差别。","quiz":{"q":"薄片中心已达 63 °C，厚片只有 59 °C，接下来怎么做？","options":["把两片都装到熟食盘，靠热汁补温","用干净工具单独移走薄片，厚片继续蒸并复测","关火等两分钟就一起上桌"],"answer":1,"why":"逐片达到至少 63 °C再出锅。已熟鱼肉和干净工具要避开未熟鱼及盘中汁液，计时只提醒复测。"},"recipes":["B04-1"]},{"id":"C01","title":"读西餐菜单，选加热和做汁方法","lead":"两个人想一起吃意面、煎鸡和一碟沙拉。在意大利餐馆，可能要跨几栏点菜？回到家，三盘菜的汁又分别怎么挂住？","goal":"分辨菜单的菜序，按想要的表面和口感选择技法，解释三种增稠方式。","sections":[["按菜序找到想点的菜","意大利菜单常有 Antipasti 前菜、Primi 第一道、Secondi 第二道、Contorni 配菜和 Dolci 甜点。意面先看 Primi，煎鸡先看 Secondi，沙拉可问是否列在配菜。想同时上桌，点餐时主动说明，也问肉盘是否自带蔬菜。"],["菜序随场合变化","法国庆祝宴席可在前菜与鱼肉之后安排奶酪和甜点。西班牙 tapas 常能选几份小食分享，先问一份有几件。这些习惯能帮你估计分量，日常吃饭仍可按胃口选。"],["从口感倒推技法","要焦香表面，煎制 sear 时单层放下，等容易松动再翻。烤制 roast 时给蔬菜留缝。想让嫩鱼保持形状，浸煮 poach 要让液面轻动。带筋肉块可焖炖 braise，先上色再加汤部分浸没，盖上微沸，中途查液位。肉鱼都需另查安全熟度。"],["让勺背挂住一层汁","油醋汁靠搅打把油分散成细滴，芥末能延缓分层。法式白酱 Béchamel 靠黄油和面粉炒成的面糊 roux，加入牛奶煮后淀粉糊化。收汁则靠蒸发让味道集中，先用无盐汤更好调味。"],["看锅底再决定是否做汁","煎肉后的棕褐薄层可用温汤和木铲带起，英文菜谱常写作 deglaze。焦黑碎末带刺鼻烟味时，换干净锅另做汁。"]],"task":"写一份两人点菜单，把罗勒番茄意面、柠檬黄油煎鸡、温土豆沙拉分别放入常见栏目。再写一句给服务员的话，说明上菜顺序与分量。","quiz":{"q":"两人想点一份意面和一份蔬菜配菜，先翻哪两栏？","options":["Antipasti 和 Dolci","Secondi 和 Primi","Primi 和 Contorni"],"answer":2,"why":"意面常列第一道 Primi，蔬菜配菜常列 Contorni。店家也可能另有安排，点单前可问清分量。"},"recipes":["C01-1"]},{"id":"C02","title":"芥末油醋汁温土豆沙拉","lead":"为什么有的土豆沙拉能一块块夹起来，有的翻两下就成了泥？先从一块土豆和一把叉子开始。","goal":"用微沸和叉尖判断火候，按三份油配一份醋的起点调出乳化汁。","sections":[["让外层和中心一起熟","选质地紧实的土豆，切成大小一致的方块，冷水起煮。水开后保持微沸，减少边角相互碰撞。从最大的一块试起，别等整锅都开花。"],["把油滴打散","先把芥末和醋混匀，再细细加油。打散的小油滴让汁变浑浊、颜色变浅，放久了会再次分层，拌前重新搅打即可。"],["让一块土豆替你试味","刚煮出的土豆带水，会稀释酱汁。摊开散汽后趁温拌，等几分钟再连洋葱一起尝。单喝酱汁觉得酸，裹在土豆上可能恰好。"]],"task":"从水开算起记下第一次试叉和最终捞出的时刻。比较刚拌好与放了 3 分钟后的酸度，写下下次保留或调整的油醋比例。","quiz":{"q":"按起始体积比，10 mL 醋怎样调成油醋汁？","options":["先拌醋与芥末，约 30 mL 油分次细淋并搅打","加 10 mL 油，放着等它自行变稠","加 30 mL 油，煮到水分蒸干"],"answer":0,"why":"三份油配一份醋。边淋边搅能分散油滴，芥末帮助延缓分层。酸度最后用熟土豆试。"},"recipes":["C02-1"]},{"id":"C03","title":"罗勒番茄意面","lead":"酱全滑到盘底，夹起来的面还是白的。问题可能出在捞面前的最后两分钟。","goal":"把煮面和收酱排在同一条时间线上，用含淀粉的煮面水调整附着力。","sections":[["先给番茄一点时间","宽锅开盖让水分快些离开。蒜片还浅黄时就让番茄下锅，避免焦蒜的苦味留在整锅酱里。铲过能短暂见底，是面条进锅的信号。"],["用包装倒推试面的时间","若标 10 分钟，先定 8 分钟提醒。实际包装不同就相应提前约 2 分钟试一根，把最后的成熟留给酱锅。若锅里番茄特别水，宁可等酱近乎收好再下面。"],["留一杯水再沥面","煮面水带有淀粉，能帮助面与汁合在一起，也会带来盐。少量加，夹起再放下，让面条带着汁转动，最后才尝味补盐。"]],"task":"在第一个试面时刻掰开一根面，记下中心质感。再记录入酱时间和补水次数，吃完看盘底剩的是红水、薄汁还是一圈油。","quiz":{"q":"面还差约一分钟，酱已经很干。以两人份为例，该怎么补救？","options":["继续干炒到面心变软","每次补约 15 mL 预留煮面水，边翻边看","立刻倒入整杯煮面水"],"answer":1,"why":"少量多次给面补足继续吸收的水，也能避免瞬间把酱冲稀。先确认无硬粉芯，再关火。"},"recipes":["C03-1"]},{"id":"C04","title":"柠檬黄油煎鸡","lead":"鸡肉表面金黄，锅底也留下棕色薄层。此刻有两件事要分别判断，肉能否出锅，锅底能否拿来做汁。","goal":"逐块测温判断鸡肉熟度，辨别褐色和焦黑的锅底，离火乳化黄油汁。","sections":[["先铺平再上色","鸡腿肉厚薄不匀时，最厚处从侧面片开一点。让光滑面与锅充分接触，等金黄、较易松动再翻。分量增加时分锅次煎，留出水汽离开的空隙。"],["颜色和温度各看一件事","金黄色说明表面已经上色，中心是否安全要靠温度计。用细探针从侧面进入每一块最厚处中心，清洁探针后再测下一块。"],["先收汤，后加冷黄油","无盐鸡汤带起棕色锅底，煮浓后关火。等翻滚停止再分批旋入冷黄油，能形成有光泽的薄汁。浇在盘边或另盛，可让煎面多留一点焦香。"],["和温土豆沙拉同时上桌","按 A01 排双灶晚餐，两人约留 45 分钟。先切土豆、量调料，先拌沙拉再另板处理鸡肉。煎鸡前洗手、清洁工具，最后留 5～7 分钟做汁。单灶可先完成沙拉再煎鸡，合计约 55 分钟。鸡肉未达温时顺延开饭。"]],"task":"记录每块鸡腿翻面时间、第一次读数和最终读数。写下锅底是棕色还是黑色，以及黄油入锅时汤汁是否仍在翻滚。","quiz":{"q":"鸡肉表面金黄，中心 68 °C，锅底有刺鼻黑渣。下一步怎么安排？","options":["立刻装盘，用黑渣和汤煮汁","把鸡肉夹到生肉盘，静置后直接端上桌","换干净锅继续加热并复测至至少 74 °C，另做汁"],"answer":2,"why":"禽肉要逐块达到至少 74 °C。黑渣会使酱发苦，应舍弃。生肉盘和夹子不得直接接触熟鸡。"},"recipes":["C04-1"]},{"id":"D01","title":"从一汁三菜读懂日料菜单","lead":"同一只炸虾，点天妇罗定食能蘸汁吃，换成天丼，碗底的米饭也吸到了酱汁。菜单里哪个字提示了这种变化？","goal":"分清饭、汤、主菜和副菜，读出盛法与烹法，再为一桌菜分配咸鲜、甜香和清脆感。","sections":[["把自己放在餐桌前","左前放饭，右前放汤，主菜放在汤碗后。左后摆一碟分量稍大的副菜，中间塞得下一只小钵。一汁三菜里的三菜只数主菜和两份副菜。照烧鸡腿甜咸油润，旁边摆芝麻菠菜和醋拌黄瓜，换一口就能尝到叶香和酸脆。春天也可以用嫩芦笋换菠菜。"],["先读盛法，再找动作","定食常把饭、汤和菜分盛，丼通常把浇头盖在一大碗饭上，是否附汤还得看菜单。焼き物常用烤或煎，煮物放进汤汁煨，揚げ物用油炸，蒸し物靠蒸汽。うどん指小麦乌冬面，そば通常是荞麦面。寿司的线索是醋饭，刺身多指生鲜切片。要求全熟，就把馅料、装饰和酱汁逐一问清。"],["找出咸味从哪一步进锅","出汁（だし）可以先不放盐。昆布打底，柴鱼片带来鱼香，入口已有鲜味。酱油再补咸味与颜色，味噌添发酵香和细颗粒，本味醂能给鸡皮上的汁增加甜味和光泽。需要避酒，可省去本味醂，改用水与糖调甜。下一课会实际量取出汁、化开味噌。"],["两口锅也能排好顺序","小锅先焯叶菜，换水做汤。平底锅专心煎鸡腿，趁主菜还没挂汁，把副菜分盘。鸡肉达温后再收汁，最后给汤调味。若只配黄瓜，饭和汤照常保留，这一餐就成了一汁二菜。"]],"task":"用五张纸条代替饭、汤、鸡腿、菠菜和黄瓜。按用餐方向摆桌，再抽走一张副菜，口述这顿饭少了哪种口感。","quiz":{"q":"客人想把炸虾与饭分开放，自己蘸汁。哪项点法更合适？","options":["选天丼，默认炸物和米饭分开","选天妇罗定食，再确认蘸汁另装","选天丼，要求多淋汁"],"answer":1,"why":"定食常把饭和主菜分盛，蘸汁另装能控制面衣吸汁的速度。天丼常把炸物直接铺在饭上。"},"recipes":[]},{"id":"D02","title":"豆腐海带芽味噌汤","lead":"白汤里飘着细小颗粒，碗底却有一团特别咸的味噌。两种现象该怎么分别处理？","goal":"抓住临沸时机取出昆布，用汤勺分次化开味噌，均匀分汤并保留完整的豆腐。","sections":[["辨认锅底的小泡","昆布在冷水里浸泡时，先把配料切好。加热后盯住昆布边缘，密集小泡爬出来、汤面将滚未滚时就夹走它。余汤一沸就关火，待大泡消退再让薄柴鱼片浸入热汤。"],["先尝未调味的出汁","过滤后稍晾一小勺，先闻鱼香，再说入口的鲜味。留心滤出来的汤有多少。按每人 180 mL 定量，能让下一次更换味噌品牌时有个可比的起点。"],["勺底检查两次","先在汤勺里把味噌调散，勺底没有硬块才回锅。放一会儿，细颗粒会重新沉下去，轻带锅底就能散开。舌头碰到咸疙瘩才说明调散得还不够。"]],"task":"记录滤出的汤量、实际加的味噌克数，给调味前后各写一个香气词。下次换品牌时，固定每人的汤量再比较。","quiz":{"q":"用昆布香菇汤给纯素朋友做这道菜，还要核实什么？","options":["只需确认海带芽泡发后重量","只需确认汤色够浅","检查味噌是否含柴鱼等鱼类提取物，也核对豆腐等配料"],"answer":2,"why":"带有「だし入り」字样的产品已加出汁，要继续读配料表。换汤底后仍要逐项检查。"},"recipes":["D02-1"]},{"id":"D03","title":"照烧鸡腿","lead":"皮已经金黄，酱汁也准备好了。此时下甜汁，还是先把温度计拿过来？","goal":"把煎皮、测温和收汁分开做，在足够熟的鸡腿上挂一层透亮的薄汁。","sections":[["厚度决定先后","把鸡腿肉摊平，手指离开刀路，从肉面把厚处片开，薄的部位保留。鸡皮连成一片，压进锅里就有更大的接触面。对照两块鸡腿最厚的部位，目标都在约 2 cm。"],["煎皮看边缘，熟度看温度计","边缘转金黄、夹起能自然离锅，就可以翻面。盖盖后转小火。把探针从侧面送到每块鸡腿最厚处的中心，逐块读数。达到 74 °C 才能移上熟食盘，时间只提醒你开始查温。"],["给甜汁留一点流动性","先盛肉，舀走浮油，再把预调汁煮到小泡密集。举起勺看背面，薄薄附上一层、仍能流动时就让肉回锅。若锅底已经干黏，接下来半分钟就容易焦苦。"]],"task":"记下每块鸡腿从翻面到达温的时长、酱汁开始挂勺的时刻。下次保持火力不变，看看修整厚度能否缩短两块肉的达温时间差。","quiz":{"q":"两块鸡腿皮色相近，最厚处分别为 75 °C、69 °C，下一步怎么做？","options":["用熟食夹取走达温的一块，另一块继续加热并复测","一起盛出静置 3 分钟","一起切条，靠最后淋汁补足熟度"],"answer":0,"why":"禽肉每块中心都要至少达到 74 °C。3 分钟静置是本课程另一道整切牛肉的要求，不能用来替代鸡肉达温。"},"recipes":["D03-1"]},{"id":"D04","title":"双菇炊饭","lead":"白饭原本刚好，加一勺酱油后却偏软。该先改米量，还是先把液体算一遍？","goal":"把浸米水和酱油计入同一份液体，先铺料后翻松，学会根据米和电饭锅调整配方。","sections":[["先问电饭锅能煮多少","查说明书里调味饭的最小与最大投米量。用课程里的二人份做起点，150 g 短粒粳米配 180 mL 总液体。若机器已经安排了充分浸泡，按说明书走，避免重复浸。"],["一只量杯做减法","每人 90 mL 总液量里有 6 mL 酱油，余下 84 mL 是清水。浸米水留在锅里。如果家中同样的 150 g 米平时只需 170 mL 液体，就从 170 中减去 12，实际放 158 mL 清水。"],["打开锅盖再拌菇","米面铺平后，把昆布、胡萝卜丝和双菇松松地铺上去，让米均匀吸水。程序结束后先确认米心和菇的熟度，再用饭勺从锅底往上翻。用勺背压拌容易把米粒挤黏。"]],"task":"在记录里写下米的品种、总液量、程序和米心口感。如果两人份偏软，下次只把清水减 5 mL，其余条件保持不变。","quiz":{"q":"两人份目标总液量 180 mL，已用 168 mL 清水浸米，接下来怎样做？","options":["沥干后再加 180 mL 水与酱油","保留浸米水，只加 12 mL 酱油","补 12 mL 水，再加 12 mL 酱油"],"answer":1,"why":"168 mL 浸米水加 12 mL 酱油恰好是 180 mL。淘米用水先沥去，定量的浸米水要留下。"},"recipes":["D04-1"]},{"id":"E01","title":"读懂韩国餐桌与三种酱","lead":"两人只点一份烤肉和一锅汤，桌上先摆满了小碟子。饭配哪一碟，包肉时又该选哪一碟？","goal":"按韩文词尾判断做法，把酱油、大酱、辣酱和纯辣椒粉分清，再用配菜调节一口饭的味道和质地。","sections":[["从饭和汤开始读","밥 是饭，반찬 是配饭的小菜。词尾 국 表示汤，如 미역국 海带汤。찌개 常是汤味较浓的锅物，구이 提示烤或煎，무침 提示拌。点烤肉时先问一份指多少肉、是否附饭汤。看到 전주 想到全州的地方风格，看到 돌솥 才有了石锅和锅巴的线索。"],["换一罐酱，会多出什么味道","酱油（간장）流动性好，能裹住薄牛肉。大酱（된장）豆香浓，可用热汤化开。辣酱（고추장）常同时带来辣、甜、咸和稠度，适合另碟分次拌饭。只想补辣，就选配料单一的辣椒粉（고춧가루）。比较两种酱油时，先将标签上的钠含量换成同一体积。"],["红色小菜也能有不同来历","刚拌好的黄瓜可以用米醋提酸，发酵泡菜则会随熟成逐渐变酸。白菜泡菜有厚帮和软叶，萝卜块泡菜吃着脆，水泡菜汤汁多，颜色可能很淡。挑锅物用的泡菜先找熟成程度，再核对鱼露和虾酱等配料。"],["给一口菜叶包饭配味","菜叶包食叫 쌈。叶心里的一点饭吸住烤肉的汁，少量包饭酱能补豆香和辣味。改夹一片拌黄瓜，咬下去先觉出酸脆。第一次只放能一口吃完的量，才有余地把两侧和叶尖折回。"]],"task":"取两瓶酱料看标签，把钠含量折算到同一单位。写下给拌饭添辣时会取哪一罐，以及怎样避免同时加进更多盐。","quiz":{"q":"拌饭已有足够咸甜味，只想调高辣度，先试哪一样？","options":["一勺韩式辣酱","一点汤用酱油","少量纯辣椒粉"],"answer":2,"why":"先核对配料表，再少量试加纯辣椒粉。复合辣酱还可能改变咸甜与稠度，汤用酱油主要补咸味。"},"recipes":["E01-1","E01-2"]},{"id":"E02","title":"四色蔬菜拌饭","lead":"一口拌饭里有煎香的菇、柔软的菠菜和熟透的豆芽。它们进同一只碗以前，能进同一口锅一起煮吗？","goal":"分开处理蔬菜的水分与熟度，煎全熟蛋，再把辣酱均匀拌进宽口碗里的米饭。","sections":[["把水留在锅里","菠菜焯好摊开，稍凉后轻挤，保留嫩叶的口感。水重新烧开再煮豆芽，煮透后沥干。两份菜分开拌盐和芝麻油，避免把出水较多的一份直接压在米饭上。"],["把平底锅让给菇片","胡萝卜炒到能弯曲就盛出。菇片单层铺开，先听水汽蒸发的声音，再看边缘有没有一点金黄。若都挤在锅里，菇片会泡在汁里，很难煎香。"],["先留出勺子的空间","用比日常饭碗更宽的碗，配菜分区铺，蛋放中间。辣酱兑温开水另上，每碗先用自己那份的一半。沿碗边翻起下层米饭，压开酱团，再切开蛋拌匀。"]],"task":"先看盛菜的大盘，哪一份菜下面积了水？拌饭后再查看碗底，写下下次要多沥一会儿的配菜。","quiz":{"q":"胡萝卜已能弯曲，锅里的菇片却仍在冒水，怎样处理更容易煎出香味？","options":["先盛出胡萝卜，把菇片摊开继续煎","马上倒入豆芽和菠菜翻拌","加盖并立刻淋入辣酱"],"answer":0,"why":"先把火候已到的胡萝卜盛出。菇片单层铺开，水汽减少后，边缘才容易煎出颜色。"},"recipes":["E02-1"]},{"id":"E03","title":"泡菜豆腐锅","lead":"一包泡菜里，厚菜帮、软叶和深红的汁水，分别什么时候下锅才合适？","goal":"用先炒后煮的方法软化菜帮、保留豆腐形状，尝过汤再决定泡菜汁的用量。","sections":[["三份泡菜，三个用处","先核对包装的保存条件和保质期，选酸味明显、熟成充分的市售白菜泡菜。厚帮需要更久才软，先炒。叶片易软，留给蒜末一起下。泡菜汁单独量出，留到汤煮好后再判断要不要放。"],["先检查厚菜帮","等洋葱边缘变透，香菇开始出香，再下泡菜帮。加水煮开后，把盖子留一道缝，让汤轻轻翻滚。用筷子夹起最厚的菜帮，能弯折时取一点汤放凉试味。"],["把酸、咸、辣分开调","若咸味足够，泡菜汁可以整份留下。过咸先加热水、重新煮开。咸度合适但酸得尖，少量糖可使入口柔和。只想增加辣味，另取纯辣椒粉。一次只改一项，才知道什么调整有效。"]],"task":"给一小勺原汤的酸味和咸味各打 1～5 分，记录泡菜汁实际加了多少。若决定一滴也不加，写下尝到的理由。","quiz":{"q":"汤已经偏咸，备好的泡菜汁还没加，怎样处理更合适？","options":["用糖盖住咸味，再加完泡菜汁","先不加泡菜汁，用少量热水稀释，煮开后再尝","开盖大火浓缩到剩一半"],"answer":1,"why":"泡菜汁会再带进盐。补水可以降低盐的浓度，收汁会使咸味更突出，糖也不会减少已有的盐。"},"recipes":["E03-1"]},{"id":"E04","title":"平底锅韩式烤牛肉","lead":"一批肉边缘微焦，第二批却泡在汤里。要调整的是梨泥、火力，还是每次放进去的肉量？","goal":"把原切牛肉逆纹切成薄片，冷藏腌制后沥汁，分批煎香，逐批测温并静置。","sections":[["梨泥先和糖拌匀","先洗切蔬果，再取干净碗，把梨泥、蒜末、酱油、糖和芝麻油混匀。趁还没有接触生肉确认甜咸，想调味就在这时调。牛肉加入后整碗都是生肉区，剩下的腌汁直接丢弃。"],["一层能放多少就煎多少","洋葱和大葱先炒好盛走，等锅里水汽散去。肉片沥去多余汁液再平铺，边缘互相重叠就要减量。两人份可分两批，换小锅或加人数应增加批次。锅底焦黑时先停火，降温后洗净擦干。"],["检查最厚片，留足静置时间","本课用整块原切牛肉切片。适合薄片的细探针从侧面沿肉片插入，感温段要落在中心。逐批测到最厚处至少 63 °C 后，再静置至少 3 分钟。为方便一起上桌，可从最后一批达温离锅时统一计时。"]],"task":"记下平底锅直径和每批肉量，对照第一批与最后一批的盘底汁水、边缘颜色、实测中心温度。下次只改每批铺肉的量。","quiz":{"q":"第二批前锅底积着焦黑的糖渣，肉片还带很多腌汁，该先做什么？","options":["把剩下的生腌汁倒回锅冲开焦渣","把所有肉堆上去遮住糖渣","关火降温后洗净擦干，肉片沥汁，单层分批煎"],"answer":2,"why":"带糖的汁会继续焦化，湿肉堆叠又难上色。重整锅底并沥汁分批煎，生腌汁丢弃，达温和静置要求照常执行。"},"recipes":["E04-1"]},{"id":"F01","title":"一杯茶里，苦和涩分得开吗？","lead":"朋友说这杯茶太苦，你却只觉得牙龈发紧。泡两小杯同款红茶，看看两人说的是哪种感觉。","goal":"分开记录香气、味道、触感和余味，再给出有依据的偏好。","sections":[["先闻，后尝，最后停一停","闻香时像在找厨房里的实物。想不起具体水果名，可以先写“果香”，再问像新鲜果肉还是果干。入口后找酸、甜、苦。用舌面轻触上颚，留意是滑润还是发紧。茶汤离口后停几秒，看看哪种感觉最后才消失。"],["把“浓”拆成两个问题","先想象舌头尝到的浓茶苦味，再想象浓茶离口后嘴里发干、摩擦感增强的样子。前者叫苦味，后者叫涩感。两者都可能随浸泡时间延长而增强，也可能只有一种变化很明显。"],["怎样让别人复核你的描述","先各自记甲乙两杯的原料、条件、四类感受和持续时间，再看标签。把“乙杯涩感持续更久”“多泡四分钟可能使更多成分溶出”“我喜欢收口轻的甲杯”分三行写，分别是观察、推测与喜好。"]],"task":"只改变浸泡时间。对每杯各写一个香气参照物和一个离口后仍然存在的感觉。没尝出区别也可以，记下下次要固定的条件。","quiz":{"q":"茶汤离口后牙龈发紧，舌面与上颚摩擦感变强，最适合记在哪一项？","options":["味道里的苦味","口感里的涩感","香气里的焦香"],"answer":1,"why":"发紧和摩擦是口腔的触感。若舌头也感到苦，可以再单独记录苦味。"},"recipes":["F01-1"]},{"id":"F02","title":"从咖啡果读到豆袋","lead":"同一袋豆既写“100% 阿拉比卡”，又写“卡杜拉、波旁各半”。两行字能同时成立吗？","goal":"依次找出树种、品种、产地和批次，判断包装能支持哪些风味推测。","sections":[["一颗果，两颗种子","由外到内依次找果皮、果肉、黏稠的果胶、羊皮层和种子。两颗种子相对生长，接触面较平。偶尔只有一颗长成，就容易呈圆形。圆豆描述外形，不能据此判定树种。"],["树种下面还有品种","阿拉比卡常见品种包括铁皮卡、波旁、卡杜拉、瑰夏。袋里有两个品种，也可能全是阿拉比卡。市场常说的罗布斯塔通常咖啡因较高，可能更厚、更苦。具体批次仍受种植、加工与冲法影响。"],["地名能追到哪一层","哥伦比亚 Huila 标到省份，云南普洱的“普洱”也指产地。再找庄园、合作社或处理站名称。处理站可能收多家果实，烘焙地址也可能远在种植地之外。海拔相同的两地还能有纬度、降雨和遮阴差异。"],["选豆先说用途","单一产地的范围可以是一国，也可以是一座庄园。拼配把不同批次的香气或口感组合起来，也方便换季时尽量保持风格。若想在牛奶中仍辨出烤坚果味，可先从标有可可、榛子香的小袋豆开始。过敏原要另查配料表和生产信息。"]],"task":"给“哥伦比亚 Huila｜波旁、卡杜拉｜水洗｜中浅焙｜苹果、红糖”分栏。圈出标签没有交代的两项，例如具体农场和有无添加物。","quiz":{"q":"单品豆袋只标了“云南保山”。你可以确认什么？","options":["批次来自同一座庄园","喝起来有茶香","标示的产地到保山这一层"],"answer":2,"why":"单品允许不同范围的产地标示。农场、处理站、风味和添加物都需要更多证据。"},"recipes":[]},{"id":"F03","title":"干燥前留什么，烘焙后闻什么","lead":"一张晒床照片里铺满了咖啡豆。水洗豆也会晒太阳，怎样读懂“日晒”和“蜜处理”？","goal":"根据干燥前保留的果实部分辨认处理法，区分发酵、烘焙和存放的影响。","sections":[["看晒床上铺的是什么","日晒让完整鲜果干燥，常见熟莓果、果干和饱满口感。蜜处理去掉皮肉，留部分或全部黏稠果胶一起干燥，可能带红糖般甜香。水洗在干燥前去掉皮肉和大部分果胶，常有较清楚的柑橘酸香。仅凭一口果香还难以判定处理法。"],["厌氧和日晒可以同在一袋","厌氧描述发酵时限制供氧。之后保留整果干燥，可以写厌氧日晒。若改为去掉果肉、保留果胶干燥，则可写厌氧蜜处理。“蜜”来自果胶的外观和触感，配料是否含蜂蜜还要另查。"],["同一批生豆，分三个时点出炉","加热让水分散失，褐变反应产生新的香气。浅焙可先找花香与鲜果酸，中焙找烤坚果和焦糖，深焙找巧克力、烤面包及苦味。不同商家的焙度标法会有差异，先在同一家比较同一批豆。"],["开袋后记下两个日期","记下烘焙日和开封日。二氧化碳逐渐逸出，闷蒸时的鼓泡只能提示排气情况。整豆避光防潮、取后密封、远离炉火，按次现磨。每次 15 g、一周五次，两周恰好用完 150 g。"]],"task":"画三条干燥路线，每条只写留下的果实部分。再给“厌氧、带果胶干燥、浅焙”按时间排序，预写一条待验证的香气线索。","quiz":{"q":"去皮去果肉后仍带着黏稠果胶干燥，这一步最符合哪种标签？","options":["蜜处理","整果日晒","水洗后充分去胶"],"answer":0,"why":"比较三种工艺时先看果胶。带胶干燥符合蜜处理，发酵供氧条件和焙度要分开记录。"},"recipes":[]},{"id":"F04","title":"手冲咖啡，追踪秤上的水量","lead":"第二段本来要停在 150 g，却倒到了 165 g。下一段补多少，才能让全壶粉水比保持不变？","goal":"按累计读数做一壶手冲，结合流速和杯中味道决定下一次只改哪个变量。","sections":[["先看水怎么碰到粉","手冲时水穿过粉层和纸滤，杯里细粉较少。法压壶先浸泡再用金属网分隔，常留下较多油脂和细粉。冷萃靠低温下较长时间的接触，意式机用压力让水穿过细粉饼。速溶粉已经过萃取和干燥，加水可以重新溶解。"],["同一份溶出物，换一个分母","15 g 干粉冲成 200 g 咖啡液，有 3 g 物质溶出。按液重算浓度，3 ÷ 200 得 1.5%。按干粉算萃取率，3 ÷ 15 得 20%。搅匀分半，取其中 100 g 加水 50 g，浓度变成 1.5 ÷ 150 即 1%。水未再经过粉层，原冲煮的萃取率仍为 20%。"],["把秤当作一张进度表","每壶用 22 g 中等研磨的粉，累计注水 350 g，粉水比约 1∶16。闷蒸在 0 秒开始，后面三次分别在第 40、70、100 秒开始。秤只在上粉后归零一次。若第二段到了 165 g，下一段到 250 g，只需再加 85 g。"],["秒数要和味道一起读","从首次注水到主要水流滴完，先参考 2 分 30 秒至 3 分 30 秒。流得快且尖酸单薄，下次略磨细。流得慢且久苦发涩，略磨粗。若味道已经合意，可以先重复原样，看看能否稳定再现。"]],"task":"记下研磨档位、四次累计重量、总时长和稍凉后的感觉。写下一次准备保留的三个条件和只改的一项。没有器具时，用 16 g 粉、3.2 g 溶出物、加水后 320 g 液重做一道计算。","quiz":{"q":"用 16 g 干粉得到含 3.2 g 溶出物的咖啡液，滤去粉后再加水至总重 320 g。此刻的浓度与原冲煮萃取率各是多少？","options":["1% 与 1%","1% 与 20%","20% 与 1%"],"answer":1,"why":"3.2 ÷ 320 为 1%，3.2 ÷ 16 为 20%。滤后加水只改变杯中浓度。"},"recipes":["F04-1"]},{"id":"F05","title":"意式浓缩与咖啡馆菜单","lead":"两杯浓缩的泡沫厚度差了一倍。若要比较两杯究竟取了多少咖啡液，量杯和秤该选哪一个？","goal":"用干粉和出液的重量复现一杯浓缩，再按浓缩份数、加水量和奶泡描述点单要求。","sections":[["先称粉，再称流进杯里的液体","每杯 18 g 干粉、36 g 出液，粉液比 1∶2。这里称的是萃取出的饮料，与手冲称注水量的口径不同。咖啡油脂泡沫 Crema 体积变化大，称重便于复现。中焙豆先以启动后 25～35 秒为观察窗口。"],["一杯同时尖酸又发涩","粉饼松紧不均时，水容易沿低阻力处通过，局部萃取有差异。出液忽快忽慢或喷溅，先处理结块、铺平均匀和水平压粉。若粉量准确、布粉稳定但仍快且薄，下一杯只把研磨调细一格。"],["水在哪里加入","同样干粉，短萃的目标液重偏少，长萃偏多，额外的水仍流过粉饼。美式直接向做好的浓缩加水，冰美式再加冰。冷萃在低温下萃取。低因咖啡仍可能含少量咖啡因。"],["把菜单翻成想要的第一口","拿铁通常奶多，馥芮白常见细薄泡与较突出的咖啡味，卡布奇诺的奶泡更蓬松。玛奇朵以少量奶泡点缀，科尔塔多用少量热奶，摩卡另有巧克力。各店做法会变，点单时确认份数、奶量和奶泡更可靠。"]],"task":"做一次出液记录。没有意式机时，比较两张记录“18 进 36 出、19 秒、酸薄”和“同样粉液量、28 秒、坚果香明显”。若第二杯合意，写下如何复现和如何点一杯薄泡奶咖。","quiz":{"q":"希望咖啡味更突出，同时保留原浓缩份数，最直接的点单方式是什么？","options":["少加一些奶，奶泡薄一点","多加一份普通浓缩","奶量不变，多补热水"],"answer":0,"why":"保留浓缩份数、减少奶量会提高咖啡在混合饮品中的比例。增添普通浓缩也会带来额外的咖啡因。"},"recipes":["F05-1"]},{"id":"F06","title":"葡萄酒的颜色、干涩与餐桌","lead":"酒单写“熟李子香、干型、单宁轻”。水果听起来甜，入口却可以很干。这三条描述怎样同时成立？","goal":"从一张酒标分出产地、采收年份和酒精度，用水果和浓茶作参照理解餐桌风味。","sections":[["先看果皮接触了多久","深色葡萄的汁液往往很浅。保留果皮发酵会提取色素和单宁，短时浸皮可得桃红风格，尽早压榨分离也能制成白葡萄酒。颜色、有没有气泡、残糖多少各问一次。加强酒则另看酿造中是否加入烈酒。"],["六个品种，先找两组参照","勃艮第黑皮诺常有红樱桃香，博若莱佳美常有轻盈鲜果香，二者单宁通常较轻。波尔多右岸梅洛可联想到李子，左岸或宁夏贺兰山东麓的赤霞珠常见黑醋栗和较强单宁。西拉 Syrah 也写 Shiraz，在北罗讷或巴罗萨谷可有黑果或胡椒气息。托斯卡纳桑娇维塞常有酸樱桃与干草药香。这些线索允许例外。"],["酒标能读出几件事","Bordeaux Rouge 2021、13.5% vol 写明波尔多、红葡萄酒、葡萄采收年份与酒精体积分数。该地常见混酿，具体品种和比例要另查。果酱香是气味，干型指残糖少，单宁使口腔发紧，酒体则指入口轻重。若写 Oaked，可再查用桶情况，旧桶的木香可能很淡。"],["为什么换一道酱汁就要重想","本例采用的侍酒温度为 13～18 ℃，轻盈风格可偏低。醒酒可能为了隔开沉淀，也可能为了接触空气，老酒的香气有时很快消散。讨论餐桌时先圈出最突出的调料，香菇的鲜味可能放大苦涩，糖醋汁则可能衬得干酒更酸。可用茉莉花茶写一份无酒精搭配。"]],"task":"只看文字，给“黑皮诺、红樱桃香、干型、单宁轻”分栏。再把香菇菜与糖醋菜各配一款无酒精饮料，写明想避开的味道。无需品酒。","quiz":{"q":"酒标只写 Bordeaux Rouge 2021、13.5% vol，哪项还需另查？","options":["葡萄采收年份","成品酒精度","赤霞珠与梅洛的配比"],"answer":2,"why":"产地和颜色不能确定混酿比例。酒精度也不能替代残糖含量。"},"recipes":[]},{"id":"F07","title":"读白酒背标，认识十二香型","lead":"一张背标同时出现“清香型”“固态法”和“53% vol”。看到一个“清”字，能判断度数低吗？","goal":"把风格、工艺和酒精度分栏，给十二种香型各找一条辨认线索。","sections":[["从谷物到风味","谷物主要储存淀粉。酒曲提供的酶能把淀粉分解成糖，酵母再利用糖，两件事可以同时发生。泥窖和陶缸的环境也会影响香气。蒸馏后的不同基酒经陈酿再组合叫勾调。窖龄只说明窖池用了多久，产品陈酿时间要另查。"],["四个常见起点","浓香型可联想泥窖和成熟水果，酱香型从高温大曲、堆积与烤谷物气息入手，清香型常见缸或池中发酵、收口爽利，米香型常见大米、小曲、半固态发酵和米饭甜香。只见“小曲”还不能排除清香型。"],["再从容器和用料记五种","凤香型有传统贮酒容器“酒海”，老白干香型常见地缸，特香型可找大米和条石窖池。豉香型的典型工序包括陈肉酝浸，董香型传统制曲可见药材。饮食限制和过敏原信息需查生产说明。"],["从香气变化记最后三种","芝麻香型让人联想到炒芝麻，香气联想无法证明含有或不含芝麻。兼香型可在同一款里辨出浓、酱两类特征。馥郁香型常按先后次序记为“前浓中清后酱”。香型名称都不能代替酒精度。"],["背标上的三种工艺","按 GB/T 17204-2021 分类，固态法包含固态或半固态发酵路线。液态法以粮谷液态发酵为基础。固液法还涉及不同来源基酒的组合或串蒸、浸蒸等处理。“勾调”指生产工序，“调香白酒”在该分类中属配制酒。"]],"task":"用纸笔给“米饭甜香、小曲、半固态发酵”推测香型，再把“清香型、固态法、53% vol”填进风格、工艺、酒精度三栏。无需开瓶。","quiz":{"q":"只知道产品使用了百年窖池且经过勾调，可以得出哪个结论？","options":["产品已经陈酿一百年","生产中有组合基酒的工序","一定添加了香精"],"answer":1,"why":"勾调可以用风味各异的基酒完成。窖池使用年数与这一批酒陈酿的年数需要分开核对。"},"recipes":[]},{"id":"F08","title":"六类洋酒，读懂原料与年份","lead":"咖啡豆袋和酒单上都有 Bourbon。再遇到 Single、XO 和 100% Agave，先看看这些字修饰什么。","goal":"根据原料、产地与调香线索辨认酒单上的六个类别，读准标签数字的含义。","sections":[["给六个名字找线索","威士忌从谷物和用桶读起。白兰地从水果读起，常见葡萄。朗姆看甘蔗汁或糖蜜。特基拉看墨西哥指定地区的蓝色龙舌兰。伏特加常以谷物或马铃薯等制成，风格偏中性。金酒则以杜松子为主香，可能伴芫荽籽与柑橘皮。"],["苏格兰威士忌的“单一”","Single Malt 来自一家酒厂，可以组合多只桶，单桶另看 Single Cask。Single Grain 也指一家酒厂，谷物可能有多种。Blended Malt 和 Blended Grain 分别在麦芽、谷物类别内跨厂调和，Blended Scotch 则组合麦芽与谷物威士忌。标示酒龄取最年轻组分的桶陈时间，装瓶后的存放不累加。"],["看清数字的单位","美国波本威士忌的谷物配方至少 51% 为玉米，美式黑麦威士忌相应看黑麦比例。豆袋上的 Bourbon 则是波旁种咖啡。法国干邑属于有产地与工艺要求的白兰地，VS、VSOP、XO 对应最年轻基酒至少陈年 2、4、10 年。"],["颜色与百分数各能证明什么","过滤和调色都会改变朗姆的外观。要判断木香，继续找桶陈与过滤说明。Tequila 100% Agave 表示发酵糖源全部来自蓝色龙舌兰，38% vol 才说明成品酒精度。Reposado、Añejo、Extra Añejo 对应最低木桶熟成期 2 个月、1 年、3 年。"],["找出酒单上容易漏看的辅料","利口酒能同时带来香气、糖和酒精。味美思以葡萄酒为基础，带有植物香。芳香苦精多含酒精，虽用得少也要核对。点无酒精饮品时可明确要求逐项确认，在家用橙皮和茶叶认识香气即可。"]],"task":"给“Single Malt 12 Years Old”和“Tequila 100% Agave、38% vol”各写两条能确定的信息，再各写一条不能确定的信息。无需购买。","quiz":{"q":"一家苏格兰酒厂把自家 10 年与 14 年的两桶单一麦芽混合。怎样理解标签？","options":["仍可称单一麦芽，酒龄按 10 年","跨桶就一定改称调和麦芽","按两桶算术平均标 12 年"],"answer":0,"why":"Single Malt 看酒厂，Single Cask 才强调一只桶。酒龄标示看最年轻的组分。"},"recipes":[]},{"id":"F09","title":"读鸡尾酒单，用橙皮练闻香","lead":"两杯柠檬水放了同样多的糖，其中一杯多闻到橙香。闻着更甜，就能证明多加了糖吗？","goal":"从菜单找出酸、甜、苦、香和酒精的来源，用无酒精对照验证香气的影响。","sections":[["从动作推想口感","直调在饮用杯内完成，气泡常在最后加入。搅拌适合希望保持澄清的饮料。摇和会带入空气，果汁或咖啡容易形成泡沫。冰同时降温和稀释，dash 随瓶嘴与动作变化，比较用量宜看毫升。"],["同名的“美式”，不同的配料","美式咖啡是浓缩加水。经典 Americano 鸡尾酒包含金巴利、甜红味美思与苏打水。内格罗尼用金酒替代气泡这一项，增加杜松子香。干马天尼从金酒和干味美思看植物香，古典则从威士忌、糖、苦精和橙皮看苦甜与香料。"],["代基里与玛格丽特，甜从哪里来","前者的甜来自糖，后者的橙味利口酒还带来香气和酒精。约翰柯林斯与莫吉托都能找到柑橘酸和气泡，后者还有薄荷。少甜、少酒和无酒精是三个不同要求，无酒精选项要逐项确认。"],["纸笔算例，稀释前后有什么不变","浓缩咖啡马天尼涉及伏特加和咖啡利口酒。本例设两者分别贡献 20 mL、6 mL 纯酒精，总量 26 mL。若液体共 150 mL，酒精度约 17.3%。稀释至 200 mL 后约 13%，纯酒精总量仍相同。酒精摄入有健康风险，咖啡因不能抵消酒精影响，饮酒后切勿驾车。本课只用无酒精材料。"]],"task":"做两杯橙皮香对照，先写哪杯闻着更甜，再核对糖浆用量。另给“去掉基酒就无酒精”的说法找出两种需要确认的辅料。","quiz":{"q":"已去掉基酒，但配料中仍列出咖啡利口酒。最合理的判断是哪一个？","options":["咖啡会抵消酒精","少甜就可以算无酒精","仍有含酒精配料，需要逐项核对"],"answer":2,"why":"利口酒可以同时提供糖、香味和酒精。咖啡因可能改变清醒感，无法消除酒精对判断和反应的影响。"},"recipes":["F09-1"]},{"id":"F10","title":"青柠气泡茶与橙香冷咖啡","lead":"茶里加糖，咖啡里加水。两组对照都只改一件事，能得出哪些结论？","goal":"完成等体积调甜和等原液稀释两组无酒精对照，把观察写成一句能复现的点单要求。","sections":[["先备一批糖浆","白砂糖 30 g 与温饮用水 30 g 混匀至完全溶解，放凉。糖与水按质量 1∶1 配制，配饮料时按体积量取。两组只需糖浆 25 mL，用同一批可保持浓度一致。若只做一组，也可用同浓度备好的糖浆。"],["气泡茶把总体积固定","两杯各 120 mL，茶、青柠汁和气泡水都一样。甲用 5 mL 糖浆、10 mL 冷水，乙将这两项互换。若乙的酸味不那么明显，可以先写甜感上升。只凭舌头无法判定两杯的 pH 值。"],["冷咖啡把原液固定","两杯各含 30 mL 黑咖啡和 5 mL 糖浆。分别加 35 mL、70 mL 冷水，得到约 70 mL 和 105 mL。乙杯中原咖啡的体积分数约为甲杯的三分之二。别把这个比例直接当作苦味评分。"],["先分开写，再揭晓","每杯依次填原料、做法、香气、酸甜苦、触感、余味和喜好。最后写最明显的差别、可能的原因和下一次只改什么。两人互换点单描述，看看对方能否辨认出你偏好的杯子。"]],"task":"任选一组先做盲测。给甲乙写独立记录，揭晓后补一句点单要求，例如“无酒精，青柠香明显，少甜，保留气泡”。再换另一组练习。","quiz":{"q":"两杯原液相同，甲约 70 mL、乙约 105 mL。乙杯中原咖啡的体积分数是甲的多少？","options":["一半","约三分之二","一样多"],"answer":1,"why":"两杯各有 30 mL 原咖啡，(30 ÷ 105) ÷ (30 ÷ 70) = 2 ÷ 3。原咖啡的体积相同，占比随加水量改变。"},"recipes":["F10-1","F10-2"]}],"recipes":[{"name":"三种切法的水煮胡萝卜","serves":2,"prep":8,"cook":10,"ingredients":[["胡萝卜",150,"g","去皮净重，均分三份"],["水",750,"mL","煮制用，按锅具调整"]],"tools":["防滑垫","砧板","厨刀","小锅","漏勺","三个小碟","计时器"],"steps":[{"title":"垫稳、切段","text":"胡萝卜洗净去皮，横切成 4–5 cm 长的段。纵切出平面，平面贴板。扶菜手指尖内扣，拇指收后。","heat":"不开火","time":"约 3 分钟","seconds":180,"check":"轻推不会滚，再落刀。小段难握时就停。","template":"胡萝卜洗净去皮，横切成 4–5 cm 长的段。纵切出平面，平面贴板。扶菜手指尖内扣，拇指收后。"},{"title":"分成三种形状","text":"一份纵切 2–3 mm 片。另一份切同厚薄片，叠一两片再顺长切成等宽的丝。第三份先切 5 mm 片，再成条，横切成 5 mm 丁。","heat":"不开火","time":"约 5 分钟","seconds":300,"check":"把最厚与最薄的片放在一起，修整特别厚的片。","template":"一份纵切 2–3 mm 片。另一份切同厚薄片，叠一两片再顺长切成等宽的丝。第三份先切 5 mm 片，再成条，横切成 5 mm 丁。"},{"title":"分批试煮","text":"把水烧开，丝、片、丁依次分批煮。每批从下锅开始，每 30 秒捞一小样，放凉后试软硬，到喜欢的口感便捞净。水重新沸腾再换下一批。","heat":"大火煮沸后中火","time":"每 30 秒复查","seconds":30,"check":"记下从脆硬到能弯折的时间。每一批重新启动计时。","template":"把水烧开，丝、片、丁依次分批煮。每批从下锅开始，每 30 秒捞一小样，放凉后试软硬，到喜欢的口感便捞净。水重新沸腾再换下一批。"},{"title":"排定下锅顺序","text":"三碟依次标出用时，从耗时最长的排到最短。","heat":"关火","time":"约 1 分钟","seconds":60,"check":"若粗细一样却软硬差很多，回看每批入锅时水是否都已沸腾。","template":"三碟依次标出用时，从耗时最长的排到最短。"}],"finish":"同一形状软硬接近，丝能弯、片完整、丁的棱角仍清晰。","failures":[["一盘软硬不齐","切片时一端偏厚。先找平面，每切三片就摊开看。"],["丝缠在一起","叠得过高，底片滑动。改切单片。"]],"swaps":["换白萝卜可练同样的切法，另记软化时间。"],"safety":"蔬果去皮前用流水洗净。用干净漏勺取样，放凉再尝，试吃餐具不回锅。","refs":["clean"],"id":"A02-1","lesson":"A02","category":"A","batch":"按人数换算，锅小分批"},{"name":"两批干煎白蘑菇","serves":2,"prep":5,"cook":10,"ingredients":[["白蘑菇",200,"g","两批等重"],["食用油",10,"mL","两批平分"],["盐",1,"g","教学估量，两批平分"]],"tools":["平底锅","厨房秤","砧板","厨刀","厨房纸","锅铲","两个盘子"],"steps":[{"title":"统一厚度","text":"选新鲜栽培白蘑菇，冲洗、擦干，切约 5 mm 片，称重平分。油和盐也各分两份。人数多时分轮比较，每轮都要保证乙组能摊成一层，各轮按重量分配油盐。","heat":"不开火","time":"约 5 分钟","seconds":300,"check":"目测两组片厚相近，表面没有水珠。","template":"选新鲜栽培白蘑菇，冲洗、擦干，切约 5 mm 片，称重平分。油和盐也各分两份。人数多时分轮比较，每轮都要保证乙组能摊成一层，各轮按重量分配油盐。"},{"title":"甲组集中","text":"锅加一份油，中火温热，甲组放在锅中心，记录开始冒汽和开始褐变的时刻。翻动煎熟，最后撒一份盐，盛入甲盘。","heat":"中火","time":"约 4–5 分钟","seconds":240,"check":"看锅底积水多少，出水多就继续加热到熟，勿为上色而烧焦。","template":"锅加一份油，中火温热，甲组放在锅中心，记录开始冒汽和开始褐变的时刻。翻动煎熟，最后撒一份盐，盛入甲盘。"},{"title":"乙组平铺","text":"空锅回到与第一次相近的起始温度，放余油，乙组铺一层，敞锅煎。接触面上色再翻，熟透后加余盐。","heat":"中火","time":"约 4–5 分钟","seconds":240,"check":"从白汽多变成细密煎响，边缘出现褐色，中心熟软。","template":"空锅回到与第一次相近的起始温度，放余油，乙组铺一层，敞锅煎。接触面上色再翻，熟透后加余盐。"},{"title":"并排比较","text":"甲乙分盘放好，比较变色时间、盘底水量和焦香。","heat":"关火","time":"约 1 分钟","seconds":60,"check":"两组都熟透后才尝，写下最先出现的变化。","template":"甲乙分盘放好，比较变色时间、盘底水量和焦香。"}],"finish":"菇片熟软，平铺的一组更容易出现褐色接触面和清晰焦香。","failures":[["两组都在煮汤","锅太小或菇片没擦干。擦干后每组再减半。"],["很快焦黑","空锅过热，第二批起始温度也可能更高。降温后再试。"]],"swaps":["换成栽培口蘑或杏鲍菇，两组用同一种，另测煎熟时间。"],"safety":"只用来源明确的食用栽培菇，流水洗净，充分加热后品尝。熟食盛在干净盘中。","refs":["clean","mushroom"],"id":"A03-1","lesson":"A03","category":"A","batch":"按人数换算，锅小分批"},{"name":"米醋炒土豆丝","serves":1,"prep":7,"cook":5,"ingredients":[["土豆",150,"g","去皮净重"],["食用油",8,"mL",""],["米醋",5,"mL",""],["盐",0.5,"g","少许，按口味减量"]],"tools":["砧板","厨刀","滤篮","炒锅","锅铲"],"steps":[{"title":"切丝漂洗","text":"土豆冲净后削皮，切约 2 mm 片再切同宽的丝。冷水漂洗两次，沥干。","heat":"不开火","time":"约 7 分钟","seconds":420,"check":"第二次洗水较清，捞起后不滴水。","template":"土豆冲净后削皮，切约 2 mm 片再切同宽的丝。冷水漂洗两次，沥干。"},{"title":"翻炒散开","text":"热锅放油，倒入沥干的丝，快速翻起摊开。量大时分批。","heat":"中大火","time":"约 3–5 分钟","seconds":180,"check":"丝变得半透明，最粗的一根也熟透、无硬芯。","template":"热锅放油，倒入沥干的丝，快速翻起摊开。量大时分批。"},{"title":"临起锅调味","text":"米醋沿锅边淋入，拌盐，快速兜匀离火。","heat":"中火","time":"约 15 秒","seconds":15,"check":"夹一筷能抖散，锅底没有黏稠的浆。","template":"米醋沿锅边淋入，拌盐，快速兜匀离火。"}],"finish":"丝与丝分明，熟而能脆断，带清爽醋香。","failures":[["结团黏锅","表面淀粉过多，切完充分漂洗。"],["外软内硬","丝粗细不均，厚丝单独补热。"]],"swaps":["用清淡白醋代替米醋，先少量试酸度。"],"safety":"选新鲜完好的土豆，发绿、发芽、腐烂的整颗弃用。沥干水再下油锅，完全炒熟再试。","refs":["potato","clean"],"id":"A04-1","lesson":"A04","category":"A","batch":"按人数换算，锅小分批"},{"name":"黄油土豆泥","serves":1,"prep":5,"cook":20,"ingredients":[["土豆",150,"g","去皮净重"],["水",450,"mL","煮制，没过薯块即可"],["无盐黄油",8,"g",""],["牛奶",25,"mL","巴氏杀菌，温热使用"]],"tools":["砧板","厨刀","小锅","滤篮","叉子","小奶锅"],"steps":[{"title":"切块入水","text":"土豆冲净去皮切 2 cm 块，冷水入锅，水刚好没过薯块。","heat":"先不开火","time":"约 5 分钟","seconds":300,"check":"相邻两块大小接近，便于同时煮软。","template":"土豆冲净去皮切 2 cm 块，冷水入锅，水刚好没过薯块。"},{"title":"微沸至酥","text":"煮开后转小火，水开起算，试压最大一块。将牛奶单独温热。","heat":"大火转小火","time":"开后约 15 分钟","seconds":900,"check":"叉子一压就散，中心无颗粒硬芯。","template":"煮开后转小火，水开起算，试压最大一块。将牛奶单独温热。"},{"title":"沥水压泥","text":"充分沥干，趁热用叉压细，混入黄油，再一点点拌入温牛奶，够润就停。","heat":"关火","time":"约 2 分钟","seconds":120,"check":"勺背能把土豆泥推开，纹路柔软。","template":"充分沥干，趁热用叉压细，混入黄油，再一点点拌入温牛奶，够润就停。"}],"finish":"口感细松，舀起成团，轻轻一推就散。","failures":[["泥有硬粒","块大或时间不足，要先煮到一压即散。"],["发黏拉丝","高速搅打过度，下次趁热用叉压，少翻拌。"]],"swaps":["改用橄榄油与温蔬菜汤，逐次加入，另查过敏原。"],"safety":"选新鲜完好的土豆，发绿、发芽、腐烂的整颗弃用。有奶类过敏者避开牛奶及黄油。仅用经杀菌的乳品，剩余成品及时冷藏。","refs":["potato","clean","allergy","milk"],"id":"A04-2","lesson":"A04","category":"A","batch":"按人数换算，锅小分批"},{"name":"出汁煮土豆","serves":1,"prep":5,"cook":27,"ingredients":[["土豆",150,"g","去皮净重"],["出汁",180,"mL","备好无盐汤底"],["酱油",8,"mL",""],["糖",3,"g",""]],"tools":["砧板","厨刀","带盖小锅","量杯","筷子"],"steps":[{"title":"选小锅","text":"土豆洗净削皮，切 2.5 cm 块，锅内加入出汁、酱油和糖，搅匀，放入土豆。","heat":"不开火","time":"约 5 分钟","seconds":300,"check":"薯块排成一层，大部分浸在汤中。","template":"土豆洗净削皮，切 2.5 cm 块，锅内加入出汁、酱油和糖，搅匀，放入土豆。"},{"title":"留缝煮","text":"煮开，锅盖留缝，保持小气泡。约 8 分钟时轻翻一次。","heat":"中火转小火","time":"水开后 8 分钟","seconds":480,"check":"翻动后汤汁仍微沸，薯块上下交换位置。","template":"煮开，锅盖留缝，保持小气泡。约 8 分钟时轻翻一次。"},{"title":"检查中心","text":"继续微沸约 7–12 分钟。连同上一步一共煮 15–20 分钟，先挑最大的一块试。","heat":"小火","time":"再煮 7–12 分钟","seconds":420,"check":"筷子能穿透，薯块仍有清楚边缘。","template":"继续微沸约 7–12 分钟。连同上一步一共煮 15–20 分钟，先挑最大的一块试。"},{"title":"离火浸味","text":"确认熟透后关火，留在汤中浸一会儿再分碗。","heat":"关火","time":"5 分钟","seconds":300,"check":"夹起时不碎，切开看看汤汁浸入的深浅。","template":"确认熟透后关火，留在汤中浸一会儿再分碗。"}],"finish":"筷子穿得过，夹起来还保留方块轮廓。","failures":[["外烂内硬","沸腾过猛，改小火微沸。"],["汤太咸","锅太宽或用有盐汤底。补热水、减酱油。"]],"swaps":["用无盐昆布香菇汤替换柴鱼出汁，另核对配料。"],"safety":"选新鲜完好的土豆，发绿、发芽、腐烂的整颗弃用。柴鱼出汁含鱼，酱油可能含大豆和小麦。与食用者确认标签及共用器具。","refs":["potato","clean","allergy"],"id":"A04-3","lesson":"A04","category":"A","batch":"按人数换算，锅小分批"},{"name":"韩式薄土豆饼","serves":1,"prep":8,"cook":8,"ingredients":[["土豆",150,"g","去皮净重"],["食用油",10,"mL",""]],"tools":["擦板和护手器","细筛","碗","平底锅","锅铲"],"steps":[{"title":"擦茸滤浆","text":"土豆洗净削皮，固定擦板，用护手器擦成茸。过筛，碗接住浆水。","heat":"不开火","time":"约 6 分钟","seconds":360,"check":"茸湿润但不滴水，保留下方液体。","template":"土豆洗净削皮，固定擦板，用护手器擦成茸。过筛，碗接住浆水。"},{"title":"沉淀回拌","text":"浆水静置后轻轻倒去上清液，把底部的白色淀粉拌回薯茸。","heat":"不开火","time":"约 2 分钟","seconds":120,"check":"碗底有明显白层，拌好能聚成团。","template":"浆水静置后轻轻倒去上清液，把底部的白色淀粉拌回薯茸。"},{"title":"摊薄定形","text":"锅中放油，每人摊两张约 4 mm 厚的小饼，锅小分批煎。","heat":"中火","time":"约 3–4 分钟","seconds":180,"check":"边缘变金黄，铲子可顺利滑到底部。","template":"锅中放油，每人摊两张约 4 mm 厚的小饼，锅小分批煎。"},{"title":"翻面煎透","text":"托住整张饼翻面，继续煎到两面金黄，切开最厚处查看。","heat":"中火","time":"约 3–4 分钟","seconds":180,"check":"中心已熟透，没有生湿薯浆，趁热夹起。","template":"托住整张饼翻面，继续煎到两面金黄，切开最厚处查看。"}],"finish":"边脆内糯，翻面成整片，中心没有生浆。","failures":[["一翻就散","倒掉了淀粉或翻得太早。回拌沉淀，等边缘定形。"],["外焦内生","饼偏厚或火太猛，摊薄并调小火继续煎。"]],"swaps":["可换同量另一种高淀粉土豆，仍需回收沉淀。"],"safety":"选新鲜完好的土豆，发绿、发芽、腐烂的整颗弃用。使用护手器，湿浆不可高处抛入油锅。确认熟透再尝。","refs":["potato","clean"],"id":"A04-4","lesson":"A04","category":"A","batch":"按人数换算，锅小分批"},{"id":"B02-1","name":"番茄炒蛋","serves":2,"prep":7,"cook":8,"ingredients":[["熟番茄",350,"g","一半切丁，一半切块"],["鸡蛋",3,"枚","需半枚时打匀后分取"],["葱",10,"g","葱白、葱绿分开"],["食用油",15,"mL","炒蛋用三分之二，其余炒番茄"],["盐",2,"g","蛋和番茄各一半"],["白糖",2,"g","偏酸时酌加"],["清水",15,"mL","锅干时备用"]],"tools":["菜刀和砧板","平底锅","打蛋碗","筷子","干净盛蛋盘","锅铲","细探针食品温度计","厨房秤和量勺"],"steps":[{"title":"番茄分切","text":"熟番茄 350 g 和葱 10 g 用流动水洗净。番茄去蒂，一半切约 1 cm 小丁，另一半切约 3 cm 块。切细的葱白与葱绿分开装。","heat":"不开火","time":"约 4 分钟","seconds":240,"check":"两种大小一眼能分开，切出的汁与小丁放在一起。","template":"熟番茄 {0} 和葱 {2} 用流动水洗净。番茄去蒂，一半切约 1 cm 小丁，另一半切约 3 cm 块。切细的葱白与葱绿分开装。"},{"title":"调蛋液","text":"将鸡蛋 3 枚 磕入碗，加一半盐，打匀。洗净手，生蛋碗留待清洗，另备干净盘。","heat":"不开火","time":"约 3 分钟","seconds":180,"check":"蛋液颜色均匀，提起筷子看不到成片的透明蛋白。","template":"将鸡蛋 {1} 磕入碗，加一半盐，打匀。洗净手，生蛋碗留待清洗，另备干净盘。"},{"title":"从外向里推","text":"热锅加三分之二的油。倒蛋液，等边缘定形后向内轻推，让未凝固的蛋液流向锅底。用清洁细探针测厚处中心，达标后用干净锅铲盛出。","heat":"中火","time":"约 1～2 分钟","seconds":60,"check":"蛋液完全凝固，厚处中心至少 71 °C。若未达标，继续加热并复测。","template":"热锅加三分之二的油。倒蛋液，等边缘定形后向内轻推，让未凝固的蛋液流向锅底。用清洁细探针测厚处中心，达标后用干净锅铲盛出。"},{"title":"葱白起香","text":"锅里加余油，倒入葱白稍炒。","heat":"中火","time":"约 10 秒","seconds":10,"check":"闻到葱香就下番茄丁，别等葱白变焦。","template":"锅里加余油，倒入葱白稍炒。"},{"title":"把丁炒成汁","text":"加入小丁、切出的汁和余盐，轻翻。小丁塌软后用铲背压一压。","heat":"中火","time":"约 2 分钟","seconds":120,"check":"锅底铺开一层红汁，小丁边缘已不分明。","template":"加入小丁、切出的汁和余盐，轻翻。小丁塌软后用铲背压一压。"},{"title":"留住大块","text":"放入大块番茄。锅底发干才加备用清水，汁多就先不加。尝一口已熟、稍凉的汁，偏酸才加糖。","heat":"中火","time":"约 2 分钟","seconds":120,"check":"大块边缘软而中心可夹起。汁太稀就将块推到锅边，让中间再沸腾约 30 秒，铲过短暂露底。","template":"放入大块番茄。锅底发干才加备用清水，汁多就先不加。尝一口已熟、稍凉的汁，偏酸才加糖。"},{"title":"托住蛋块合炒","text":"用干净锅铲把蛋块拨回锅，托底轻翻，关火后撒葱绿，盛出。","heat":"中火转关火","time":"约 30 秒","seconds":30,"check":"红汁薄薄裹在大块鸡蛋上，番茄仍有棱角。","template":"用干净锅铲把蛋块拨回锅，托底轻翻，关火后撒葱绿，盛出。"}],"finish":"筷子能夹起大块番茄，勺里能托起沾满红汁的蛋块，盘底少有清水。","failures":[["蛋碎且干","蛋液尚未定形就反复搅，或回锅太早。等边缘凝住再大幅轻推，汁收好再合炒。"],["盘底水多","多汁番茄又补了水，或大块下得早。先不补水，单独把汁煮浓再倒蛋。"]],"swaps":["熟番茄可换等重小番茄，一半切碎、一半对切。小块软得快，提前观察。","没有葱可省去葱白起香和最后撒葱两步。"],"safety":"鸡蛋是过敏原。接触生蛋后用肥皂和流动水洗手至少 20 秒，生蛋碗与熟食盘分开。蛋块充分凝固、厚处中心至少 71 °C，清洗探针和用具再接触熟食。","refs":["temp","clean","allergy"],"lesson":"B02","category":"B","batch":"按人数换算，锅小分批"},{"id":"B03-1","name":"少油鱼香茄子","serves":2,"prep":10,"cook":15,"ingredients":[["长茄子",350,"g","带皮"],["食用油",10,"mL","炒香料"],["郫县豆瓣酱",12,"g","剁细"],["蒜",12,"g","切末"],["姜",6,"g","切末"],["葱",10,"g","葱白、葱绿分开"],["生抽",5,"mL","若豆瓣酱偏咸，先不加"],["香醋",10,"mL","调味汁"],["白糖",8,"g","调味汁"],["清水",40,"mL","调味汁"],["清水",10,"mL","冷水，调芡"],["玉米淀粉",2,"g","调芡，不必用完"],["香醋",5,"mL","出锅前补香"]],"tools":["菜刀和砧板","蒸锅和蒸架","耐热浅盘","炒锅和锅铲","筷子","调料碗","隔热手套","厨房秤和量勺"],"steps":[{"title":"切条分料","text":"茄子 350 g 与葱姜蒜洗净。茄子去蒂，带皮切成长约 6 cm、粗约 2 cm 的条。豆瓣酱剁细，姜蒜切末，葱白和葱绿分别切碎。","heat":"不开火","time":"约 6 分钟","seconds":360,"check":"粗细接近的茄条能一起蒸透，葱绿另放。","template":"茄子 {0} 与葱姜蒜洗净。茄子去蒂，带皮切成长约 6 cm、粗约 2 cm 的条。豆瓣酱剁细，姜蒜切末，葱白和葱绿分别切碎。"},{"title":"分开三份液体","text":"调味碗混合生抽 5 mL、香醋 10 mL、白糖 8 g 和清水 40 mL。另一碗用冷水 10 mL 搅开玉米淀粉 2 g。单独留香醋 5 mL。","heat":"不开火","time":"约 4 分钟","seconds":240,"check":"调味汁、白色水淀粉和收尾醋分清。豆瓣酱咸时暂留生抽。","template":"调味碗混合生抽 {6}、香醋 {7}、白糖 {8} 和清水 {9}。另一碗用冷水 {10} 搅开玉米淀粉 {11}。单独留香醋 {12}。"},{"title":"架起浅盘","text":"水加到蒸架下方，烧开。茄条松松铺在盘上，戴隔热手套将盘放稳，加盖。","heat":"大火","time":"约 3 分钟，按水量调整","seconds":180,"check":"水面不碰盘底，蒸汽重新充足时开始下一步计时。","template":"水加到蒸架下方，烧开。茄条松松铺在盘上，戴隔热手套将盘放稳，加盖。"},{"title":"蒸软沥水","text":"保持水沸腾，先试最粗的一条。蒸好后让蒸汽向远离身体一侧散出，稳稳取盘，沥掉积水。","heat":"大火蒸","time":"约 8～10 分钟","seconds":480,"check":"筷子轻松扎入厚处，提起时整条不断。仍有硬芯就继续蒸。","template":"保持水沸腾，先试最粗的一条。蒸好后让蒸汽向远离身体一侧散出，稳稳取盘，沥掉积水。"},{"title":"让油转红","text":"炒锅入油 10 mL，放豆瓣酱 12 g 缓慢推炒。","heat":"小火","time":"约 30 秒","seconds":30,"check":"红油渗出，酱色未焦黑。","template":"炒锅入油 {1}，放豆瓣酱 {2} 缓慢推炒。"},{"title":"下姜蒜葱白","text":"加入姜蒜末和葱白。闻到蒜香，沿锅边小心倒入调味汁，转中火煮开。","heat":"小火转中火","time":"炒香约 20 秒，再煮开","seconds":20,"check":"汁已沸腾，舀少量放凉尝咸淡，再决定要不要补生抽。","template":"加入姜蒜末和葱白。闻到蒜香，沿锅边小心倒入调味汁，转中火煮开。"},{"title":"轻翻吸汁","text":"倒进茄条，用铲子从底部托起、轻翻。","heat":"中火","time":"约 1 分钟","seconds":60,"check":"茄条色泽均匀。锅底快干时跳过下一步的水淀粉，直接补醋香。","template":"倒进茄条，用铲子从底部托起、轻翻。"},{"title":"看余汁收尾","text":"若有稀汁，搅匀水淀粉先加一半，轻推至冒泡发亮，再看是否需要添。汁能裹住茄条就停。淋预留的香醋 5 mL，撒葱绿，翻匀关火。","heat":"中火转关火","time":"约 20～40 秒","seconds":20,"check":"夹起茄条，汁薄亮而不成胶，离锅还能闻见醋香。","template":"若有稀汁，搅匀水淀粉先加一半，轻推至冒泡发亮，再看是否需要添。汁能裹住茄条就停。淋预留的香醋 {12}，撒葱绿，翻匀关火。"}],"finish":"茄条能完整夹起，内部绵软，外层有一层透亮的薄汁，入口有姜蒜香和酸甜味。","failures":[["满口咸辣","豆瓣酱和生抽都贡献盐分。换品牌后先留生抽，汁煮开取样放凉再尝。"],["芡厚成团","锅底汁太少或淀粉沉底。临用前再搅，少量分次加，汁已浓就省略。"],["一碰就碎","蒸过头或下锅用力搅。提前试最粗的一条，换用铲子从底部托起。"]],"swaps":["换圆茄子可切成相近粗细的带皮长块，按筷子能否穿透来调蒸时。","用米醋代替香醋时先少量尝酸度，仍分两次加入。"],"safety":"生抽、豆瓣酱等可能含大豆、小麦等过敏原。保留包装，核对配料及器具交叉接触风险，无法确认就不要给过敏者食用。即食葱绿先在流动水下洗净，使用干净刀板。","refs":["clean","allergy"],"lesson":"B03","category":"B","batch":"按人数换算，锅小分批"},{"id":"B04-1","name":"姜葱清蒸鱼柳","serves":2,"prep":8,"cook":12,"ingredients":[["白肉鱼柳",300,"g","冷藏去刺，每人约一片，最厚处约 2 cm"],["姜",12,"g","分两份"],["葱",20,"g","分两份"],["食用油",10,"mL","煸姜葱"],["生抽",15,"mL","调汁"],["清水",30,"mL","调汁"],["白糖",2,"g","调汁"]],"tools":["蒸锅和蒸架","耐热浅盘","细探针食品温度计","菜刀和分用砧板","小锅","调料碗","厨房纸","隔热手套","干净鱼铲和熟食盘","厨房秤和量勺"],"steps":[{"title":"先切姜葱调汁","text":"洗净姜葱。姜 12 g 切细丝，葱 20 g 切约 5 cm 长的细丝，各分两份。小碗混匀生抽 15 mL、清水 30 mL 和白糖 2 g，放在干净区域。","heat":"不开火","time":"约 5 分钟","seconds":300,"check":"做热汁的那份姜葱与调味碗都远离生鱼。","template":"洗净姜葱。姜 {1} 切细丝，葱 {2} 切约 5 cm 长的细丝，各分两份。小碗混匀生抽 {4}、清水 {5} 和白糖 {6}，放在干净区域。"},{"title":"检查刺和厚度","text":"冷冻鱼先在冰箱冷藏室完全解冻，另计时间。白肉鱼柳 300 g 用厨房纸吸干，摸查残刺。半份姜葱垫盘，鱼平放在上，厚处错开。洗手并清洁接触过生鱼的用具。","heat":"不开火","time":"约 3 分钟","seconds":180,"check":"最厚处约 2 cm，单层铺开。厚薄悬殊可让厚片先蒸，薄片后放。","template":"冷冻鱼先在冰箱冷藏室完全解冻，另计时间。白肉鱼柳 {0} 用厨房纸吸干，摸查残刺。半份姜葱垫盘，鱼平放在上，厚处错开。洗手并清洁接触过生鱼的用具。"},{"title":"等蒸汽回来","text":"加水至蒸架下方，大火烧开，戴隔热手套放入耐热浅盘，加盖。","heat":"大火","time":"约 3 分钟，视水量而定","seconds":180,"check":"见蒸汽重新充足再开始蒸鱼计时。若分批放入，分别记下起点。","template":"加水至蒸架下方，大火烧开，戴隔热手套放入耐热浅盘，加盖。"},{"title":"逐片测厚处","text":"保持水沸腾，揭盖时让蒸汽远离身体。用干净探针从鱼片侧面插到最厚处中心，避开盘底。达标的用干净鱼铲移到洁净温盘，避开未熟鱼和盘中汁。","heat":"保持沸腾","time":"约 6 分钟初测，未达标每 1 分钟复测","seconds":360,"check":"每片中心至少 63 °C。未到温度的继续蒸，清洗探针后再测。","template":"保持水沸腾，揭盖时让蒸汽远离身体。用干净探针从鱼片侧面插到最厚处中心，避开盘底。达标的用干净鱼铲移到洁净温盘，避开未熟鱼和盘中汁。"},{"title":"炒香另一份姜葱","text":"小锅加食用油 10 mL，下预留的干净姜葱丝，稍炒。","heat":"中小火","time":"约 20 秒","seconds":20,"check":"姜葱香刚散出，葱丝还没有焦边。","template":"小锅加食用油 {3}，下预留的干净姜葱丝，稍炒。"},{"title":"沿盘边浇汁","text":"转小火，沿锅边缓缓倒入调味汁，防飞溅。糖化开、汁冒泡就关火。姜葱丝铺在鱼上，热汁沿盘边注入。","heat":"小火转关火","time":"约 1～2 分钟","seconds":60,"check":"糖粒不见，盘边有一圈汁，鱼肉仍有一部分可单独品尝。","template":"转小火，沿锅边缓缓倒入调味汁，防飞溅。糖化开、汁冒泡就关火。姜葱丝铺在鱼上，热汁沿盘边注入。"}],"finish":"每片最厚处中心都达到至少 63 °C。鱼柳完整，能拨开成片，清鲜的鱼肉与盘边姜葱汁可以分开尝。","failures":[["薄片干柴，厚片未熟","只按总重定时。改成分片记录厚度，已达温的先用干净餐具取出。"],["鱼肉寡淡水多","鱼表面没吸干，或装盘时混入蒸盘积液。下次先吸干，另用干净温盘，最后浇另煮的汁。"]],"swaps":["可在鳕鱼柳和去刺鲈鱼柳之间替换。尽量选厚度相近的鱼片，换鱼后仍需逐片测温。","没有小葱可换等重大葱的嫩段，顺纹切成细丝。"],"safety":"鱼是过敏原，生抽还可能含大豆、小麦。冷藏解冻，生鱼不冲洗。接触后用肥皂和流动水洗手至少 20 秒，分开生熟刀板与餐具。每片中心至少 63 °C再装盘，探针每次用后清洗。","refs":["temp","clean","allergy"],"lesson":"B04","category":"B","batch":"按人数换算，锅小分批"},{"id":"C01-1","name":"法式白酱","serves":2,"prep":3,"cook":11,"ingredients":[["无盐黄油",10,"g","切小块"],["普通面粉",10,"g","小麦面粉，提前称好"],["牛奶",150,"mL","巴氏杀菌，温热使用"],["盐",0.5,"g","教学估量，煮熟后酌加"]],"tools":["厚底小锅","小奶锅","厨房秤","量杯","耐热打蛋器","干净汤勺"],"steps":[{"title":"分别称量","text":"把无盐黄油 10 g 切小块。用干燥小碗称普通面粉 10 g，与待入口的食物分开。洗手后将牛奶 150 mL 另锅温热备用。","heat":"牛奶用小火","time":"约 3 分钟","seconds":180,"check":"黄油与面粉等重。牛奶温热、未滚沸，打蛋器放在手边。","template":"把无盐黄油 {0} 切小块。用干燥小碗称普通面粉 {1}，与待入口的食物分开。洗手后将牛奶 {2} 另锅温热备用。"},{"title":"炒浅色面糊","text":"小锅里融化黄油，加入面粉，立即用打蛋器拌匀，持续贴底搅炒约 2 分钟。此时不要品尝。","heat":"小火","time":"面粉入锅后约 2 分钟","seconds":120,"check":"看不到干粉，面糊仍呈浅色。颜色迅速加深时先移锅降温。","template":"小锅里融化黄油，加入面粉，立即用打蛋器拌匀，持续贴底搅炒约 2 分钟。此时不要品尝。"},{"title":"分次加奶","text":"先倒少量温牛奶，边倒边搅。第一轮面糊会变厚，搅到顺滑再加下一份。倒完后继续沿锅底和锅壁搅动，直至持续冒出小泡。","heat":"小火","time":"约 3 分钟，至持续冒小泡","seconds":180,"check":"酱体均匀，锅边和底部没有粉团。尚未冒泡就继续加热搅拌。","template":"先倒少量温牛奶，边倒边搅。第一轮面糊会变厚，搅到顺滑再加下一份。倒完后继续沿锅底和锅壁搅动，直至持续冒出小泡。"},{"title":"微沸煮透","text":"持续冒小泡后才开始计时。保持小火，贴着锅底不断搅煮约 5 分钟，按面粉包装的烹调要求确保整锅煮透。","heat":"小火微沸","time":"约 5 分钟","seconds":300,"check":"酱汁逐渐变稠，勺背可挂一层平滑白酱。未煮熟前不试味。","template":"持续冒小泡后才开始计时。保持小火，贴着锅底不断搅煮约 5 分钟，按面粉包装的烹调要求确保整锅煮透。"},{"title":"挂勺试味","text":"关火，另用干净勺子取一点熟酱，稍放凉后尝味，酌加盐搅匀。趁热分盛，可淋在已熟的蔬菜上。","heat":"关火","time":"约 1 分钟","seconds":60,"check":"提勺后整片勺背覆着薄酱，酱能缓慢流下，入口细滑。","template":"关火，另用干净勺子取一点熟酱，稍放凉后尝味，酌加盐搅匀。趁热分盛，可淋在已熟的蔬菜上。"}],"finish":"颜色乳白，酱汁均匀附着勺背，倾斜勺子还能缓慢流下，尝不到粉团。","failures":[["出现硬面疙瘩","牛奶倒得太快。暂停加奶，离火搅散小团，再分次补奶。回到小火上完成微沸搅煮，确保面粉煮熟。"],["酱黏成一坨","蒸发过多。少量加入温热的杀菌牛奶，搅匀并重新煮透。"],["锅底有黑点和焦味","火力太大或没有贴底搅拌。舍弃焦苦的酱，换干净锅用小火重做。"]],"swaps":["可换等量有盐黄油，省去预备盐，完全煮熟后再判断咸淡。","可用等量经杀菌的低脂牛奶，成品更轻，仍要核对乳类过敏原。"],"safety":"面粉是生食材，远离即食食品，接触后洗手并清洁器具和台面。生粉和未熟面糊都不可尝，煮透后才试味。核对小麦与乳类过敏原，使用经杀菌的牛奶。吃不完的白酱及时分装冷藏。","refs":["flour","milk","allergy","clean"],"lesson":"C01","category":"C","batch":"按人数换算，锅小分批"},{"id":"C02-1","name":"芥末油醋汁温土豆沙拉","serves":2,"prep":7,"cook":18,"ingredients":[["土豆",300,"g","选紧实、不易煮散的品种"],["紫洋葱",25,"g","切细末"],["欧芹",5,"g","擦干切碎"],["清水",800,"mL","约量，实际以高出土豆约 2 cm 为准"],["盐",3,"g","煮土豆用"],["橄榄油",30,"mL","分三次淋入"],["白葡萄酒醋",10,"mL","调汁用"],["第戎芥末酱",5,"g","调汁用"],["盐",0.5,"g","调汁用，芥末酱咸则暂留"],["黑胡椒",1,"撮","少许，按口味调整"]],"tools":["菜刀和砧板","削皮刀","小汤锅","漏勺","叉子","拌菜碗","打蛋器","厨房秤和量勺"],"steps":[{"title":"切成等大的块","text":"流动水洗净土豆 300 g，去皮，切边长约 2 cm 的方块。洗净紫洋葱 25 g 和欧芹 5 g，洋葱切细末，欧芹擦干切碎。","heat":"不开火","time":"约 7 分钟","seconds":420,"check":"最大块和最小块边长接近。即食的洋葱、欧芹用干净刀板，分开放。","template":"流动水洗净土豆 {0}，去皮，切边长约 2 cm 的方块。洗净紫洋葱 {1} 和欧芹 {2}，洋葱切细末，欧芹擦干切碎。"},{"title":"冷水起煮","text":"土豆入锅，加冷水约 800 mL，以高出土豆约 2 cm 为准。加煮土豆用的盐 3 g，煮开后转中小火。","heat":"中大火转中小火","time":"约 4 分钟，视水量而定","seconds":240,"check":"水开后维持小泡，土豆不被大水花翻得互相碰撞。","template":"土豆入锅，加冷水约 {3}，以高出土豆约 2 cm 为准。加煮土豆用的盐 {4}，煮开后转中小火。"},{"title":"趁微沸打油醋汁","text":"从水开开始计时。大碗打匀白葡萄酒醋 10 mL、第戎芥末酱 5 g、调汁盐 0.5 g 和黑胡椒 1 撮，酱偏咸就先留盐。橄榄油 30 mL 分三次细淋，边加边打，再拌入洋葱末。第 10 分钟起用叉试最厚块。","heat":"中小火微沸","time":"水开后 10～14 分钟，调汁同时进行","seconds":600,"check":"汁颜色浅、没有大片浮油。叉尖能顺利穿透土豆中心、边缘完整就捞出。小块若先熟，可先捞起。","template":"从水开开始计时。大碗打匀白葡萄酒醋 {6}、第戎芥末酱 {7}、调汁盐 {8} 和黑胡椒 {9}，酱偏咸就先留盐。橄榄油 {5} 分三次细淋，边加边打，再拌入洋葱末。第 10 分钟起用叉试最厚块。"},{"title":"摊开散汽","text":"用漏勺捞出、沥干，摊开片刻。若汁已分层，先重新打匀。趁土豆温热入碗，从底下轻轻翻起。","heat":"离火","time":"约 1 分钟","seconds":60,"check":"土豆表面没有成滴的水，块与块分明，勺背不压碎边角。","template":"用漏勺捞出、沥干，摊开片刻。若汁已分层，先重新打匀。趁土豆温热入碗，从底下轻轻翻起。"},{"title":"稍放再试味","text":"静置后再轻翻一次，撒欧芹。挑一块带洋葱的土豆尝，按需补几滴醋或少量盐，趁温上桌。","heat":"不开火","time":"约 3 分钟","seconds":180,"check":"每块都带一层薄汁，碗底没有大片油花。","template":"静置后再轻翻一次，撒欧芹。挑一块带洋葱的土豆尝，按需补几滴醋或少量盐，趁温上桌。"}],"finish":"土豆中心无硬芯，棱角尚在，细碎的洋葱与欧芹能附在温热表面，入口酸度柔和。","failures":[["土豆一翻就碎","品种过粉、火大或煮久。先捞出熟的小块，下次换紧实品种并提前 2 分钟试叉。少量碎块可压进汁里。"],["碗底浮油","加油太快或静置后分层。先把汁重新搅匀，确认土豆已沥水再轻翻。"]],"swaps":["只想避开芥末味，可另用油、醋和盐调汁，分层更快，拌前再打。若是过敏，必须重新核实配料并分开制作。","欧芹可换细香葱，先用少量，以免压过洋葱的味道。"],"safety":"发绿、发芽或损坏的土豆整颗弃用。芥末酱已混在汁中，不能靠挑走配菜去除。给过敏者做菜应先核实标签并防止交叉接触。拌好尽快吃，剩余部分用浅盒尽快冷藏，室温放置不超过 2 小时，环境高于 32 °C时不超过 1 小时。","refs":["allergy","clean","potato"],"lesson":"C02","category":"C","batch":"按人数换算，锅小分批"},{"id":"C03-1","name":"罗勒番茄意面","serves":2,"prep":8,"cook":22,"ingredients":[["干意大利细长面",160,"g","spaghetti，先看包装建议时间"],["原味去皮番茄罐头",400,"g","连汁称重"],["蒜",2,"瓣","切薄片"],["鲜罗勒叶",7,"片","两人约 6～8 片，可酌调"],["橄榄油",20,"mL","炒蒜片"],["清水",2,"L","煮面用"],["盐",10,"g","煮面用"],["盐",1,"g","调酱备用，尝后再加"]],"tools":["煮面锅","宽平底锅","菜刀和砧板","面夹","锅铲","耐热量杯","碗","厨房秤和量勺"],"steps":[{"title":"看包装，备番茄","text":"读面条包装标时，算出提前约 2 分钟试面的时刻。蒜 2 瓣 切薄片，罗勒 7 片 洗净擦干。番茄罐头连汁 400 g 倒入碗，整粒的先压成小块。","heat":"不开火","time":"约 8 分钟","seconds":480,"check":"两只锅都能放稳，耐热量杯在手边。下方煮面计时以包装 10 分钟为例。","template":"读面条包装标时，算出提前约 2 分钟试面的时刻。蒜 {2} 切薄片，罗勒 {3} 洗净擦干。番茄罐头连汁 {1} 倒入碗，整粒的先压成小块。"},{"title":"两口锅同时开始","text":"煮面锅加水 2 L 开始烧。平底锅放橄榄油 20 mL 和蒜片，中小火加热。","heat":"水锅大火，酱锅中小火","time":"蒜约 1 分钟","seconds":60,"check":"蒜片浅黄、香气刚出来，随即把酱锅调小火。","template":"煮面锅加水 {5} 开始烧。平底锅放橄榄油 {4} 和蒜片，中小火加热。"},{"title":"先收一段酱","text":"沿锅边小心倒入番茄和汁，调至稳定冒泡，开盖间或搅动。酱共煮约 12～16 分钟，先计 5 分钟，再和煮面并行。","heat":"酱锅小火至稳定冒泡","time":"先煮约 5 分钟","seconds":300,"check":"水已沸腾，酱在变浓。番茄特别多汁时，继续单独收汁再下面。","template":"沿锅边小心倒入番茄和汁，调至稳定冒泡，开盖间或搅动。酱共煮约 12～16 分钟，先计 5 分钟，再和煮面并行。"},{"title":"下面并预留煮面水","text":"沸水中加盐 10 g、面 160 g，头 1 分钟多搅。酱锅同时继续收汁。按包装时间提前约 2 分钟试面，先用耐热杯舀出约 150 mL 煮面水备用，再捞面沥干。","heat":"水锅保持沸腾，酱锅小火","time":"包装 10 分钟时先煮 8 分钟，其他按包装调整","seconds":480,"check":"面可弯、中心稍硬。铲划酱能短暂见锅底才合锅，若还很稀，先单独收浓。","template":"沸水中加盐 {6}、面 {0}，头 1 分钟多搅。酱锅同时继续收汁。按包装时间提前约 2 分钟试面，先用耐热杯舀出约 150 mL 煮面水备用，再捞面沥干。"},{"title":"在酱里煮完","text":"面入酱锅。两人份先加约 30 mL 煮面水，中火翻拌，过干再每次补约 15 mL。换分量时先少加，依据挂汁程度逐次补。","heat":"中火","time":"约 1～2 分钟","seconds":60,"check":"面条还有弹性，中心不再有生硬粉芯，夹起来均匀挂红汁。","template":"面入酱锅。两人份先加约 30 mL 煮面水，中火翻拌，过干再每次补约 15 mL。换分量时先少加，依据挂汁程度逐次补。"},{"title":"撕入罗勒","text":"关火，把罗勒撕入锅里，尝后酌量补调酱盐 1 g，立即分盘。","heat":"关火","time":"约 30 秒","seconds":30,"check":"闻得到新鲜罗勒香，盘底没有一汪红水。","template":"关火，把罗勒撕入锅里，尝后酌量补调酱盐 {7}，立即分盘。"}],"finish":"面条有弹性而无硬粉芯，酱均匀留在面条上，夹起时没有成串水滴，罗勒香清楚。","failures":[["面将熟而酱仍稀","番茄水多或用了窄深锅。面捞出沥干，让酱单独在宽锅收浓，下次晚一点下面。"],["面条干黏","酱收过头，又没有及时补水。少量多次添预留煮面水，翻匀后再判断。"],["蒜味发苦","蒜片煎到深褐。若已焦黑，换干净锅和新油蒜重新起锅。"]],"swaps":["可换等重鲜熟番茄，去皮压碎后预留更长收汁时间。","可改用同重量的短管面，按新包装时间倒推试面时刻。"],"safety":"普通意面通常含小麦，部分含蛋。过敏者应核实包装和共用煮面水、夹子等交叉接触风险。罗勒先在流动水下洗净，使用干净双手撕叶。剩面若留用要尽快分装冷藏，复热至中心至少 74 °C。","refs":["allergy","clean","temp"],"lesson":"C03","category":"C","batch":"按人数换算，锅小分批"},{"id":"C04-1","name":"柠檬黄油煎鸡","serves":2,"prep":10,"cook":20,"ingredients":[["去骨去皮鸡腿肉",320,"g","每人约一块，摊平厚约 2 cm"],["盐",2,"g","两面调味"],["黑胡椒",1,"撮","少许，出锅后撒"],["食用油",10,"mL","煎鸡用"],["无盐鸡汤",100,"mL","温热备用"],["柠檬汁",10,"mL","选用无糖、已杀菌的纯汁"],["无盐黄油",15,"g","冷藏，切小丁"]],"tools":["约 26 cm 厚底平底锅","生熟分用的夹子和餐盘","菜刀和分用砧板","厨房纸","木铲","细探针食品温度计","厨房秤和量杯"],"steps":[{"title":"先量酱汁材料","text":"量出无盐鸡汤 100 mL、柠檬汁 10 mL。无盐黄油 15 g 切小丁放回冰箱。备好干净熟食盘、夹子和食品温度计。","heat":"不开火","time":"约 4 分钟","seconds":240,"check":"调味料和熟食用具不在生鸡肉处理区内。","template":"量出无盐鸡汤 {4}、柠檬汁 {5}。无盐黄油 {6} 切小丁放回冰箱。备好干净熟食盘、夹子和食品温度计。"},{"title":"摊开调厚度","text":"鸡腿肉 320 g 不冲洗，用厨房纸吸干，厚处从侧面稍片开再摊平，盐 2 g 均匀撒两面。丢弃用过的纸，洗手，清洁生肉刀板和台面。","heat":"不开火","time":"约 6 分钟","seconds":360,"check":"最厚处约 2 cm，两面没有明显水珠，生熟工具已分开。","template":"鸡腿肉 {0} 不冲洗，用厨房纸吸干，厚处从侧面稍片开再摊平，盐 {1} 均匀撒两面。丢弃用过的纸，洗手，清洁生肉刀板和台面。"},{"title":"煎第一面","text":"按单层能铺开、块间有空隙的量分批。食用油共 10 mL，按批均分。每批取一份，中火热至油面微动，鸡肉光滑面朝下入锅，开始计时。每批都完成本步和下一步的翻面测温，全部达温后再做汁。","heat":"中火","time":"约 4～5 分钟","seconds":240,"check":"底面金黄，用夹子轻提时容易松动，再翻面。","template":"按单层能铺开、块间有空隙的量分批。食用油共 {3}，按批均分。每批取一份，中火热至油面微动，鸡肉光滑面朝下入锅，开始计时。每批都完成本步和下一步的翻面测温，全部达温后再做汁。"},{"title":"翻面逐块测温","text":"转中小火煎另一面。约 4 分钟起用清洁探针从侧面送到每块最厚处中心。只用干净夹子把达标的肉移到熟食盘，撒黑胡椒，松盖保温。","heat":"中小火","time":"约 4～6 分钟，未达标每 1 分钟复测","seconds":240,"check":"每块中心至少 74 °C。未达标就继续煎并复测，探针每次用后清洗。","template":"转中小火煎另一面。约 4 分钟起用清洁探针从侧面送到每块最厚处中心。只用干净夹子把达标的肉移到熟食盘，撒黑胡椒，松盖保温。"},{"title":"检查锅底","text":"移锅离火，谨慎倒去多余油脂，等强烈热气散去。若有刺鼻焦烟或黑渣，放弃这份锅底，换干净锅。","heat":"离火","time":"约 1 分钟，等强烈热气散去","seconds":60,"check":"可用的是有香气的棕褐薄层。锅里没有大量热油，才可小心加入温汤。","template":"移锅离火，谨慎倒去多余油脂，等强烈热气散去。若有刺鼻焦烟或黑渣，放弃这份锅底，换干净锅。"},{"title":"刮起褐色收浓","text":"小心加入温热无盐鸡汤 100 mL，回炉煮开，用木铲轻刮锅底的褐色部分，开盖收至原汤量约五分之二。","heat":"中火","time":"约 3～5 分钟","seconds":180,"check":"两人份约剩 40 mL。锅里还有一小汪汤，未收干。","template":"小心加入温热无盐鸡汤 {4}，回炉煮开，用木铲轻刮锅底的褐色部分，开盖收至原汤量约五分之二。"},{"title":"关火旋入黄油","text":"关火，加柠檬汁 10 mL。待汤停止翻滚，分次加冷黄油丁，轻晃锅或快速搅拌，前一批融匀再加下一批。淋在鸡肉旁。","heat":"关火","time":"约 1 分钟","seconds":60,"check":"汁均匀发亮，边缘没有一圈浮油，煎面仍保留焦香。","template":"关火，加柠檬汁 {5}。待汤停止翻滚，分次加冷黄油丁，轻晃锅或快速搅拌，前一批融匀再加下一批。淋在鸡肉旁。"}],"finish":"每块鸡肉中心均已达到至少 74 °C，表面金黄，柠檬黄油汁微酸、有光泽，舀起看不到成片浮油。","failures":[["鸡肉未熟，表面已深色","火大或厚度不匀。调低火力继续加热并逐块复测，锅底焦黑就换干净锅。下次先片开厚处。"],["酱汁浮油","汤仍在翻滚就放黄油。移到冷灶，试加一小匙温水，快速搅打使它重新混合。"],["锅底焦苦","过热或有碎屑烧黑。舍弃焦黑锅底，换干净锅用鸡汤、柠檬汁和黄油另做。"]],"swaps":["去皮鸡胸肉也可摊成相近厚度，提前检查以免过干，仍需逐块达到 74 °C。","可换已核实配料的无盐蔬菜汤，先收浓再尝咸淡。"],"safety":"生鸡肉不冲洗。接触后用肥皂和流动水洗手至少 20 秒，生熟用具分开。逐块测最厚处中心至少 74 °C才盛出，探针用前用后清洗。柠檬汁关火后加入，选已杀菌产品。黄油含乳，鸡汤也需核对配料。剩菜尽快冷藏，复热至至少 74 °C。","refs":["temp","clean","allergy","juice"],"lesson":"C04","category":"C","batch":"按人数换算，锅小分批"},{"id":"D02-1","name":"豆腐海带芽味噌汤","serves":2,"prep":30,"cook":20,"ingredients":[["干昆布",5,"g","拂去表面杂质"],["水",500,"mL","冷水浸昆布，另备少量热水补足出汁"],["薄削柴鱼片",10,"g",""],["嫩豆腐",100,"g",""],["海带芽",20,"g","即裙带菜，按包装泡发、沥干后称量"],["原味味噌",24,"g","上限，先调入四分之三"],["葱花",3,"g","鲜葱洗净再切"]],"tools":["小锅","细筛","耐热碗","量杯","汤勺","筷子","夹子","刀板","厨房秤"],"steps":[{"title":"浸昆布，切配料","text":"将干昆布 5 g 浸入冷水 500 mL，开始计时。期间把嫩豆腐切成约 1.5 cm 的方块。海带芽按包装泡发、沥干后称出 20 g，长叶剪成约 3 cm，摊开分份。","heat":"不开火","time":"30 分钟","seconds":1800,"check":"豆腐大小相近。海带芽已舒展开，按沥干后的重量计量。","template":"将干昆布 {0} 浸入冷水 {1}，开始计时。期间把嫩豆腐切成约 1.5 cm 的方块。海带芽按包装泡发、沥干后称出 {4}，长叶剪成约 3 cm，摊开分份。"},{"title":"临沸取昆布","text":"连水带昆布一起加热。锅底和昆布边缘冒密集小泡时夹出昆布，余汤刚沸就关火。","heat":"中火转关火","time":"约 5～8 分钟，随水量调整","seconds":300,"check":"看到锅底小泡就留在锅旁。水量少时可能更早临沸，提前取出昆布。","template":"连水带昆布一起加热。锅底和昆布边缘冒密集小泡时夹出昆布，余汤刚沸就关火。"},{"title":"滤出清汤","text":"大泡平息后撒入薄削柴鱼片 10 g，静置后过细筛，自然滴入耐热碗。用量杯按每人 180 mL 量出汤，不足的用热水补齐。","heat":"离火浸提","time":"静置 2 分钟","seconds":120,"check":"汤中没有大块鱼片，能闻到鱼香。先用干净小勺取少许放凉尝鲜。","template":"大泡平息后撒入薄削柴鱼片 {2}，静置后过细筛，自然滴入耐热碗。用量杯按每人 180 mL 量出汤，不足的用热水补齐。"},{"title":"小火热透配料","text":"量好的出汁回锅煮开。用勺轻轻滑入豆腐，微沸约 3 分钟，再下海带芽煮透，轻晃锅身后关火。","heat":"中火煮开，转小火","time":"豆腐约 3 分钟，再煮至海带芽热透","seconds":180,"check":"仅轻微冒泡，豆腐棱角完整。若包装要求煮更久，按标示将海带芽煮熟。","template":"量好的出汁回锅煮开。用勺轻轻滑入豆腐，微沸约 3 分钟，再下海带芽煮透，轻晃锅身后关火。"},{"title":"勺中化味噌","text":"总计备好味噌 24 g，先取四分之三，放进汤勺，用少量热汤和筷子调散，再推回锅中。另取一勺稍凉试味，偏淡才分次加余量。先均分豆腐和海带芽，再注汤、撒葱花。","heat":"关火","time":"约 2 分钟","seconds":120,"check":"勺底无硬块，汤中可见均匀细粒。每碗都有豆腐和舒展的海带芽。","template":"总计备好味噌 {5}，先取四分之三，放进汤勺，用少量热汤和筷子调散，再推回锅中。另取一勺稍凉试味，偏淡才分次加余量。先均分豆腐和海带芽，再注汤、撒葱花。"}],"finish":"豆腐能整块舀起，海带芽没有缠成团。汤中细粒分散，入口没有突然过咸的一口。","failures":[["有咸团沉底","味噌直接入锅，内部没化开。把咸团舀入小碗，用热汤调散并过筛回锅。"],["豆腐碎成小粒","大滚或翻搅太猛。改成小火微沸，用勺送豆腐入汤，晃锅代替搅拌。"],["换品牌后太咸","不同味噌含盐量有差别。先用留出的无盐出汁稀释，下次分次减少起始用量。"]],"swaps":["纯植物版可将柴鱼片换成每人 25 g 鲜香菇薄片，取出昆布后煮菇约 6 分钟至熟透，再过滤。核对味噌与豆腐标签。","没有嫩豆腐可换等量北豆腐，口感更结实，也要热透。"],"safety":"柴鱼片来自鱼，味噌和豆腐通常含大豆。检查味噌是否另含鱼类或小麦。为过敏者另备干净器具，不能排除交叉接触时不供应。用干净小勺试味，尝过的勺子不回锅。","refs":["allergy","clean"],"lesson":"D02","category":"D","batch":"按人数换算，锅小分批"},{"id":"D03-1","name":"照烧鸡腿","serves":2,"prep":10,"cook":20,"ingredients":[["去骨带皮鸡腿肉",320,"g","每人约 1 块，修成约 2 cm 厚"],["食用油",5,"mL","抹锅用"],["酱油",18,"mL",""],["本味醂",20,"mL","含酒精，需要避酒时先看替代方案"],["水",25,"mL",""],["白糖",4,"g",""]],"tools":["带盖平底锅","生肉夹","熟食夹","食品温度计","生熟分用的刀板和盘","厨房纸","小碗","汤勺","量具"],"steps":[{"title":"先调甜咸汁","text":"将酱油 18 mL、本味醂 20 mL、水 25 mL 与白糖 4 g 搅匀。要避酒时，按替代方案先换掉本味醂。备好干净的熟食夹、盘和温度计。","heat":"不开火","time":"约 3 分钟","seconds":180,"check":"糖粒基本溶解，酱汁远离生肉区。","template":"将酱油 {2}、本味醂 {3}、水 {4} 与白糖 {5} 搅匀。要避酒时，按替代方案先换掉本味醂。备好干净的熟食夹、盘和温度计。"},{"title":"把厚处片开","text":"用厨房纸吸干鸡腿肉表面。放在生肉专用板上，从肉面横向片开厚处，展开至约 2 cm 厚，保持皮相连。丢弃用过的纸，洗手并清洁生肉刀板。","heat":"不开火","time":"约 7 分钟","seconds":420,"check":"厚处已展开，皮面能平贴锅底。鸡肉多时分批，避免相互挤压。","template":"用厨房纸吸干鸡腿肉表面。放在生肉专用板上，从肉面横向片开厚处，展开至约 2 cm 厚，保持皮相连。丢弃用过的纸，洗手并清洁生肉刀板。"},{"title":"压平皮面","text":"锅里抹油 5 mL，加热后以生肉夹放鸡腿，鸡皮向下，块与块之间留空。前 30 秒用夹子轻压肉面。","heat":"中火","time":"30 秒","seconds":30,"check":"鸡皮尽量摊平，边角没有明显翘起。","template":"锅里抹油 {1}，加热后以生肉夹放鸡腿，鸡皮向下，块与块之间留空。前 30 秒用夹子轻压肉面。"},{"title":"煎至能离锅","text":"调低火力继续煎，先别挪动。边缘金黄再轻夹一角试提，能顺利离锅时翻面。收走接触过生肉的夹子。","heat":"中小火","time":"约 5～7 分钟","seconds":300,"check":"皮面金黄且能松脱。若局部发黑，及时降火。","template":"调低火力继续煎，先别挪动。边缘金黄再轻夹一角试提，能顺利离锅时翻面。收走接触过生肉的夹子。"},{"title":"盖盖，逐块测温","text":"盖盖续煎。从侧面把干净探针插到每块最厚处中心，避开锅底。达温的用熟食夹移到净盘。未达温的继续加热，清洁探针再测。","heat":"小火","time":"约 5～7 分钟，未达温续煎","seconds":300,"check":"每块中心至少 74 °C，逐块确认后才进入挂汁步骤。","template":"盖盖续煎。从侧面把干净探针插到每块最厚处中心，避开锅底。达温的用熟食夹移到净盘。未达温的继续加热，清洁探针再测。"},{"title":"收至薄挂勺","text":"关火舀去锅内多余油脂，倒入预调汁，再开火煮。用净勺舀汁，提起看勺背。","heat":"关火去油，转中火","time":"约 1～2 分钟","seconds":60,"check":"气泡细密，汁能在勺背留薄膜，还有流动性。","template":"关火舀去锅内多余油脂，倒入预调汁，再开火煮。用净勺舀汁，提起看勺背。"},{"title":"让鸡皮裹汁","text":"鸡腿回锅，反复舀汁淋在皮上，见亮立即关火。用熟食刀板切成约 2 cm 宽的条，装盘淋余汁。","heat":"中火转关火","time":"约 30 秒","seconds":30,"check":"皮上有透亮的薄汁，锅底还留有能舀起的酱汁。","template":"鸡腿回锅，反复舀汁淋在皮上，见亮立即关火。用熟食刀板切成约 2 cm 宽的条，装盘淋余汁。"}],"finish":"逐块测温合格，切面上方的鸡皮连贯，甜咸薄汁有光泽，盘底没有发黑的糖渣。","failures":[["鸡皮粘锅拉破","表面潮湿或翻动太早。入锅前吸干，等边缘金黄、轻提能松开才翻。"],["汁发黏，鸡皮还没裹匀","收得太久。移锅离火，先夹出鸡肉，大泡退后沿边加少量温水，两人份可先用 10 mL。用木铲轻推，小火化开。"],["焦黑发苦","糖汁过热。弃掉焦汁，待锅冷却洗净后重新调汁。"]],"swaps":["避酒时，每人用 10 mL 水和 3 g 白糖替代本味醂，原配方的水、糖照加。两人份替换后共用水 45 mL、糖 10 g。","酱油可换生抽，先减量，在酱汁未接触肉时试味。"],"safety":"生鸡肉不要冲洗，生熟夹、砧板和盘分开。逐块测最厚处，中心至少 74 °C。本味醂含酒精，避酒请在调汁前替换并查其他调料。酱油可能含大豆、小麦。","refs":["clean","temp","allergy"],"lesson":"D03","category":"D","batch":"按人数换算，锅小分批"},{"id":"D04-1","name":"双菇炊饭","serves":2,"prep":30,"cook":50,"ingredients":[["短粒粳米",150,"g","按生米称量"],["鲜香菇",50,"g","去硬蒂"],["蟹味菇",40,"g","去硬根"],["胡萝卜",20,"g",""],["干昆布",2,"g",""],["酱油",12,"mL","计入总液量"],["水",168,"mL","浸米和煮饭共用，淘米水另备"]],"tools":["电饭锅","量杯","细筛","饭勺","刀板","厨房秤"],"steps":[{"title":"查容量，淘米","text":"核对电饭锅调味饭程序的投米范围。将短粒粳米 150 g 轻淘，筛去淘米水，米放入内锅。","heat":"不开火","time":"约 5 分钟","seconds":300,"check":"称的是生米，沥干后内锅没有另存的淘米水。","template":"核对电饭锅调味饭程序的投米范围。将短粒粳米 {0} 轻淘，筛去淘米水，米放入内锅。"},{"title":"浸米时切双菇","text":"倒入定量清水 168 mL，开始浸米。期间洗净鲜菇、去硬根，香菇切约 3 mm 厚，蟹味菇分小簇。洗净胡萝卜，切约 3 cm 长的细丝。若程序包含充分浸泡，可按说明书省去手动等待。","heat":"不开火","time":"约 25 分钟，切配同步","seconds":1500,"check":"定量浸米水全部保留，菇片厚薄均匀、胡萝卜没有粗块。","template":"倒入定量清水 {6}，开始浸米。期间洗净鲜菇、去硬根，香菇切约 3 mm 厚，蟹味菇分小簇。洗净胡萝卜，切约 3 cm 长的细丝。若程序包含充分浸泡，可按说明书省去手动等待。"},{"title":"调味铺料，立即开煮","text":"加入酱油 12 mL，轻搅后铺平米面。放上昆布，再松松铺上胡萝卜和双菇，不往米里拌。合盖立即启动调味饭程序，按机器设定完成焖饭。","heat":"电饭锅调味饭程序","time":"通常 40～50 分钟，以机器为准","seconds":2400,"check":"计时到先看程序状态，未结束不要提前揭盖，远离蒸汽口。","template":"加入酱油 {5}，轻搅后铺平米面。放上昆布，再松松铺上胡萝卜和双菇，不往米里拌。合盖立即启动调味饭程序，按机器设定完成焖饭。"},{"title":"四区翻松","text":"按说明书安全开盖，取出昆布。确认熟透后，饭勺沿锅边直插到底，把饭划成四区，逐区从下向上翻，菇和饭拌匀就盛出。","heat":"程序结束后","time":"约 2 分钟","seconds":120,"check":"菇熟透，米粒中心无硬芯。未熟先按电饭锅说明续煮，确认后再盛。","template":"按说明书安全开盖，取出昆布。确认熟透后，饭勺沿锅边直插到底，把饭划成四区，逐区从下向上翻，菇和饭拌匀就盛出。"}],"finish":"勺子掀起时米粒松散，菇和胡萝卜分布均匀，碗底没有水，米心熟透。","failures":[["饭软得成团","漏算了酱油或重复浸泡。核对程序和总液量，下一次两人份可试减 5 mL 清水。"],["上层配料成堆，下层米有硬芯","配料压得过密或投米量超出程序范围。先按说明续煮至熟，下次薄铺配料，程序结束后再翻。"]],"swaps":["蟹味菇可换等量白玉菇，去硬根分小簇。","可用家中常吃的粳米，按平日白饭总液量扣除酱油，再定清水量。"],"safety":"调好味立即煮。饭要尽快吃，剩饭分小份快速冷却，争取 1 小时内冷藏，不留在锅中慢凉。冷藏不超过 24 小时，复热最多一次，中心至少 74 °C。酱油核查大豆和小麦。","refs":["rice","temp","allergy","mushroom"],"lesson":"D04","category":"D","batch":"按人数换算，锅小分批"},{"id":"E01-1","name":"即拌黄瓜","serves":2,"prep":5,"cook":12,"ingredients":[["黄瓜",200,"g","洗净，切斜片"],["盐",1.5,"g","短时间盐渍用"],["米醋",8,"mL",""],["白糖",3,"g",""],["纯辣椒粉",2,"g","选择可直接拌食的产品"],["蒜",2,"g","剁末"],["葱花",5,"g","洗净后切"],["芝麻油",3,"mL",""]],"tools":["即食蔬菜专用刀板","厨房秤","量勺","拌菜碗","小碗","滤篮","干净筷子"],"steps":[{"title":"洗切瓜片","text":"先洗手，把黄瓜 200 g、葱和去皮的蒜用流动清水洗净，沥干。用干净刀板将黄瓜切成约 3 mm 厚的斜片，蒜剁末，葱切细。","heat":"不开火","time":"约 5 分钟","seconds":300,"check":"瓜片厚薄相近，葱蒜和瓜片都没有沾到生肉用具。","template":"先洗手，把黄瓜 {0}、葱和去皮的蒜用流动清水洗净，沥干。用干净刀板将黄瓜切成约 3 mm 厚的斜片，蒜剁末，葱切细。"},{"title":"盐渍时调汁","text":"把盐 1.5 g 与瓜片轻拌，静置 10 分钟。期间另用小碗将米醋 8 mL、白糖 3 g、纯辣椒粉 2 g、蒜末 2 g、葱花 5 g 和芝麻油 3 mL 调匀。","heat":"不开火","time":"静置 10 分钟，调汁同步","seconds":600,"check":"碗底渗出水，瓜片仍完整。调味汁先放一旁。","template":"把盐 {1} 与瓜片轻拌，静置 10 分钟。期间另用小碗将米醋 {2}、白糖 {3}、纯辣椒粉 {4}、蒜末 {5}、葱花 {6} 和芝麻油 {7} 调匀。"},{"title":"轻沥水分","text":"倒掉盐渍出的水，把瓜片放进滤篮，轻轻抖动沥水，避免用力抓揉或挤压。","heat":"不开火","time":"约 1 分钟","seconds":60,"check":"篮下不再连续滴水，瓜片边缘没有裂开。","template":"倒掉盐渍出的水，把瓜片放进滤篮，轻轻抖动沥水，避免用力抓揉或挤压。"},{"title":"吃前才拌","text":"把沥干的瓜片放回干净拌菜碗，重新搅匀调料，临上桌才倒入。由底向上翻拌，装盘即食。","heat":"不开火","time":"约 1 分钟","seconds":60,"check":"两面都附有调料，口感脆，碟底没有明显积水。","template":"把沥干的瓜片放回干净拌菜碗，重新搅匀调料，临上桌才倒入。由底向上翻拌，装盘即食。"}],"finish":"一片夹起能看到两面都沾有辣椒碎，入口酸脆。酸味来自米醋，这份现拌菜没有经过发酵。","failures":[["刚装盘就出水","盐渍后没沥净或过早拌醋和糖。咸淡合适时用漏勺捞出装盘，味淡才在沥汁后补少量调味。"],["瓜片软碎","切得太薄或用力搓挤。下次保留约 3 mm 厚度，只抖动滤篮沥水。"]],"swaps":["没有米醋可用清淡的食用白醋，先少量试酸度。","不吃辣可省去辣椒粉，保留米醋、蒜和芝麻的香气。"],"safety":"全程不加热，洗手后用流水洗净蔬果，刀板、碗筷与生肉用具分开。盐渍和拌醋不能替代清洗。核对芝麻及复合调料的过敏原。现拌现吃，剩余部分及时冷藏，不在室温放置发酵。","refs":["clean","allergy"],"lesson":"E01","category":"E","batch":"按人数换算，锅小分批"},{"id":"E01-2","name":"韩式辣酱与芝麻油对照","serves":1,"prep":3,"cook":3,"ingredients":[["韩式辣酱",10,"g","同一罐，每人甲、乙两碟各 5 g"],["凉开水",10,"mL","每人每碟 5 mL"],["芝麻油",3,"滴","教学估量，每人仅乙碟加几滴"],["热米饭",40,"g","熟重教学估量，提前备好，每人均分两口"]],"tools":["同款小碟每人两只","厨房秤","量勺","分用小匙","滴管或滴口油瓶","标记纸"],"steps":[{"title":"分出两碟和两口饭","text":"每人准备甲乙两只小碟。将同罐韩式辣酱 10 g 按人数均分，每人再平分到两碟。热米饭 40 g 也按人数分好，每人留两份等量白饭。","heat":"不开火","time":"约 3 分钟","seconds":180,"check":"每碟辣酱都是 5 g。米饭温度相近，饭量相同。","template":"每人准备甲乙两只小碟。将同罐韩式辣酱 {0} 按人数均分，每人再平分到两碟。热米饭 {3} 也按人数分好，每人留两份等量白饭。"},{"title":"两碟同样调稀","text":"凉开水共 10 mL，按人数均分后每人再分成两份，每碟各加 5 mL。甲乙分别用干净小匙调匀。","heat":"不开火","time":"约 1 分钟","seconds":60,"check":"两碟的颜色与稠度接近，碟底没有未化开的辣酱块。","template":"凉开水共 {1}，按人数均分后每人再分成两份，每碟各加 5 mL。甲乙分别用干净小匙调匀。"},{"title":"只给乙碟添香","text":"把甲碟移开。芝麻油 3 滴 按人数均分，每人只滴入乙碟，轻轻搅匀。甲碟保持原样，勺子不要混用。","heat":"不开火","time":"约 30 秒","seconds":30,"check":"只有乙碟加了芝麻油，两碟都不额外加盐。","template":"把甲碟移开。芝麻油 {2} 按人数均分，每人只滴入乙碟，轻轻搅匀。甲碟保持原样，勺子不要混用。"},{"title":"先闻再配饭","text":"分别闻香。每口饭配同样少量的调好辣酱，先尝甲，再尝乙，不必用完。记录芝麻香在哪一碟出现，以及辣感先后、强弱有没有变。","heat":"不开火","time":"约 1 分 30 秒","seconds":90,"check":"能把闻到的香气和入口后的辣感分两行写。下轮可交换试吃顺序，检查先后顺序的影响。","template":"分别闻香。每口饭配同样少量的调好辣酱，先尝甲，再尝乙，不必用完。记录芝麻香在哪一碟出现，以及辣感先后、强弱有没有变。"}],"finish":"甲乙稀释比例相同，只有乙碟带芝麻油。能描述香气和辣感的不同，尝不出差别也如实记录。","failures":[["乙碟像是更咸","配饭时酱量可能更多。换等量白饭，用相同小匙各取等量调好的酱再比。"],["两碟都有芝麻香","勺子混用，或辣酱本身已含芝麻油。核对配料，换用分开的净匙。"]],"swaps":["可换较温和的韩式辣酱，两碟必须同罐同量。","若想改比其他香气，可将乙碟的芝麻油换成同量可直接拌食的紫苏籽油，另记为新一轮对照，先核实配料。"],"safety":"先确认芝麻以及辣酱中的大豆、小麦等过敏原，选择可直接拌食的产品。建议用现煮熟饭，趁热分装、稍凉再尝。若用剩饭，须及时冷却冷藏，24 小时内仅复热一次至中心至少 74 °C。各人分碟分勺。","refs":["allergy","rice","temp","clean"],"lesson":"E01","category":"E","batch":"按人数换算，锅小分批"},{"id":"E02-1","name":"四色蔬菜拌饭","serves":2,"prep":10,"cook":20,"ingredients":[["热米饭",360,"g","熟重，提前煮好，时间另计"],["鸡蛋",2,"枚","每人一枚"],["菠菜",100,"g",""],["绿豆芽",100,"g","彻底煮熟"],["胡萝卜",80,"g",""],["鲜香菇",100,"g","去硬蒂"],["盐",1,"g","菠菜、豆芽各一半"],["食用油",15,"mL","分三等份"],["芝麻油",6,"mL","菠菜、豆芽各一半"],["韩式辣酱",20,"g","另碟分次加"],["温开水",10,"mL","调辣酱"],["水",1000,"mL","用于煮菜，按锅容量分批"]],"tools":["汤锅","平底锅","宽口大碗","分菜大盘","小碟","漏勺","饭勺","刀板","量具"],"steps":[{"title":"备热饭和分菜盘","text":"另备已经煮好的热米饭 360 g。用流动水洗净蔬菜，胡萝卜切细丝，鲜香菇去硬蒂切薄片。把盐和芝麻油各分两份，食用油分三份。准备大盘，汤锅加水 1000 mL 烧开。","heat":"备料，水用大火煮开","time":"约 10 分钟","seconds":600,"check":"四种菜各自放好。选能留出翻拌空间的宽口碗，水滚后才下菜。","template":"另备已经煮好的热米饭 {0}。用流动水洗净蔬菜，胡萝卜切细丝，鲜香菇去硬蒂切薄片。把盐和芝麻油各分两份，食用油分三份。准备大盘，汤锅加水 {11} 烧开。"},{"title":"焯菠菜","text":"沸水下菠菜，约 1 分钟后捞出摊开。稍凉后轻挤水分，切段，拌入一半盐与一半芝麻油。","heat":"沸水","time":"约 1 分钟","seconds":60,"check":"菠菜熟软，放在盘上没有明显积水。","template":"沸水下菠菜，约 1 分钟后捞出摊开。稍凉后轻挤水分，切段，拌入一半盐与一半芝麻油。"},{"title":"煮透绿豆芽","text":"等水重新烧开，再下绿豆芽。彻底煮熟后捞出沥干，拌入余下的盐与芝麻油。","heat":"保持沸腾","time":"约 3～5 分钟，未熟续煮","seconds":180,"check":"整份豆芽从芽头到茎都熟透才盛，不能只烫过表面。","template":"等水重新烧开，再下绿豆芽。彻底煮熟后捞出沥干，拌入余下的盐与芝麻油。"},{"title":"炒软胡萝卜","text":"平底锅中加入第一份油，炒胡萝卜丝，达到能弯曲的程度就单独盛出。","heat":"中火","time":"约 2 分钟","seconds":120,"check":"丝条能弯曲，又保留形状。","template":"平底锅中加入第一份油，炒胡萝卜丝，达到能弯曲的程度就单独盛出。"},{"title":"煎香菇片","text":"同锅加第二份油，菇片在锅底摊开煎炒，煎熟后盛到大盘空白处。","heat":"中火","time":"约 4 分钟","seconds":240,"check":"水汽减少，菇片边缘微黄，闻得到焦香。","template":"同锅加第二份油，菇片在锅底摊开煎炒，煎熟后盛到大盘空白处。"},{"title":"把蛋两面煎熟","text":"加第三份油，小火打入鸡蛋，处理蛋壳后洗手。约 2 分钟后翻面，继续煎至全熟，换干净锅铲盛出。","heat":"小火","time":"约 2 分钟翻面，再煎至全熟","seconds":120,"check":"蛋白和蛋黄都完全凝固，中心没有流动蛋液。","template":"加第三份油，小火打入鸡蛋，处理蛋壳后洗手。约 2 分钟后翻面，继续煎至全熟，换干净锅铲盛出。"},{"title":"铺四色，另上辣酱","text":"按人数均分热饭和四种配菜，菜分区、蛋居中。把辣酱 20 g 与温开水 10 mL 调匀另盛。每人先加自己那份的一半，从碗边往上翻饭，切开蛋拌匀，尝后再补酱。","heat":"关火","time":"约 2 分钟","seconds":120,"check":"饭粒上色均匀，碗底无大片白饭，也没有一团黏酱。","template":"按人数均分热饭和四种配菜，菜分区、蛋居中。把辣酱 {9} 与温开水 {10} 调匀另盛。每人先加自己那份的一半，从碗边往上翻饭，切开蛋拌匀，尝后再补酱。"}],"finish":"拌前四色分明，煎蛋全熟。拌匀后菇片还有煎香，碗底不积汤，辣酱分散在饭粒之间。","failures":[["拌完碗底出水","菠菜没挤水或豆芽没沥干。下次先在大盘分区检查，倒去多余水分再上饭。"],["有几口特别辣","酱太稠，或一次放完没拌开。把酱团压在碗边，先混一勺饭，再翻进整碗。"],["菇片灰软","锅内太挤，水汽难散。分批单层煎到熟透、边缘微黄。"]],"swaps":["菠菜可换小油菜，粗梗先下锅，熟透后同样沥干切段。","鲜香菇可换口蘑薄片，单独煎熟，等水汽明显减少再盛。"],"safety":"豆芽要彻底煮熟，煎蛋的蛋白和蛋黄都要凝固。优先用现煮热饭。若用剩饭，只取及时分装冷却且冷藏不超过 24 小时的米饭，复热一次至中心至少 74 °C。核对蛋、芝麻和辣酱中的大豆、小麦。","refs":["sprouts","temp","rice","allergy","clean","mushroom"],"lesson":"E02","category":"E","batch":"按人数换算，锅小分批"},{"id":"E03-1","name":"泡菜豆腐锅","serves":2,"prep":8,"cook":25,"ingredients":[["白菜泡菜",200,"g","市售熟成品，沥汁后称重"],["泡菜汁",20,"mL","取自同包泡菜，预留上限，可不用"],["北豆腐",250,"g",""],["洋葱",80,"g",""],["鲜香菇",80,"g","去硬蒂"],["蒜",5,"g",""],["小葱",10,"g",""],["食用油",10,"mL",""],["水",450,"mL","锅底发干可先取用少量"],["纯辣椒粉",1,"g","可选，按辣度调整"]],"tools":["带盖小汤锅","汤勺","筷子","刀板","量杯","厨房秤","小碗"],"steps":[{"title":"沥汁，分开帮叶","text":"泡菜汁 20 mL 另盛。沥出的白菜泡菜 200 g 切约 3 cm 段，帮和叶分开。洗净蔬菜，洋葱切丝，鲜菇去蒂切片，蒜切末，小葱切段。北豆腐切约 1.5 cm 厚的长方片。","heat":"不开火","time":"约 8 分钟","seconds":480,"check":"泡菜汁没有混回菜里，豆腐片厚薄接近。","template":"泡菜汁 {1} 另盛。沥出的白菜泡菜 {0} 切约 3 cm 段，帮和叶分开。洗净蔬菜，洋葱切丝，鲜菇去蒂切片，蒜切末，小葱切段。北豆腐切约 1.5 cm 厚的长方片。"},{"title":"炒洋葱和香菇","text":"锅中放食用油 10 mL，中火炒洋葱和香菇。若锅底变干，先从定量清水里舀一勺润锅。","heat":"中火","time":"约 3 分钟","seconds":180,"check":"洋葱边缘半透明，香菇开始出香。","template":"锅中放食用油 {7}，中火炒洋葱和香菇。若锅底变干，先从定量清水里舀一勺润锅。"},{"title":"先炒菜帮","text":"先放泡菜帮翻炒，让厚实部分受热，锅底过干时仍从定量清水里取水。","heat":"中火","time":"约 2 分钟","seconds":120,"check":"菜帮均匀裹油，边缘开始变软，锅底无焦黑。","template":"先放泡菜帮翻炒，让厚实部分受热，锅底过干时仍从定量清水里取水。"},{"title":"再炒叶片和蒜","text":"加泡菜叶和蒜末，边翻边把锅底的菜带上来。","heat":"中火","time":"约 1 分钟","seconds":60,"check":"蒜香冒出来，叶片软下去，蒜末仍未焦黄。","template":"加泡菜叶和蒜末，边翻边把锅底的菜带上来。"},{"title":"煮软后再尝汤","text":"清水合计 450 mL，把余下部分全部倒入，煮开后转小火，锅盖留缝。从轻微翻滚开始计时。约 10 分钟后夹起厚菜帮，容易弯折再取汤放凉试味。味淡才先加预留汁的四分之一，搅匀后再尝。","heat":"中大火煮开，转小火","time":"微沸约 10 分钟","seconds":600,"check":"菜帮能轻松折弯。汤已有足够咸酸味，就不再加汁。","template":"清水合计 {8}，把余下部分全部倒入，煮开后转小火，锅盖留缝。从轻微翻滚开始计时。约 10 分钟后夹起厚菜帮，容易弯折再取汤放凉试味。味淡才先加预留汁的四分之一，搅匀后再尝。"},{"title":"滑入豆腐","text":"要补辣现在加纯辣椒粉。豆腐从锅边滑下去，舀热汤淋在上面，保持轻微翻滚。","heat":"小火","time":"约 5 分钟","seconds":300,"check":"豆腐中心热透，边角仍完整。未热透就继续煮。","template":"要补辣现在加纯辣椒粉。豆腐从锅边滑下去，舀热汤淋在上面，保持轻微翻滚。"},{"title":"加葱起锅","text":"撒上小葱段，再煮半分钟，关火。用汤勺托住豆腐，连菜带汤分盛。","heat":"小火转关火","time":"30 秒","seconds":30,"check":"有新鲜葱香，每份都舀到豆腐、菜帮和叶片。","template":"撒上小葱段，再煮半分钟，关火。用汤勺托住豆腐，连菜带汤分盛。"}],"finish":"菜帮弯得动，豆腐片能完整舀起、中心热透，汤中能同时尝出泡菜酸香和洋葱的甜味。","failures":[["汤咸得压住了菜味","泡菜本身含盐多或汤蒸发太快。停加泡菜汁，两人份先加约 50 mL 热水，煮开再试。"],["咸度合适，酸味突出","泡菜酸度高。两人份先试加 1 g 白糖，搅匀再尝，若本来就咸应先稀释。"],["豆腐碎在锅底","切得薄或大火翻搅。切成约 1.5 cm 厚片，沿锅边滑入，改用汤勺淋汤。"]],"swaps":["北豆腐可换结实的板豆腐，保持相近厚度。","需要纯植物配方，选能核实未加鱼露、虾酱或动物高汤的白菜泡菜，连泡菜汁一并换掉。"],"safety":"使用保质期内、全程按标签保存的市售泡菜，存放情况不明时不用。先核对鱼露、虾酱和豆腐中的大豆。过敏者还要确认共用器具是否带入过敏原。尝汤另取净勺，豆腐中心很烫。","refs":["clean","allergy","mushroom"],"lesson":"E03","category":"E","batch":"按人数换算，锅小分批"},{"id":"E04-1","name":"平底锅韩式烤牛肉","serves":2,"prep":40,"cook":15,"ingredients":[["牛上脑",300,"g","整块原切，逆纹切片"],["洋葱",100,"g",""],["大葱",20,"g",""],["蒜",8,"g",""],["梨肉",40,"g","去皮后净重"],["食用油",10,"mL","四成炒洋葱，余量分批煎肉"],["熟芝麻",3,"g","最后撒"],["酱油",25,"mL","普通酱油"],["白糖",6,"g",""],["芝麻油",6,"mL","调腌汁"]],"tools":["平底锅","生肉夹","熟食夹","薄片用细探针食品温度计","生熟分用的刀板和盘","擦泥器","带盖碗","量具","冰箱"],"steps":[{"title":"先切蔬果，拌汁","text":"先洗净蔬果。洋葱切约 5 mm 宽的丝，大葱切斜片，蒜切末，去皮梨肉擦成泥。把梨泥、蒜末、酱油 25 mL、白糖 6 g 和芝麻油 6 mL 搅匀。","heat":"不开火","time":"约 5 分钟","seconds":300,"check":"糖粒溶解。若需试味，只取未接触生肉的净汁。","template":"先洗净蔬果。洋葱切约 5 mm 宽的丝，大葱切斜片，蒜切末，去皮梨肉擦成泥。把梨泥、蒜末、酱油 {7}、白糖 {8} 和芝麻油 {9} 搅匀。"},{"title":"逆纹切片","text":"在生肉专用板上找出肌肉纤维走向，垂直于纹路切 4～5 mm 厚的牛肉片。把片逐一分开，拌匀腌汁，盖好。","heat":"不开火","time":"约 5 分钟","seconds":300,"check":"厚度相近，没有大团粘连的肉片。","template":"在生肉专用板上找出肌肉纤维走向，垂直于纹路切 4～5 mm 厚的牛肉片。把片逐一分开，拌匀腌汁，盖好。"},{"title":"盖好冷藏","text":"将腌肉放进冰箱冷藏，清洁双手和接触生肉的器具。到时沥去多余汁液，剩余生腌汁丢弃。暂不下锅的生肉盖好放回冰箱。","heat":"冷藏，4 °C 或以下","time":"30 分钟","seconds":1800,"check":"肉片表面裹有一层薄汁，提起时没有大量汁液滴落。","template":"将腌肉放进冰箱冷藏，清洁双手和接触生肉的器具。到时沥去多余汁液，剩余生腌汁丢弃。暂不下锅的生肉盖好放回冰箱。"},{"title":"炒香双葱","text":"食用油总计 10 mL，先取四成炒洋葱约 3 分钟，边缘变软再放大葱炒 30 秒，盛入干净盘。待锅里水汽散去。","heat":"中火转中大火","time":"约 3 分钟后加大葱，再炒 30 秒","seconds":180,"check":"洋葱柔软，锅底无积水。两人份用 4 mL 油炒葱，余下 6 mL 分给两批肉。","template":"食用油总计 {5}，先取四成炒洋葱约 3 分钟，边缘变软再放大葱炒 30 秒，盛入干净盘。待锅里水汽散去。"},{"title":"分批铺平","text":"按锅底能铺一层的量分批，两人份通常分两批。余油按批均分，每批加一份，用生肉夹把肉片铺开。约 2 分钟后翻面，展开卷边。","heat":"中大火","time":"每批第一面约 2 分钟","seconds":120,"check":"片与片不重叠，接锅面微微上色。若糖汁很快变深，调低一档火。","template":"按锅底能铺一层的量分批，两人份通常分两批。余油按批均分，每批加一份，用生肉夹把肉片铺开。约 2 分钟后翻面，展开卷边。"},{"title":"逐批测中心","text":"另一面约煎 2 分钟，从肉片侧面沿最厚处插入细探针测中心。未达温的继续煎并用清洁探针复测。达温后用熟食夹盛到净盘。每批都重复铺平、翻面与测温。","heat":"中大火，按上色情况调低","time":"每批另一面约 2 分钟，未达温续煎","seconds":120,"check":"原切牛肉片最厚处中心至少 63 °C。下批入锅前确认水汽散去，焦黑残渣须先清理。","template":"另一面约煎 2 分钟，从肉片侧面沿最厚处插入细探针测中心。未达温的继续煎并用清洁探针复测。达温后用熟食夹盛到净盘。每批都重复铺平、翻面与测温。"},{"title":"最后一批离锅再计时","text":"牛肉配上炒好的双葱，撒熟芝麻 3 g。从最后一批达温并离锅起，整盘静置至少 3 分钟再吃。","heat":"关火静置","time":"至少 3 分钟","seconds":180,"check":"每批都已达温，最后一批也静置满 3 分钟，才开始分食。","template":"牛肉配上炒好的双葱，撒熟芝麻 {6}。从最后一批达温并离锅起，整盘静置至少 3 分钟再吃。"}],"finish":"肉片边缘有微焦的香气，盘底只留少许汁液。每批中心都达到至少 63 °C，静置均满 3 分钟。","failures":[["一下锅就积汤","腌汁没沥净或一次铺了两层。沥掉多余汁液，减少每批肉量，让水汽散去再下下一批。"],["第二批有焦苦味","残留糖汁持续受热。关火等锅降温，洗掉焦黑残渣，擦干再加油，下一批火力调低一档。"],["肉片嚼起来长而韧","切片顺着纤维或厚薄不一。下次先看纹路，逆纹切成 4～5 mm 厚的片。"]],"swaps":["可换成同等厚度的原切牛肉片，确认非绞肉、拼接肉或机械嫩化肉。","普通酱油可换生抽，先少放，趁腌汁还未接触生肉时试味。"],"safety":"只在冰箱冷藏腌制，生熟夹和盘分开，剩余生腌汁丢弃。本配方只用整块原切牛肉，逐批确认中心至少 63 °C，静置至少 3 分钟。绞牛肉须至少 71 °C，不按本配方替换。核对芝麻、大豆和小麦。","refs":["clean","temp","allergy"],"lesson":"E04","category":"E","batch":"按人数换算，锅小分批"},{"id":"F01-1","name":"红茶浸泡对照","serves":1,"prep":3,"cook":10,"ingredients":[["红茶",4,"g","同一款，甲乙各 2 g"],["饮用水",240,"mL","同温，每杯 120 mL"]],"tools":["同款耐热杯两只","滤茶篮两只","电子秤","量杯","热水壶","计时器","温度计"],"steps":[{"title":"分茶，标杯","text":"每人做甲乙一对。分别称红茶 2 g 入两只滤茶篮。将饮用水加热，水温按茶叶包装建议，记录实际温度。这组茶量与水量为课程试配。","heat":"热水壶","time":"约 3 分钟","seconds":180,"check":"杯子等大、茶叶同批，先把两杯各 120 mL 热水分好。","template":"每人做甲乙一对。分别称红茶 2 g 入两只滤茶篮。将饮用水加热，水温按茶叶包装建议，记录实际温度。这组茶量与水量为课程试配。"},{"title":"两杯同时开始","text":"将两只滤茶篮同时放入甲乙杯，立即计时。到 1 分钟提起甲杯茶篮，勿挤压，乙杯继续浸泡。","heat":"离火浸泡","time":"1 分钟","seconds":60,"check":"甲杯无茶叶继续浸泡，乙杯仍有完整茶篮。","template":"将两只滤茶篮同时放入甲乙杯，立即计时。到 1 分钟提起甲杯茶篮，勿挤压，乙杯继续浸泡。"},{"title":"让乙杯多泡四分钟","text":"沿用同一计时起点，在总计 5 分钟时提起乙杯茶篮。若使用本步倒计时，只计剩余 4 分钟。","heat":"离火浸泡","time":"再泡 4 分钟","seconds":240,"check":"乙比甲多泡 4 分钟，滤出动作相同。颜色可记，先别凭色泽猜苦涩。","template":"沿用同一计时起点，在总计 5 分钟时提起乙杯茶篮。若使用本步倒计时，只计剩余 4 分钟。"},{"title":"等到温度相近","text":"两杯都放到温度相近、入口舒适再比较。先分别闻香，各尝一小口，留意茶汤离口后舌头的味道和牙龈的触感。","heat":"自然放凉","time":"约 5 分钟起检查","seconds":300,"check":"过热就继续等。记录哪杯的苦或涩感持续更久，允许写“未分出差别”。","template":"两杯都放到温度相近、入口舒适再比较。先分别闻香，各尝一小口，留意茶汤离口后舌头的味道和牙龈的触感。"}],"finish":"两杯用同一款红茶、相同水量和起始水温，分别浸泡 1 和 5 分钟。能把入口的苦味与离口后的收敛感分开写。","failures":[["两杯温差明显","甲杯更早过滤，先等乙杯降到接近甲杯的温度再比。"],["乙杯茶渣很多","挤压滤袋或滤网过粗会改变口感。换成相同细网茶篮，自然滴干。"]],"swaps":["同款、同克重的袋泡红茶可直接替代散茶。改用低因茶时两杯一起换，另记品牌。"],"safety":"热杯放稳，提茶篮防烫，凉到舒适再小口比较。茶含咖啡因，低因茶仍可能有残留，敏感者可只闻香、观察色泽。","refs":["clean","caffeine"],"lesson":"F01","category":"F","batch":"每人一组，逐组制作"},{"id":"F04-1","name":"分段手冲咖啡","serves":1,"prep":5,"cook":4,"ingredients":[["咖啡豆",22,"g","每壶现磨，中等粗细"],["饮用水",350,"g","每壶正式注水，约 93 ℃"],["润纸用饮用水",50,"g","另备，估量，润纸后倒掉"]],"tools":["手冲滤杯","配套滤纸","耐热分享壶","磨豆机","电子秤","温控手冲壶","可连续计时的秒表","耐热杯"],"steps":[{"title":"润纸，再上粉归零","text":"每人单独冲一壶。加热饮用水，装好滤纸，用另备的热水润透纸壁，倒掉壶里的润纸水。磨 22 g 咖啡豆，壶与滤杯同放秤上，倒粉后轻摇铺平，归零。","heat":"水温约 93 ℃","time":"约 5 分钟","seconds":300,"check":"滤纸贴壁，分享壶清空，秤读 0 g。正式注水开始后始终不归零。","template":"每人单独冲一壶。加热饮用水，装好滤纸，用另备的热水润透纸壁，倒掉壶里的润纸水。磨 22 g 咖啡豆，壶与滤杯同放秤上，倒粉后轻摇铺平，归零。"},{"title":"0 秒 · 闷蒸至 50 g","text":"另开连续计时，从第一滴接触粉层算起。由中心往外小圈注水至 50 g，停水，等到第 40 秒。","heat":"约 93 ℃ 热水","time":"首段共 40 秒","seconds":40,"check":"尽量润湿所有干粉。观察鼓起和排气，气泡多寡不能评定好坏。","template":"另开连续计时，从第一滴接触粉层算起。由中心往外小圈注水至 50 g，停水，等到第 40 秒。"},{"title":"第 40 秒 · 累计 150 g","text":"均匀绕圈再回中，秤到 150 g 即停。注意每段时间包括注水与停水，若翻页耽误，以连续计时为准。","heat":"约 93 ℃ 热水","time":"本段 30 秒","seconds":30,"check":"看秤上的总数，观察液面是否均匀下降。","template":"均匀绕圈再回中，秤到 150 g 即停。注意每段时间包括注水与停水，若翻页耽误，以连续计时为准。"},{"title":"第 70 秒 · 累计 250 g","text":"保持水流稳定，补到 250 g。若刚才到了 165 g，这一段只补 85 g。","heat":"约 93 ℃ 热水","time":"本段 30 秒","seconds":30,"check":"留意粉面高低，水位接近滤杯边缘时先停，避免溢出。","template":"保持水流稳定，补到 250 g。若刚才到了 165 g，这一段只补 85 g。"},{"title":"第 100 秒 · 累计 350 g","text":"缓慢注至 350 g 停水，等主要水流滴完。从开始算约 150～210 秒，移开滤杯并记实际总时间。","heat":"注水后离热","time":"本段约 50～110 秒","seconds":50,"check":"以秤上累计注水量为准。粉层会截留水分，壶中成品会少于 350 g。","template":"缓慢注至 350 g 停水，等主要水流滴完。从开始算约 150～210 秒，移开滤杯并记实际总时间。"},{"title":"搅匀再比较","text":"轻轻摇匀分享壶，倒入耐热杯。温热不烫时与稍凉后各闻一次，按需小口试味。","heat":"离热","time":"约 30 秒起检查","seconds":30,"check":"记录香气、酸甜苦、厚薄与余味。仍烫时延后品尝。","template":"轻轻摇匀分享壶，倒入耐热杯。温热不烫时与稍凉后各闻一次，按需小口试味。"}],"finish":"每壶 22 g 粉、累计 350 g 水，记下实际滴完时间与两种温度下的风味。总时长是调试线索。","failures":[["流得快，尖酸而薄","先看有无干粉。润湿均匀且水量无误时，下次只把研磨调细一点。"],["流得慢，苦涩持久","细粉可能阻碍排水。保持粉量、水温和节奏不变，下次略磨粗。"],["第二段注水过量","把实际累计数从下一个目标中减掉，别再机械追加 100 g。"]],"swaps":["可用中等研磨的手冲预磨粉，记录开袋日。想减咖啡因可用低因豆，另建一组记录。"],"safety":"确认壶、杯耐热且滤杯稳固，倒净润纸水时避开热蒸汽。咖啡因含量因豆和冲法而异，低因豆仍可能含少量咖啡因，无需喝完整壶。","refs":["clean","caffeine"],"lesson":"F04","category":"F","batch":"每人一组，逐组制作"},{"id":"F05-1","name":"意式浓缩咖啡","serves":1,"prep":4,"cook":2,"ingredients":[["咖啡豆",18,"g","每杯用中焙豆，磨细后按入粉重量复核"],["饮用水",500,"mL","水箱备水估量，按机型水位线调整，非实际出液量"]],"tools":["半自动意式咖啡机","适配 18 g 的双份粉碗及手柄","磨豆机","压粉器","电子秤","耐热小杯","计时器"],"steps":[{"title":"按机型备水预热","text":"每杯独立萃取。按说明书向水箱加饮用水并预热，机器就绪后再开始备粉。擦干粉碗，称入 18 g 细粉。","heat":"机器预热","time":"就绪后备粉约 3 分钟","seconds":180,"check":"先确认粉碗容量合适。水箱备水量只供准备，实际水位以机器要求为准，预热时长另计。","template":"每杯独立萃取。按说明书向水箱加饮用水并预热，机器就绪后再开始备粉。擦干粉碗，称入 18 g 细粉。"},{"title":"让粉面平整","text":"打散结块，铺匀后水平压实。擦去边缘散粉，按说明书将手柄锁紧。耐热杯放到秤上归零。","heat":"预热就绪","time":"约 1 分钟","seconds":60,"check":"粉面平整、手柄稳固、秤读 0 g。若锁不紧，先停机并按说明书检查。","template":"打散结块，铺匀后水平压实。擦去边缘散粉，按说明书将手柄锁紧。耐热杯放到秤上归零。"},{"title":"启动，盯住出液重量","text":"启动萃取的同时计时，全程看秤，接近 36 g 时及时停机。中焙豆的参考窗口为 25～35 秒，提前到量也要停，记下实际秒数。","heat":"机器加压萃取","time":"约 25～35 秒","seconds":25,"check":"若出液忽快忽慢或喷溅，记录流态，先检查布粉。异常时按说明书停机，切勿带压卸手柄。","template":"启动萃取的同时计时，全程看秤，接近 36 g 时及时停机。中焙豆的参考窗口为 25～35 秒，提前到量也要停，记下实际秒数。"},{"title":"记录第一口","text":"待机器结束萃取，移杯搅匀，等到不烫再尝。记录干粉、出液、秒数和余味。手柄须等机器按说明书完成泄压后再处理。","heat":"离热","time":"约 1 分钟起检查","seconds":60,"check":"用克数核对粉液比约 1∶2，泡沫厚度不会替代重量读数。","template":"待机器结束萃取，移杯搅匀，等到不烫再尝。记录干粉、出液、秒数和余味。手柄须等机器按说明书完成泄压后再处理。"}],"finish":"单杯粉重 18 g、目标出液约 36 g。核对时间和流态后，再用酸、苦、涩和厚薄决定是否调整。","failures":[["很快就到 36 g，口感偏薄","先复称干粉。粉量足、布粉匀时试着略磨细。"],["滴得慢且苦涩","先查粉碗是否装得过满。容量合适时略磨粗。"],["同杯又尖酸又干涩","可能有通道效应。下次先打散结块、水平压粉，再判断研磨度。"]],"swaps":["可换意式用低因豆，仍需重新校准研磨。没有机器可读本课两张出液记录，先做诊断练习。"],"safety":"按机型说明书操作，萃取前确认手柄锁紧，萃取中或未泄压时不得拆卸。避开高温金属与蒸汽。咖啡因敏感者可只记录流态和香气。","refs":["espresso","caffeine","clean"],"lesson":"F05","category":"F","batch":"每人一组，逐组制作"},{"id":"F09-1","name":"橙皮香柠檬水对照","serves":1,"prep":3,"cook":2,"ingredients":[["柠檬汁",20,"mL","无糖、经杀菌，甲乙各 10 mL"],["基础糖浆",20,"mL","糖与水等质量，每杯 10 mL"],["冷饮用水",160,"mL","每杯 80 mL"],["鲜橙皮",1,"片","现取薄片，只给乙杯增香"]],"tools":["同款玻璃杯两只","小量杯","搅拌匙","果蔬削皮器","洁净砧板"],"steps":[{"title":"洗橙，标杯","text":"每人一对，标为甲乙。先洗手，用流动清水充分冲洗完整鲜橙，擦干后薄削一片有色外皮。糖浆提前用等质量白砂糖和温饮用水溶匀、放凉，另计时间。每人用糖浆 20 mL。每批可用白砂糖 30 g 加温饮用水 30 g 搅匀放凉，按需分批，量取配方所需体积。","heat":"不加热","time":"约 3 分钟","seconds":180,"check":"外皮新鲜，无腐坏，避免带大片白瓤。只取食用鲜橙皮。","template":"每人一对，标为甲乙。先洗手，用流动清水充分冲洗完整鲜橙，擦干后薄削一片有色外皮。糖浆提前用等质量白砂糖和温饮用水溶匀、放凉，另计时间。每人用糖浆 20 mL。每批可用白砂糖 30 g 加温饮用水 30 g 搅匀放凉，按需分批，量取配方所需体积。"},{"title":"同量调底","text":"甲乙各量入 10 mL 柠檬汁、10 mL 基础糖浆、80 mL 冷饮用水，用干净的匙搅匀。","heat":"冷调","time":"约 1 分钟","seconds":60,"check":"两杯各约 100 mL，温度相同，糖浆取自同一批。","template":"甲乙各量入 10 mL 柠檬汁、10 mL 基础糖浆、80 mL 冷饮用水，用干净的匙搅匀。"},{"title":"只给乙杯加香","text":"将甲杯移开。把橙皮有色面朝向乙杯液面，轻折外皮，让少量油雾落到杯面，随即拿走果皮。","heat":"冷调","time":"约 10 秒","seconds":10,"check":"乙杯可闻到橙皮香。不要再加橙汁或糖浆。","template":"将甲杯移开。把橙皮有色面朝向乙杯液面，轻折外皮，让少量油雾落到杯面，随即拿走果皮。"},{"title":"先闻再尝","text":"两杯分别闻香，再各尝一口，记下哪杯闻起来较甜、哪杯入口较甜。","heat":"不加热","time":"约 50 秒","seconds":50,"check":"揭晓时核对两杯均有 10 mL 糖浆。闻香带来的差异与实际加糖量分开写。","template":"两杯分别闻香，再各尝一口，记下哪杯闻起来较甜、哪杯入口较甜。"}],"finish":"甲乙两杯酸甜配方相同，只有乙杯上方挤过橙皮。能说清闻香差异与入口甜感是否一致。","failures":[["橙香不明显","果皮干瘪或折反了方向。用新鲜外皮，有色面朝向液面。"],["乙杯多出明显苦味","可能让白瓤长时间浸泡。重做时只在杯面上方挤皮油，随即拿走。"]],"swaps":["可用同样洗净的柠檬外皮代替橙皮，记录为另一组香气。"],"safety":"先洗手和清洗整果，果皮油雾避开眼睛。选用经杀菌的果汁，果皮与即饮材料远离生肉用具。对柑橘过敏者跳过本实作。","refs":["clean","juice","allergy"],"lesson":"F09","category":"F","batch":"每人一组，逐组制作"},{"id":"F10-1","name":"青柠气泡茶对照","serves":1,"prep":2,"cook":3,"ingredients":[["无糖红茶",100,"mL","提前泡好放凉，每杯 50 mL"],["青柠汁",20,"mL","无糖、经杀菌，每杯 10 mL"],["基础糖浆",15,"mL","甲 5 mL，乙 10 mL"],["冷饮用水",15,"mL","甲 10 mL，乙 5 mL"],["无糖气泡水",90,"mL","每杯 45 mL，最后加入"]],"tools":["同款玻璃杯两只","带 5 mL 刻度的小量杯","搅拌匙","备糖浆用电子秤和耐热杯"],"steps":[{"title":"备好两份茶底","text":"每人做甲乙一对。用放凉的红茶和本课提前备好的等质量糖水糖浆。两杯各量入无糖红茶 50 mL、青柠汁 10 mL。每人做完 F10 两组共需糖浆 25 mL。每批可用白砂糖 30 g 加温饮用水 30 g 搅匀放凉，按需分批，量取配方所需体积。","heat":"冷调","time":"约 2 分钟","seconds":120,"check":"两杯各 60 mL，茶与果汁分别取自同一批。备茶、制糖浆与放凉时间另计。","template":"每人做甲乙一对。用放凉的红茶和本课提前备好的等质量糖水糖浆。两杯各量入无糖红茶 50 mL、青柠汁 10 mL。每人做完 F10 两组共需糖浆 25 mL。每批可用白砂糖 30 g 加温饮用水 30 g 搅匀放凉，按需分批，量取配方所需体积。"},{"title":"交换糖浆与冷水的量","text":"甲放 5 mL 糖浆和 10 mL 冷饮用水，乙放 10 mL 糖浆和 5 mL 冷饮用水。分别轻搅均匀。","heat":"冷调","time":"约 1 分钟","seconds":60,"check":"两杯此时各 75 mL。杯底没有聚集的糖浆，杯子里都不加冰。","template":"甲放 5 mL 糖浆和 10 mL 冷饮用水，乙放 10 mL 糖浆和 5 mL 冷饮用水。分别轻搅均匀。"},{"title":"最后加气泡","text":"开一瓶冷藏无糖气泡水，沿两杯杯壁分别缓加 45 mL，勿用密闭容器摇晃。","heat":"冷调","time":"约 1 分钟","seconds":60,"check":"每杯约 120 mL，气泡强度接近时马上对照。","template":"开一瓶冷藏无糖气泡水，沿两杯杯壁分别缓加 45 mL，勿用密闭容器摇晃。"},{"title":"记录酸味的变化","text":"先闻青柠香，再分别感受酸、甜和气泡刺激。把实际加了多少果汁和感觉多酸分成两栏。","heat":"不加热","time":"约 1 分钟","seconds":60,"check":"若乙杯酸感减弱，先核对糖浆差别，不能据此推算 pH。","template":"先闻青柠香，再分别感受酸、甜和气泡刺激。把实际加了多少果汁和感觉多酸分成两栏。"}],"finish":"每杯约 120 mL，茶、青柠汁与气泡水相等。能说清甜度变化是否影响自己对酸味的判断。","failures":[["一杯明显更淡","只增加糖浆却没相应减水，或多放了冰。按各 75 mL 茶底重新核对。"],["气泡一强一弱","开瓶后间隔过长或大力搅动。先搅茶底，最后沿杯壁连续分装气泡水。"]],"swaps":["两杯可同换为等量无糖低因红茶。若需避免咖啡因，可用已核实不含咖啡因的无糖饮品作茶底。"],"safety":"用清洁器具、经杀菌的青柠汁和妥善冷藏的茶汤，现调现用。红茶含咖啡因，低因茶仍可能有残留。气泡水不要密封摇晃。","refs":["clean","juice","caffeine"],"lesson":"F10","category":"F","batch":"每人一组，逐组制作"},{"id":"F10-2","name":"橙香冷咖啡对照","serves":1,"prep":3,"cook":3,"ingredients":[["无糖黑咖啡",60,"mL","已放凉，每杯 30 mL"],["基础糖浆",10,"mL","糖与水等质量，每杯 5 mL"],["冷饮用水",105,"mL","甲 35 mL，乙 70 mL"],["鲜橙皮",2,"片","同一只橙，大小相近"]],"tools":["同款玻璃杯两只","带刻度的小量杯","搅拌匙","果蔬削皮器","洁净砧板","备糖浆用电子秤和耐热杯"],"steps":[{"title":"取两片外皮","text":"每人做甲乙一对。先洗手，完整鲜橙用流动清水充分冲净擦干。薄削两片大小相近的有色外皮，备好冷却的黑咖啡及糖浆。每人做完 F10 两组共需糖浆 25 mL。每批可用白砂糖 30 g 加温饮用水 30 g 搅匀放凉，按需分批，量取配方所需体积。","heat":"不加热","time":"约 3 分钟","seconds":180,"check":"避免大片白瓤。咖啡和糖浆的制作、冷却时间另计。","template":"每人做甲乙一对。先洗手，完整鲜橙用流动清水充分冲净擦干。薄削两片大小相近的有色外皮，备好冷却的黑咖啡及糖浆。每人做完 F10 两组共需糖浆 25 mL。每批可用白砂糖 30 g 加温饮用水 30 g 搅匀放凉，按需分批，量取配方所需体积。"},{"title":"混合后再均分","text":"把 60 mL 放凉的黑咖啡与 10 mL 本课提前备好的基础糖浆搅匀，均分到甲乙杯。","heat":"冷调","time":"约 1 分钟","seconds":60,"check":"两杯各约 35 mL，其中黑咖啡各 30 mL。","template":"把 60 mL 放凉的黑咖啡与 10 mL 本课提前备好的基础糖浆搅匀，均分到甲乙杯。"},{"title":"改变冷水量","text":"甲加 35 mL 冷饮用水，乙加 70 mL，分别轻搅。每杯上方各轻折一片橙皮，有色面朝向液体，挤过油雾后拿走果皮。","heat":"冷调","time":"约 1 分钟","seconds":60,"check":"甲约 70 mL，乙约 105 mL。两杯都不加冰，橙皮处理一致。","template":"甲加 35 mL 冷饮用水，乙加 70 mL，分别轻搅。每杯上方各轻折一片橙皮，有色面朝向液体，挤过油雾后拿走果皮。"},{"title":"追踪苦甜与余味","text":"先分别闻香，随后各尝一小口。记下咖啡的苦感、糖浆的甜感和余味延续时间。","heat":"不加热","time":"约 1 分钟","seconds":60,"check":"分开记录体积与感受。乙杯的原液占比较小，两杯的原咖啡总量却相同。","template":"先分别闻香，随后各尝一小口。记下咖啡的苦感、糖浆的甜感和余味延续时间。"}],"finish":"一份相同咖啡糖浆底，两种稀释程度。能用原液占比解释浓淡，并独立记录橙香、苦甜和余味。","failures":[["甲乙甜感差异异常大","先查糖浆是否沉底，混合均匀后再等量分杯。"],["一杯只有橙味","橙皮大小或挤压程度差太多。取同一只橙的相邻外皮，轻折幅度相近。"]],"swaps":["可换等量无糖浓茶，茶仍含咖啡因。也可换放凉的低因黑咖啡，记得两杯同换。"],"safety":"整果先洗再削，使用洁净工具和妥善冷藏的咖啡。低因咖啡仍可能有咖啡因，加水只降低浓度。对柑橘过敏者可两杯都去掉橙皮。","refs":["clean","caffeine","allergy"],"lesson":"F10","category":"F","batch":"每人一组，逐组制作"}],"books":{},"refs":{"avoid":["避免饮酒的人群","美国 CDC","未达到饮酒法定年龄者、孕期或可能怀孕者应避免饮酒。课程中的酒类资料可全程用文字阅读与无酒精练习完成。","https://www.cdc.gov/alcohol/about-alcohol-use/moderate-alcohol-use.html"],"clean":["清洁、分开与冷藏","美国 FoodSafety.gov","肥皂搓手至少 20 秒，蔬果流水洗净，生肉、鱼、蛋不冲洗。生熟器具分用，易腐食物分小份浅盒，2 小时内冷藏，环境超过 32 °C 时限 1 小时。冷藏室不高于 4 °C。","https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety"],"temp":["最低安全中心温度","美国 FoodSafety.gov","测最厚处，避开骨、脂肪和锅底。禽肉及剩菜复热 74 °C，绞牛肉、绞猪肉和蛋类菜肴 71 °C，整蛋煮至蛋白蛋黄都凝固。鱼柳 63 °C。整切牛、猪、羊排 63 °C 且至少静置 3 分钟。","https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures"],"rice":["剩饭降温与复热","英国食品标准局 FSA","分小份，尽快冷却，最好在 1 小时内冷藏，24 小时内吃完。不要留在电饭锅里慢慢凉。最多复热一次，整份充分热透。复热温度另参照美国中心温度表。","https://www.gov.uk/government/publications/home-food-fact-checker/home-food-fact-checker#rice"],"allergy":["过敏原与交叉接触","美国食品药品管理局 FDA","查主料、酱汁、汤底及配料标签，注意共用工具和油锅。替代方案仍需重新核查，无法确认就不要供应。每个人的过敏原可能不同。","https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"],"potato":["土豆的天然毒素","香港食物安全中心","选择完好、无绿斑、无芽的土豆。课程采用保守做法，发绿、发芽或腐烂的整颗弃用，不能靠烹煮消除毒素。","https://www.cfs.gov.hk/tc_chi/multimedia/multimedia_pub/multimedia_pub_fsf_88_02.html"],"mushroom":["食用菇的选购和处理","香港食物安全中心","选来源可靠的食用菇，洗净、彻底煮熟，不采食来源不明的野菇。"],"sprouts":["芽菜与生鲜蔬果","美国 FDA","绿豆芽等芽菜可能携带致病菌，课程采用彻底煮熟的做法。高风险人群应避免生食或吃未熟芽菜。","https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely"],"milk":["牛奶的选择","美国疾病控制与预防中心 CDC","选用经过巴氏杀菌等安全处理的乳品，不使用生奶。","https://www.cdc.gov/food-safety/foods/raw-milk.html"],"juice":["果汁的选择","美国 FDA","使用已经巴氏杀菌或经有效杀菌处理的果汁，核查包装说明。","https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-juice-safety"],"caffeine":["咖啡因与个体差异","美国 FDA","把茶、咖啡等来源一起考虑。敏感程度因人而异，低因饮品仍可能有咖啡因。可只闻香、少量试味或改用不含咖啡因的对照物。","https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much"],"espresso":["意式机手柄与压力","Breville BES880 说明书，第 5 页","萃取前锁紧手柄，萃取中严禁拆卸，远离热水和蒸汽。实际操作以所用机型说明书为准。"],"alcohol":["酒精与健康风险","世界卫生组织 WHO","饮酒存在健康风险。这里通过阅读酒标、风味描述和无酒精对照学习，无需购买或饮用酒类。","https://www.who.int/news-room/fact-sheets/detail/alcohol"],"mix":["咖啡因与酒精","美国 CDC","咖啡因不能抵消酒精的影响。不要用咖啡解酒，酒后不驾车。","https://www.cdc.gov/alcohol/about-alcohol-use/alcohol-caffeine.html"],"flour":["生面粉的处理","美国 FDA","普通面粉属于生原料，充分煮熟后再尝。用过的手、台面和工具要洗净，防止生粉污染即食食物。","https://www.fda.gov/food/buy-store-serve-safe-food/handling-flour-safely-what-you-need-know"]},"flavors":{"terms":[{"name":"香气","type":"感官","description":"鼻子辨认出的气味，可由大类逐渐缩小到身边的具体物品。","example":"先写果香，想起剥橙子时的气味后再写橙皮香。","lesson":"F01"},{"name":"酸感","type":"感官","description":"在舌头上感到的酸味强弱，还可描述明亮、柔和或尖锐。","example":"柠檬汁可以作参照。甜感会影响对酸味的判断。","lesson":"F01"},{"name":"甜感","type":"感官","description":"入口尝到的甜味。闻起来像糖果和实际尝到的甜可分开记。","example":"用同一批糖浆，比较甲乙两杯青柠茶。","lesson":"F01"},{"name":"苦味","type":"感官","description":"舌头尝到的基本味之一，和口腔发紧可同时发生。","example":"浓茶离口后，舌头上仍能感到一点苦。","lesson":"F01"},{"name":"涩感","type":"感官","description":"舌面、牙龈或口腔内壁发紧、发干的触觉。","example":"同款红茶浸泡 1 分钟和 5 分钟后比较口腔摩擦感。","lesson":"F01"},{"name":"醇厚度","type":"感官","description":"饮料在口腔中的分量感。轻盈、厚实都可以是舒服的表现。","example":"可用水与牛奶的轻重作想象参照。","lesson":"F01"},{"name":"滑润","type":"感官","description":"液体经过舌面时阻力较小、触感顺滑。","example":"试着把“薄而滑”和“厚而涩”各想象一次。","lesson":"F01"},{"name":"气泡感","type":"感官","description":"小气泡给舌面和上颚带来的跳动或刺感。","example":"先记气泡刺激，再判断青柠汁的酸。","lesson":"F01"},{"name":"余味","type":"感官","description":"液体离口后仍保留的味道、香气及持续时间。","example":"茶香先消退，舌面苦味又留了几秒。","lesson":"F01"},{"name":"果香","type":"香气","description":"联想到果实的气味，可进一步区分鲜果、熟果和果干。","example":"红苹果、熟李子、红枣分属不同方向。","lesson":"F01"},{"name":"花香","type":"香气","description":"类似花朵的清香或甜香。先记大类，认得出再写品种。","example":"若只觉得像白色花朵，记“白花”即可。","lesson":"F01"},{"name":"柑橘皮香","type":"香气","description":"折开橙皮时闻到的挥发性香气，和果汁的酸味可分辨。","example":"同量柠檬水，只给乙杯挤橙皮油雾。","lesson":"F01"},{"name":"阿拉比卡","type":"原料","description":"Arabica，小粒种咖啡。树种之下还可分多个品种。","example":"波旁与卡杜拉各半也可标 100% 阿拉比卡。","lesson":"F02"},{"name":"罗布斯塔","type":"原料","description":"Robusta，市场上对中粒种咖啡的常用称呼，常见较厚口感与明显苦味。","example":"同样克数的不同种咖啡，咖啡因含量也可能不同。","lesson":"F02"},{"name":"圆豆","type":"原料","description":"Peaberry，一枚果实中常因只有一颗种子发育而形成的圆形豆。","example":"看到圆豆字样，仍需另查品种和产地。","lesson":"F02"},{"name":"单一产地","type":"原料","description":"Single Origin，包装标示来自某一地理范围，范围可大可小。","example":"哥伦比亚 Huila 还不能定位到某一庄园。","lesson":"F02"},{"name":"拼配","type":"原料","description":"Blend，把不同批次按目标组合，使香气或口感互补。","example":"一批提供厚度，另一批补果香。","lesson":"F02"},{"name":"风味描述","type":"原料","description":"借熟悉的气味或味道提示杯中风格，判断添加物还需看配料。","example":"标签写榛子香，过敏者要另行核对过敏原信息。","lesson":"F02"},{"name":"日晒","type":"处理","description":"Natural，让咖啡鲜果带皮肉整颗干燥。","example":"可能有熟莓果或果干香，看到晒床还需看果皮是否保留。","lesson":"F03"},{"name":"水洗","type":"处理","description":"Washed，去皮肉和大部分果胶后干燥。","example":"水洗豆也可用日光干燥，杯中有时有清晰的柑橘香。","lesson":"F03"},{"name":"蜜处理","type":"处理","description":"Honey，保留部分或全部果胶，去掉皮肉后带胶干燥。","example":"“蜜”形容黏稠果胶，无法据此判断有没有添加蜂蜜。","lesson":"F03"},{"name":"厌氧发酵","type":"处理","description":"Anaerobic Fermentation，发酵阶段限制氧气供应。","example":"之后整果干燥，就能同时出现“厌氧”和“日晒”。","lesson":"F03"},{"name":"浅焙","type":"处理","description":"相对较早结束烘焙，常可找鲜果、花朵或明亮酸感。","example":"同批豆先闻花香，稍凉后再记酸甜。","lesson":"F03"},{"name":"中焙","type":"处理","description":"常能同时辨出熟果甜香与烘烤气息的一段焙度。","example":"比较焦糖与烤坚果哪种香气更突出。","lesson":"F03"},{"name":"深焙","type":"处理","description":"烘焙程度较深，烘烤香与苦味常更明显。","example":"试着把巧克力香、苦味、干涩分别记在不同栏。","lesson":"F03"},{"name":"烤坚果香","type":"香气","description":"像烤过的榛子一类坚果的温暖香气。","example":"咖啡加奶后，原先的烘烤香是否仍能辨出？","lesson":"F03"},{"name":"焦糖香","type":"香气","description":"让人想到糖受热变色后的甜香。","example":"先闻是否像焦糖，再尝舌头上甜感有多强。","lesson":"F03"},{"name":"烟熏香","type":"香气","description":"像木柴燃烧时烟气的气味。","example":"深焙豆可能同时带烟熏、烤面包或巧克力气息。","lesson":"F03"},{"name":"萃取","type":"冲煮","description":"Extraction，水从咖啡粉中带出可溶物的过程。","example":"水穿过纸滤粉层，香味成分进入壶里。","lesson":"F04"},{"name":"浓度","type":"冲煮","description":"TDS 表示总溶解固体在饮料中的质量占比。","example":"200 g 咖啡液里有 3 g 溶出物，浓度是 1.5%。","lesson":"F04"},{"name":"萃取率","type":"冲煮","description":"Extraction Yield，进入杯中的咖啡溶出物占原干粉质量的比例。","example":"从 15 g 干粉取得 3 g 溶出物，萃取率是 20%。","lesson":"F04"},{"name":"法压","type":"冲煮","description":"咖啡粉先浸泡，再用金属网分离，常留较多油脂和细粉。","example":"把同款豆的法压与纸滤咖啡放在一起比较厚薄。","lesson":"F04"},{"name":"冷萃","type":"冲煮","description":"Cold Brew，在低温下长时间浸泡再过滤。","example":"冰美式则是先做好浓缩，再添水和冰。","lesson":"F04"},{"name":"粉水比","type":"冲煮","description":"干粉质量与冲煮时注入的水量之比，先说明称量口径。","example":"22 g 咖啡粉配 350 g 水，约 1∶16。","lesson":"F04"},{"name":"闷蒸","type":"冲煮","description":"Bloom，手冲初段用少量水润湿粉层、让气体逸出。","example":"本练习闷蒸注至累计 50 g，等到第 40 秒再续水。","lesson":"F04"},{"name":"研磨度","type":"冲煮","description":"咖啡粉颗粒的粗细程度，会影响水经过粉层的速度和萃取。","example":"流速快且酸薄时，先确认粉层均匀，再试着略磨细。","lesson":"F04"},{"name":"单薄","type":"冲煮","description":"入口的分量感和味道支撑较弱，常需要结合流速判断。","example":"咖啡流得很快，同时尖酸、单薄，可复查研磨度。","lesson":"F04"},{"name":"粉液比","type":"冲煮","description":"干粉质量与实际流入杯中饮料质量之比。","example":"18 g 粉取 36 g 浓缩，粉液比为 1∶2。","lesson":"F05"},{"name":"咖啡油脂泡沫","type":"冲煮","description":"Crema，意式浓缩表面的一层泡沫，厚薄会影响体积读数。","example":"记录浓缩出液时，用秤称重便于复现。","lesson":"F05"},{"name":"通道效应","type":"冲煮","description":"Channeling，水偏向通过低阻力区域，导致粉饼各处萃取不同。","example":"出液忽快忽慢又喷溅，先查布粉和压粉。","lesson":"F05"},{"name":"长萃","type":"冲煮","description":"Lungo，干粉量相同，额外让水流过粉饼，收集更多咖啡液。","example":"与做好浓缩再加水的美式比较，水走的路径不同。","lesson":"F05"},{"name":"短萃","type":"冲煮","description":"Ristretto，同样干粉量下收取较少咖啡液。","example":"在出液记录里比较目标液重，避免只看杯型。","lesson":"F05"},{"name":"美式咖啡","type":"菜单","description":"Americano，用水稀释意式浓缩，做冰美式时另加冰。","example":"在餐酒吧点单时说明要无酒精的咖啡款。","lesson":"F05"},{"name":"拿铁","type":"菜单","description":"Latte，奶量通常较多的浓缩咖啡饮品，常显柔和。","example":"想突出咖啡味，可先保留浓缩份数、减少奶量。","lesson":"F05"},{"name":"馥芮白","type":"菜单","description":"Flat White，也叫澳白，常见细薄泡与较明显的咖啡味。","example":"点单确认浓缩份数和杯量，以免只凭名字推测浓度。","lesson":"F05"},{"name":"卡布奇诺","type":"菜单","description":"Cappuccino，常以蓬松奶泡形成明显的入口触感。","example":"想先碰到一层较厚奶泡，可问店家这杯的泡沫厚度。","lesson":"F05"},{"name":"低因","type":"菜单","description":"Decaf，经过脱因处理以减少咖啡因，仍可能有少量残留。","example":"需要完全避免咖啡因时，应另选确认无咖啡因的饮料。","lesson":"F05"},{"name":"浸皮","type":"酒标","description":"葡萄汁和果皮接触，带出色素与单宁等成分。","example":"深色葡萄若很早分离果皮，也能得到浅色葡萄汁。","lesson":"F06"},{"name":"单宁","type":"酒标","description":"Tannin，来自果皮等部位、会带来收敛触感的一类物质。","example":"用浓茶后牙龈发紧的感觉理解“单宁明显”。","lesson":"F06"},{"name":"红果香","type":"香气","description":"类似草莓、红樱桃等鲜果的香气。","example":"黑皮诺和佳美的风味说明常用到这类参照。","lesson":"F06"},{"name":"黑果香","type":"香气","description":"类似黑醋栗、黑李子等深色果实的气味。","example":"赤霞珠常用黑醋栗作参照，同一产区的批次也会不同。","lesson":"F06"},{"name":"胡椒香","type":"香气","description":"近似黑胡椒的香料气息，和舌头感到的辛辣可分开。","example":"Syrah 和 Shiraz 是同一品种，某些风格有胡椒香。","lesson":"F06"},{"name":"干型","type":"酒标","description":"Dry，指成品残糖少，通常没有突出的甜味。","example":"闻起来像果酱、入口不甜、口腔发紧可以同时出现。","lesson":"F06"},{"name":"酒体","type":"酒标","description":"Body，酒液在口中的轻重和饱满程度。","example":"可以想象脱脂奶与全脂奶的轻重差。","lesson":"F06"},{"name":"混酿","type":"酒标","description":"Blend，酒标语境下可指组合不同葡萄品种酿制。","example":"仅写波尔多红葡萄酒，仍需查品种配比。","lesson":"F06"},{"name":"年份","type":"酒标","description":"Vintage，葡萄酒标上的年份通常指葡萄采收年。","example":"Bordeaux Rouge 2021 的 2021 属于采收年份。","lesson":"F06"},{"name":"酒精度","type":"酒标","description":"ABV，酒精体积占饮料总体积的百分比。","example":"13.5% vol 描述酒精度，无法单独说明残糖和香气。","lesson":"F06"},{"name":"桶陈","type":"酒标","description":"在木桶等容器内熟成，可能带来香草、香料或烘烤香。","example":"标有 Oaked 仍要查用桶时间与新旧，旧桶木香或较淡。","lesson":"F06"},{"name":"窖龄","type":"酒标","description":"发酵窖池已使用的时长。产品陈酿时间需要单独核对。","example":"今年在百年窖池发酵的酒，不能据此判作陈酿百年。","lesson":"F07"},{"name":"勾调","type":"酒标","description":"将风味不同的基酒组合，调节整体风格的生产工序。","example":"白酒标签提到勾调，还需要另查产品类别和配料。","lesson":"F07"},{"name":"收口","type":"感官","description":"液体离口时最后一段的整体感觉。","example":"“清爽利落”说收口，“茶香又留了五秒”说余味。","lesson":"F07"},{"name":"窖香","type":"香气","description":"与窖池发酵相关的一类代表性香气。","example":"浓香型的文字说明中，可以把窖香与熟果香分栏。","lesson":"F07"},{"name":"粮香","type":"香气","description":"让人联想到蒸饭或谷物受热时的气味。","example":"米香型可联想蒸熟的米饭，酱香型可找烤谷物线索。","lesson":"F07"},{"name":"芝麻香","type":"香气","description":"近似炒芝麻香气的风格线索。","example":"有芝麻过敏史时仍须另查配料及交叉接触风险。","lesson":"F07"},{"name":"单一麦芽","type":"酒标","description":"Single Malt，在苏格兰威士忌语境中强调同一家蒸馏厂。","example":"同一酒厂的多桶麦芽威士忌可以组合，单桶另看 Single Cask。","lesson":"F08"},{"name":"酒龄","type":"酒标","description":"苏格兰威士忌标示的熟成年限取最年轻组分的桶陈时长。","example":"8 年与 12 年两桶调和，标示酒龄看 8 年这一桶。","lesson":"F08"},{"name":"杜松子香","type":"香气","description":"让人想起松针、树脂的植物气味，是辨认金酒风格的线索。","example":"酒单上找到 Juniper 后，再找有没有柑橘皮或芫荽籽。","lesson":"F08"},{"name":"草本香","type":"香气","description":"像香草叶、干草药等植物材料的气息。","example":"从味美思的风味说明中找草本线索，也可联想薄荷叶。","lesson":"F08"},{"name":"利口酒","type":"菜单","description":"Liqueur，加糖并带特定风味的含酒精饮品。","example":"橙味利口酒同时提供橙香、甜感和酒精。","lesson":"F08"},{"name":"味美思","type":"菜单","description":"Vermouth，葡萄酒为基础、以植物调香的含酒精饮品。","example":"去掉主基酒但保留味美思，仍然含酒精。","lesson":"F08"},{"name":"苦精","type":"菜单","description":"Bitters，浓缩苦香调味材料，多数含酒精。","example":"只用几滴也需核对成分，点无酒精饮料时逐项确认。","lesson":"F08"},{"name":"直调","type":"菜单","description":"Build，直接在饮用杯中组合材料。","example":"含气配料通常最后加，减少气泡损失。","lesson":"F09"},{"name":"搅拌","type":"菜单","description":"Stir，沿器壁平稳搅动以混合、降温并控制稀释。","example":"酒单里希望保持澄清的配方常见这项动作。","lesson":"F09"},{"name":"摇和","type":"菜单","description":"Shake，无气配料与冰快速摇动，混合时带入空气。","example":"果汁或咖啡可形成细泡，气泡水另加。","lesson":"F09"},{"name":"酸甜平衡","type":"感官","description":"酸味与甜味互相影响后形成的总体感受。","example":"青柠汁量相同，糖浆较多的那杯可能显得不那么酸。","lesson":"F10"},{"name":"稀释","type":"感官","description":"加入水等液体，使原成分在总体积中所占比例下降。","example":"咖啡从每杯 30 mL 变成占 70 mL 或 105 mL 的一部分，原咖啡总量相同。","lesson":"F10"}],"profiles":[{"name":"手冲咖啡 · 中焙示例","lesson":"F04","aroma":"苹果、轻微烤坚果","body":"清透，余味短而干净","note":"22 g 粉配 350 g 水。若实际杯里找不到苹果香，改写自己的参照物。","scores":[3,2,2,2,1]},{"name":"意式浓缩 · 中焙示例","lesson":"F05","aroma":"坚果、可可","body":"稠厚集中，表层有细泡","note":"18 g 干粉取约 36 g 液。两种冲法同时改变多个条件，分差不能只归给压力。","scores":[3,2,4,5,2]},{"name":"红茶 · 甲杯 1 分钟","lesson":"F01","aroma":"淡茶香、花香","body":"轻，离口后发紧感短","note":"与乙杯保持茶量、水量和初始水温一致，先闻香再比较。","scores":[1,1,1,1,1]},{"name":"红茶 · 乙杯 5 分钟","lesson":"F01","aroma":"较浓的茶香、果干","body":"舌面苦味与牙龈涩感都较久","note":"单独描述苦与涩，也可能只有一项增加。","scores":[1,1,3,3,4]},{"name":"水洗咖啡 · 风格示例","lesson":"F03","aroma":"柑橘、白花","body":"轻盈，酸感轮廓清楚","note":"与日晒样品比较时，尽量选同庄园、同品种、相近焙度。","scores":[4,2,1,2,1]},{"name":"日晒咖啡 · 风格示例","lesson":"F03","aroma":"熟莓果、果干","body":"饱满，果香留得较久","note":"样品可能与示意表现不同。果香强不能证明处理法。","scores":[2,3,2,4,1]},{"name":"蜜处理咖啡 · 风格示例","lesson":"F03","aroma":"红糖、熟果","body":"较圆润，尾段有甜香","note":"果胶和蜂蜜是两个概念，红糖香也不能证明加了糖。","scores":[3,3,2,3,1]},{"name":"浅焙咖啡 · 风格示例","lesson":"F03","aroma":"鲜莓果、花朵","body":"明亮轻盈，尾段略回甜","note":"与深焙比较时，尽量让生豆批次和冲煮方法相同。","scores":[4,2,1,2,1]},{"name":"深焙咖啡 · 风格示例","lesson":"F03","aroma":"烤面包、黑巧克力","body":"分量较重，收口微干","note":"分别写烘烤香、舌面苦味和口腔发紧的程度。","scores":[1,1,4,4,3]},{"name":"青柠气泡茶 · 甲杯","lesson":"F10","aroma":"青柠、红茶","body":"气泡清楚，酸味抢先","note":"每杯 120 mL。甲用 5 mL 糖浆和 10 mL 冷水。","scores":[4,1,1,1,1]},{"name":"青柠气泡茶 · 乙杯","lesson":"F10","aroma":"青柠、红茶","body":"气泡清楚，酸甜较圆润","note":"糖浆改 10 mL，冷水改 5 mL。酸感评分下降无法说明 pH 变化。","scores":[3,3,1,1,1]},{"name":"橙香冷咖啡 · 甲杯","lesson":"F10","aroma":"橙皮、咖啡烘烤香","body":"苦甜清楚，余味较长","note":"原咖啡 30 mL，加糖浆 5 mL 与水 35 mL，共约 70 mL。","scores":[2,3,3,3,2]},{"name":"橙香冷咖啡 · 乙杯","lesson":"F10","aroma":"橙皮突出，咖啡香较轻","body":"轻薄，余味较短","note":"原咖啡与糖浆等量沿用，水改 70 mL。占比变化不等于味觉评分按比例下降。","scores":[1,2,2,2,1]},{"name":"橙皮香对照 · 甲杯","lesson":"F09","aroma":"柠檬清香","body":"轻，酸甜并存","note":"每杯 10 mL 柠檬汁和 10 mL 糖浆，补冷水至 100 mL。","scores":[3,2,0,1,0]},{"name":"橙皮香对照 · 乙杯","lesson":"F09","aroma":"多一层鲜橙皮香","body":"轻，酸甜并存","note":"示意中五项评分相同。比较两栏香气，思考数字以外的差别。","scores":[3,2,0,1,0]},{"name":"黑皮诺干红 · 文字示例","lesson":"F06","aroma":"草莓、红樱桃","body":"酒体较轻，单宁较柔和","note":"仅供阅读。用红樱桃的酸和短泡茶的轻涩来理解。","scores":[4,1,1,2,2]},{"name":"赤霞珠干红 · 文字示例","lesson":"F06","aroma":"黑醋栗、深色浆果","body":"酒体饱满，单宁带来明显收敛感","note":"仅供阅读。用浓茶体会收敛感，具体产区、年份与批次差别很大。","scores":[3,1,2,4,4]}]}};
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s)), main=$('#main');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const {lessons,recipes,flavors:{profiles,terms},refs,books}=DATA;
+const L=new Map(lessons.map(l=>[l.id,l])), R=new Map(recipes.map(r=>[r.id,r]));
+const groups={A:'厨房基础与食材认识',B:'中式家庭料理',C:'西式家庭料理',D:'日本料理',E:'韩国料理',F:'咖啡与饮品风味'};
+const short={A:'基础练习',B:'中式',C:'西式',D:'日式',E:'韩式',F:'咖啡与饮品'};
+const tones={A:'#36665a',B:'#a34229',C:'#80551c',D:'#385f7f',E:'#93415b',F:'#664639'};
+const paths={
+ bag:'M4 8h16l1 13H3L4 8Z M8 10V6a4 4 0 0 1 8 0v4',
+ book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
+ next:'M3 12h17m-7-7 7 7-7 7',up:'M5 19 19 5M6 5h13v13',prev:'M21 12H4m7-7-7 7 7 7',
+ clock:'M21 12A9 9 0 1 1 3 12a9 9 0 1 1 18 0M12 6v6l4 2',
+ find:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',
+ tick:'M4 12l5 5L20 6',close:'M6 6l12 12M6 18 18 6',minus:'M5 12h14',plus:'M5 12h14M12 5v14',
+ flame:'M12 2c1 6-8 7-8 13a8 7 0 0 0 16 0c0-4-1-6-4-8l-1 4c-1-6-3-8-3-9Z',
+ heart:'M12 21 3 12C-2 5 7 0 12 7c5-7 14-2 9 5Z',
+ cup:'M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h2a3 3 0 0 1 0 6h-2M7 2v3m5-3v3',
+ list:'M9 5h12M9 12h12M9 19h12M3 4h1v1H3zM3 11h1v1H3zM3 18h1v1H3z',
+ note:'M5 3h15v18H5zM3 7h4M3 12h4M3 17h4M10 8h6m-6 4h4',
+ pan:'M2 10h14a7 7 0 0 1-14 0Zm14 0 6-4M6 5V3m5 2V3M4 20h10'
+};
+const ico=(k,w=18)=>`<svg class="ico" aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`;
+const link=(to,txt,cls='text')=>`<a class="${cls}" href="#${to}">${txt}</a>`;
+const btn=(action,txt,attr='',cls='btn')=>`<button type="button" class="${cls}" data-do="${action}" ${attr}>${txt}</button>`;
+const pressed=yes=>`aria-pressed="${!!yes}"`;
+const row=(s,c='')=>`<div class="row ${c}">${s}</div>`;
+const section=(s,other='')=>`<div class="between section"><h2>${s}</h2>${other}</div>`;
+const pageHead=(tag,title,desc='')=>`<div class="pagehead"><div class="eyebrow">${tag}</div><h1>${title}</h1>${desc?`<p>${desc}</p>`:''}</div>`;
+const tag=id=>`<span class="tag" style="--tone:${tones[id[0]]}">${id}</span>`;
+const empty=txt=>`<div class="empty">${txt}</div>`;
+const fmt=n=>+n.toFixed(3);
+const pad=n=>(''+n).padStart(2,'0');
+const today=()=>{const d=new Date();return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')};
+const key='zhilin-p10/v1';
+const fresh=()=>({format:key,done:[],likes:[],answers:{},records:[],scale:{},cart:{},bought:[],last:'A01',timers:{},position:{},pair:[0,1]});
+const dict=x=>x&&typeof x==='object'&&!Array.isArray(x);
+const int=(n,m=12,min=1)=>Number.isInteger(n)&&n>=min&&n<=m;
+const validData=x=>dict(x)&&x.format===key&&L.has(x.last)&&['done','likes','records','bought','pair'].every(k=>Array.isArray(x[k]))&&
+  x.done.every(k=>L.has(k))&&x.likes.every(k=>R.has(k))&&x.bought.every(k=>typeof k==='string')&&
+  x.records.every(o=>dict(o)&&L.has(o.lesson)&&(!o.recipe||R.get(o.recipe)?.lesson===o.lesson)&&int(o.n)&&['text','date','next'].every(k=>typeof o[k]==='string'))&&
+  x.pair.length===2&&x.pair.every(i=>int(i,profiles.length-1,0))&&
+  ['cart','scale','answers','position','timers'].every(k=>dict(x[k]))&&
+  ['cart','scale'].every(k=>Object.entries(x[k]).every(([id,n])=>R.has(id)&&int(n)))&&
+  Object.entries(x.answers).every(([id,n])=>L.has(id)&&int(n,2,0))&&
+  Object.entries(x.position).every(([id,n])=>R.has(id)&&int(n,R.get(id).steps.length-1,0))&&
+  Object.entries(x.timers).every(([id,v])=>dict(v)&&R.has(v.id)&&int(v.step,R.get(v.id).steps.length-1,0)&&id===v.id+'_'+v.step&&[v.end,v.left].every(n=>Number.isFinite(n)&&n>=0));
+function warn(t){$('#warning').hidden=false;$('#warning').textContent=t}
+let st=fresh();
+try{const v=localStorage.getItem(key);if(v){const x=JSON.parse(v);if(validData(x))st=x;else throw Error()}}
+catch{warn('无法读取本机进度。本次可继续学习，请及时导出备份。')}
+function save(){try{localStorage.setItem(key,JSON.stringify(st))}catch{warn('浏览器未允许保存或空间已满。本次更改仅在当前页面有效，请导出备份。')}}
+let toastHandle;
+function notify(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toastHandle);toastHandle=setTimeout(()=>el.hidden=true,2800)}
+function download(name,txt,type='text/plain'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function toggle(arr,item){const i=arr.indexOf(item);if(i>=0)arr.splice(i,1);else arr.push(item)}
+const normalize=s=>s.replace(/西红柿|蕃茄/g,'番茄').replace(/马铃薯|洋芋/g,'土豆').replace(/奶油块/g,'黄油').replace(/大米/g,'粳米').replace(/牛上脑/g,'牛肉 牛上脑').replace(/鸡腿肉/g,'鸡肉 鸡腿肉').replace(/干意大利细长面/g,'意面 意大利面 干意大利细长面').replace(/海带芽/g,'裙带菜 海带芽').replace(/香油/g,'芝麻油');
+function includes(obj,q){const s=normalize(JSON.stringify(obj).toLowerCase());return normalize(q).trim().toLowerCase().split(/[\s，,]+/).every(w=>s.includes(w))}
+function refLinks(keys){return row([...new Set(keys)].map(k=>link('safety/'+k,refs[k][0]+' ↗','subtle')).join(''))}
+let route,id,part;
+function mast(){
+ const here=({lesson:'map',cook:'recipes',compare:'flavor'})[route]||route;
+ const item=(k,t)=>`<a href="#${k}" ${here===k?'aria-current="page"':''}>${t}</a>`;
+ $('#mast').innerHTML=link('home','<b>知林</b><i>P10</i>','brand')+
+ '<nav aria-label="课程导航">'+item('home','学习首页')+item('map','课程地图')+item('recipes','菜谱库')+item('flavor','风味室')+'</nav>'+
+ row(item('shop',ico('bag')+'购物清单'+(Object.keys(st.cart).length?`<b>${Object.keys(st.cart).length}</b>`:''))+item('journal',ico('note')+'学习记录'),'actions');
+}
+const nextId=()=>!st.done.includes(st.last)?st.last:(lessons.find(l=>!st.done.includes(l.id))?.id||'A01');
+const lessonLink=id=>link('lesson/'+id,tag(id)+L.get(id).title+(st.done.includes(id)?ico('tick'):''),'lineLink');
+const showCard=r=>`<article class="card food" style="--tone:${tones[r.id[0]]}">
+<div class="between">${row(tag(r.lesson)+short[r.id[0]])}${btn('like',ico('heart',19),`data-id="${r.id}" aria-label="收藏${r.name}" ${pressed(st.likes.includes(r.id))}`,'heart')}</div>
+<h3>${link('cook/'+r.id,r.name,'')}</h3>
+<p>${r.ingredients.slice(0,4).map(x=>x[0]).join(' · ')}</p>
+<div class="between"><small>${ico('clock',15)} ${fmt(r.prep+r.cook)} 分钟　${r.serves} 人份</small>${link('cook/'+r.id,'看做法 '+ico('next',16))}</div></article>`;
+const grid=rs=>rs.length?`<div class="grid">${rs.map(showCard).join('')}</div>`:empty('没有匹配的实作。换个食材，或清除筛选。');
+const chips=(act,v,options)=>row(Object.entries(options).map(([k,t])=>btn(act,t,`data-id="${k}" ${pressed(v===k)}`,'chip')).join(''),'chips');
+const search=(label,hint,q)=>`<label class="search">${ico('find',21)}<input type="search" placeholder="${hint}" aria-label="${label}" value="${esc(q)}" id="search"></label>`;
+const opts=(arr,v)=>arr.map(([k,t])=>`<option value="${esc(k)}" ${k==v?'selected':''}>${esc(t)}</option>`).join('');
+const heroList=[['B02-1','番茄炒蛋'],['D03-1','照烧鸡腿'],['F04-1','手冲咖啡']];
+let featured=0,filter='all',query='',courseQ='',termQ='',termType='全部',courseGroup='all',fastOnly=false,onlyItem=false;
+const count=r=>st.scale[r.id]||r.serves;
+function portions(r,n,shop=false){return `<div class="portions" aria-label="用餐人数">${[-1,0,1].map(d=>d?btn('size',ico(d>0?'plus':'minus',17),`aria-label="${d>0?'增加':'减少'}人数" data-id="${r.id}" data-d="${d}" data-shop="${shop?1:0}" ${int(n+d)?'':'disabled'}`,'') : `<strong>${n} 人份</strong>`).join('')}</div>`}
+const amt=(r,i,n)=>fmt(r.ingredients[i][1]*n/r.serves)+' '+r.ingredients[i][2];
+function demo(){
+ const r=R.get(heroList[featured][0]),n=count(r);
+ const ratio=100*r.prep/(r.prep+r.cook);
+ return `<div class="between"><div class="eyebrow">${ico('pan',21)} 今日厨房</div><small>${r.lesson}　/　${short[r.id[0]]}</small></div>
+ <div class="demoBody"><div><h2>${heroList[featured][1]}</h2>${portions(r,n)}
+ <div class="totals">${r.ingredients.slice(0,2).map(([name],i)=>`<div>${name} <b>${amt(r,i,n)}</b></div>`).join('')}</div>
+ ${link('cook/'+r.id,'进入实作 '+ico('next'),'go')}</div>
+ <div class="clockside"><div class="dial" style="--p:${ratio}%"><div><b>${fmt(r.prep+r.cook)}</b><span>分钟 / 原份量</span></div></div>
+ <div class="legend"><span>准备 ${r.prep}</span><span>制作 ${r.cook}</span></div></div></div>
+ ${row(heroList.map(([,s],i)=>btn('demo',s,`data-id="${i}" ${pressed(featured===i)}`,'')).join(''),'choices')}`
+}
+const blurbs=['从安全备餐、切配到辨别火候','推蛋、收汁与蒸鱼的熟度','从油醋汁到煎鸡的锅底酱','出汁、照烧与炊饭的用水','拌饭的配色与烤肉的焦香','读豆袋、练冲煮、辨别香气'];
+function home(){
+ const next=nextId(),total=st.done.length;
+ return `<div class="hero"><div class="intro">
+ <div class="eyebrow"><span></span>生活课程　/　P10</div><h1>家庭料理、咖啡与饮品</h1>
+ <p>从两个人的晚餐到一杯手冲。看锅里的变化，<br class="wide">尝出酸甜苦，再用自己的话记下来。</p>
+ ${row(link('lesson/'+next,(total||st.last!=='A01'?'继续学习':'开始学习')+' · '+next+ico('next'),'btn primary')+link('recipes',ico('find')+' 按食材找菜','btn'))}
+ <div class="progress"><span style="width:${100*total/lessons.length}%"></span></div>
+ <div class="between"><small>已完成 ${total} / ${lessons.length} 课</small><small>6 个单元　·　${recipes.length} 项实作</small></div></div>
+ <section id="demo" aria-label="用量换算体验">${demo()}</section></div>
+ ${section('课程地图',link('map','全部 30 课 '+ico('next')))}
+ <div class="grid modules">${Object.entries(groups).map(([g,name],i)=>link('map/'+g,`<div class="letter" style="--tone:${tones[g]}">${g}</div><div><h3>${name}</h3><p>${blurbs[i]}</p></div><span class="meta">${g==='F'?10:4} 课 ${ico('up',15)}</span>`,'module')).join('')}</div>
+ ${section('四周晚餐练习',link('safety','食品安全速查 '+ico('up')))}
+ <div class="weeks">${['火候','酱汁','用水','配菜'].map((t,i)=>`<div><h3><i>0${i+1}</i>　${t}</h3>${(i===2?['D02','D04','D03']:[2,3,4].map(n=>'BCDE'[i]+'0'+n)).map(id=>link('cook/'+id+'-1',R.get(id+'-1').name,'lineLink')).join('')}</div>`).join('')}</div>
+ <p class="hint">每周分三天，各练一道菜。每顿记下一个变化，下次只改一个条件。</p>`
+}
+function courseList(){
+ let set=lessons.filter(l=>(courseGroup==='all'||l.id[0]===courseGroup)&&includes([l,l.recipes.map(k=>R.get(k).ingredients)],courseQ));
+ return set.length?Object.keys(groups).map(g=>{
+ const ls=set.filter(l=>l.id[0]===g);
+ return !ls.length?'':`<section class="chapter" style="--tone:${tones[g]}"><div class="between"><h2>${g}　${groups[g]}</h2><small>${ls.length} 课</small></div>${ls.map(l=>link('lesson/'+l.id,tag(l.id)+`<div><h3>${l.title}</h3><p>${l.goal}</p></div><small>${st.done.includes(l.id)?'已完成 ✓':l.recipes.length?l.recipes.length+' 项实作':'知识课'}</small>${ico('next')}`,'lessonRow')).join('')}</section>`
+ }).join(''):empty('未找到相关课程，试试清除筛选或搜索课号。')
+}
+function mapView(){return pageHead('P10　/　30 课','课程地图','每课从一个问题开始。读完示例，完成实作或观察任务，再用一道题自检。')+
+ search('检索课程','输入课号、菜名、食材或知识点',courseQ)+chips('chapter',courseGroup,{all:'全部',...short})+`<div id="results">${courseList()}</div>`}
+function results(){
+ const set=recipes.filter(r=>(filter==='all'||(filter==='likes'?st.likes.includes(r.id):filter===r.id[0]))&&(!fastOnly||r.prep+r.cook<=20)&&includes(onlyItem?r.ingredients.map(x=>x[0]):[r.name,r.ingredients,r.tools,r.lesson,short[r.id[0]]],query));
+ return `<div class="between tally"><small>共 ${set.length} 项 · 按原份量估时</small>${btn('clear','清除筛选','','text')}</div>`+grid(set)
+}
+function library(){return pageHead('P10　/　实作','菜谱库','多个食材用空格分开，找出同时用到它们的做法。食材检索不能代替过敏原核查。')+row(search('搜索菜谱','试试「番茄 鸡蛋」或「鲜香菇」',query)+
+ `<label><input type="checkbox" id="onlyItem" ${onlyItem?'checked':''}> 仅查食材</label><label><input type="checkbox" id="fast" ${fastOnly?'checked':''}> 20 分钟内</label>`,'searchline')+
+ chips('filter',filter,{all:'全部',...short,likes:'我的收藏'})+`<div id="results">${results()}</div>`}
+
+
+function journalForm(l,r){
+ return `<form id="entry" class="sheet stack" data-lesson="${l.id}" data-recipe="${r?.id||''}"><div class="between"><h3>${r?'本次制作记录':'课堂笔记'}</h3><small>${l.id} · ${r?count(r)+' 人份':today()}</small></div>
+ <label>观察与结果<textarea rows="3" name="text" maxlength="3000" required placeholder="${l.id[0]==='F'?'记录原料、冲煮变量、香气与入口后的变化':'记录用量、实际时间、熟度和口感'}"></textarea></label>
+ <label>下次想改的一件事<input name="next" maxlength="500" placeholder="只改一个条件，怎么判断有没有改善？"></label>
+ <div class="between"><button class="btn primary">保存记录</button>${link('journal','查看记录 '+ico('next'))}</div></form>`
+}
+const actionLink=r=>link('cook/'+r.id,`<div><strong>${r.name}</strong><small>准备 ${r.prep} 分钟 · 制作 ${r.cook} 分钟</small></div>${ico('next')}`,'actionLink');
+function quiz(l){
+ const q=l.quiz,a=st.answers[l.id],ok=a===q.answer;
+ return `<h3>${q.q}</h3><div class="answers">${q.options.map((s,i)=>btn('answer',`<i>${'ABC'[i]}</i>${s}`,`data-id="${i}" ${pressed(i===a)}`,i===a?(ok?'ok':'wrong'):'')).join('')}</div>
+ <div role="status">${a==null?'<small>选一项，查看解析。可重复作答。</small>':`<b>${ok?'答对了。':'再试一次。'}</b>${q.why}`}</div>`
+}
+function reader(l){
+ st.last=l.id; save();
+ const i=lessons.indexOf(l),prev=lessons[i-1],next=lessons[i+1],g=l.id[0];
+ const extra=l.id==='A01'?['C02-1','C04-1']:l.recipes;
+ const keys=l.id==='A01'?['clean','temp','rice','allergy']:g==='F'?(['F06','F07','F08','F09'].includes(l.id)?['alcohol','mix','avoid']:['caffeine']):['allergy','clean'];
+ return `<div class="crumb">${link('map/'+g,ico('prev')+groups[g])}</div>
+ <div class="study"><article>
+ ${pageHead(l.id+'　/　'+groups[g],l.title,l.lead)}
+ ${keys.includes('alcohol')?'<p class="safe">本课通过读标和无酒精对照学习。未成年人、孕期人群和准备驾车者应避免饮酒。</p>':''}
+ <p class="inset"><b>本课目标</b>　${l.goal}</p>
+ ${l.sections.map(([title,text],j)=>`<section class="reading"><h2><i>${pad(j+1)}</i>${title}</h2><p>${text}</p></section>`).join('')}
+ <div class="task stack"><h3>动手试试</h3><p>${l.task}</p>${extra.map(k=>actionLink(R.get(k))).join('')}
+ ${g==='F'?link('flavor','进入风味室 '+ico('next')):''}</div>
+ ${section('随堂自检')}<div id="quiz" class="sheet stack">${quiz(l)}</div>
+ ${journalForm(l)}
+ <div class="between section">${prev?link('lesson/'+prev.id,ico('prev')+' 上一课'):''}
+ ${btn('done',st.done.includes(l.id)?ico('tick')+' 已完成 · 撤销':'标记完成','',st.done.includes(l.id)?'btn':'btn primary')}
+ ${next?link('lesson/'+next.id,'下一课 '+ico('next')):link('journal','回顾学习')}</div>
+ </article><aside class="side stack">
+ ${extra.length?`<section class="sheet stack"><h3>${l.id==='A01'?'双灶菜单':'本课实作'}</h3>${extra.map(k=>actionLink(R.get(k))).join('')}</section>`:''}
+ <section class="sheet"><h3>同单元课程</h3>${lessons.filter(x=>x.id[0]===g).map(x=>x.id===l.id?`<b class="lineLink active">${tag(l.id)}${l.title}</b>`:lessonLink(x.id)).join('')}</section>
+ <section class="sheet stack"><h3>安全速查</h3>${refLinks([...keys,...extra.flatMap(k=>R.get(k).refs)])}</section>
+ </aside></div>`
+}
+const fill=(str,r)=>str.replace(/\{(\d+)\}/g,(_,i)=>amt(r,+i,r.id[0]==='F'?1:count(r)));
+function materials(r){
+ const n=count(r),f=r.id[0]==='F';
+ return `<div class="between"><h2>备料</h2>${portions(r,n)}</div>
+ <p class="hint">${f?'下表是总量。每人单独做一组，步骤按一组标注。':'按可食净重换算，锅小请分批。火候和时间按原份量，调味先少后补。'}</p>
+ <ul class="materials">${r.ingredients.map(([name,q,u,m],i)=>`<li><div>${name}${m?`<small>${fill(m,r)}</small>`:''}</div><strong>${amt(r,i,n)}</strong></li>`).join('')}</ul>
+ ${r.ingredients.some(([,q,u])=>/枚|个|颗/.test(u)&&!Number.isInteger(q*n/r.serves))?'<p class="hint">整颗采购时向上取整。炒蛋可打匀后按比例分取，需整枚成形的蛋请按整份分批做。</p>':''}
+ <div class="row">${btn('add',ico('bag')+(st.cart[r.id]?'更新清单份量':'加入购物清单'),'','btn primary')+link('shop','查看清单')}</div>
+ <div class="tools"><h3>器具</h3><p>${r.tools.join('、')}</p></div>`
+}
+const timerKey=(id,index)=>id+'_'+index;
+function stepText(r,i){
+ const s=r.steps[i],key=timerKey(r.id,i);
+ return `<div class="row"><span class="heat">${ico('flame',16)} ${s.heat}</span><small>${ico('clock',15)} ${s.time}</small></div>
+ <p>${fill(s.template,r)}</p><div class="observe"><b>看这里</b>　${fill(s.check,r)}</div>
+ <div class="row">${btn('timer',ico('clock')+(st.timers[key]?'查看计时':'计时 '+clock(s.seconds)),`data-id="${i}"`,'btn primary')}<small>到点请检查状态</small></div>`
+}
+function steps(r){
+ const i=st.position[r.id]||0;
+ return `<div class="between"><h2>分步制作</h2>${btn('jumpPrep',count(r)+' 人份 · 看备料','','text')}</div>
+ <div class="row stepnums">${r.steps.map((s,j)=>btn('step',pad(j+1),`data-id="${j}" aria-label="第 ${j+1} 步，${s.title}" ${pressed(i===j)}`,'')).join('')}</div>
+ <div class="step stack"><small>第 ${i+1} / ${r.steps.length} 步</small><h3>${r.steps[i].title}</h3>${stepText(r,i)}</div>
+ <div class="between">${btn('step',ico('prev')+' 上一步',`data-id="${i-1}" ${i?'':'disabled'}`)}
+ ${i===r.steps.length-1?btn('review','去写制作记录 '+ico('next')):btn('step','下一步 '+ico('next'),`data-id="${i+1}"`)}</div>`
+}
+function cook(r){
+ const l=L.get(r.lesson);
+ return `<div class="crumb">${link('lesson/'+l.id,ico('prev')+l.id+' · 课程讲解')}</div>
+ <div class="between cooktitle">${pageHead(r.lesson+'　/　'+short[r.id[0]],r.name,`原方 ${r.serves} 人份　·　准备 ${r.prep} 分钟　·　制作 ${r.cook} 分钟`)}
+ ${btn('like',ico('heart')+(st.likes.includes(r.id)?'已收藏':'收藏'),`data-id="${r.id}" ${pressed(st.likes.includes(r.id))}`,'btn heart')}</div>
+ <div class="safe"><b>开工前</b>　${r.safety}${refLinks(r.refs)}</div>
+ ${row(btn('jumpSteps',ico('list')+' 直达分步制作')+btn('jumpEnd','成品与排错','','text')+btn('review','写记录','','text'),'quick')}
+ <div class="cookGrid"><aside id="materials" class="sheet">${materials(r)}</aside>
+ <div>
+ ${r.id==='F04-1'?`<div class="brew stack"><div class="between"><h3>手冲连续计时</h3>${btn('brew','第一滴落下时启动')}</div><small>0 秒 → 50 g　 /　40 秒 → 150 g　 /　70 秒 → 250 g　 /　100 秒 → 350 g</small><div id="brewTime" hidden></div></div>`:''}
+ <section id="step" class="sheet">${steps(r)}</section>
+ <details id="allSteps" class="sheet"><summary>展开全部 ${r.steps.length} 步</summary>${r.steps.map((s,i)=>`<div class="reading stack"><h3>${pad(i+1)}　${s.title}</h3>${stepText(r,i)}</div>`).join('')}</details>
+ <section class="reading" id="finish"><h2>成品检查</h2><p>${r.finish}</p></section>
+ <section class="reading"><h2>常见问题</h2>${r.failures.map(([x,y])=>`<details class="problem"><summary>${x}</summary><p>${fill(y,r)}</p></details>`).join('')}</section>
+ <section class="reading"><h2>替代食材</h2>${r.swaps.map(s=>`<p>${fill(s,r)}</p>`).join('')}<small>替换后请重新核对配料与过敏原，购物清单按原配方生成。</small></section>
+ ${journalForm(l,r)}
+ ${row(link('lesson/'+l.id,'回本课自检 '+ico('next'))+link('recipes','浏览其他做法'),'section')}
+ </div></div>`
+}
+const clock=n=>pad(Math.floor(n/60))+':'+pad(n%60);
+const timeLeft=v=>Math.max(0,Math.ceil(v.end?(v.end-Date.now())/1000:v.left));
+let alarms=new Set(),brewStart=0,brewElapsed=0;
+function tick(){
+ const panel=$('#timers');
+ const html=Object.entries(st.timers).map(([k,v])=>{
+  const r=R.get(v.id),s=r.steps[v.step],left=timeLeft(v);
+  if(!left&&!alarms.has(k)){alarms.add(k);notify(r.name+' · '+s.title+'，请检查状态。')}
+  const ctl=(act,label)=>btn(act,label,`data-id="${k}"`,'');
+  return `<div class="timer ${left?'':'expired'}">${btn('jump',r.name+' · '+(v.step+1)+' '+s.title,`data-id="${k}"`,'')}<b>${left?clock(left):'到点检查'}</b>
+  ${left?ctl('pause',v.end?'暂停':'继续'):''}${ctl('reset','重置')+ctl('stop','关闭')}</div>`
+ }).join('');
+ if(panel.dataset.content!==html){panel.innerHTML=html;panel.dataset.content=html;document.body.style.paddingBottom=html?(panel.offsetHeight+10)+'px':'';document.documentElement.style.scrollPaddingBottom=(panel.offsetHeight+22)+'px'}
+ const out=$('#brewTime');
+ if(out&&(brewStart||brewElapsed)){
+  const n=Math.max(0,Math.floor((brewStart?Date.now()-brewStart:brewElapsed)/1000));
+  out.hidden=false;
+  const now=n<40?'闷蒸至 50 g':n<70?'累计至 150 g':n<100?'累计至 250 g':n<150?'到 350 g 停水，等滴滤':n<=210?'检查滴滤，记实际时间':'检查流速与口感';
+  out.innerHTML=`<b>${clock(n)}　${now}</b>`;
+  $('[data-do=brew]').textContent=brewStart?'停表':'重新开始'
+ }
+}
+function timerAction(action,k){
+ if(action==='brew'){
+   if(brewStart){brewElapsed=Math.max(1,Date.now()-brewStart);brewStart=0}
+   else{brewStart=Date.now();brewElapsed=0}
+ }else if(action==='timer'){
+   const step=+k,key=timerKey(id,step),seconds=R.get(id).steps[step].seconds;
+   if(st.timers[key]){$('#timers').scrollTop=Array.from(Object.keys(st.timers)).indexOf(key)*54;notify('本步已在计时栏，可暂停或重置。');return}
+   st.timers[key]={id,step,left:seconds,end:Date.now()+seconds*1000};
+ }else{
+  const v=st.timers[k]; if(!v)return;
+  if(action==='jump'){st.position[v.id]=v.step;save();if(route==='cook'&&id===v.id)showStep();else location.hash='cook/'+v.id+'/step';return}
+  if(action==='stop'){delete st.timers[k];alarms.delete(k)}
+  if(action==='pause'){
+    if(v.end){v.left=timeLeft(v);v.end=0}else v.end=Date.now()+v.left*1000;
+  }
+  if(action==='reset'){v.left=R.get(v.id).steps[v.step].seconds;v.end=0;alarms.delete(k)}
+ }
+ save();tick();if(action==='timer')$('#timers').scrollTop=$('#timers').scrollHeight;
+ if(route==='cook'&&action!=='brew'){
+   $$('[data-do=timer]').forEach(el=>{const i=+el.dataset.id;el.innerHTML=ico('clock')+(st.timers[timerKey(id,i)]?'查看计时':'计时 '+clock(R.get(id).steps[i].seconds))})
+ }
+}
+function showStep(){
+ $('#step').innerHTML=steps(R.get(id));$('#step').scrollIntoView({block:'nearest'})
+}
+
+function groceries(){
+ const m=new Map();
+ for(const [id,n] of Object.entries(st.cart)){
+  const r=R.get(id);
+  r.ingredients.forEach(([name,q,unit,memo])=>{
+   const k=name+'|'+unit;
+   if(!m.has(k))m.set(k,{k,name,unit,q:0,notes:[]});
+   const item=m.get(k);
+   item.q+=q*n/r.serves;
+   item.notes.push(r.name+' · '+fmt(q*n/r.serves)+' '+unit+(memo?'，'+fill(memo,r):''))
+  })
+ }
+ return [...m.values()].map(x=>({...x,q:fmt(x.q),token:x.k+'|'+fmt(x.q)}))
+}
+function syncCart(){const values=groceries().map(x=>x.token); st.bought=st.bought.filter(t=>values.includes(t));save();mast()}
+function shop(){
+ const list=groceries();
+ return pageHead('P10　/　备餐','购物清单','同名且同单位的食材会自动合计。数量改变后，请重新确认该项。')+
+ (!list.length?empty('清单还是空的。打开一道菜，选好人数后加入清单。<br>'+link('recipes','去选菜 '+ico('next'),'btn primary')):
+ `<div class="shopping"><aside class="sheet stack"><h3>这次做什么</h3>${Object.entries(st.cart).map(([k,n])=>`<div class="order stack">${link('cook/'+k,R.get(k).name)}<div class="between">${portions(R.get(k),n,true)}${btn('remove','移除',`data-id="${k}"`,'subtle')}</div></div>`).join('')}
+ ${link('recipes',ico('plus')+' 继续选菜','btn')}<small>数量按可食部分估计，整颗食材采购向上取整。水和备料余量可按需勾掉。</small></aside>
+ <section class="sheet"><div class="between"><h2 id="tally">已备 ${st.bought.length} / ${list.length}</h2>${btn('exportList','导出清单')}</div>
+ ${list.map((x,i)=>`<div class="grocery"><label><input type="checkbox" data-buy="${i}" ${st.bought.includes(x.token)?'checked':''}><span>${x.name}</span><b>${x.q} ${x.unit}</b></label><details><summary>用在哪道菜</summary>${x.notes.map(t=>`<small>${t}</small>`).join('')}</details></div>`).join('')}
+ <div class="between section">${btn('uncheck','取消全部勾选','','text')+btn('clearCart','清空清单','','subtle')}</div></section></div>`)
+}
+function pairView(){
+ const pair=st.pair.map(i=>profiles[i]),dims=['酸','甜','苦','醇厚','涩感'];
+ const values=profiles.map((p,i)=>[i,p.name]);
+ const diff=dims.map((t,i)=>pair[0].scores[i]-pair[1].scores[i]);
+ const max=Math.max(...diff.map(Math.abs));
+ const top=dims.map((t,i)=>Math.abs(diff[i])===max?`${diff[i]>0?'甲':'乙'}的${t}${['酸','甜','苦'].includes(t)?'味':t==='醇厚'?'感':''}更强`:'').filter(Boolean).join('，');
+ const col=j=>`<div class="compareCol"><label><b>${j?'乙':'甲'}</b><select aria-label="${j?'乙':'甲'}杯风味" id="cup${j}">${opts(values,st.pair[j])}</select></label>
+ <p><b>香气</b>　${pair[j].aroma}</p><p><b>口感</b>　${pair[j].body}</p><p class="hint">${pair[j].note}</p>
+ ${link('lesson/'+pair[j].lesson,pair[j].lesson+' · 返回课程 '+ico('up',15))}</div>`;
+ return `<div class="duo">${col(0)}${col(1)}</div>
+ <div class="chart">${dims.map((d,i)=>`<div class="axis"><span>${pair[0].scores[i]}</span><div><i style="width:${pair[0].scores[i]*20}%"></i></div><b>${d}</b><div><i style="width:${pair[1].scores[i]*20}%"></i></div><span>${pair[1].scores[i]}</span></div>`).join('')}</div>
+ <p class="inset">${st.pair[0]===st.pair[1]?'两侧选了同一杯，换一侧再比较。':max?'示例中，'+top+'。先闻香，再看入口和咽下后的差别。':'五项示意分数相同，尝试从香气和余味里找差别。'}</p>
+ <small>0–5 表示从不明显到强烈。评分为教学示例，不是检测结果或质量排名。酒类仅作文字比较。</small>`
+}
+function glossary(){
+ const set=terms.filter(t=>(termType==='全部'||t.type===termType)&&includes([t.name,t.description,t.example,t.lesson],termQ));
+ return `<div class="tally"><small>找到 ${set.length} 个词条</small></div>`+
+ (set.length?`<div class="grid">${set.map(t=>`<article class="sheet stack"><div class="between"><h3>${t.name}</h3><small>${t.type}</small></div><p>${t.description}</p><p class="hint">${t.example}</p>${link('lesson/'+t.lesson,t.lesson+' · 返回课程 '+ico('up',15))}</article>`).join('')}</div>`:empty('换个关键词或类别试试。'))
+}
+function flavor(){
+ return pageHead('P10　/　F','风味室','把两杯放在一起，先说闻起来像什么，再说舌头和口腔里发生了什么。')+
+ `<section class="sheet stack"><div class="between"><h2>风味对比</h2>${btn('swap','交换两杯')}</div><div id="pair" class="stack">${pairView()}</div></section>
+ <details class="sheet"><summary>写一份双杯对照笔记</summary><p class="hint">保存时自动附上甲乙杯名。可记录同一杯在温热和稍凉时的不同表现。</p>${journalForm(L.get('F01'))}</details>`+
+ section('风味词汇表',`<small>${terms.length} 词</small>`)+search('风味词检索','查「涩感」「水洗」「单宁」',termQ)+
+ chips('term',termType,Object.fromEntries(['全部',...new Set(terms.map(t=>t.type))].map(t=>[t,t])))+
+ `<div id="results">${glossary()}</div>`
+}
+function journal(){
+ const tested=Object.keys(st.answers),wrong=tested.filter(k=>L.get(k).quiz.answer!==st.answers[k]);
+ return pageHead('P10　/　个人','学习记录','记录保存在当前浏览器。换设备、移动文件或清理浏览数据前，请先导出备份。')+
+ `<div class="between sheet backup">${row(`<b>完成 ${st.done.length} / 30 课</b><span>答对 ${tested.length-wrong.length} / ${tested.length} 题</span>`+link('lesson/'+nextId(),'继续学习 '+ico('next')))}
+ ${row(btn('backup','导出备份')+btn('restore','导入备份')+'<input id="file" type="file" accept=".json,application/json" hidden>')}</div>
+ <details class="sheet"><summary>已完成课程 · ${st.done.length}</summary>${st.done.map(lessonLink).join('')||'<p>学完后，在课末点「标记完成」。</p>'}</details>
+ <details class="sheet" ${wrong.length?'open':''}><summary>待订正 · ${wrong.length}</summary>${wrong.map(lessonLink).join('')||'<p>当前没有待订正的题。</p>'}</details>
+ ${section('制作记录与笔记',link('recipes/likes','我的收藏 · '+st.likes.length))}
+ ${st.records.length?`<div class="notes">${st.records.map((o,i)=>`<article class="sheet stack"><div class="between">${link(o.recipe?'cook/'+o.recipe:'lesson/'+o.lesson,tag(o.lesson)+(o.recipe?R.get(o.recipe).name:L.get(o.lesson).title))}<small>${esc(o.date)}${o.recipe?' · '+o.n+' 人份':''}</small></div><p>${esc(o.text)}</p>${o.next?`<p class="hint">下次　${esc(o.next)}</p>`:''}${row(btn('edit','编辑',`data-id="${i}"`,'text')+btn('delete','删除',`data-id="${i}"`,'subtle'))}</article>`).join('')}</div>`:empty('在课程或实作页写下第一次观察，记录会出现在这里。<br>'+link('map','去上课 '+ico('next')))}`
+}
+function safety(){
+ return pageHead('P10　/　查阅','安全与资料来源','以下要点可离线阅读。原始资料采用不同地区的家庭厨房建议，请同时遵守所在地指引与产品说明。')+
+ `<div class="safe"><b>计时只提醒你检查。</b> 厚度、起始温度、炉具、锅量都会影响熟度。探针用前用后清洁，逐块测温。锁屏和后台可能推迟提醒，请留在灶旁。过敏者须逐项核对原料和工序。</div>
+ ${section('食品与操作安全','<small>核对于 2026-12-27</small>')}<div class="grid">${Object.entries(refs).map(([k,[t,o,b,url]])=>`<article class="sheet stack" id="ref-${k}"><h3>${t}</h3><p>${b}</p>${url?`<a class="text" href="${url}" rel="noopener noreferrer" target="_blank">${o} ${ico('up',15)}</a>`:`<small>${o}</small>`}</article>`).join('')}</div>
+ ${section('实作说明')}<div class="sheet stack"><p>料理实作用量按可食部分。仅给出总时长时，准备与制作时间按工序估分。未给分量的课堂练习、少许调味与首个检查时间采用教学估值。饮品中部分鲜汁改为经杀菌的果汁。步骤内计时可提前用于翻面、看水位或取样。</p>
+ <p>安全资料原文需联网查看。</p></div>
+ ${section('手机离线使用')}<p>使用支持本地网页脚本的浏览器打开单文件版，或用 HTTPS 访问站点后等页底显示“已缓存，可离线”。手机文件预览器可能禁用脚本。记录保存在浏览器中，建议定期导出。</p>`
+}
+
+const views={home,recipes:library,map:mapView,flavor,cook:()=>cook(R.get(id)),lesson:()=>reader(L.get(id)),journal,shop,safety};
+const drafts=new Map();
+function render(reset=false){
+ const form=$('#entry');
+ if(form)drafts.set(form.dataset.lesson+'-'+form.dataset.recipe,[form.elements.text.value,form.elements.next.value]);
+ if(reset){
+  [route,id,part]=location.hash.slice(1).split('/');
+  if(!Object.hasOwn(views,route)||route==='lesson'&&!L.has(id)||route==='cook'&&!R.has(id))route='home';
+  if(route==='map'){courseGroup=Object.hasOwn(groups,id)?id:'all';courseQ=''}
+  if(route==='recipes'&&id==='likes'){filter='likes';query='';fastOnly=onlyItem=false}
+ }
+ mast();main.innerHTML=views[route]();main.dataset.path=location.hash.slice(1)||'home';
+ const entry=$('#entry');
+ if(entry){const d=drafts.get(entry.dataset.lesson+'-'+entry.dataset.recipe);if(d)[entry.elements.text.value,entry.elements.next.value]=d}
+ document.title=(main.querySelector('h1')?.textContent||'课程')+' · 知林 P10';
+ tick();
+ if(reset){
+   main.focus({preventScroll:true});window.scrollTo(0,0);
+   if(route==='safety'&&Object.hasOwn(refs,id)){const el=document.getElementById('ref-'+id);el.classList.add('highlight');el.scrollIntoView({block:'center'})}
+   if(route==='cook'&&part==='step')$('#step').scrollIntoView()
+ }
+}
+function refreshResults(){ $('#results').innerHTML=({recipes:results,map:courseList,flavor:glossary})[route]() }
+document.addEventListener('input',e=>{
+ if(e.target.id!=='search')return;
+ if(route==='recipes')query=e.target.value;else if(route==='map')courseQ=e.target.value;else termQ=e.target.value;
+ refreshResults()
+});
+document.addEventListener('change',async e=>{
+ const el=e.target, name=el.id;
+ if(name==='fast'||name==='onlyItem'){if(name==='fast')fastOnly=el.checked;else onlyItem=el.checked;refreshResults()}
+ if(name==='cup0'||name==='cup1'){st.pair[+name[3]]=+el.value;save();$('#pair').innerHTML=pairView();$('#'+name).focus({preventScroll:true})}
+ if(el.hasAttribute('data-buy')){
+  toggle(st.bought,groceries()[el.dataset.buy].token);save();$('#tally').textContent='已备 '+st.bought.length+' / '+groceries().length
+ }
+ if(name==='file'&&el.files[0]){
+  try{const x=JSON.parse(await el.files[0].text());if(!validData(x))throw Error();
+    if(confirm('用备份替换此浏览器的课程进度、收藏、清单和记录？当前计时将保留。')){
+     x.timers=st.timers;st=x;drafts.clear();syncCart();render();notify('已导入备份。')
+    }
+  }catch{notify('无法导入，请选择完整的知林 P10 备份。')}
+  el.value=''
+ }
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();const form=e.target;
+ if(form.id!=='entry')return;
+ const {lesson,recipe}=form.dataset;
+ let text=form.elements.text.value.trim();
+ if(!text){notify('请先写下一项观察。');return}
+ if(route==='flavor')text=st.pair.map((v,i)=>(i?'乙':'甲')+' · '+profiles[v].name).join(' / ')+'\n'+text;
+ st.records.unshift({lesson,recipe,text,n:recipe?count(R.get(recipe)):1,next:form.elements.next.value.trim(),date:today()});
+ save();form.reset();drafts.delete(lesson+'-'+recipe);notify('已保存到学习记录。')
+});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a');
+ if(a&&a.getAttribute('href')==='#main'){e.preventDefault();main.focus();return}
+ if(a&&a.getAttribute('href')===location.hash){e.preventDefault();render(true);return}
+ const b=e.target.closest('[data-do]');if(!b||b.disabled)return;
+ const {do:act,id:k}=b.dataset;
+ switch(act){
+ case 'demo':featured=+k;$('#demo').innerHTML=demo();break;
+ case 'filter':filter=k;render();break;
+ case 'chapter':courseGroup=k;history.replaceState(null,'','#map'+(k==='all'?'':'/'+k));render();break;
+ case 'clear':query='';filter='all';fastOnly=onlyItem=false;render();break;
+ case 'term':termType=k;render();break;
+ case 'like':toggle(st.likes,k);save();if(route==='recipes')refreshResults();else render();break;
+ case 'size':{
+  const r=R.get(k),inShop=b.dataset.shop==='1',n=(inShop?st.cart[k]:count(r))+(+b.dataset.d);
+  if(!int(n))break;
+  st.scale[k]=n;
+  if(inShop){st.cart[k]=n;syncCart()}
+  save(); if(route==='home')$('#demo').innerHTML=demo();else render();break
+ }
+ case 'add':st.cart[id]=count(R.get(id));syncCart();$('#materials').innerHTML=materials(R.get(id));notify('已按 '+st.cart[id]+' 人份更新清单。');break;
+ case 'remove':delete st.cart[k];syncCart();render();break;
+ case 'uncheck':st.bought=[];save();render();break;
+ case 'clearCart':if(confirm('清空购物清单和勾选状态？')){st.cart={};syncCart();render()}break;
+ case 'exportList':download('购物清单-'+today()+'.txt','知林 P10　'+today()+'\n'+Object.entries(st.cart).map(([k,n])=>R.get(k).name+' '+n+' 人份').join('、')+'\n\n'+groceries().map(x=>(st.bought.includes(x.token)?'☑ ':'□ ')+x.name+'　'+x.q+' '+x.unit).join('\n'));break;
+ case 'done':toggle(st.done,id);save();render();notify(st.done.includes(id)?'本课已完成。':'已撤销完成标记。');break;
+ case 'answer':st.answers[id]=+k;save();$('#quiz').innerHTML=quiz(L.get(id));$('#quiz [aria-pressed=true]').focus({preventScroll:true});break;
+ case 'jumpSteps':($('.brew')||$('#step')).scrollIntoView();break;
+ case 'jumpPrep':$('#materials').scrollIntoView();break;
+ case 'jumpEnd':$('#finish').scrollIntoView();break;
+ case 'review':$('#entry textarea').focus();break;
+ case 'step':st.position[id]=+k;save();showStep();break;
+ case 'timer':case 'jump':case 'stop':case 'pause':case 'reset':case 'brew':timerAction(act,k);break;
+ case 'swap':st.pair.reverse();save();$('#pair').innerHTML=pairView();break;
+ case 'backup':download('知林P10备份-'+today()+'.json',JSON.stringify({...st,timers:{}},null,2),'application/json');break;
+ case 'restore':$('#file').click();break;
+ case 'delete':if(confirm('删除这条记录？')){st.records.splice(+k,1);save();render()}break;
+ case 'edit':{
+   const note=st.records[k],el=b.closest('article');
+   el.innerHTML=`<label>观察与结果<textarea rows="4" maxlength="4000" id="edit${k}">${esc(note.text)}</textarea></label><label>下次<input maxlength="500" id="next${k}" value="${esc(note.next)}"></label>${row(btn('update','保存',`data-id="${k}"`,'btn primary')+btn('cancel','取消'))}`;
+   $('#edit'+k).focus();break
+ }
+ case 'update':{
+   const note=st.records[k],text=$('#edit'+k).value.trim();if(!text){notify('记录内容不能为空。');break}
+   note.text=text;note.next=$('#next'+k).value.trim();save();render();notify('记录已更新。');break
+ }
+ case 'cancel':render();break
+ }
+});
+window.addEventListener('hashchange',()=>render(true));
+document.addEventListener('visibilitychange',tick);
+render(true);setInterval(tick,500);
+const offline=$('#offline');
+if(location.protocol==='file:')offline.textContent='单文件 · 可离线使用';
+else if('serviceWorker' in navigator&&isSecureContext&&/\/(index\.html)?$/.test(location.pathname)){
+ offline.textContent='正在缓存课程';
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>offline.textContent='已缓存，可离线').catch(()=>offline.textContent='缓存未完成，请改用单文件版')
+}else offline.textContent='离线请使用单文件版';
+
+
+</script>
+</body></html>

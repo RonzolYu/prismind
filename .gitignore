@@ -1,0 +1,12 @@
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/docs/
+!/docs/**
+*.pdf
+*.zip
+*.m4a
+.env
+*.bak
+*.log

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A13 析取、存在与否定 · 数谱</title>
+<meta name="theme-color" content="#101b27">
+<link rel="icon" href="../../KnowledgeGrove/assets/prismind-icon.svg">
+<script src="../../KnowledgeGrove/assets/theme.js"></script>
+<link rel="stylesheet" href="../../KnowledgeGrove/assets/theme.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/A.css">
+</head>
+<body class="lesson">
+<header><div class="top">
+<a class="prism" aria-label="返回知谱首页" href="../../KnowledgeGrove/index.html#home"><img class="brandSign" width="56" src="../../KnowledgeGrove/assets/prismind.svg" alt=""><b>知谱</b></a><a class="brand" href="index.html">数谱 <span>Sumphony</span></a>
+<span class="courseName">数学语言与形式化证明</span>
+<a class="topbtn" href="index.html">全部大类</a>
+<button class="themeSwitch" data-theme-toggle type="button" aria-label="切换到浅色模式"></button></div></header>
+<div class="frame"><div id="shade"></div><aside id="side" aria-label="课程目录"><div class="summary"><div><b>学习进度</b><span class="count" data-count="A">0 / 16 课</span><button id="close" type="button" aria-label="关闭目录"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div><div class="meter"><div data-bar="A"></div></div></div><nav id="nav"><details><summary><small>单元 1</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式语言与逻辑</b></summary><a class="navrow" data-id="A01" href="A01.html"><i>01</i><span>从自然语言到形式系统</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A02" href="A02.html"><i>02</i><span>项、公式与变量绑定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A03" href="A03.html"><i>03</i><span>联结词、量词与边界情形</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A04" href="A04.html"><i>04</i><span>理论、模型与两种完备性</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A05" href="A05.html"><i>05</i><span>集合论与依赖类型论</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A06" href="A06.html"><i>06</i><span>写出可检查的规格</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 2</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>Lean 语言入门</b></summary><a class="navrow" data-id="A07" href="A07.html"><i>07</i><span>工具链、文件与观察命令</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A08" href="A08.html"><i>08</i><span>类型、数与函数</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A09" href="A09.html"><i>09</i><span>模式匹配、列表与递归</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A10" href="A10.html"><i>10</i><span>多态、依赖类型与类型类</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A11" href="A11.html"><i>11</i><span>定理声明、证明状态与报错</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details open><summary><small>单元 3</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式化证明</b></summary><a class="navrow" data-id="A12" href="A12.html"><i>12</i><span>证明状态与基本策略</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow here" aria-current="page" data-id="A13" href="A13.html"><i>13</i><span>析取、存在与否定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A14" href="A14.html"><i>14</i><span>等式重写与自然数归纳</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A15" href="A15.html"><i>15</i><span>列表性质、单射与集合分配律</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A16" href="A16.html"><i>16</i><span>自动化、调试与小项目</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details></nav></aside>
+<main>
+<div class="crumbs"><button id="open" type="button" aria-controls="side" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H21M9 12H21M9 18H21M3 6H4M3 12H4M3 18H4"/></svg> 课程目录</button><span class="trail">单元 3　/　形式化证明</span><div class="jump"><a href="A12.html" aria-label="上一课：证明状态与基本策略">上一课</a><a href="A14.html" aria-label="下一课：等式重写与自然数归纳">下一课</a></div></div>
+<section class="hero"><svg viewBox="0 0 400 200" aria-hidden="true">
+<defs><linearGradient id="mt" x2="0" y2="1"><stop stop-color="#84b7a4"/><stop offset="1" stop-color="#4a8779"/></linearGradient><g id="pine"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 0V-56"/><path fill="currentColor" d="M0 -69L-11 -43L-4 -45L-17 -28L-6 -30L-22 -9Q0 -14 22 -9L6 -30L17 -28L4 -45L11 -43Z"/></g><path id="bird" d="M0 0Q7 -3 10 3Q13 -5 21 -6" fill="none" stroke="#f6e0b1" stroke-width="1.7" stroke-linecap="round"/></defs>
+<circle cx="237" cy="87" r="57" fill="#f1c68b"/><text x="237" y="83" text-anchor="middle" font-size="46" fill="#6b4a2c">∀</text><path d="M75 145Q130 104 166 120L223 95L271 120L361 62L420 119V205H56Z" fill="url(#mt)"/>
+<path d="M0 201Q80 184 140 126Q168 114 245 150Q320 90 348 114Q390 129 423 104V211H0Z" fill="#367666"/>
+<path d="M48 205Q101 130 161 157T298 108Q332 78 415 146V208Z" fill="#205748"/>
+<g color="#12453c"><use href="#pine" x="343" y="153"/><use href="#pine" x="370" y="171"/><use href="#pine" x="318" y="164"/><use href="#pine" x="156" y="203"/></g>
+<path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
+<g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
+<div><small>第 A13 课</small><h1>析取、<wbr>存在与否定</h1><p>什么时候可以任选一边，什么时候两边都得证明</p></div></section>
+<nav id="tabs" aria-label="本课小节"><a href="#析取的两个方向">析取的两个方向</a><a href="#存在命题里的见证">存在命题里的见证</a><a href="#否定怎样产生矛盾">否定怎样产生矛盾</a><a href="#哪一步需要经典逻辑">哪一步需要经典逻辑</a><a href="#练习">练习</a></nav>
+<article class="prose">
+<div class="tip"><b>这一课讲</b><div><ul><li>分情况证明与给出见证</li><li>否定即推出矛盾；逆否的构造性证明</li><li>哪一步真正用到经典逻辑</li></ul><p>先修：<a href="A12.html">A12 证明状态与基本策略</a></p><p class="sample"><details class="prismCode"><summary>展开示例代码　A13.lean</summary><pre><code>import Std
+
+example (P Q : Prop) (hp : P) : P ∨ Q := by
+  exact Or.inl hp
+
+example (P Q : Prop) (hq : Q) : P ∨ Q := by
+  exact Or.inr hq
+
+theorem enterLibrary (P Q R : Prop) (student : P → R) (card : Q → R) :
+    P ∨ Q → R := by
+  intro h
+  cases h with
+  | inl hp =&gt; exact student hp
+  | inr hq =&gt; exact card hq
+
+example : ∃ n : Nat, n &gt; 2 ∧ n &lt; 5 := by
+  refine ⟨3, ?_, ?_⟩
+  · decide
+  · decide
+
+example (P Q : Nat → Prop) (h : ∃ n, P n ∧ Q n) :
+    ∃ n, Q n := by
+  obtain ⟨k, hk⟩ := h
+  exact ⟨k, hk.right⟩
+
+example : ∀ n : Nat, ∃ m : Nat, m = n + 1 := by
+  intro n
+  exact ⟨n + 1, rfl⟩
+
+theorem contra (P Q : Prop) (h : P → Q) : ¬ Q → ¬ P := by
+  intro hnq hp
+  have hq : Q := h hp
+  exact hnq hq
+
+example (P : Prop) (hp : P) : ¬ ¬ P := by
+  intro hnp
+  exact hnp hp
+
+theorem recoverWithSplit (P : Prop) (splitP : P ∨ ¬ P) (h : ¬ ¬ P) : P := by
+  cases splitP with
+  | inl hp =&gt; exact hp
+  | inr hnp =&gt; exact False.elim (h hnp)
+
+theorem removeDoubleNeg (P : Prop) (h : ¬ ¬ P) : P := by
+  exact recoverWithSplit P (Classical.em P) h
+
+#print axioms recoverWithSplit
+#print axioms removeDoubleNeg
+
+example (P : Prop) (h : ¬ ¬ P) : P := by
+  classical
+  by_cases hp : P
+  · exact hp
+  · exact False.elim (h hp)
+
+example (P Q R : Prop) (rules : (P → R) ∧ (Q → R)) (h : P ∨ Q) : R := by
+  cases h with
+  | inl hp =&gt; exact rules.left hp
+  | inr hq =&gt; exact rules.right hq
+
+example (P Q R : Prop) (rules : (P → R) ∧ (Q → R)) (h : P ∨ Q) : R := by
+  exact enterLibrary P Q R rules.left rules.right h
+
+example (P : Nat → Prop) (h : ¬ ∃ n, P n) : ∀ n, ¬ P n := by
+  intro n hp
+  exact h ⟨n, hp⟩
+
+example (P : Nat → Prop) (h : ∀ n, ¬ P n) : ¬ ∃ n, P n := by
+  intro hex
+  obtain ⟨k, hk⟩ := hex
+  exact h k hk
+</code></pre></details></p></div></div>
+<p>图书馆接受学生证或借书卡。你带了学生证，怎样说明自己符合要求？只要出示学生证就行。现在换你值班，一位读者说自己带了其中一种。为了保证这位读者能进馆，你得知道两种证件分别怎么处理。</p>
+<p><a href="A12.html">A12 证明状态与基本策略</a> 里我们先看目标长什么样。这一课还要看同一个符号出现在哪里，是出现在要证明的目标里，还是已经拿到的假设里。</p>
+<h2 id="析取的两个方向">析取的两个方向</h2>
+<p>把“带了学生证”记作 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>，</span>“带了借书卡”记作 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>，</span>“能进馆”记作 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>。</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∨</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P\lor Q</annotation></semantics></math> 表示至少有一项成立，也允许两项都成立。</p>
+<p>要<strong>证明析取</strong>，能交出哪一边的证明，就选哪一边。Lean 用 <code>Or.inl</code> 表示选左边，用 <code>Or.inr</code> 表示选右边。下列两种做法都能达到同一个目标。</p>
+<pre class="lean"><code>import Std
+
+example (P Q : Prop) (hp : P) : P ∨ Q := by
+  exact Or.inl hp
+
+example (P Q : Prop) (hq : Q) : P ∨ Q := by
+  exact Or.inr hq</code></pre>
+<p>要<strong>使用析取</strong>，已知的只有 <code>h : P ∨ Q</code>。如果想从中得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>，</span>就要保证拿到哪一边都能继续。</p>
+<div class="example">
+<p><strong>例 1　用两条入馆规则得到同一个结论。</strong> 已知 <code>student : P → R</code> 和 <code>card : Q → R</code>，证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∨</mo><mi>Q</mi><mo>→</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">P\lor Q\to R</annotation></semantics></math>。</span></p>
+<pre class="lean"><code>theorem enterLibrary (P Q R : Prop) (student : P → R) (card : Q → R) :
+    P ∨ Q → R := by
+  intro h
+  cases h with
+  | inl hp =&gt; exact student hp
+  | inr hq =&gt; exact card hq</code></pre>
+<p><code>intro h</code> 把读者的条件放进上下文。执行 <code>cases h with</code> 之后，出现两个目标。把它们并排检查：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">分支</th>
+<th style="text-align: left;">本分支新得到的证明</th>
+<th style="text-align: left;">如何得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>inl hp</code></td>
+<td style="text-align: left;"><code>hp : P</code></td>
+<td style="text-align: left;"><code>student hp</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>inr hq</code></td>
+<td style="text-align: left;"><code>hq : Q</code></td>
+<td style="text-align: left;"><code>card hq</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>student</code> 和 <code>card</code> 在分支前就已给定，两边都能用。<code>hp</code> 只在左分支里，不能拿到右分支里替另一位读者出示学生证。</p>
+</div>
+<div class="care">
+<p><strong>别把析取拆成合取。</strong> 若拿到的是 <code>P ∧ Q</code>，可以用 <code>.left</code> 取出 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>。</span>若拿到的是 <code>P ∨ Q</code>，有可能只有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 成立。就算两条分支都要处理，每条分支的共同目标也只有一个 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>。</span></p>
+</div>
+<h2 id="存在命题里的见证">存在命题里的见证</h2>
+<p>现在要证明“有一个自然数大于 2 且小于 5”。先给出一个数，再证明两条不等式。这个数叫<strong>见证</strong>。</p>
+<pre class="lean"><code>example : ∃ n : Nat, n &gt; 2 ∧ n &lt; 5 := by
+  refine ⟨3, ?_, ?_⟩
+  · decide
+  · decide</code></pre>
+<p><code>refine</code> 允许先写出证明的结构，暂时空下的每个 <code>?_</code> 都会生成一个待证明的目标。填入 3 后，两个目标分别是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3&gt;2</annotation></semantics></math> 和 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>&lt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">3&lt;5</annotation></semantics></math>。</span>圆点 <code>·</code> 各领一个目标。<code>decide</code> 调用判定过程，这两次都能算出比较成立，给出证明。选 4 也行，存在性只要一个合适的见证。</p>
+<p>反过来，若已知存在一位同时满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 的对象，能否证明存在一位满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 的对象？用 <code>obtain</code> 给见证和性质证明分别起名。</p>
+<pre class="lean"><code>example (P Q : Nat → Prop) (h : ∃ n, P n ∧ Q n) :
+    ∃ n, Q n := by
+  obtain ⟨k, hk⟩ := h
+  exact ⟨k, hk.right⟩</code></pre>
+<p>拆开后得到 <code>k : Nat</code> 和 <code>hk : P k ∧ Q k</code>。把原来的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 交回去，再从 <code>hk</code> 里取出右边，任务就完成了。我们甚至无需知道 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 具体等于几。</p>
+<div class="example">
+<p><strong>例 2　见证能跟着输入变吗？</strong> 比较下面的两句话。</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>n</mi><mo>∈</mo><mi mathvariant="double-struck">ℕ</mi><mo>,</mo><mspace width="0.222em"></mspace><mo>∃</mo><mi>m</mi><mo>∈</mo><mi mathvariant="double-struck">ℕ</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>m</mi><mo>=</mo><mi>n</mi><mo>+</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\forall n\in\mathbb N,\ \exists m\in\mathbb N,\ m=n+1.</annotation></semantics></math></span></p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∃</mo><mi>m</mi><mo>∈</mo><mi mathvariant="double-struck">ℕ</mi><mo>,</mo><mspace width="0.222em"></mspace><mo>∀</mo><mi>n</mi><mo>∈</mo><mi mathvariant="double-struck">ℕ</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>m</mi><mo>=</mo><mi>n</mi><mo>+</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\exists m\in\mathbb N,\ \forall n\in\mathbb N,\ m=n+1.</annotation></semantics></math></span></p>
+<p>第一句先收到一个 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>，</span>此时才需要选 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>。</span>把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math> 当作见证，剩下的等式就是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn><mo>=</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1=n+1</annotation></semantics></math>。</span></p>
+<pre class="lean"><code>example : ∀ n : Nat, ∃ m : Nat, m = n + 1 := by
+  intro n
+  exact ⟨n + 1, rfl⟩</code></pre>
+<p>第二句要求先选定一个 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>。</span>代入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n=0</annotation></semantics></math> 得 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=1</annotation></semantics></math>，</span>代入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math> 又得 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m=2</annotation></semantics></math>，</span>同一个自然数办不到。写证明时，留意给见证的那一行能看见哪些变量。</p>
+</div>
+<h2 id="否定怎样产生矛盾">否定怎样产生矛盾</h2>
+<p>假设带学生证一定能进馆，已知小林不能进馆，怎样说明他没带学生证？只要暂时假设他带了，就能推出他可以进馆，与已知冲突。这就是从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>→</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P\to Q</annotation></semantics></math> 推出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>Q</mi><mo>→</mo><mo>¬</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">\neg Q\to\neg P</annotation></semantics></math> 的<strong>逆否推理</strong>。</p>
+<p>Lean 将 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">\neg P</annotation></semantics></math> 定义为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>→</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></mrow><annotation encoding="application/x-tex">P\to\mathrm{False}</annotation></semantics></math>。</span><code>False</code> 是没有构造子的恒假命题，得到一份 <code>False</code> 的证明就意味着从当前假设推出了矛盾。</p>
+<div class="example">
+<p><strong>例 3　把逆否推理逐行写出来。</strong></p>
+<pre class="lean"><code>theorem contra (P Q : Prop) (h : P → Q) : ¬ Q → ¬ P := by
+  intro hnq hp
+  have hq : Q := h hp
+  exact hnq hq</code></pre>
+<ol type="1">
+<li>先引入 <code>hnq : ¬ Q</code>，剩下目标 <code>¬ P</code>。把目标展开就是 <code>P → False</code>，于是可以继续引入 <code>hp : P</code>。</li>
+<li>用 <code>h hp</code> 得到 <code>hq : Q</code>。这一步只得到了 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>，</span>还没有得到矛盾。</li>
+<li><code>hnq</code> 的类型展开为 <code>Q → False</code>。把 <code>hq</code> 交给它，<code>hnq hq</code> 的类型正是 <code>False</code>。</li>
+</ol>
+<p>最后两行也可以合成 <code>exact hnq (h hp)</code>。整个推理只用到了函数应用，属于<strong>构造性证明</strong>。</p>
+</div>
+<h2 id="哪一步需要经典逻辑">哪一步需要经典逻辑</h2>
+<p>从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 走到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mo>¬</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">\neg\neg P</annotation></semantics></math>，</span>也只需按定义构造。给定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 的证明，再假设 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">\neg P</annotation></semantics></math>，</span>立即得到矛盾。</p>
+<pre class="lean"><code>example (P : Prop) (hp : P) : ¬ ¬ P := by
+  intro hnp
+  exact hnp hp</code></pre>
+<p>反方向有些不同。假设我们只拿到 <code>h : ¬ ¬ P</code>，也就是 <code>h : (P → False) → False</code>。它能把一份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">\neg P</annotation></semantics></math> 的证明变成矛盾。要直接交出一份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 的证明，还缺一步。</p>
+<p>先给它补一条明确的假设 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∨</mo><mo>¬</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P\lor\neg P</annotation></semantics></math>，</span>看这条假设用在哪里。</p>
+<pre class="lean"><code>theorem recoverWithSplit (P : Prop) (splitP : P ∨ ¬ P) (h : ¬ ¬ P) : P := by
+  cases splitP with
+  | inl hp =&gt; exact hp
+  | inr hnp =&gt; exact False.elim (h hnp)</code></pre>
+<p>左分支已经有 <code>hp : P</code>。右分支得到 <code>hnp : ¬ P</code>，于是 <code>h hnp</code> 给出矛盾。<code>False.elim</code> 允许从矛盾推出当前的目标，因为 <code>False</code> 没有任何需要处理的构造情形。</p>
+<p>若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 是两个自然数相等这样的可判定命题，可以用具体的判定过程做这个分类。要对<strong>任意</strong>命题 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 都取得 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∨</mo><mo>¬</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P\lor\neg P</annotation></semantics></math>，</span>可以调用经典逻辑的<strong>排中律</strong> <code>Classical.em P</code>。</p>
+<pre class="lean"><code>theorem removeDoubleNeg (P : Prop) (h : ¬ ¬ P) : P := by
+  exact recoverWithSplit P (Classical.em P) h
+
+#print axioms recoverWithSplit
+#print axioms removeDoubleNeg</code></pre>
+<p>运行最后两行。在 Lean 4.19.0 中，<code>recoverWithSplit</code> 不依赖任何公理，它直接使用了调用者提供的前提。<code>removeDoubleNeg</code> 的输出列出 <code>propext</code>、<code>Classical.choice</code> 和 <code>Quot.sound</code>。它调用了 <code>Classical.em</code>，检查器把证明排中律时用到的公理也算了进来，其中 <code>Classical.choice</code> 是选择公理。</p>
+<p>同一段推理也常写成下面的形式。<code>classical</code> 使经典的可判定实例在当前证明中可用，<code>by_cases</code> 再按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">\neg P</annotation></semantics></math> 分支。</p>
+<pre class="lean"><code>example (P : Prop) (h : ¬ ¬ P) : P := by
+  classical
+  by_cases hp : P
+  · exact hp
+  · exact False.elim (h hp)</code></pre>
+<div class="care">
+<p><strong>检查分类依据。</strong> 例 1 的 <code>cases</code> 拆开的是题目给出的析取。<code>recoverWithSplit</code> 也把所需的析取列在前提里。到了 <code>removeDoubleNeg</code>，我们才主动为任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 提供排中律。不能仅凭出现了分支、否定或 <code>False.elim</code> 就认定用了经典逻辑。</p>
+</div>
+<h2 id="练习">练习</h2>
+<div class="quiz" data-answer="1">
+<p><strong>1.</strong> 对任意 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P,Q</annotation></semantics></math>，</span>已知 <code>hq : Q</code>，目标是 <code>P ∨ Q</code>。哪一步能直接完成？</p>
+<ol type="1">
+<li><code>exact Or.inr hq</code></li>
+<li><code>exact Or.inl hq</code></li>
+<li><code>exact hq</code></li>
+</ol>
+<div class="why">
+<p>目标的右边是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>，</span>用 <code>Or.inr</code> 把它包装成析取证明。左边需要 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 的证明，直接交出 <code>hq</code> 又只得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>。</span></p>
+</div>
+</div>
+<div class="quiz" data-answer="3">
+<p><strong>2.</strong> 证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>n</mi><mo>∈</mo><mi mathvariant="double-struck">ℕ</mi><mo>,</mo><mspace width="0.222em"></mspace><mo>∃</mo><mi>m</mi><mo>∈</mo><mi mathvariant="double-struck">ℕ</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>m</mi><mo>=</mo><mi>n</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\forall n\in\mathbb N,\ \exists m\in\mathbb N,\ m=n+2</annotation></semantics></math>。</span>执行 <code>intro n</code> 后可以交出哪一项？</p>
+<ol type="1">
+<li><code>⟨2, rfl⟩</code></li>
+<li><code>⟨n, rfl⟩</code></li>
+<li><code>⟨n + 2, rfl⟩</code></li>
+</ol>
+<div class="why">
+<p>此时已经知道 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>，</span>取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>n</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m=n+2</annotation></semantics></math>，</span>目标化为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>2</mn><mo>=</mo><mi>n</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n+2=n+2</annotation></semantics></math>。</span>固定取 2 只适合 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n=0</annotation></semantics></math>，</span>取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 则永远差 2。</p>
+</div>
+</div>
+<div class="quiz" data-answer="2">
+<p><strong>3.</strong> 若 <code>h : ¬ ¬ P</code>，要用 <code>h</code> 得到 <code>False</code>，应当传入什么？</p>
+<ol type="1">
+<li>一份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 的证明</li>
+<li>一份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">\neg P</annotation></semantics></math> 的证明</li>
+<li>一份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mo>¬</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">\neg\neg P</annotation></semantics></math> 的证明</li>
+</ol>
+<div class="why">
+<p>最外面一层否定展开为 <code>(¬ P) → False</code>。输入类型是 <code>¬ P</code>，再展开一层就是 <code>P → False</code>。</p>
+</div>
+</div>
+<div class="quiz" data-answer="1">
+<p><strong>4.</strong> 对任意命题 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>，</span>上面的 <code>removeDoubleNeg</code> 在哪里引入了经典原则？</p>
+<ol type="1">
+<li>调用 <code>Classical.em P</code></li>
+<li>引入假设 <code>h</code></li>
+<li>在 <code>recoverWithSplit</code> 中用 <code>False.elim</code></li>
+</ol>
+<div class="why">
+<p><code>Classical.em P</code> 提供了对任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 的排中律。把假设放进上下文以及从矛盾得到结论，在构造性逻辑里也都成立。</p>
+</div>
+</div>
+<div class="question">
+<p><strong>5.</strong> 若两条入馆规则合在 <code>rules : (P → R) ∧ (Q → R)</code> 里，给你 <code>h : P ∨ Q</code>，怎样得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>？</span>写出两条分支，再试着复用例 1。</p>
+<details>
+<summary>
+看解答
+</summary>
+<p><code>rules.left</code> 接受 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 的证明，<code>rules.right</code> 接受 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 的证明。先按 <code>h</code> 分类，分别接上对应的规则。</p>
+<pre class="lean"><code>example (P Q R : Prop) (rules : (P → R) ∧ (Q → R)) (h : P ∨ Q) : R := by
+  cases h with
+  | inl hp =&gt; exact rules.left hp
+  | inr hq =&gt; exact rules.right hq
+
+example (P Q R : Prop) (rules : (P → R) ∧ (Q → R)) (h : P ∨ Q) : R := by
+  exact enterLibrary P Q R rules.left rules.right h</code></pre>
+<p>第二段把两份规则和读者的条件依次交给例 1 的定理。两段代码都只要求拿到其中一种证件。</p>
+</details>
+</div>
+<div class="question">
+<p><strong>6.</strong> 已知没有自然数满足 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>，</span>证明每一个自然数都不满足 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>。</span>再证明反方向。请找出两个方向各自在什么地方使用见证。</p>
+<details>
+<summary>
+看解答
+</summary>
+<p>正向任取一个 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>，</span>再假设 <code>hp : P n</code>。以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 为见证，就能构造出一个存在证明，与“没有这样的数”矛盾。</p>
+<pre class="lean"><code>example (P : Nat → Prop) (h : ¬ ∃ n, P n) : ∀ n, ¬ P n := by
+  intro n hp
+  exact h ⟨n, hp⟩</code></pre>
+<p>反向先假设有这样的数。拆开存在证明，得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(k)</annotation></semantics></math> 的证明。把全称假设用在同一个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 上，得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\neg P(k)</annotation></semantics></math>，</span>这时才能组成矛盾。</p>
+<pre class="lean"><code>example (P : Nat → Prop) (h : ∀ n, ¬ P n) : ¬ ∃ n, P n := by
+  intro hex
+  obtain ⟨k, hk⟩ := hex
+  exact h k hk</code></pre>
+<p>正向构造见证，反向取出见证。两段代码都不需要排中律。</p>
+</details>
+</div>
+<div class="note">
+<p>入馆情境和第 6 题为新编。第 2、5 题改编自讲义 §3.14。</p>
+</div>
+
+</article>
+<div id="bottom"><button id="done" class="primary" type="button" data-lesson="A13" aria-pressed="false">标记为学完</button><a class="outline" href="A14.html">下一课：A14 等式重写与自然数归纳</a></div>
+<footer>内容依据《数学形式化与 Lean 证明》§3.4、§3.5（PDF 第 36–37 页）。学习进度只保存在本机浏览器里。</footer>
+</main></div>
+<script src="assets/shell.js"></script>
+<script src="assets/lesson.js"></script>
+</body>
+</html>

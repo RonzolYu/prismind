@@ -1,0 +1,168 @@
+/* D 类课程。让宽表格只在自己的框内滚动。 */
+.prose .table td:first-child { white-space: normal; }
+@media (max-width:690px) {
+  .prose .table table { min-width:400px; }
+}
+.widget .presets button { min-height:36px; }
+.widget button:focus-visible { outline:2px solid var(--c1); outline-offset:3px; }
+
+/* D08–D10 区间上的方程、谱系数和时间演化。 */
+.dp-layout { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(202px,1fr); gap:16px; align-items:center; }
+.dp-plot { margin:0; padding:12px; background:var(--bg); border:1px solid var(--line); border-radius:12px; }
+.dp-plot svg { display:block; width:100%; height:auto; max-width:540px; margin:auto; }
+.dp-plot text { font:13px var(--sans); fill:var(--mut); font-variant-numeric:tabular-nums; }
+.dp-plot figcaption { font-size:14px; font-weight:620; margin:0 0 5px; }
+.dp-key { display:flex; flex-wrap:wrap; gap:6px 14px; color:var(--mut); font-size:13px; }
+.dp-key span { display:inline-flex; align-items:center; gap:5px; }
+.dp-key i { width:18px; border-top:3px solid var(--g); }
+.dp-key .dp-ghost { border-top:2px dashed var(--axis); }
+.dp-key .dp-mean { border-top:2px dotted var(--c2); }
+.dp-stats { display:grid; margin:0; gap:9px; grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)); font-variant-numeric:tabular-nums; }
+.dp-stats > div { background:var(--bg); border-radius:10px; padding:10px 13px; }
+.dp-stats dt { font-size:13px; color:var(--mut); }
+.dp-stats dd { margin:0; color:var(--g); font-size:19px; font-weight:640; overflow-wrap:anywhere; }
+.dp-stats .dp-warn { color:var(--orange); }
+.dp-adjust { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,252px),1fr)); gap:11px 24px; margin:16px 0; }
+.widget .dp-adjust label { min-width:0; font-size:14px; }
+.widget .dp-adjust input[type="range"] { min-width:60px; flex:1; width:auto; }
+.dp-adjust output { min-width:43px; text-align:right; font-variant-numeric:tabular-nums; color:var(--g); font-weight:600; }
+.dp-info { margin-top:14px; background:var(--mint); border-radius:10px; padding:12px 15px; font-variant-numeric:tabular-nums; }
+.dp-info.dp-warn { background:var(--tan); color:var(--tan-ink); }
+.dp-modes { display:grid; gap:10px; }
+.dp-modes > b { font-size:14px; }
+.dp-modes label { display:flex; justify-content:space-between; font-size:14px; font-variant-numeric:tabular-nums; }
+.dp-meter { border-radius:6px; background:var(--meter); height:9px; overflow:hidden; margin-top:5px; }
+.dp-meter i { display:block; background:var(--fill); height:100%; }
+.dp-meter i.dp-high { background:var(--c2); }
+.dp-split { display:flex; border-radius:8px; height:13px; background:var(--c2); overflow:hidden; margin:12px 0 6px; }
+.dp-split i { background:var(--c1); }
+.dp-sides { display:flex; justify-content:space-between; font-variant-numeric:tabular-nums; font-size:14px; gap:8px; }
+@media (max-width:735px), (min-width:901px) and (max-width:1030px) {
+  .dp-layout { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .dp-plot { padding:9px 7px; }
+  .dp-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+  .dp-stats dd { font-size:17px; }
+  .dp-stats > div { padding:8px 10px; }
+  .dp-modes { gap:7px; }
+}
+
+.dp-layout + .dp-stats { margin-top:14px; }
+
+/* D01　弱导数与弱收敛 */
+.dw-plots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:start; }
+.dw-plots figure { margin:0; min-width:0; }
+.dw-plots figcaption { text-align:center; font-size:14px; color:var(--mut); }
+.dw-plots b { color:var(--ink); }
+.dw-plots svg { display:block; width:100%; max-width:390px; margin:0 auto; height:auto; }
+.dw-plots text { font:14px var(--sans); fill:var(--mut); }
+.dw-key { display:flex; gap:5px 16px; justify-content:center; flex-wrap:wrap; font-size:14px; }
+.dw-key span { display:inline-flex; align-items:center; gap:6px; }
+.dw-key span::before { content:""; width:17px; border-top:3px solid var(--c1); }
+.dw-key span + span::before { border-top-color:var(--c2); }
+.widget[data-widget="weak-convergence"] .dw-key:not(.dw-area) span + span::before { border-top-style:dashed; }
+.dw-area span::before { border-color:var(--g); border-width:7px; width:10px; border-radius:2px; }
+.dw-controls { display:flex; flex-wrap:wrap; gap:14px 26px; margin:15px 0; }
+.widget .dw-controls label { flex:1 1 209px; min-width:0; }
+.widget .dw-controls input[type="range"] { min-width:38px; flex:1; width:100%; }
+.dw-controls output { min-width:3.2em; color:var(--g); text-align:right; font-weight:620; font-variant-numeric:tabular-nums; }
+.dw-values { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:15px; gap:10px; text-align:center; }
+.dw-values > div { background:var(--bg); border-radius:10px; padding:9px; font-size:14px; display:flex; flex-direction:column; justify-content:space-between; }
+.dw-values b { color:var(--g); display:block; font-size:20px; font-variant-numeric:tabular-nums; }
+.dw-note { background:var(--mint); margin-top:12px; padding:12px 15px; border-radius:10px; min-height:4.8em; }
+@media(max-width:665px),(min-width:901px) and (max-width:985px) {
+  .dw-plots { grid-template-columns:minmax(0,1fr); gap:20px; }
+  .dw-plots figure + figure { padding-top:14px; border-top:1px solid var(--line); }
+  .dw-values > div { font-size:13px; padding:8px 4px; }
+  .dw-values b { font-size:17px; }
+}
+
+/* D03 复平面上的预解范数、D04 积分算子的特征展开 */
+.ds-plane, .ds-charts { display: grid; gap: 16px; }
+.ds-plane { grid-template-columns: minmax(0,1.45fr) minmax(210px,1fr); align-items: center; }
+.ds-charts { grid-template-columns: minmax(0,1fr) minmax(0,1.39fr); }
+.ds-plane figure, .ds-charts figure { margin: 0; min-width: 0; }
+.ds-plane svg, .ds-charts svg { width: 100%; height: auto; max-width: 430px; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+.ds-plane svg { touch-action: none; cursor: crosshair; }
+.ds-dot { cursor: grab; }
+.ds-plane svg:active, .ds-plane svg:active .ds-dot { cursor: grabbing; }
+.ds-plane figcaption, .ds-charts figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin: 4px 0; color: var(--mut); font-size: 14px; }
+.ds-axes text { font: 12px var(--sans); fill: var(--mut); font-variant-numeric: tabular-nums; }
+.ds-true, .ds-sum { display: inline-flex; align-items: center; gap: 6px; }
+.ds-true::before, .ds-sum::before { content: ""; width: 24px; border-top: 3px solid var(--g); }
+.ds-true::before { border-top: 2px dashed var(--orange); }
+.ds-values, .ds-summary { display: grid; font-variant-numeric: tabular-nums; font-size: 14px; color: var(--mut); }
+.ds-values { grid-template-columns: max-content minmax(0,1fr); align-items: baseline; gap: 12px; }
+.ds-values b, .ds-summary b { color: var(--ink); font-size: 15px; overflow-wrap: anywhere; font-weight: 600; }
+.ds-values b:last-child { color: var(--g); font-size: 19px; }
+.ds-summary { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin: 14px auto; }
+.ds-summary > div { display: flex; flex-wrap: wrap; align-items: baseline; padding: 9px 11px; background: var(--bg); border-radius: 9px; }
+.ds-summary b { display: block; width: 100%; font-size: 17px; color: var(--g); }
+.ds-controls { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 16px 0; }
+.ds-controls label { flex: 1 1 220px; min-width: 0; font-size: 14px; }
+.ds-controls input[type="range"] { min-width: 32px; flex: 1; margin: 0; }
+.ds-controls output { min-width: 44px; font-weight: 600; color: var(--g); font-variant-numeric: tabular-nums; text-align: right; }
+.ds-note { padding: 12px 16px; background: var(--mint); color: var(--text); border-radius: 11px; min-height: 4.8em; }
+@media (max-width: 690px), (min-width: 901px) and (max-width: 1000px) {
+  .ds-plane, .ds-charts { grid-template-columns: minmax(0,1fr); }
+  .ds-values { gap: 5px 15px; }
+  .ds-summary { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ds-charts figure:first-child svg { max-width: 275px; }
+}
+@media (max-width: 400px) {
+  .ds-axes text { font-size: 13px; }
+  .ds-summary > div { padding: 7px; }
+}
+
+/* D05 边界谱、D06 试探函数 */
+.dd-screen { min-width: 0; margin: 10px 0; }
+.dd-split { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(206px,1fr); align-items: center; gap: 15px; }
+.dd-screen figure { margin: 0; min-width: 0; }
+.dd-screen figcaption, .dd-hint { font-size: 14px; line-height: 1.65; color: var(--mut); }
+.dd-screen figcaption { margin: 8px 0; }
+.dd-chart { width: 100%; max-width: 550px; height: auto; display: block; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+.dd-chart text { font: 13px var(--sans); fill: var(--mut); }
+.dd-chart .dd-title { font-weight: 640; fill: var(--ink); }
+.dd-keys { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 5px 16px; font-size: 14px; color: var(--mut); }
+.dd-keys span { display: inline-flex; align-items: center; gap: 7px; }
+.dd-keys i { width: 16px; height: 0; border-top: 3px solid var(--g); }
+.dd-keys i.dd-other { border-top: 2px dashed var(--c1); }
+.dd-keys i.dd-slope { border-color: var(--c2); }
+.dd-keys i.dd-knot { width: 11px; height: 11px; border-radius: 50%; border: none; background: var(--c1); }
+.dd-config { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin: 10px 0; }
+.dd-config .presets { align-items: center; margin: 0; }
+.dd-config .presets b { font-weight: 580; font-size: 14px; }
+.widget .dd-slider { flex: 1 1 185px; min-width: 0; max-width: 320px; font-size: 14px; font-weight: 580; font-variant-numeric: tabular-nums; }
+.widget .dd-slider input[type="range"] { flex: 1; min-width: 50px; width: 100%; }
+.dd-slider output { color: var(--g); min-width: 43px; text-align: right; }
+.dd-ranking { display: grid; gap: 4px; }
+.dd-ranking button { width: 100%; display: grid; grid-template-columns: 24px minmax(0, 1fr) 74px; align-items: center; gap: 6px; padding: 7px 9px; font-size: 14px; line-height: 1.45; border-radius: 8px; text-align: left; background: var(--bg); font-variant-numeric: tabular-nums; }
+.dd-ranking button:hover, .dd-ranking button[aria-pressed="true"] { color: var(--g); background: var(--mint); }
+.dd-ranking button[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--g); font-weight: 650; }
+.dd-ranking button span { height: 6px; border-radius: 5px; background: var(--meter); }
+.dd-ranking button span i { display: block; height: 100%; border-radius: 5px; background: var(--axis); }
+.dd-ranking button[aria-pressed="true"] span i { background: var(--g); }
+.dd-ranking button b { text-align: right; font-weight: inherit; }
+.dd-values { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,120px),1fr)); gap: 8px; margin: 12px 0; }
+.dd-values > div { background: var(--bg); padding: 9px 12px; border-radius: 10px; }
+.dd-values dt { color: var(--mut); font-size: 13px; line-height: 1.6; }
+.dd-values dd { margin: 2px 0 0; font-weight: 660; color: var(--g); font-size: 17px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.dd-message { margin-top: 12px; padding: 12px 16px; border-radius: 11px; color: var(--text); background: var(--mint); }
+.dd-message b { display: block; color: var(--g); font-size: 16px; margin-bottom: 2px; }
+.dd-message.dd-invalid { background: var(--tan); color: var(--tan-ink); }
+.dd-message.dd-invalid b { color: var(--orange); }
+.dd-grip { cursor: ns-resize; outline: none; touch-action: none; }
+.dd-grip:hover circle:last-child, .dd-grip:focus-visible circle:last-child { stroke: var(--ink); stroke-width: 3; }
+.dd-score { display: grid; gap: 8px; background: var(--bg); border-radius: 11px; padding: 13px 15px; }
+.dd-line { position: relative; background: var(--meter); height: 8px; border-radius: 6px; margin: 8px 0; }
+.dd-line i { position: absolute; top: -5px; height: 18px; width: 2px; background: var(--axis); }
+.dd-line i:first-child { background: var(--g); }
+.dd-line b { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--c2); border: 2px solid var(--surface); top: -4px; transform: translateX(-50%); }
+.dd-equation { font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; margin-top: 10px; overflow-wrap: anywhere; }
+@media (max-width: 720px), (min-width:901px) and (max-width:1040px) {
+  .dd-split { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .dd-ranking button { min-height: 38px; }
+  .dd-chart text { font-size: 14px; }
+  .dd-values { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .dd-values > div { padding: 9px; }
+  .dd-values dd { font-size: 16px; }
+}

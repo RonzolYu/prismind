@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B07 三种正交化 · 数谱</title>
+<meta name="theme-color" content="#101b27">
+<link rel="icon" href="../../KnowledgeGrove/assets/prismind-icon.svg">
+<script src="../../KnowledgeGrove/assets/theme.js"></script>
+<link rel="stylesheet" href="../../KnowledgeGrove/assets/theme.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/B.css">
+</head>
+<body class="lesson">
+<header><div class="top">
+<a class="prism" aria-label="返回知谱首页" href="../../KnowledgeGrove/index.html#home"><img class="brandSign" width="56" src="../../KnowledgeGrove/assets/prismind.svg" alt=""><b>知谱</b></a><a class="brand" href="index.html">数谱 <span>Sumphony</span></a>
+<span class="courseName">矩阵计算与数值线性代数</span>
+<a class="topbtn" href="index.html">全部大类</a>
+<button class="themeSwitch" data-theme-toggle type="button" aria-label="切换到浅色模式"></button></div></header>
+<div class="frame"><div id="shade"></div><aside id="side" aria-label="课程目录"><div class="summary"><div><b>学习进度</b><span class="count" data-count="B">0 / 21 课</span><button id="close" type="button" aria-label="关闭目录"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div><div class="meter"><div data-bar="B"></div></div></div><nav id="nav"><details><summary><small>单元 1</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>问题、误差与代价</b></summary><a class="navrow" data-id="B01" href="B01.html"><i>01</i><span>矩阵在做什么</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B02" href="B02.html"><i>02</i><span>条件数、稳定性与残差</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B03" href="B03.html"><i>03</i><span>矩阵乘法、分块与 Schur 补</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details open><summary><small>单元 2</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>直接法与最小二乘</b></summary><a class="navrow" data-id="B04" href="B04.html"><i>04</i><span>LU 分解与部分主元</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B05" href="B05.html"><i>05</i><span>Cholesky、LDLᵀ 与稀疏填充</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B06" href="B06.html"><i>06</i><span>投影与最小二乘</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow here" aria-current="page" data-id="B07" href="B07.html"><i>07</i><span>三种正交化</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 3</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>奇异值与低秩</b></summary><a class="navrow" data-id="B08" href="B08.html"><i>08</i><span>SVD 与最优低秩近似</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B09" href="B09.html"><i>09</i><span>伪逆、正则化与逆问题</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B10" href="B10.html"><i>10</i><span>随机 SVD 与 sketching</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 4</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>特征值</b></summary><a class="navrow" data-id="B11" href="B11.html"><i>11</i><span>Rayleigh 商与幂法</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B12" href="B12.html"><i>12</i><span>Lanczos 与对称 QR 算法</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B13" href="B13.html"><i>13</i><span>Hessenberg、Schur 与 Arnoldi</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B14" href="B14.html"><i>14</i><span>非正规矩阵与伪谱</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 5</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>迭代法与大规模计算</b></summary><a class="navrow" data-id="B15" href="B15.html"><i>15</i><span>定常迭代与 Krylov 子空间</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B16" href="B16.html"><i>16</i><span>共轭梯度法</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B17" href="B17.html"><i>17</i><span>GMRES、预条件与方法选择</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B18" href="B18.html"><i>18</i><span>稀疏、结构化与并行</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 6</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>矩阵函数、优化与工程实践</b></summary><a class="navrow" data-id="B19" href="B19.html"><i>19</i><span>矩阵指数与矩阵函数</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B20" href="B20.html"><i>20</i><span>梯度法、Newton 法与 Newton–Krylov</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="B21" href="B21.html"><i>21</i><span>误差清单与方法总览</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details></nav></aside>
+<main>
+<div class="crumbs"><button id="open" type="button" aria-controls="side" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H21M9 12H21M9 18H21M3 6H4M3 12H4M3 18H4"/></svg> 课程目录</button><span class="trail">单元 2　/　直接法与最小二乘</span><div class="jump"><a href="B06.html" aria-label="上一课：投影与最小二乘">上一课</a><a href="B08.html" aria-label="下一课：SVD 与最优低秩近似">下一课</a></div></div>
+<section class="hero"><svg viewBox="0 0 400 200" aria-hidden="true">
+<defs><linearGradient id="mt" x2="0" y2="1"><stop stop-color="#84b7a4"/><stop offset="1" stop-color="#4a8779"/></linearGradient><g id="pine"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 0V-56"/><path fill="currentColor" d="M0 -69L-11 -43L-4 -45L-17 -28L-6 -30L-22 -9Q0 -14 22 -9L6 -30L17 -28L4 -45L11 -43Z"/></g><path id="bird" d="M0 0Q7 -3 10 3Q13 -5 21 -6" fill="none" stroke="#f6e0b1" stroke-width="1.7" stroke-linecap="round"/></defs>
+<circle cx="237" cy="87" r="57" fill="#f1c68b"/><text x="237" y="83" text-anchor="middle" font-size="46" fill="#6b4a2c">λ</text><path d="M75 145Q130 104 166 120L223 95L271 120L361 62L420 119V205H56Z" fill="url(#mt)"/>
+<path d="M0 201Q80 184 140 126Q168 114 245 150Q320 90 348 114Q390 129 423 104V211H0Z" fill="#367666"/>
+<path d="M48 205Q101 130 161 157T298 108Q332 78 415 146V208Z" fill="#205748"/>
+<g color="#12453c"><use href="#pine" x="343" y="153"/><use href="#pine" x="370" y="171"/><use href="#pine" x="318" y="164"/><use href="#pine" x="156" y="203"/></g>
+<path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
+<g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
+<div><small>第 B07 课</small><h1>三种正交化</h1><p>同一列里的两个数，可以用一次反射消掉，也可以分两次旋转消掉</p></div></section>
+<nav id="tabs" aria-label="本课小节"><a href="#从一列里减去旧方向">从一列里减去旧方向</a><a href="#经典与修正-gramschmidt">经典与修正 Gram–Schmidt</a><a href="#householder-一次反射">Householder 一次反射</a><a href="#givens-每次只动两行">Givens 每次只动两行</a><a href="#从消一列到整个-qr">从消一列到整个 QR</a><a href="#练习">练习</a></nav>
+<article class="prose">
+<div class="tip"><b>这一课讲</b><div><ul><li>修正 Gram–Schmidt 为何更稳</li><li>Householder 用反射一次消去一列</li><li>Givens 旋转适合稀疏与在线更新</li></ul><p>先修：<a href="B06.html">B06 投影与最小二乘</a></p><p class="sample"><details class="prismCode"><summary>展开示例代码　matrix_lab.py</summary><pre><code>&quot;&quot;&quot;数林 B 类实验。Python 3.9+，只用标准库。在本文件所在目录运行
+python3 matrix_lab.py           运行全部小实验
+python3 matrix_lab.py B02 B16   只复算选定课时
+
+面向小型实矩阵，向量和矩阵用列表表示。迭代法只调用算子 A(v)。
+使用小算例核对推导，生产计算请用经过验证的数值库。
+&quot;&quot;&quot;
+import math
+import platform
+import sys
+from fractions import Fraction
+
+
+def dot(x, y):
+    return sum(a * b for a, b in zip(x, y))
+
+
+def norm(x):
+    return math.hypot(*x)
+
+
+def scale(a, x):
+    return [a * xi for xi in x]
+
+
+def add(x, a, y):
+    return [xi + a * yi for xi, yi in zip(x, y)]
+
+
+def mv(A, x):
+    return [dot(row, x) for row in A]
+
+
+def transpose(A):
+    return [list(col) for col in zip(*A)]
+
+
+def product(A, B):
+    return [mv(transpose(B), row) for row in A]
+
+
+def difference(A, B):
+    &quot;&quot;&quot;矩阵之差的 Frobenius 范数。&quot;&quot;&quot;
+    return norm([norm(add(x, -1, y)) for x, y in zip(A, B)])
+
+
+def eye(n):
+    return [[int(i == j) for j in range(n)] for i in range(n)]
+
+
+def triangular(T, b, lower=False):
+    x = list(b)
+    for i in (range(len(x)) if lower else reversed(range(len(x)))):
+        js = range(i) if lower else range(i + 1, len(x))
+        for j in js:
+            x[i] -= T[i][j] * x[j]
+        if T[i][i] == 0:
+            raise ValueError(&quot;零对角元，无法唯一回代&quot;)
+        x[i] /= T[i][i]
+    return x
+
+
+def lu(A):
+    &quot;&quot;&quot;B04 部分主元消元，A[p, :] = L U。&quot;&quot;&quot;
+    n = len(A)
+    U, L, p = [row[:] for row in A], eye(n), list(range(n))
+    for k in range(n):
+        r = max(range(k, n), key=lambda i: abs(U[i][k]))
+        if U[r][k] == 0:
+            raise ValueError(&quot;出现零主元&quot;)
+        U[k], U[r] = U[r], U[k]
+        p[k], p[r] = p[r], p[k]
+        L[k][:k], L[r][:k] = L[r][:k], L[k][:k]
+        for i in range(k + 1, n):
+            L[i][k] = U[i][k] / U[k][k]
+            U[i][k] = 0
+            for j in range(k + 1, n):
+                U[i][j] -= L[i][k] * U[k][j]
+    return p, L, U
+
+
+def solve(factors, b):
+    p, L, U = factors
+    y = triangular(L, [b[i] for i in p], lower=True)
+    return triangular(U, y)
+
+
+def qr(A):
+    &quot;&quot;&quot;B07 Householder QR，m ≥ n，返回完整 Q 与矩形 R。&quot;&quot;&quot;
+    m, n = len(A), len(A[0])
+    if m &lt; n:
+        raise ValueError(&quot;本例要求行数至少等于列数&quot;)
+    R, Qt = [row[:] for row in A], eye(m)
+    for k in range(n):
+        v = [row[k] for row in R[k:]]
+        if norm(v) == 0:
+            continue
+        v[0] += math.copysign(norm(v), v[0])
+        v = scale(1 / norm(v), v)
+        for T, start in [(R, k), (Qt, 0)]:
+            for j in range(start, len(T[0])):
+                coeff = 2 * dot(v, [row[j] for row in T[k:]])
+                for i, vi in enumerate(v, k):
+                    T[i][j] -= coeff * vi
+    return transpose(Qt), R
+
+
+def least_squares(A, b):
+    &quot;&quot;&quot;仅用于满列秩问题。&quot;&quot;&quot;
+    Q, R = qr(A)
+    n = len(A[0])
+    return triangular(R[:n], mv(transpose(Q), b)[:n])
+
+
+def lanczos(A, start, steps):
+    &quot;&quot;&quot;B12 实对称算子。三项递推，未做重正交化。&quot;&quot;&quot;
+    if not norm(start):
+        raise ValueError(&quot;初向量不能为零&quot;)
+    q, old, beta = scale(1 / norm(start), start), [0.] * len(start), 0.
+    basis, diagonal, off = [], [], []
+    for j in range(min(steps, len(start))):
+        basis.append(q)
+        z = add(A(q), -beta, old)
+        alpha = dot(q, z)
+        diagonal.append(alpha)
+        z = add(z, -alpha, q)
+        beta = norm(z)
+        if beta &lt; 1e-14 or j + 1 == min(steps, len(start)):
+            break
+        off.append(beta)
+        old, q = q, scale(1 / beta, z)
+    T = [[0.] * len(basis) for _ in basis]
+    for i, d in enumerate(diagonal):
+        T[i][i] = d
+        if i:
+            T[i-1][i] = T[i][i-1] = off[i-1]
+    return transpose(basis), T
+
+
+def cg(A, b, rtol=1e-12, limit=100):
+    &quot;&quot;&quot;B16 对称正定问题，零初值。终止前复核真实残差。&quot;&quot;&quot;
+    x, r, p = [0.] * len(b), list(b), list(b)
+    rr = dot(r, r)
+    if rr == 0:
+        return x, 0
+    for k in range(1, limit + 1):
+        Ap = A(p)
+        denom = dot(p, Ap)
+        if denom &lt;= 0:
+            raise ValueError(&quot;检测到非正曲率&quot;)
+        alpha = rr / denom
+        x, r = add(x, alpha, p), add(r, -alpha, Ap)
+        if norm(r) &lt;= rtol * norm(b):
+            r = add(b, -1, A(x))
+            if norm(r) &lt;= rtol * norm(b):
+                return x, k
+            p, rr = r, dot(r, r)
+            continue
+        new = dot(r, r)
+        p, rr = add(r, new / rr, p), new
+    raise ArithmeticError(&quot;CG 未达到指定相对残差&quot;)
+
+
+def gmres(A, b, rtol=1e-12):
+    &quot;&quot;&quot;B17 非奇异方阵，零初值。为便于核对，每步重新做小矩阵 QR。&quot;&quot;&quot;
+    beta = norm(b)
+    if not beta:
+        return [0.] * len(b), 0
+    basis, columns = [scale(1 / beta, b)], []
+    for k in range(len(b)):
+        w, h = A(basis[k]), []
+        for q in basis:
+            h.append(dot(q, w))
+            w = add(w, -h[-1], q)
+        tail = norm(w)
+        columns.append(h + [tail])
+        H = transpose([c + [0.] * (k + 2 - len(c)) for c in columns])
+        y = least_squares(H, [beta] + [0.] * (k + 1))
+        x = mv(transpose(basis), y)
+        if norm(add(b, -1, A(x))) &lt;= rtol * beta:
+            return x, k + 1
+        if tail == 0:
+            break
+        basis.append(scale(1 / tail, w))
+    raise ArithmeticError(&quot;GMRES 未达到指定相对残差&quot;)
+
+
+def hilbert(n=10):
+    &quot;&quot;&quot;B02 以精确有理数构造原题，先各自舍入到 binary64，再消元。&quot;&quot;&quot;
+    H = [[Fraction(1, i+j+1) for j in range(n)] for i in range(n)]
+    b = [sum(row) for row in H]
+    x = solve(lu([list(map(float, row)) for row in H]), list(map(float, b)))
+    # 幂法估计最大、最小特征值。仅为检查小题，消元和回代用分数完成。
+    exact = lu(H)
+    def dominant(action):
+        v = [1.] * n
+        for _ in range(30):
+            y = action(v)
+            v = scale(1 / norm(y), y)
+        return norm(y)
+    size = dominant(lambda v: mv(H, v))
+    inv_size = dominant(lambda v: list(map(float, solve(exact, list(map(Fraction, v))))))
+    r = add(b, -1, mv(H, list(map(Fraction, x))))
+    eta = norm(r) / (size * norm(x) + norm(b))
+    forward = norm([xi - 1 for xi in x]) / math.sqrt(n)
+    print(f&quot;Hilbert({n})  κ₂≈{size*inv_size:.6g}  η={eta:.6g}  相对前向误差={forward:.6g}&quot;)
+    return eta, forward
+
+
+def demo_lu():
+    A = [[0., 2., 1.], [2., 1., 1.], [1., 4., 2.]]
+    factors = lu(A)
+    p, L, U = factors
+    err = difference([A[i] for i in p], product(L, U))
+    print(&quot;行次序（从 0 编号）&quot;, p, &quot;重构误差&quot;, err)
+    assert err &lt; 1e-12
+    for b in ([1, 2, 3], [4, 5, 6]):
+        x = solve(factors, b)
+        print(&quot;右端&quot;, b, &quot;解&quot;, x)
+        assert norm(add(b, -1, mv(A, x))) &lt; 1e-12
+
+
+def demo_qr():
+    A, b = [[1., 0.], [1., 1.], [1., 2.]], [1., 2., 2.]
+    Q, R = qr(A)
+    err, orth = difference(A, product(Q, R)), difference(product(transpose(Q), Q), eye(3))
+    x = least_squares(A, b)
+    grad = mv(transpose(A), add(b, -1, mv(A, x)))
+    print(&quot;截距与斜率&quot;, x, &quot;重构误差&quot;, err, &quot;正交性误差&quot;, orth)
+    assert max(err, orth, norm(grad)) &lt; 1e-12
+
+
+def poisson(v):
+    &quot;&quot;&quot;一维二阶差分，边界固定为零。&quot;&quot;&quot;
+    w = [0.] + v + [0.]
+    return [2*w[i] - w[i-1] - w[i+1] for i in range(1, len(w)-1)]
+
+
+def demo_lanczos():
+    Q, T = lanczos(poisson, [1., 0., 0., 0.], 4)
+    AQ = transpose([poisson(v) for v in transpose(Q)])
+    err = difference(AQ, product(Q, T))
+    orth = difference(product(transpose(Q), Q), eye(4))
+    print(&quot;三对角矩阵&quot;, T, &quot;递推误差&quot;, err, &quot;正交性误差&quot;, orth)
+    assert max(err, orth) &lt; 1e-12
+
+
+def iterative(method):
+    def A(x):
+        return poisson(x) if method == cg else add(poisson(x), .5, x[1:] + [0.])
+    ref = [1., 2., 3., 4.]
+    b = A(ref)
+    x, k = method(A, b)
+    rel = norm(add(b, -1, A(x))) / norm(b)
+    print(method.__name__, &quot;步数&quot;, k, &quot;相对残差&quot;, rel, &quot;解&quot;, x)
+    assert rel &lt; 1e-12 and norm(add(x, -1, ref)) &lt; 1e-10
+
+
+if __name__ == &quot;__main__&quot;:
+    demos = {&quot;B02&quot;: hilbert, &quot;B04&quot;: demo_lu, &quot;B07&quot;: demo_qr, &quot;B12&quot;: demo_lanczos,
+             &quot;B16&quot;: lambda: iterative(cg), &quot;B17&quot;: lambda: iterative(gmres)}
+    print(&quot;Python&quot;, platform.python_version(), platform.system(), platform.machine())
+    for name in sys.argv[1:] or demos:
+        if name not in demos:
+            sys.exit(&quot;可选课号 &quot; + &quot; &quot;.join(demos))
+        print(&quot;\n&quot; + name)
+        demos[name]()
+</code></pre></details></p><p>将代码按文件名保存，在同一目录中运行 <code>python3 matrix_lab.py B07</code></p></div></div>
+<p>在 <a href="B06.html">B06 投影与最小二乘</a> 里，只要有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>Q</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">A=QR</annotation></semantics></math>，</span>就能把最小二乘化成一个上三角方程。现在要从原始列向量出发造出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 和 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>。</span>一种做法是逐列找出新的垂直方向，另外两种做法是转动或反射坐标，把对角线下方的数消成零。</p>
+<p>本课先假设实矩阵 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">A=[a_1,\ldots,a_n]</annotation></semantics></math> 有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m\ge n</annotation></semantics></math> 行，且各列线性无关。</p>
+<h2 id="从一列里减去旧方向">从一列里减去旧方向</h2>
+<p>第一列只有一个方向。取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mn>11</mn></msub><mo>=</mo><msub><mrow><mo stretchy="false" form="prefix">‖</mo><msub><mi>a</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">‖</mo></mrow><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">r_{11}=\lVert a_1\rVert_2</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><mi>/</mi><msub><mi>r</mi><mn>11</mn></msub></mrow><annotation encoding="application/x-tex">q_1=a_1/r_{11}</annotation></semantics></math>。</span>现在看第二列，它沿 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>1</mn></msub><annotation encoding="application/x-tex">q_1</annotation></semantics></math> 的分量为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>q</mi><mn>1</mn><mi>T</mi></msubsup><msub><mi>a</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q_1(q_1^Ta_2)</annotation></semantics></math>。</span>减掉这部分，就留下一个垂直方向。</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mn>12</mn></msub><mo>=</mo><msubsup><mi>q</mi><mn>1</mn><mi>T</mi></msubsup><msub><mi>a</mi><mn>2</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>v</mi><mo>=</mo><msub><mi>a</mi><mn>2</mn></msub><mo>−</mo><msub><mi>r</mi><mn>12</mn></msub><msub><mi>q</mi><mn>1</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>r</mi><mn>22</mn></msub><mo>=</mo><msub><mrow><mo stretchy="false" form="prefix">‖</mo><mi>v</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mn>2</mn></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>q</mi><mn>2</mn></msub><mo>=</mo><mi>v</mi><mi>/</mi><msub><mi>r</mi><mn>22</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">r_{12}=q_1^Ta_2,\qquad v=a_2-r_{12}q_1,\qquad
+r_{22}=\lVert v\rVert_2,\quad q_2=v/r_{22}.</annotation></semantics></math></span></p>
+<p>为什么确实垂直？左乘 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>q</mi><mn>1</mn><mi>T</mi></msubsup><annotation encoding="application/x-tex">q_1^T</annotation></semantics></math>，</span>得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>q</mi><mn>1</mn><mi>T</mi></msubsup><mi>v</mi><mo>=</mo><msubsup><mi>q</mi><mn>1</mn><mi>T</mi></msubsup><msub><mi>a</mi><mn>2</mn></msub><mo>−</mo><msub><mi>r</mi><mn>12</mn></msub><msubsup><mi>q</mi><mn>1</mn><mi>T</mi></msubsup><msub><mi>q</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q_1^Tv=q_1^Ta_2-r_{12}q_1^Tq_1=0</annotation></semantics></math>。</span>把刚才减掉的分量加回来，就有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><msub><mi>r</mi><mn>12</mn></msub><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>r</mi><mn>22</mn></msub><msub><mi>q</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">a_2=r_{12}q_1+r_{22}q_2</annotation></semantics></math>。</span></p>
+<div class="example">
+<p><strong>例 1　手算前两列。</strong> 取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">a_1=(1,1,0)^T</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">a_2=(2,0,1)^T</annotation></semantics></math>。</span>第一列的长度为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt2</annotation></semantics></math>，</span>于是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">q_1=(1,1,0)^T/\sqrt2</annotation></semantics></math>。</span></p>
+<p>第二列的投影系数 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mn>12</mn></msub><mo>=</mo><mn>2</mn><mi>/</mi><msqrt><mn>2</mn></msqrt><mo>=</mo><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">r_{12}=2/\sqrt2=\sqrt2</annotation></semantics></math>。</span>减去 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">(1,1,0)^T</annotation></semantics></math>，</span>剩下 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">v=(1,-1,1)^T</annotation></semantics></math>，</span>长度为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>3</mn></msqrt><annotation encoding="application/x-tex">\sqrt3</annotation></semantics></math>。</span>因此</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn><mi>/</mi><msqrt><mn>2</mn></msqrt></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn><mi>/</mi><msqrt><mn>3</mn></msqrt></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn><mi>/</mi><msqrt><mn>2</mn></msqrt></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn><mi>/</mi><msqrt><mn>3</mn></msqrt></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn><mi>/</mi><msqrt><mn>3</mn></msqrt></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>R</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msqrt><mn>2</mn></msqrt></mtd><mtd columnalign="center" style="text-align: center"><msqrt><mn>2</mn></msqrt></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><msqrt><mn>3</mn></msqrt></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">Q=\begin{bmatrix}
+1/\sqrt2&amp;1/\sqrt3\\
+1/\sqrt2&amp;-1/\sqrt3\\
+0&amp;1/\sqrt3
+\end{bmatrix},\qquad
+R=\begin{bmatrix}\sqrt2&amp;\sqrt2\\0&amp;\sqrt3\end{bmatrix}.</annotation></semantics></math></span></p>
+<p>检查 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 的两列，内积为 0，长度各为 1。再算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">QR</annotation></semantics></math> 的第二列，正好回到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">(2,0,1)^T</annotation></semantics></math>。</span></p>
+</div>
+<p>对第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> 列重复这个过程，只会用到前 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> 个基向量。因此 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>j</mi></msub><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>j</mi></msubsup><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>q</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_j=\sum_{i=1}^j r_{ij}q_i</annotation></semantics></math>，</span>把各列并排写出来，系数矩阵 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> 自然是上三角。</p>
+<h2 id="经典与修正-gramschmidt">经典与修正 Gram–Schmidt</h2>
+<p>从第三列开始，有一个值得仔细看的选择。计算沿 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>2</mn></msub><annotation encoding="application/x-tex">q_2</annotation></semantics></math> 的投影系数时，用原来的 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>3</mn></msub><annotation encoding="application/x-tex">a_3</annotation></semantics></math>，</span>还是用刚刚扣掉 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>1</mn></msub><annotation encoding="application/x-tex">q_1</annotation></semantics></math> 分量之后的 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>？</span></p>
+<ul>
+<li><strong>经典 Gram–Schmidt（CGS）</strong> 用原列算所有投影系数 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msubsup><mi>q</mi><mi>i</mi><mi>T</mi></msubsup><msub><mi>a</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">r_{ij}=q_i^Ta_j</annotation></semantics></math>，</span>再扣去相应分量。</li>
+<li><strong>修正 Gram–Schmidt（MGS）</strong> 每减去一个分量就更新 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>，</span>下一次用当前的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> 计算投影。</li>
+</ul>
+<pre class="text"><code>对 j 从 1 到 n
+    v ← 第 j 列
+    对 i 从 1 到 j−1
+        R[i,j] ← qᵢᵀ v
+        v ← v − R[i,j] qᵢ
+    R[j,j] ← ‖v‖₂
+    若 R[j,j] 太小，先检查列相关性
+    否则 qⱼ ← v / R[j,j]</code></pre>
+<p>精确算术中，<span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>q</mi><mn>2</mn><mi>T</mi></msubsup><msub><mi>q</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q_2^Tq_1=0</annotation></semantics></math>，</span>两者相同。若已有的基只近似正交，则</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>q</mi><mn>2</mn><mi>T</mi></msubsup><mi>v</mi><mo>=</mo><msubsup><mi>q</mi><mn>2</mn><mi>T</mi></msubsup><msub><mi>a</mi><mn>3</mn></msub><mo>−</mo><msub><mi>r</mi><mn>13</mn></msub><mspace width="0.167em"></mspace><msubsup><mi>q</mi><mn>2</mn><mi>T</mi></msubsup><msub><mi>q</mi><mn>1</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">q_2^Tv=q_2^Ta_3-r_{13}\,q_2^Tq_1.</annotation></semantics></math></span></p>
+<p>右边最后一项可能很小，但若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>3</mn></msub><annotation encoding="application/x-tex">a_3</annotation></semantics></math> 几乎都在已有的列空间里，留下的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> 更小。用它的长度做除法，就会把残留分量放大。MGS 每次都针对当前向量去掉投影，通常能保住更多正交性。</p>
+<div class="example">
+<p><strong>例 2　很小的一项怎样造成明显偏差？</strong> 令 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\delta=10^{-8}</annotation></semantics></math>，</span>取</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>δ</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>δ</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>δ</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">A=\begin{bmatrix}1&amp;1&amp;1\\\delta&amp;0&amp;0\\0&amp;\delta&amp;0\\0&amp;0&amp;\delta\end{bmatrix}.</annotation></semantics></math></span></p>
+<p>用双精度逐列计算，长度按内积再开方。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><msup><mi>δ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1+\delta^2</annotation></semantics></math> 会舍入成 1。于是第一列算出的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>1</mn></msub><annotation encoding="application/x-tex">q_1</annotation></semantics></math> 仍是原列。第二列扣掉它后，归一化得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>2</mn></msub><annotation encoding="application/x-tex">q_2</annotation></semantics></math> 约为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">(0,-1,1,0)^T/\sqrt2</annotation></semantics></math>。</span></p>
+<p>对第三列，经典法算出 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>q</mi><mn>2</mn><mi>T</mi></msubsup><msub><mi>a</mi><mn>3</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q_2^Ta_3=0</annotation></semantics></math>。</span>最终 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>3</mn></msub><annotation encoding="application/x-tex">q_3</annotation></semantics></math> 约为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">(0,-1,0,1)^T/\sqrt2</annotation></semantics></math>，</span>与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>2</mn></msub><annotation encoding="application/x-tex">q_2</annotation></semantics></math> 的内积竟是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>。</span></p>
+<p>修正法先算 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mi>δ</mi><mo>,</mo><mn>0</mn><mo>,</mo><mi>δ</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">v=(0,-\delta,0,\delta)^T</annotation></semantics></math>，</span>再算 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>q</mi><mn>2</mn><mi>T</mi></msubsup><mi>v</mi><mo>≈</mo><mi>δ</mi><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">q_2^Tv\approx\delta/\sqrt2</annotation></semantics></math>，</span>把这个分量也去掉。得到的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>3</mn></msub><annotation encoding="application/x-tex">q_3</annotation></semantics></math> 约为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mi>/</mi><msqrt><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">(0,-1/2,-1/2,1)^T/\sqrt{3/2}</annotation></semantics></math>，</span>这次与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>2</mn></msub><annotation encoding="application/x-tex">q_2</annotation></semantics></math> 的内积接近 0。</p>
+</div>
+<p>检查结果时，既要看 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mo stretchy="false" form="prefix">‖</mo><mi>A</mi><mo>−</mo><mi>Q</mi><mi>R</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mi>F</mi></msub><annotation encoding="application/x-tex">\lVert A-QR\rVert_F</annotation></semantics></math>，</span>也要看 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mo stretchy="false" form="prefix">‖</mo><mi>I</mi><mo>−</mo><msup><mi>Q</mi><mi>T</mi></msup><mi>Q</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mi>F</mi></msub><annotation encoding="application/x-tex">\lVert I-Q^TQ\rVert_F</annotation></semantics></math>。</span>前者衡量乘回去是否接近原矩阵，后者衡量列是否标准正交。若后者偏大，可以再做一遍投影消去，称为重正交化。</p>
+<h2 id="householder-一次反射">Householder 一次反射</h2>
+<p>设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 是当前列从对角元起往下的那一段。想把它变成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><msub><mi>e</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\alpha e_1</annotation></semantics></math>，</span>只保留第一项。<a href="B01.html">B01 矩阵在做什么</a> 讲过正交变换保持长度，所以只能取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>α</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><msub><mrow><mo stretchy="false" form="prefix">‖</mo><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">|\alpha|=\lVert x\rVert_2</annotation></semantics></math>。</span></p>
+<p>对 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ne0</annotation></semantics></math>，</span>取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>−</mi><mi>s</mi><msub><mrow><mo stretchy="false" form="prefix">‖</mo><mi>x</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\alpha=-s\lVert x\rVert_2</annotation></semantics></math>，</span>其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x_1\ge0</annotation></semantics></math> 时 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s=1</annotation></semantics></math>，</span>否则 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">s=-1</annotation></semantics></math>。</span>令</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>x</mi><mo>−</mo><mi>α</mi><msub><mi>e</mi><mn>1</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>H</mi><mo>=</mo><mi>I</mi><mo>−</mo><mn>2</mn><mfrac><mrow><mi>v</mi><msup><mi>v</mi><mi>T</mi></msup></mrow><mrow><msup><mi>v</mi><mi>T</mi></msup><mi>v</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">v=x-\alpha e_1,\qquad H=I-2\frac{vv^T}{v^Tv}.</annotation></semantics></math></span></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><msup><mi>v</mi><mi>T</mi></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>v</mi><mi>T</mi></msup><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">vv^T/(v^Tv)</annotation></semantics></math> 是投到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> 方向的投影矩阵。减去两倍投影，相当于把沿 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> 的分量反号，其他垂直分量不动。这就是关于垂直于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> 的超平面的反射。反射两次恢复原状，且 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mi>T</mi></msup><mo>=</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">H^T=H</annotation></semantics></math>，</span>所以 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mi>T</mi></msup><mi>H</mi><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">H^TH=I</annotation></semantics></math>。</span></p>
+<p>为什么恰好能消元？展开 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mi>T</mi></msup><mi>v</mi></mrow><annotation encoding="application/x-tex">v^Tv</annotation></semantics></math>，</span>利用 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>α</mi><mn>2</mn></msup><mo>=</mo><msup><mi>x</mi><mi>T</mi></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">\alpha^2=x^Tx</annotation></semantics></math>，</span>得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mi>T</mi></msup><mi>v</mi><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mi>T</mi></msup><mi>x</mi><mo>−</mo><mi>α</mi><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><msup><mi>v</mi><mi>T</mi></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">v^Tv=2(x^Tx-\alpha x_1)=2v^Tx</annotation></semantics></math>。</span>于是</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>x</mi><mo>=</mo><mi>x</mi><mo>−</mo><mi>v</mi><mfrac><mrow><mn>2</mn><msup><mi>v</mi><mi>T</mi></msup><mi>x</mi></mrow><mrow><msup><mi>v</mi><mi>T</mi></msup><mi>v</mi></mrow></mfrac><mo>=</mo><mi>x</mi><mo>−</mo><mi>v</mi><mo>=</mo><mi>α</mi><msub><mi>e</mi><mn>1</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">Hx=x-v\frac{2v^Tx}{v^Tv}=x-v=\alpha e_1.</annotation></semantics></math></span></p>
+<div class="care">
+<p><strong>符号关系到精度。</strong> 取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 与非零的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math> 异号，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">v_1=x_1-\alpha</annotation></semantics></math> 的绝对值就是两项绝对值之和，可避开两个接近的数相减。若 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math>，</span>直接跳过，不能再除以 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mi>T</mi></msup><mi>v</mi></mrow><annotation encoding="application/x-tex">v^Tv</annotation></semantics></math>。</span></p>
+</div>
+<h2 id="givens-每次只动两行">Givens 每次只动两行</h2>
+<p>要消掉两个数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">(a,b)^T</annotation></semantics></math> 中的第二个，取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">r=\sqrt{a^2+b^2}</annotation></semantics></math>。</span>当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math> 时，令 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mi>a</mi><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">c=a/r</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>b</mi><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">s=b/r</annotation></semantics></math>。</span>这给出一次平面旋转。</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>s</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mi>s</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>G</mi><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo stretchy="false" form="prefix">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>r</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>b</mi><mi>a</mi><mo>+</mo><mi>a</mi><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>r</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>r</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">G=\begin{bmatrix}c&amp;s\\-s&amp;c\end{bmatrix},\qquad
+G\begin{bmatrix}a\\b\end{bmatrix}
+=\begin{bmatrix}(a^2+b^2)/r\\(-ba+ab)/r\end{bmatrix}
+=\begin{bmatrix}r\\0\end{bmatrix}.</annotation></semantics></math></span></p>
+<p>因为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mn>2</mn></msup><mo>+</mo><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c^2+s^2=1</annotation></semantics></math>，</span>这个变换也保持长度。两个数都是 0 时，取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>s</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c=1,s=0</annotation></semantics></math> 即可。实现中常用有缩放保护的 <code>hypot(a,b)</code> 计算 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>，</span>避免先平方就溢出。</p>
+<div class="example">
+<p><strong>例 3　同一列，两种消法。</strong> 取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>12</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">x=(3,4,12)^T</annotation></semantics></math>，</span>长度为 13。</p>
+<ul>
+<li>反射取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>−</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">\alpha=-13</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>16</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>12</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">v=(16,4,12)^T</annotation></semantics></math>。</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mi>T</mi></msup><mi>v</mi><mo>=</mo><mn>416</mn></mrow><annotation encoding="application/x-tex">v^Tv=416</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mi>T</mi></msup><mi>x</mi><mo>=</mo><mn>208</mn></mrow><annotation encoding="application/x-tex">v^Tx=208</annotation></semantics></math>，</span>所以 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>x</mi><mo>=</mo><mi>x</mi><mo>−</mo><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>13</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">Hx=x-v=(-13,0,0)^T</annotation></semantics></math>。</span></li>
+<li>旋转先用第 1、2 行的 3 和 4，得 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>12</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">(5,0,12)^T</annotation></semantics></math>。</span>再用第 1、3 行的 5 和 12，就得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>13</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">(13,0,0)^T</annotation></semantics></math>。</span></li>
+</ul>
+</div>
+<p>下面每一条横条表示一个分量，中线左边是负数，右边是正数。底色标出这一步参与变换的行。停在第一次变换后，看看两侧各剩几个非零分量。</p>
+<div class="widget" data-widget="qr-zero">
+<p>（这里对比反射和旋转的消元步骤，需要启用 JavaScript。）</p>
+</div>
+<p>两边首项差一个负号，都达到了目的。若要统一 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> 的对角元符号，把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> 相应的行与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 对应的列同时反号，乘积仍然等于 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>。</span></p>
+<h2 id="从消一列到整个-qr">从消一列到整个 QR</h2>
+<p>每次消元时，必须对后面的列也施加<strong>同一个变换</strong>。从第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> 列开始，只处理第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> 行及以下部分，前面几列在这些位置已经全是零，因而不会被破坏。</p>
+<pre class="text"><code>对 j 从 1 到 n
+    取 x = A[j:m,j]，若 x 全零，跳过并记录秩信息
+    构造 v，令 β = 2 / (vᵀv)
+    取尾块 T = A[j:m,j:n]
+    把 T 更新为 T − v (β vᵀT)
+    若有右端 b，对 b[j:m] 做同一反射
+    保存 v 和 β，供以后使用</code></pre>
+<p>这段 Householder 算法不必构造每个完整的 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>。</span>若依次左乘 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>H</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">H_1,\ldots,H_n</annotation></semantics></math> 得到上三角形状，把它们按相反顺序作用就可以恢复原矩阵。对于薄 QR，只需保留正交因子前 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 列及上方的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n\times n</annotation></semantics></math> 三角块。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">场景</th>
+<th style="text-align: left;">可以先考虑</th>
+<th style="text-align: left;">理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">逐个增加基向量</td>
+<td style="text-align: left;">修正 Gram–Schmidt</td>
+<td style="text-align: left;">随到随正交化，必要时再做一遍</td>
+</tr>
+<tr>
+<td style="text-align: left;">稠密矩阵整体分解</td>
+<td style="text-align: left;">Householder</td>
+<td style="text-align: left;">一次消一整段，通常能保持良好的正交性</td>
+</tr>
+<tr>
+<td style="text-align: left;">少量局部非零项、追加观测</td>
+<td style="text-align: left;">Givens</td>
+<td style="text-align: left;">一次只改两行，可沿用已有的三角因子</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如拟合直线时多来一条数据，把新观测行接到已有的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> 下面。逐列用 Givens 把新行元素消成 0，右端也同步旋转，就可更新拟合，不必重新处理所有旧观测。</p>
+<h2 id="练习">练习</h2>
+<div class="quiz" data-answer="2">
+<p><strong>1.</strong> 修正 Gram–Schmidt 计算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">r_{ij}</annotation></semantics></math> 时，和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math> 做内积的是谁？</p>
+<ol type="1">
+<li>始终用原来的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>j</mi></msub><annotation encoding="application/x-tex">a_j</annotation></semantics></math></li>
+<li>已扣掉前面投影的当前向量</li>
+<li>上一列的长度</li>
+</ol>
+<div class="why">
+<p>修正法在每次投影后立即更新向量。精确正交时两种方法等价，有限精度下可能相差很多。</p>
+</div>
+</div>
+<div class="quiz" data-answer="3">
+<p><strong>2.</strong> 对 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo>,</mo><mn>4</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">x=(-3,4)^T</annotation></semantics></math>，</span>按本课避免相消的符号规则，Householder 的目标是什么？</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>5</mn><mo>,</mo><mn>0</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">(-5,0)^T</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>5</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">(0,5)^T</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>0</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">(5,0)^T</annotation></semantics></math></li>
+</ol>
+<div class="why">
+<p>长度为 5，首项是负的，选 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\alpha=5</annotation></semantics></math>。</span>这样 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mi>−</mi><mn>3</mn><mo>−</mo><mn>5</mn><mo>=</mo><mi>−</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">v_1=-3-5=-8</annotation></semantics></math>，</span>避免同号数相减。</p>
+</div>
+</div>
+<div class="quiz" data-answer="1">
+<p><strong>3.</strong> 按本课的 Givens 矩阵约定，要把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>12</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">(5,12)^T</annotation></semantics></math> 变成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>13</mn><mo>,</mo><mn>0</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">(13,0)^T</annotation></semantics></math>，</span>应怎样取值？</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>13</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>s</mi><mo>=</mo><mn>12</mn><mi>/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">c=5/13,\ s=12/13</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>12</mn><mi>/</mi><mn>13</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>s</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">c=12/13,\ s=5/13</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>13</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>s</mi><mo>=</mo><mi>−</mi><mn>12</mn><mi>/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">c=5/13,\ s=-12/13</annotation></semantics></math></li>
+</ol>
+<div class="why">
+<p>第二个分量为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>5</mn><mi>s</mi><mo>+</mo><mn>12</mn><mi>c</mi></mrow><annotation encoding="application/x-tex">-5s+12c</annotation></semantics></math>，</span>代入第一组选项正好为零，第一分量为 13。</p>
+</div>
+</div>
+<div class="quiz" data-answer="2">
+<p><strong>4.</strong> 已有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≈</mo><mi>Q</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">A\approx QR</annotation></semantics></math>，</span>想检查 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 的列是否标准正交，最直接检查什么？</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mo stretchy="false" form="prefix">‖</mo><mi>A</mi><mo>−</mo><mi>Q</mi><mi>R</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mi>F</mi></msub><annotation encoding="application/x-tex">\lVert A-QR\rVert_F</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mo stretchy="false" form="prefix">‖</mo><mi>I</mi><mo>−</mo><msup><mi>Q</mi><mi>T</mi></msup><mi>Q</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mi>F</mi></msub><annotation encoding="application/x-tex">\lVert I-Q^TQ\rVert_F</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mo stretchy="false" form="prefix">‖</mo><mi>R</mi><mo stretchy="false" form="postfix">‖</mo></mrow><mi>F</mi></msub><annotation encoding="application/x-tex">\lVert R\rVert_F</annotation></semantics></math></li>
+</ol>
+<div class="why">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mi>T</mi></msup><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q^TQ</annotation></semantics></math> 的对角元是各列的长度平方，非对角元是不同列的内积。它偏离单位矩阵的程度正好反映正交性的缺失。</p>
+</div>
+</div>
+<div class="question">
+<p><strong>5.</strong> 对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">x=(3,4)^T</annotation></semantics></math> 构造 Householder 矩阵 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>。</span>若另一列 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">y=(1,2)^T</annotation></semantics></math>，</span>计算 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">Hy</annotation></semantics></math>，</span>并写出以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math> 为两列的矩阵的一组 QR 分解。</p>
+<details>
+<summary>
+看解答
+</summary>
+<p>取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>−</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">\alpha=-5</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo>,</mo><mn>4</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">v=(8,4)^T</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mi>T</mi></msup><mi>v</mi><mo>=</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">v^Tv=80</annotation></semantics></math>。</span>代入得</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>3</mn><mi>/</mi><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>4</mn><mi>/</mi><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>4</mn><mi>/</mi><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn><mi>/</mi><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>H</mi><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>H</mi><mi>y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>11</mn><mi>/</mi><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>/</mi><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">H=\begin{bmatrix}-3/5&amp;-4/5\\-4/5&amp;3/5\end{bmatrix},\quad
+Hx=\begin{bmatrix}-5\\0\end{bmatrix},\quad
+Hy=\begin{bmatrix}-11/5\\2/5\end{bmatrix}.</annotation></semantics></math></span></p>
+<p>令 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>H</mi><mi>x</mi><mo>,</mo><mi>H</mi><mi>y</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">R=[Hx,Hy]</annotation></semantics></math>，</span>它是上三角矩阵。因为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mi>T</mi></msup><mi>H</mi><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">H^TH=I</annotation></semantics></math>，</span>原矩阵等于 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mi>T</mi></msup><mi>R</mi></mrow><annotation encoding="application/x-tex">H^TR</annotation></semantics></math>。</span>所以可取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><msup><mi>H</mi><mi>T</mi></msup><mo>=</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">Q=H^T=H</annotation></semantics></math>。</span></p>
+</details>
+</div>
+<div class="question">
+<p><strong>6.</strong> 已有 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>12</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">R=\begin{bmatrix}3&amp;0\\0&amp;12\end{bmatrix}</annotation></semantics></math>。</span>追加新行 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,5)</annotation></semantics></math> 后，用两次 Givens 旋转恢复三角形状。若有观测右端，应该怎样同步更新？</p>
+<details>
+<summary>
+看解答
+</summary>
+<p>先用第 1、3 行，<span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>3</mn><mi>/</mi><mn>5</mn><mo>,</mo><mi>s</mi><mo>=</mo><mn>4</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">c=3/5,s=4/5</annotation></semantics></math>。</span>第一列的 3、4 变成 5、0。第二列同样旋转，原来的 0、5 变成 4、3。此时矩阵为</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>12</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{bmatrix}5&amp;4\\0&amp;12\\0&amp;3\end{bmatrix}.</annotation></semantics></math></span></p>
+<p>再对第 2、3 行取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msqrt><mrow><msup><mn>12</mn><mn>2</mn></msup><mo>+</mo><msup><mn>3</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>3</mn><msqrt><mn>17</mn></msqrt></mrow><annotation encoding="application/x-tex">r=\sqrt{12^2+3^2}=3\sqrt{17}</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>4</mn><mi>/</mi><msqrt><mn>17</mn></msqrt></mrow><annotation encoding="application/x-tex">c=4/\sqrt{17}</annotation></semantics></math>，</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>1</mn><mi>/</mi><msqrt><mn>17</mn></msqrt></mrow><annotation encoding="application/x-tex">s=1/\sqrt{17}</annotation></semantics></math>，</span>得到</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn><msqrt><mn>17</mn></msqrt></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{bmatrix}5&amp;4\\0&amp;3\sqrt{17}\\0&amp;0\end{bmatrix}.</annotation></semantics></math></span></p>
+<p>在已经变换过的右端下方追加新观测值，再按相同顺序和相同参数旋转第 1、3 项与第 2、3 项。这样保持了残差长度，最后一项只贡献无法拟合的残差。</p>
+</details>
+</div>
+<div class="note">
+<p>反射与旋转对照、算例和练习为本课编排。例 2 采用双精度逐列计算，不额外做重正交化。</p>
+</div>
+
+</article>
+<div id="bottom"><button id="done" class="primary" type="button" data-lesson="B07" aria-pressed="false">标记为学完</button><a class="outline" href="B08.html">下一课：B08 SVD 与最优低秩近似</a></div>
+<footer>内容依据《矩阵计算理论》第 19–21 页。学习进度只保存在本机浏览器里。</footer>
+</main></div>
+<script src="assets/shell.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/plane.js"></script>
+<script src="assets/widgets/qr-zero.js"></script>
+</body>
+</html>

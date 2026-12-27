@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A07 工具链、文件与观察命令 · 数谱</title>
+<meta name="theme-color" content="#101b27">
+<link rel="icon" href="../../KnowledgeGrove/assets/prismind-icon.svg">
+<script src="../../KnowledgeGrove/assets/theme.js"></script>
+<link rel="stylesheet" href="../../KnowledgeGrove/assets/theme.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/A.css">
+</head>
+<body class="lesson">
+<header><div class="top">
+<a class="prism" aria-label="返回知谱首页" href="../../KnowledgeGrove/index.html#home"><img class="brandSign" width="56" src="../../KnowledgeGrove/assets/prismind.svg" alt=""><b>知谱</b></a><a class="brand" href="index.html">数谱 <span>Sumphony</span></a>
+<span class="courseName">数学语言与形式化证明</span>
+<a class="topbtn" href="index.html">全部大类</a>
+<button class="themeSwitch" data-theme-toggle type="button" aria-label="切换到浅色模式"></button></div></header>
+<div class="frame"><div id="shade"></div><aside id="side" aria-label="课程目录"><div class="summary"><div><b>学习进度</b><span class="count" data-count="A">0 / 16 课</span><button id="close" type="button" aria-label="关闭目录"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div><div class="meter"><div data-bar="A"></div></div></div><nav id="nav"><details><summary><small>单元 1</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式语言与逻辑</b></summary><a class="navrow" data-id="A01" href="A01.html"><i>01</i><span>从自然语言到形式系统</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A02" href="A02.html"><i>02</i><span>项、公式与变量绑定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A03" href="A03.html"><i>03</i><span>联结词、量词与边界情形</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A04" href="A04.html"><i>04</i><span>理论、模型与两种完备性</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A05" href="A05.html"><i>05</i><span>集合论与依赖类型论</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A06" href="A06.html"><i>06</i><span>写出可检查的规格</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details open><summary><small>单元 2</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>Lean 语言入门</b></summary><a class="navrow here" aria-current="page" data-id="A07" href="A07.html"><i>07</i><span>工具链、文件与观察命令</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A08" href="A08.html"><i>08</i><span>类型、数与函数</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A09" href="A09.html"><i>09</i><span>模式匹配、列表与递归</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A10" href="A10.html"><i>10</i><span>多态、依赖类型与类型类</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A11" href="A11.html"><i>11</i><span>定理声明、证明状态与报错</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 3</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式化证明</b></summary><a class="navrow" data-id="A12" href="A12.html"><i>12</i><span>证明状态与基本策略</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A13" href="A13.html"><i>13</i><span>析取、存在与否定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A14" href="A14.html"><i>14</i><span>等式重写与自然数归纳</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A15" href="A15.html"><i>15</i><span>列表性质、单射与集合分配律</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A16" href="A16.html"><i>16</i><span>自动化、调试与小项目</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details></nav></aside>
+<main>
+<div class="crumbs"><button id="open" type="button" aria-controls="side" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H21M9 12H21M9 18H21M3 6H4M3 12H4M3 18H4"/></svg> 课程目录</button><span class="trail">单元 2　/　Lean 语言入门</span><div class="jump"><a href="A06.html" aria-label="上一课：写出可检查的规格">上一课</a><a href="A08.html" aria-label="下一课：类型、数与函数">下一课</a></div></div>
+<section class="hero"><svg viewBox="0 0 400 200" aria-hidden="true">
+<defs><linearGradient id="mt" x2="0" y2="1"><stop stop-color="#84b7a4"/><stop offset="1" stop-color="#4a8779"/></linearGradient><g id="pine"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 0V-56"/><path fill="currentColor" d="M0 -69L-11 -43L-4 -45L-17 -28L-6 -30L-22 -9Q0 -14 22 -9L6 -30L17 -28L4 -45L11 -43Z"/></g><path id="bird" d="M0 0Q7 -3 10 3Q13 -5 21 -6" fill="none" stroke="#f6e0b1" stroke-width="1.7" stroke-linecap="round"/></defs>
+<circle cx="237" cy="87" r="57" fill="#f1c68b"/><text x="237" y="83" text-anchor="middle" font-size="46" fill="#6b4a2c">∀</text><path d="M75 145Q130 104 166 120L223 95L271 120L361 62L420 119V205H56Z" fill="url(#mt)"/>
+<path d="M0 201Q80 184 140 126Q168 114 245 150Q320 90 348 114Q390 129 423 104V211H0Z" fill="#367666"/>
+<path d="M48 205Q101 130 161 157T298 108Q332 78 415 146V208Z" fill="#205748"/>
+<g color="#12453c"><use href="#pine" x="343" y="153"/><use href="#pine" x="370" y="171"/><use href="#pine" x="318" y="164"/><use href="#pine" x="156" y="203"/></g>
+<path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
+<g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
+<div><small>第 A07 课</small><h1>工具链、<wbr>文件与观察命令</h1><p>把 3 + 2 = 6 交给 Lean，看看它为什么也能通过类型检查</p></div></section>
+<nav id="tabs" aria-label="本课小节"><a href="#第一次读输出">第一次读输出</a><a href="#让文件跑起来">让文件跑起来</a><a href="#名字在什么地方可用">名字在什么地方可用</a><a href="#数字还没给定时">数字还没给定时</a><a href="#练习">练习</a></nav>
+<article class="prose">
+<div class="tip"><b>这一课讲</b><div><ul><li>Lean、elan、Lake、Std、mathlib 各管什么</li><li>固定版本工程；模块、命名空间与作用域</li><li>#check、#eval、#reduce 回答的三个不同问题</li></ul><p class="sample"><details class="prismCode"><summary>展开示例代码　A07.lean</summary><pre><code>import Std
+
+#check (3 + 2 : Nat)
+#eval (3 + 2 : Nat)
+#reduce (3 + 2 : Nat)
+#check (3 + 2 = 6)
+
+#eval (3 + 2 == 6)
+#eval (3 + 2 == 5)
+
+namespace Deal
+def hand : Nat := 3
+end Deal
+
+#check Deal.hand
+
+section
+open Deal
+#check hand
+#eval hand + 2
+end
+
+#eval Deal.hand + 2
+
+section
+variable (n : Nat)
+def drawTwo : Nat :=
+  n + 2     -- 摸两张
+#reduce drawTwo n
+end
+
+#check drawTwo
+#eval drawTwo 3
+
+#check drawTwo (drawTwo Deal.hand)
+#eval drawTwo (drawTwo Deal.hand)
+
+#check drawTwo 8
+#eval drawTwo 8
+section
+variable (k : Nat)
+#reduce drawTwo k
+end
+
+namespace Backup
+def hand : Nat := 7
+end Backup
+
+#eval Deal.hand + Backup.hand
+</code></pre></details></p></div></div>
+<p>手里有 3 张牌，再摸 2 张。你说“现在有 6 张”，同桌马上摇头。把这句话写进 Lean，敲下 <code>#check (3 + 2 = 6)</code>，它却没有报错。Lean 到底检查了什么？</p>
+<h2 id="第一次读输出">第一次读输出</h2>
+<p>先在纸上猜下面四行各会给出什么。网页里可以直接对照输出，想自己改数字再算一次，下一节会带你运行这个文件。</p>
+<pre class="lean"><code>import Std
+
+#check (3 + 2 : Nat)
+#eval (3 + 2 : Nat)
+#reduce (3 + 2 : Nat)
+#check (3 + 2 = 6)</code></pre>
+<p><code>import Std</code> 加载标准库。空行下面每条命令各产生一条消息，顺序如下。</p>
+<pre class="text"><code>3 + 2 : Nat
+5
+5
+3 + 2 = 6 : Prop</code></pre>
+<p>先看冒号右边。<code>Nat</code> 表示自然数，<code>Prop</code> 表示命题所在的类型。第一行说这个和是自然数，最后一行说这个等式是一个命题。<strong>一个等式即使为假，也可以通过类型检查。</strong> 要断言它成立，还得给出证明。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">命令</th>
+<th style="text-align: left;">向 Lean 提的问题</th>
+<th style="text-align: left;">读输出时看哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>#check</code></td>
+<td style="text-align: left;">这段表达式有什么类型？</td>
+<td style="text-align: left;">冒号右边的类型</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>#eval</code></td>
+<td style="text-align: left;">把它作为程序运行，得到什么值？</td>
+<td style="text-align: left;">具体数据，如 <code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>#reduce</code></td>
+<td style="text-align: left;">按定义展开并计算，能化到哪一步？</td>
+<td style="text-align: left;">化简后剩下的表达式</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>3 + 2</code> 是一个<strong>表达式</strong>，可以放在更大的式子里。<code>#eval</code> 是一条<strong>命令</strong>，让 Lean 对后面的表达式做一件事。可以写 <code>#eval (3 + 2) * 4</code>，其中括号里只放算式。</p>
+<div class="example">
+<p><strong>例 1　手里到底有 6 张还是 5 张？</strong> 对自然数用 <code>==</code> 做一次比较。</p>
+<pre class="lean"><code>#eval (3 + 2 == 6)
+#eval (3 + 2 == 5)</code></pre>
+<p>依次得到 <code>false</code> 和 <code>true</code>。现在是在运行比较程序。<code>=</code> 写命题，<code>==</code> 得到可计算的真假值，两者的关系留给 <a href="A08.html">A08 类型、数与函数</a>。</p>
+</div>
+<h2 id="让文件跑起来">让文件跑起来</h2>
+<p>Lean 既能运行函数，也能检查数学证明。自己动手时，会遇到几个分工不同的名字。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">名字</th>
+<th style="text-align: left;">它管什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Lean</td>
+<td style="text-align: left;">读代码，检查类型和证明，运行计算</td>
+</tr>
+<tr>
+<td style="text-align: left;">elan</td>
+<td style="text-align: left;">按工程指定的版本选择或安装工具链</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lake</td>
+<td style="text-align: left;">读工程配置，管理依赖，构建工程，给 Lean 设置查找模块的路径</td>
+</tr>
+<tr>
+<td style="text-align: left;">Std</td>
+<td style="text-align: left;">随工具链提供的标准库，包括常用数据结构和工具</td>
+</tr>
+<tr>
+<td style="text-align: left;">mathlib</td>
+<td style="text-align: left;">另行安装的数学库，提供大量数学定义、定理和证明工具</td>
+</tr>
+</tbody>
+</table></div>
+<p>配套练习用 <strong>Lean 4.19.0</strong>，只需核心库和 <code>Std</code>。工具链就是一组相互配套的程序，包括 <code>lean</code> 和 <code>lake</code>。课程网页可离线读，首次下载工具链需要联网。</p>
+<p><strong>第一步，选一个工程。</strong> 工程是把源文件和配置放在一起的文件夹。准备好 elan 后，重新打开终端。终端是输入以下命令的地方。用 VS Code 时，可安装 Lean 4 扩展查看消息。</p>
+<ul>
+<li>展开课内代码，把示例存到新建的 Lean 4 工程中。</li>
+<li>从零开始时，在一个还没有 <code>LeanPractice</code> 子目录的位置打开终端，逐行执行下面三行。<code>cd</code> 让终端进入刚建好的文件夹。</li>
+</ul>
+<pre class="text"><code>elan toolchain install leanprover/lean4:v4.19.0
+lake +leanprover/lean4:v4.19.0 new LeanPractice
+cd LeanPractice</code></pre>
+<p><strong>第二步，核对版本。</strong> 在编辑器里打开整个工程文件夹。它的最外层叫根目录，能看到 <code>lean-toolchain</code> 和 Lake 配置文件。配套工程的 <code>lean-toolchain</code> 只写了一行 <code>leanprover/lean4:v4.19.0</code>。下面四条命令都在根目录的终端执行。</p>
+<pre class="text"><code>elan show
+lean --version
+lake --version
+lake build</code></pre>
+<p>前两行用来确认实际选中的 Lean 是 4.19.0。第三行显示 Lake 自己的版本，第四行构建配置里列出的目标。看到 <code>Build completed successfully.</code>，说明这些目标已构建成功。</p>
+<p><strong>第三步，检查本课文件。</strong> 使用下载的工程时，直接打开根目录里的 <code>A07.lean</code>。自己建工程时，把课头提供的文件存到根目录，或新建同名文件，按顺序只抄 Lean 代码。保存后，在终端用下面这条命令检查文件。</p>
+<pre class="text"><code>lake env lean A07.lean</code></pre>
+<p>在开头几条消息里找到两个 <code>5</code>。试着把第一段最后的 <code>6</code> 换成 <code>5</code>，保存并再运行一次。这次命题为真，冒号右边依然是 <code>Prop</code>。</p>
+<div class="care">
+<p><strong>新建的文件怎么没反应？</strong> 自己新建的工程不会自动把放进根目录的 <code>A07.lean</code> 加入默认构建目标。用 <code>lake env lean A07.lean</code> 直接检查它。若提示找不到文件，先看终端所在目录是否有这个文件，再检查文件名有没有多出 <code>.txt</code> 后缀。</p>
+</div>
+<h2 id="名字在什么地方可用">名字在什么地方可用</h2>
+<p>给手里的牌数取名叫 <code>hand</code>。为免和别的游戏重名，把它放进 <code>Deal</code> 这个<strong>命名空间</strong>。</p>
+<pre class="lean"><code>namespace Deal
+def hand : Nat := 3
+end Deal
+
+#check Deal.hand
+
+section
+open Deal
+#check hand
+#eval hand + 2
+end
+
+#eval Deal.hand + 2</code></pre>
+<p>前两个 <code>#check</code> 都显示 <code>Deal.hand : Nat</code>。沿着程序读，<code>def</code> 给 3 取名，<code>namespace</code> 为名字加上前缀。<code>end Deal</code> 之后，完整名字 <code>Deal.hand</code> 仍然存在。</p>
+<p><code>section</code> 到 <code>end</code> 划出一个局部<strong>作用域</strong>。其中的 <code>open Deal</code> 让短名 <code>hand</code> 在这一段也能找到。出了这一段，再写完整名。两次求值都得到 5。<code>section</code> 本身不给名字加前缀。</p>
+<div class="example">
+<p><strong>例 2　配套练习里为什么有两个名字？</strong> 文件 <code>A07.lean</code> 对应<strong>模块</strong> <code>A07</code>，里面的牌数放在命名空间 <code>Deal</code> 下。在包含 A07 模块的练习工程里运行 <code>lake build</code> 后，另建一个文件，先在开头写 <code>import A07</code> 加载模块，再用 <code>#eval Deal.hand</code> 查看牌数。写过 <code>open Deal</code> 后，还可用短名 <code>hand</code>。</p>
+<p>同理，若工程能找到 <code>Course/Basic.lean</code>，模块名通常写成 <code>Course.Basic</code>。知道文件路径能帮你写出 <code>import</code>，要确定函数的全名还得看文件里的声明。</p>
+</div>
+<div class="care">
+<p><strong>找不到名字时，按顺序排查。</strong> 先看模块是否已导入，再用完整名字试一次。若全名可用而短名不可用，就检查 <code>open</code> 的作用域。只写 <code>open</code> 不会加载文件。</p>
+</div>
+<h2 id="数字还没给定时">数字还没给定时</h2>
+<p>假设只知道手里有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 张牌。摸两张后，虽然说不出总数，仍可以把“摸两张”写成一条规则。</p>
+<pre class="lean"><code>section
+variable (n : Nat)
+def drawTwo : Nat :=
+  n + 2     -- 摸两张
+#reduce drawTwo n
+end
+
+#check drawTwo
+#eval drawTwo 3</code></pre>
+<p>三条命令分别做了约简、类型检查和求值。</p>
+<pre class="text"><code>n.succ.succ
+drawTwo (n : Nat) : Nat
+5</code></pre>
+<p><code>n.succ</code> 表示 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 的后一个自然数。再取一次后继，就是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n+2</annotation></semantics></math>。</span><strong>即使 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 没有具体数值，<code>#reduce</code> 也能按定义把式子化到这一步。</strong> 它显示化简结果，省略了中间步骤。</p>
+<p><code>variable</code> 声明了这一段里的变量。<code>drawTwo</code> 用到了 <code>n</code>，所以离开作用域后，这个定义保留下来，<code>n</code> 成了它的参数。读第二行输出，括号内是要给它的自然数，最后的 <code>Nat</code> 是结果的类型。给它 3，便能用 <code>#eval</code> 运行并打印 5。</p>
+<p>写多行代码时，<code>:=</code> 后面的定义体向右缩进两个空格。<code>--</code> 之后直到行末都是注释。输入箭头时也可以用 <code>-&gt;</code>，Lean 会把它显示成 <code>→</code>。</p>
+<div class="example">
+<p><strong>例 3　连摸两轮。</strong> 起手牌数是 <code>Deal.hand</code>。不另写函数，怎样核对连摸两轮后的牌数？</p>
+<pre class="lean"><code>#check drawTwo (drawTwo Deal.hand)
+#eval drawTwo (drawTwo Deal.hand)</code></pre>
+<p>第一行确认结果的类型是 <code>Nat</code>。第二行先把 3 变成 5，再把 5 变成 7。括号里先算出的牌数，正是外层 <code>drawTwo</code> 要接收的参数。</p>
+</div>
+<h2 id="练习">练习</h2>
+<div class="quiz" data-answer="2">
+<p><strong>1.</strong> 同一份练习在两台电脑上选中了不同版本的 Lean。应先核对哪个文件？</p>
+<ol type="1">
+<li><code>A07.lean</code></li>
+<li><code>lean-toolchain</code></li>
+<li><code>Basics.lean</code></li>
+</ol>
+<div class="why">
+<p>elan 用版本文件选择工具链。还要在工程根目录执行 <code>lean --version</code>，核对当前终端实际使用的版本。</p>
+</div>
+</div>
+<div class="quiz" data-answer="1">
+<p><strong>2.</strong> 要加载模块 <code>Course.Basic</code>，在文件开头写什么？</p>
+<ol type="1">
+<li><code>import Course.Basic</code></li>
+<li><code>namespace Course.Basic</code></li>
+<li><code>open Course.Basic</code></li>
+</ol>
+<div class="why">
+<p><code>import</code> 加载模块。<code>open</code> 影响名字查找，<code>namespace</code> 给其中新声明的名字加前缀。</p>
+</div>
+</div>
+<div class="quiz" data-answer="1">
+<p><strong>3.</strong> <code>#check (4 + 1 = 8)</code> 能告诉你什么？</p>
+<ol type="1">
+<li>这是一个命题</li>
+<li>这个等式成立</li>
+<li>和等于 5</li>
+</ol>
+<div class="why">
+<p>输出末尾是 <code>Prop</code>。想看加法结果，可运行 <code>#eval (4 + 1 : Nat)</code>。要证明一个等式，还得给出相应的证明。</p>
+</div>
+</div>
+<div class="quiz" data-answer="3">
+<p><strong>4.</strong> 局部变量 <code>n : Nat</code> 尚未给定。想看 <code>drawTwo n</code> 按定义能化成什么，选哪个命令？</p>
+<ol type="1">
+<li><code>#check</code></li>
+<li><code>#eval</code></li>
+<li><code>#reduce</code></li>
+</ol>
+<div class="why">
+<p><code>#reduce</code> 能保留变量并得到 <code>n.succ.succ</code>。<code>#check</code> 只报告类型，直接执行 <code>#eval drawTwo n</code> 则缺少运行时所需的具体输入。</p>
+</div>
+</div>
+<div class="question">
+<p><strong>5.</strong> 沿用上面的 <code>drawTwo</code>，先预测再运行。哪条命令的结果仍含没有给定数值的变量？</p>
+<pre class="lean"><code>#check drawTwo 8
+#eval drawTwo 8
+section
+variable (k : Nat)
+#reduce drawTwo k
+end</code></pre>
+<details>
+<summary>
+看解答
+</summary>
+<p>三条观察命令依次输出 <code>drawTwo 8 : Nat</code>、<code>10</code>、<code>k.succ.succ</code>。第一条显示带类型的原式。第二条计算了给定的 8。第三条的化简结果仍含变量 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>。</span>给 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 代入 8，连取两次后继也会得到 10。</p>
+</details>
+</div>
+<div class="question">
+<p><strong>6.</strong> 第二副牌在 <code>Backup</code> 命名空间中也有一个 <code>hand</code>，值为 7。写出定义，再在两个命名空间外算出手里的牌数之和。为什么不用改掉第一个 <code>hand</code>？</p>
+<details>
+<summary>
+看解答
+</summary>
+<pre class="lean"><code>namespace Backup
+def hand : Nat := 7
+end Backup
+
+#eval Deal.hand + Backup.hand</code></pre>
+<p>两个完整名字分别为 <code>Deal.hand</code> 和 <code>Backup.hand</code>，可以同时存在。用全名指明各自的归属，求和得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">3+7=10</annotation></semantics></math>。</span></p>
+</details>
+</div>
+<div class="note">
+<p>摸牌示例和练习为本课新编。工具链与配套工程的版本保持一致。</p>
+</div>
+
+</article>
+<div id="bottom"><button id="done" class="primary" type="button" data-lesson="A07" aria-pressed="false">标记为学完</button><a class="outline" href="A08.html">下一课：A08 类型、数与函数</a></div>
+<footer>内容依据《数学形式化与 Lean 证明》§2.1、§2.2、§2.3（PDF 第 17–20 页）。学习进度只保存在本机浏览器里。</footer>
+</main></div>
+<script src="assets/shell.js"></script>
+<script src="assets/lesson.js"></script>
+</body>
+</html>

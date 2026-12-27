@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b27">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>数学分析与现代数学基础 · 数谱 Sumphony · 知谱 Prismind</title>
+<link rel="icon" href="../../../../LINZHI/KnowledgeGrove/assets/prismind-icon.svg">
+<link rel="stylesheet" href="../../../../LINZHI/KnowledgeGrove/assets/theme.css">
+<script src="../../../../LINZHI/KnowledgeGrove/assets/theme.js"></script>
+<link rel="stylesheet" href="../../../P01/site/assets/katex/katex.min.css">
+<script defer src="../../../P01/site/assets/katex/katex.min.js"></script>
+<script defer src="../../../P01/site/assets/course.js"></script>
+<script defer src="reader.js"></script>
+<style>
+:root {
+  --paper:#fcfdfe; --ink:#1c2b3a; --link:#21577a; --accent:#3f6482;
+  --muted:#526777; --rule:#dae4eb; --head:68px;
+  --panel:#fcfdfe; --navText:#405365; --question:#263f55; --track:#c2d4e0; --under:#aec4d5;
+  --song:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--paper); font-family:var(--sans);
+  scroll-padding-top:calc(var(--head) + 20px); text-size-adjust:100%;
+}
+@media screen {
+  :root[data-theme="dark"] {
+    --paper:#101b27; --panel:#172735; --ink:#e2edf5; --muted:#afc4d2; --navText:#c5d6e0;
+    --link:#8cd6d4; --accent:#98cfeb; --question:#cee5ee; --rule:#324858; --track:#405d70; --under:#628b9f;
+    color-scheme:dark;
+  }
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,ul,fieldset,legend {margin:0;padding:0}
+a,button,summary {cursor:pointer;color:var(--link);text-underline-offset:.22em;text-decoration:none}
+button {padding:0;font:inherit;background:none;border:none}
+summary {list-style:none}
+summary::-webkit-details-marker {display:none}
+button:hover,a:hover,summary:hover {text-decoration:underline;text-decoration-thickness:1px}
+:focus-visible {outline:2px solid var(--link);outline-offset:3px}
+[hidden] {display:none!important}
+.skip {position:absolute;left:16px;top:-5em;z-index:10;background:var(--paper);padding:8px}
+.skip:focus {top:8px}
+.width {width:min(92%,1320px);margin-inline:auto}
+header {position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--rule);z-index:5}
+.mast,.mast nav,.brand {display:flex;align-items:center}
+.mast {height:var(--head);font-size:14px}
+.mast nav {margin-left:auto;gap:25px;white-space:nowrap}
+.brand {color:var(--ink);font:700 24px var(--song);gap:9px;letter-spacing:.05em;white-space:nowrap}
+.brand img.brandSign {width:60px;height:auto;flex:none}
+.brand small {font:550 15px var(--sans);letter-spacing:.01em;color:var(--link)}
+.book {border-left:1px solid var(--rule);padding-left:19px;margin-left:19px;font-weight:500;letter-spacing:.03em}
+.book span {color:var(--muted);font-weight:400}
+.book span::before {content:"·";padding:0 12px}
+.mast a[rel] {border-left:1px solid var(--rule);padding-left:24px}
+.menu {display:none}
+.layout {
+  display:grid;grid-template-columns:minmax(220px,250px) minmax(0,710px) minmax(170px,200px);
+  column-gap:clamp(32px,5vw,80px);justify-content:space-between;align-items:start;
+  margin-block:50px 100px;
+}
+.rail {position:sticky;top:calc(var(--head) + 30px);max-height:calc(100vh - var(--head) - 48px);
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--track) transparent}
+.rail,dialog {font:14px/1.55 var(--sans)}
+.rail h2,dialog h2 {display:flex;align-items:baseline;justify-content:space-between;
+  font-size:15px;letter-spacing:.06em;font-weight:600;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.rail h2 small,dialog h2 small {font-size:12px;letter-spacing:0;font-weight:400;color:var(--muted)}
+#contents details {margin:6px 0}
+#contents details:first-of-type {margin-top:13px}
+#contents summary {color:var(--ink);display:grid;align-items:baseline;grid-template-columns:26px 1fr 15px;
+  padding:8px 0;font-weight:500}
+#contents summary::after,article details>summary::after {
+  content:"";width:6px;height:6px;display:block;align-self:center;border:solid currentColor;
+  border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg);justify-self:center
+}
+#contents [open]>summary::after,article details[open]>summary::after {transform:translateY(2px) rotate(225deg)}
+#contents summary span,#contents a span,#outline a span {color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+#contents details[open]>summary {color:var(--link);font-weight:650}
+#contents details a {display:grid;grid-template-columns:36px 1fr;align-items:baseline;color:var(--navText);
+  margin-left:4px;padding:7px 0 7px 14px;border-left:1px solid var(--rule);font-size:13px}
+#contents details a[aria-current] {font-weight:600;border-color:var(--link);border-left-width:3px;
+  padding-left:12px;color:var(--link)}
+#contents details a[aria-current] span,#outline a[aria-current] span {color:var(--accent);font-weight:600}
+#outline a {display:grid;grid-template-columns:30px auto;padding:8px 0;align-items:baseline;color:var(--navText)}
+#outline a:first-of-type {margin-top:12px}
+#outline a[aria-current] {color:var(--link);font-weight:600}
+#outline h3 {margin:24px 0 8px;padding-top:20px;border-top:1px solid var(--rule);font-size:14px;font-weight:550}
+#outline h3~a {grid-template-columns:38px auto;padding:5px 0;font-size:13px;color:var(--link)}
+#outline h3~a.paper {display:block;line-height:1.85}
+#outline h3~a.paper span {display:block}
+main {min-width:0}
+main:focus {outline:none}
+article {font:18.5px/1.96 var(--song);overflow-wrap:anywhere;line-break:strict;container-type:inline-size}
+.eyebrow,.number,.spec,article summary,.answer,article .inlineLinks,.pager,.endnotes {
+  font:14px/1.7 var(--sans)
+}
+.chapter {
+  --tint:#eaf3f9;--line:#2c6082;
+  background:var(--tint);display:grid;align-items:center;
+  grid-template-columns:minmax(0,1fr) 29%;grid-template-areas:"meta figure" "title figure";
+  padding:clamp(20px,3.4cqw,24px) 2.2% clamp(21px,3.8cqw,27px) 4%;gap:9px 2%;
+}
+.chapter:is([data-module="A"],[data-module="D"]) {--tint:#edf3fa;--line:#395e84}
+.chapter:is([data-module="C"],[data-module="E"]) {--tint:#eaf5f7;--line:#2c6275}
+@media screen {
+  :root[data-theme="dark"] .chapter {--tint:#193144;--line:#9acbe3}
+  :root[data-theme="dark"] .chapter:is([data-module="A"],[data-module="D"]) {--tint:#202f45;--line:#adc3e6}
+  :root[data-theme="dark"] .chapter:is([data-module="C"],[data-module="E"]) {--tint:#15343e;--line:#96dbd8}
+}
+.chapter svg {grid-area:figure;width:100%;height:auto;display:block;pointer-events:none;
+  color:var(--line);opacity:.36;fill:none;stroke:currentColor;stroke-width:1.25;
+  stroke-linejoin:round;stroke-linecap:round}
+.eyebrow {grid-area:meta;align-self:end;color:var(--navText);display:flex;align-items:center;letter-spacing:.05em}
+.eyebrow::before {content:"";width:26px;height:1px;background:currentColor;opacity:.45;order:1;margin:0 12px}
+.eyebrow span {order:2}
+.number {color:var(--accent);font-size:15px;font-weight:600;letter-spacing:.04em}
+h1 {grid-area:title;align-self:start;font-size:clamp(30px,6cqw,43px);letter-spacing:.01em;
+  font-weight:700;line-height:1.42;text-wrap:balance}
+.question {margin:24px 0;font-size:1.12em;font-weight:500;line-height:1.85;color:var(--question)}
+article p+p {margin-top:1em}
+article h2 {display:flex;align-items:baseline;gap:14px;font-size:1.4em;line-height:1.55;margin:1.8em 0 .7em;font-weight:700}
+article h2 .number {font-size:.59em}
+article h3 {font-size:1.05em;line-height:1.7;margin:1.45em 0 .4em;font-weight:650}
+article h3 .number {margin-right:13px}
+article h3 .term {color:var(--link);font:600 15px var(--sans);margin-right:13px}
+article .katex {font-size:1.1em;color:var(--ink)}
+.inlineeq {display:inline-block;vertical-align:baseline;max-width:100%;white-space:nowrap}
+.equation,.scrollEq {display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.equation {margin:1.2em 0;padding:5px 0;font-size:1.1em}
+.equation .katex-display {margin:0;width:max-content;min-width:100%}
+.scrollEq {padding:.35em 0}
+.intro {border-block:1px solid var(--rule)}
+article details>summary {display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:11px 4px 11px 0;font-weight:500}
+.intro[open],.proof[open] {padding-bottom:1em}
+.intro p {font-size:.92em;margin-top:.5em}
+.inlineLinks,.pages {display:flex;gap:.55em 1.5em;flex-wrap:wrap;margin-top:10px}
+.intuition,.theorem,.problem {margin-top:1.35em;padding-top:.8em;border-top:1px solid var(--rule)}
+.intuition b,.answer,.label {color:var(--link);margin-right:.8em}
+.theorem h3,.problem h3 {margin-top:0}
+.proof {margin-top:1em;border-block:1px solid var(--rule)}
+.proof p:first-of-type {margin-top:.4em}
+.proof p:last-child:after {content:"□";padding-left:.4em}
+.problem details>summary {justify-content:start;width:max-content}
+.problem details[open] p {margin:.25em 0 1em}
+.quiz {border:0;border-top:1px solid var(--rule);min-width:0;margin-top:1.5em;padding-top:1em}
+.quiz legend {float:left;width:100%;margin-bottom:.75em;font-weight:600}
+.quiz label {display:flex;align-items:baseline;gap:.7em;clear:both;cursor:pointer;padding:4px}
+.quiz input {accent-color:var(--link);flex:none;width:16px;height:16px;margin:0}
+.quiz output {display:block;color:var(--link);margin-top:.8em}
+.endnotes {font-size:15px;line-height:1.85}
+.endnotes h3 {font-size:16px;font-weight:600}
+.endnotes p {margin-top:.3em}
+.endnotes a {text-decoration:underline;text-decoration-color:var(--under)}
+.pages {gap:5px 16px;font-size:14px}
+.pages span {color:var(--muted)}
+.pager {display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--rule);
+  padding:24px 0;margin-top:44px}
+.pager a {max-width:46%}
+.pager a:last-child {text-align:right;margin-left:auto}
+.pager span {display:block;color:var(--muted);margin-bottom:6px;font-size:13px}
+.pager b {font:600 17px/1.6 var(--song)}
+dialog {background:var(--panel);color:var(--ink);width:min(380px,95vw);
+  margin:0;max-width:none;max-height:none;height:100dvh;overflow:auto;padding:62px 26px 34px;border:0}
+dialog::backdrop {background:rgba(25,46,69,.24)}
+dialog form {position:absolute;top:17px;right:24px}
+dialog button {padding:4px 8px}
+body:has(dialog[open]) {overflow:hidden}
+@media(max-width:1160px){
+  .width {width:min(93%,1020px)}
+  .layout {grid-template-columns:236px minmax(0,710px);gap:4vw}
+  .right {display:none}
+  .menu[data-nav=outline] {display:inline}
+}
+@media(max-width:900px){
+  :root {--head:58px}
+  .layout {display:block;margin-block:34px 56px;width:min(90%,700px)}
+  .left,.mast .turn {display:none}
+  .menu {display:inline}
+  .brand {font-size:21px;gap:6px}
+  .brand img.brandSign {width:54px}
+  .brand small {font-size:13px}
+  .mast nav {gap:18px}
+  .mast a[rel] {padding-left:18px}
+  .book {font-size:13px;margin-left:12px;padding-left:12px}
+}
+@media(max-width:800px){.book span {display:none}}
+@media(max-width:660px){
+  .book {display:none}
+  .width {width:90%}
+  .layout {margin-top:27px}
+  .mast nav {gap:15px;font-size:13px}
+  .mast a[rel] {padding-left:15px}
+  .brand {font-size:20px;letter-spacing:1px}
+  .brand img.brandSign {width:50px}
+  .brand small {font-size:12px}
+  .eyebrow {font-size:13px}
+  article {font-size:17px;line-height:1.93}
+  article h2 {margin-top:1.5em;font-size:1.32em;gap:10px}
+  .question {font-size:1.07em;margin:18px 0 19px}
+  .equation {font-size:1em}
+  .pager b {font-size:15px}
+}
+@media(max-width:450px){.brand small {display:none}}
+@media(max-width:420px){
+  .mast nav {gap:12px}
+  .mast a[rel] {padding-left:12px}
+  .optional {display:none}
+}
+@media(max-width:350px){
+  .mast nav {gap:8px}
+  .mast a[rel] {padding-left:8px}
+  .brand {gap:4px;font-size:18px}
+}
+@container (max-width:490px){
+  .chapter {grid-template-columns:minmax(0,1fr) 23%;grid-template-areas:"meta figure" "title title";
+    padding:9px 4.5% 17px;gap:1px 2%}
+  .eyebrow {align-self:center;font-size:12px;letter-spacing:.02em}
+  .eyebrow::before {width:15px;margin:0 8px}
+  .eyebrow .number {font-size:13px}
+  .chapter svg {stroke-width:1.8;width:100%;max-height:50px;justify-self:end}
+  h1 {font-size:clamp(25px,7.5cqw,32px);line-height:1.5}
+}
+@container (max-width:330px){
+  .chapter {grid-template-columns:minmax(0,1fr) 21%;padding-top:13px;row-gap:6px}
+  .eyebrow::before {width:10px;margin:0 6px}
+}
+@media print {
+  :root,body {background:white!important;color:#111!important;color-scheme:light}
+  header,.rail,.skip,dialog,.pager,.chapter svg {display:none!important}
+  .layout {display:block;margin:0;width:100%}
+  .chapter {background:none;display:block;padding:0;break-inside:avoid}
+  h1 {margin-top:8px;font-size:22pt}
+  article {font-size:12pt}
+  h1,h2,h3,summary {break-after:avoid}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">跳至正文</a>
+<header>
+  <div class="mast width">
+    <a class="brand" href="../../../../LINZHI/KnowledgeGrove/index.html#home" aria-label="知谱 Prismind 首页"><img class="brandSign" src="../../../../LINZHI/KnowledgeGrove/assets/prismind.svg" width="60" alt="">知谱<small>Prismind</small></a>
+    <span class="book">数谱 Sumphony<span id="book"></span></span>
+    <nav aria-label="阅读导航">
+      <a id="previous" class="turn">上一课</a><a id="next" class="turn">下一课</a>
+      <button class="menu" data-nav="contents" aria-haspopup="dialog">目录</button>
+      <button class="menu" data-nav="outline" aria-haspopup="dialog">本课<span class="optional">导航</span></button>
+      <a id="original" target="_blank" rel="noopener"><span class="optional">课程</span>原站<span class="optional"> ↗</span></a>
+      <button type="button" class="themeSwitch" data-theme-toggle aria-label="切换主题"></button>
+    </nav>
+  </div>
+</header>
+<div class="layout width">
+  <aside class="rail left"><nav id="contents" aria-label="全书目录"></nav></aside>
+  <main id="main" tabindex="-1"><noscript>请启用浏览器的本地 JavaScript 以阅读课程。</noscript></main>
+  <aside class="rail right"><nav id="outline" aria-label="本课导航"></nav></aside>
+</div>
+<dialog id="drawer"><form method="dialog"><button>关闭</button></form></dialog>
+</body>
+</html>

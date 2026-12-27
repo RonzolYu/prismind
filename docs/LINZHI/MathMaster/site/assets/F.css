@@ -1,0 +1,169 @@
+/* F03 · 变换的次序 */
+.f03-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(264px,1fr); align-items:center; gap:20px; }
+.f03-grid figure { margin:0 auto; max-width:420px; }
+.f03-grid figcaption, .f03-key { color:var(--mut); font-size:14px; }
+.f03-grid figcaption { margin-bottom:6px; }
+.f03-fields, .f04-fields { display:grid; gap:6px; margin-bottom:14px; font-variant-numeric:tabular-nums; }
+.widget :is(.f03-fields,.f04-fields) label { display:grid; grid-template-columns:4em minmax(0,1fr) 3.6em; }
+.widget :is(.f03-fields,.f04-fields) input[type="range"] { margin:0; width:100%; min-width:0; height:28px; }
+.f03-fields output, .f04-fields output { color:var(--g); text-align:right; }
+.f03-panel, .f04-panel { font-variant-numeric:tabular-nums; min-width:0; }
+.f03-panel .presets button { padding:6px 11px; }
+.f03-route { display:flex; flex-wrap:wrap; align-items:center; gap:4px 9px; margin:6px 0; }
+.f03-route i { width:10px; height:10px; border-radius:50%; background:var(--c1); }
+.f03-route + .f03-route i { background:var(--c2); border-radius:0; transform:rotate(45deg); }
+.f03-route b { font-weight:600; margin-left:auto; }
+.f03-info, .f04-info { margin-top:14px; padding:12px 14px; background:var(--mint); border-radius:10px; overflow-wrap:anywhere; }
+.f03-info div:last-child { margin-top:6px; font-size:14px; }
+.f03-key { margin-top:14px; }
+@media (max-width:690px) {
+  .f03-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .f03-info, .f03-route { font-size:14px; }
+}
+
+/* F04 · 旋转与刚体运动 */
+.f04-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr); align-items:center; gap:18px; }
+.f04-scene { margin:0; min-width:0; }
+.f04-scene svg { width:100%; max-width:430px; margin:auto; height:auto; border-radius:10px; background:var(--bg); }
+.f04-scene text { font:italic 15px var(--math); fill:var(--ink); paint-order:stroke; stroke:var(--bg); stroke-width:3px; }
+.f04-scene figcaption, .f04-test { margin-top:8px; color:var(--mut); font-size:14px; }
+.widget .f04-fields label { grid-template-columns:4.6em minmax(0,1fr) 4.35em; }
+.f04-axis { margin:10px 0; }
+.f04-matrix { display:flex; align-items:center; gap:8px; font-size:clamp(12px,3.55vw,15px); }
+.f04-matrix .matrix { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); flex:1; text-align:right; gap:4px 7px; }
+.f04-matrix i { font:italic 17px var(--math); white-space:nowrap; }
+.f04-info { font-variant-numeric:tabular-nums; }
+.f04-info strong:not(:empty) { display:block; color:var(--orange); margin-top:6px; }
+@media (max-width:730px) {
+  .f04-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .f04-info, .f04-panel { font-size:14px; }
+}
+/* F01、F02、F05 · 矩阵流形与球面更新 */
+:is(.f01-panel,.f02-panel,.f05-panel) {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,284px),1fr));
+  gap:8px 24px;
+  margin-bottom:12px;
+}
+:is(.f01-panel,.f02-panel,.f05-panel) label {
+  display:grid;
+  grid-template-columns:5.1em minmax(0,1fr) 3.2em;
+  font-size:14px;
+  font-variant-numeric:tabular-nums;
+}
+.widget :is(.f01-panel,.f02-panel,.f05-panel) input[type=range] {
+  width:100%; min-width:0; margin:0; height:30px; cursor:pointer;
+}
+:is(.f01-panel,.f02-panel,.f05-panel) output { text-align:right; }
+.f01-hint,.f02-hint { margin:12px 0; color:var(--mut); font-size:14px; }
+.f01-result {
+  display:flex; align-items:center; gap:10px 16px; flex-wrap:wrap; justify-content:center;
+  margin-top:12px; font-size:14px; font-variant-numeric:tabular-nums;
+}
+.f01-result .matrix { column-gap:10px; text-align:right; }
+.f01-status,.f02-status,.f05-status {
+  margin-top:14px; padding:12px 15px; background:var(--mint); border-radius:10px;
+  font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+.f02-repeated { margin-bottom:14px; color:var(--mut); font-size:14px; }
+.f02-plots svg,.f05-pair svg {
+  display:block; width:100%; height:auto;
+  border:1px solid var(--line); border-radius:10px;
+}
+.f02-plots text,.f05-pair text {
+  font:15px var(--sans); fill:var(--ink); stroke:var(--surface); stroke-width:4px; paint-order:stroke;
+}
+.f02-values,.f05-values {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,134px),1fr));
+  gap:8px; margin:12px 0 0; font-size:14px; font-variant-numeric:tabular-nums;
+}
+.f02-values dt,.f05-values dt { color:var(--mut); }
+.f02-values dd,.f05-values dd { margin:0; font-weight:600; }
+.f05-pair { display:grid; grid-template-columns:1.5fr 1fr; gap:16px; align-items:center; }
+.f05-status { margin-top:0; min-height:9em; }
+.f05-status strong { display:block; color:var(--g); margin-bottom:4px; }
+.f05-values { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); }
+@media(max-width:760px) {
+  .f05-pair { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .f05-status { min-height:7em; }
+}
+@media(max-width:430px) {
+  .f01-result { justify-content:flex-start; }
+  .f02-values { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+/* F07–F09  群作用、循环卷积、注意力与向量激活 */
+.f07-knobs, .f09-knobs { display: grid; gap: 9px; margin: 12px 0 16px; }
+.widget :is(.f07-knobs, .f09-knobs) label { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) 3.4em; }
+.widget :is(.f07-knobs, .f09-knobs) input { width: 100%; min-width: 0; height: 28px; margin: 0; }
+.f07-knobs output, .f09-knobs output { text-align: right; font-variant-numeric: tabular-nums; }
+.f07-pair b, .f09-pair b { display: block; margin-top: 6px; text-align: center; font-variant-numeric: tabular-nums; }
+.f07-pair figure:first-child b, .f09-pair figure:first-child b { color: var(--g); }
+.f07-pair figure:last-child b, .f09-pair figure:last-child b { color: var(--orange); }
+.f07-status, .f08-status, .f09-status { margin-top: 15px; padding: 10px 14px; border-radius: 10px; background: var(--bg); font-variant-numeric: tabular-nums; }
+.f08-grid { display: grid; grid-template-columns: 5em repeat(3, minmax(0, 1fr)); align-items: center; gap: 6px; text-align: center; font-variant-numeric: tabular-nums; }
+.f08-grid span:nth-child(4n+1) { text-align: left; color: var(--mut); }
+.f08-grid select { min-width: 0; width: 100%; max-width: 100px; margin: auto; padding: 5px 2px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 7px; text-align: center; }
+.f08-options { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 18px 0 12px; }
+.f08-options .presets { margin: 0; }
+.f08-disks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; font-variant-numeric: tabular-nums; }
+.f08-disks figure { margin: 0; padding: 10px 2px; border: 1px solid var(--line); border-radius: 10px; text-align: center; min-width: 0; }
+.f08-disks figure > div { color: var(--mut); font-size: 14px; }
+.f08-disks svg { display: block; width: 100%; max-width: 262px; margin: 0 auto; }
+.f08-calc span:nth-last-child(-n+4) { font-weight: 650; color: var(--g); border-top: 1px solid var(--line); padding-top: 6px; }
+.f08-reset { margin-top: 12px; margin-bottom: 0; }
+@media (max-width: 540px) {
+  .f08-disks { grid-template-columns: minmax(0, 1fr); }
+  .f08-disks svg { max-width: 215px; }
+  .f08-at button, .f08-shift button { padding-inline: 11px; }
+}
+.f09-key { color: var(--mut); margin-bottom: 14px; font-size: 14px; }
+.f09-tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+.f09-tables figure { margin: 0; min-width: 0; }
+.f09-tables figcaption { margin-bottom: 8px; color: var(--mut); }
+.f09-tables figure > div { display: grid; grid-template-columns: 1.5em repeat(3, minmax(0, 1fr)) 4em; gap: 3px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.f09-tables span { display: grid; place-items: center; border-radius: 5px; padding: 5px 0; }
+.f09-name { font-weight: 600; }
+.f09-weight { position: relative; isolation: isolate; }
+.f09-weight i { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--fill); }
+.f09-hidden { color: var(--mut); background: var(--bg); }
+.f09-result { color: var(--g); font-weight: 650; }
+.f09-reset { margin: 12px 0 0; }
+@media (max-width: 690px) {
+  .f09-tables { grid-template-columns: minmax(0, 1fr); }
+}
+/* F11、F12　正态参数半平面和伯努利下降轨迹 */
+.f11-panels, .f12-plots, .f12-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 20px; }
+.f11-panels figure, .f12-plots figure { margin:0; min-width:0; }
+.f11-panels figcaption, .f12-plots figcaption { margin-bottom:6px; color:var(--mut); font-size:14px; }
+.f11-panels svg, .f12-plots svg { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:10px; user-select:none; -webkit-user-select:none; }
+.f11-panels text, .f12-plots text { font:14px var(--sans); font-variant-numeric:tabular-nums; fill:var(--mut); }
+.f11-grip { touch-action:none; cursor:ns-resize; }
+.f11-grip:hover circle:last-child, .f11-grip:focus-visible circle:last-child { stroke:var(--ink); stroke-width:2.5px; }
+.f11-controls { display:grid; gap:9px; align-content:center; }
+.f11-hint { background:var(--bg); border-radius:10px; color:var(--mut); padding:10px 14px; font-size:14px; }
+.widget :is(.f11-controls,.f12-controls) label { display:grid; grid-template-columns:max-content minmax(0,1fr) 3.1em; gap:9px; font-size:14px; }
+.widget :is(.f11-controls,.f12-controls) input[type="range"] { width:100%; margin:0; min-width:0; height:30px; }
+.f11-controls output, .f12-controls output { color:var(--g); font-weight:650; font-variant-numeric:tabular-nums; text-align:right; }
+.f11-panels dl, .f12-stats > div { margin:10px 0 0; padding:10px 14px; border-radius:10px; background:var(--bg); font-variant-numeric:tabular-nums; }
+.f11-panels dl > div { display:flex; justify-content:space-between; gap:4px 8px; flex-wrap:wrap; }
+.f11-panels dt { font-size:14px; color:var(--mut); }
+.f11-panels dd { margin:0; color:var(--g); font-weight:650; }
+.f11-key, .f12-key, .f12-readout { margin:14px 0 10px; color:var(--mut); font-size:14px; }
+.f11-info, .f12-info { margin-top:14px; padding:12px 14px; background:var(--mint); color:var(--text); border-radius:10px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.f12-key { display:flex; flex-wrap:wrap; gap:6px 16px; }
+.f12-key span { display:inline-flex; gap:6px; align-items:center; }
+.f12-key i { width:21px; border-top:3px solid var(--c1); }
+.f12-key span:nth-child(2) i { border-color:var(--c2); }
+.f12-key span:last-child i { border-top:2px dashed var(--mut); }
+.f12-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.f12-stats > div { display:grid; margin:0; padding:11px 14px; }
+.f12-stats b { color:var(--g); }
+.f12-info.f12-warning { background:var(--tan); color:var(--tan-ink); }
+@media (max-width:700px), (min-width:901px) and (max-width:1030px) {
+  .f11-panels, .f12-plots, .f12-controls { grid-template-columns:minmax(0,1fr); }
+  .f12-controls, .f11-controls { gap:5px; }
+  .f12-stats { grid-template-columns:minmax(0,1fr); }
+  .f12-stats > div { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 8px; padding:8px 10px; font-size:14px; }
+  .f12-stats b { grid-column:1/-1; }
+  .f12-stats span { overflow-wrap:anywhere; }
+}

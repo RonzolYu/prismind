@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A10 多态、依赖类型与类型类 · 数谱</title>
+<meta name="theme-color" content="#101b27">
+<link rel="icon" href="../../KnowledgeGrove/assets/prismind-icon.svg">
+<script src="../../KnowledgeGrove/assets/theme.js"></script>
+<link rel="stylesheet" href="../../KnowledgeGrove/assets/theme.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/A.css">
+</head>
+<body class="lesson">
+<header><div class="top">
+<a class="prism" aria-label="返回知谱首页" href="../../KnowledgeGrove/index.html#home"><img class="brandSign" width="56" src="../../KnowledgeGrove/assets/prismind.svg" alt=""><b>知谱</b></a><a class="brand" href="index.html">数谱 <span>Sumphony</span></a>
+<span class="courseName">数学语言与形式化证明</span>
+<a class="topbtn" href="index.html">全部大类</a>
+<button class="themeSwitch" data-theme-toggle type="button" aria-label="切换到浅色模式"></button></div></header>
+<div class="frame"><div id="shade"></div><aside id="side" aria-label="课程目录"><div class="summary"><div><b>学习进度</b><span class="count" data-count="A">0 / 16 课</span><button id="close" type="button" aria-label="关闭目录"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div><div class="meter"><div data-bar="A"></div></div></div><nav id="nav"><details><summary><small>单元 1</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式语言与逻辑</b></summary><a class="navrow" data-id="A01" href="A01.html"><i>01</i><span>从自然语言到形式系统</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A02" href="A02.html"><i>02</i><span>项、公式与变量绑定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A03" href="A03.html"><i>03</i><span>联结词、量词与边界情形</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A04" href="A04.html"><i>04</i><span>理论、模型与两种完备性</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A05" href="A05.html"><i>05</i><span>集合论与依赖类型论</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A06" href="A06.html"><i>06</i><span>写出可检查的规格</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details open><summary><small>单元 2</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>Lean 语言入门</b></summary><a class="navrow" data-id="A07" href="A07.html"><i>07</i><span>工具链、文件与观察命令</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A08" href="A08.html"><i>08</i><span>类型、数与函数</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A09" href="A09.html"><i>09</i><span>模式匹配、列表与递归</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow here" aria-current="page" data-id="A10" href="A10.html"><i>10</i><span>多态、依赖类型与类型类</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A11" href="A11.html"><i>11</i><span>定理声明、证明状态与报错</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 3</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式化证明</b></summary><a class="navrow" data-id="A12" href="A12.html"><i>12</i><span>证明状态与基本策略</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A13" href="A13.html"><i>13</i><span>析取、存在与否定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A14" href="A14.html"><i>14</i><span>等式重写与自然数归纳</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A15" href="A15.html"><i>15</i><span>列表性质、单射与集合分配律</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A16" href="A16.html"><i>16</i><span>自动化、调试与小项目</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details></nav></aside>
+<main>
+<div class="crumbs"><button id="open" type="button" aria-controls="side" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H21M9 12H21M9 18H21M3 6H4M3 12H4M3 18H4"/></svg> 课程目录</button><span class="trail">单元 2　/　Lean 语言入门</span><div class="jump"><a href="A09.html" aria-label="上一课：模式匹配、列表与递归">上一课</a><a href="A11.html" aria-label="下一课：定理声明、证明状态与报错">下一课</a></div></div>
+<section class="hero"><svg viewBox="0 0 400 200" aria-hidden="true">
+<defs><linearGradient id="mt" x2="0" y2="1"><stop stop-color="#84b7a4"/><stop offset="1" stop-color="#4a8779"/></linearGradient><g id="pine"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 0V-56"/><path fill="currentColor" d="M0 -69L-11 -43L-4 -45L-17 -28L-6 -30L-22 -9Q0 -14 22 -9L6 -30L17 -28L4 -45L11 -43Z"/></g><path id="bird" d="M0 0Q7 -3 10 3Q13 -5 21 -6" fill="none" stroke="#f6e0b1" stroke-width="1.7" stroke-linecap="round"/></defs>
+<circle cx="237" cy="87" r="57" fill="#f1c68b"/><text x="237" y="83" text-anchor="middle" font-size="46" fill="#6b4a2c">∀</text><path d="M75 145Q130 104 166 120L223 95L271 120L361 62L420 119V205H56Z" fill="url(#mt)"/>
+<path d="M0 201Q80 184 140 126Q168 114 245 150Q320 90 348 114Q390 129 423 104V211H0Z" fill="#367666"/>
+<path d="M48 205Q101 130 161 157T298 108Q332 78 415 146V208Z" fill="#205748"/>
+<g color="#12453c"><use href="#pine" x="343" y="153"/><use href="#pine" x="370" y="171"/><use href="#pine" x="318" y="164"/><use href="#pine" x="156" y="203"/></g>
+<path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
+<g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
+<div><small>第 A10 课</small><h1>多态、<wbr>依赖类型与类型类</h1><p>一排只有 5 个座位，怎样让每个座位编号都自带“没有越界”的证明？</p></div></section>
+<nav id="tabs" aria-label="本课小节"><a href="#类型也可以当参数">类型也可以当参数</a><a href="#类型的层级">类型的层级</a><a href="#把边界写进数据">把边界写进数据</a><a href="#从五个座位到任意一排">从五个座位到任意一排</a><a href="#列出可能再选择实现">列出可能，再选择实现</a><a href="#练习">练习</a></nav>
+<article class="prose">
+<div class="tip"><b>这一课讲</b><div><ul><li>显式、隐式、实例三类参数；宇宙层级</li><li>返回类型随输入变化的依赖函数，Fin n</li><li>结构、归纳类型、类型类；用类型保存边界证据</li></ul><p>先修：<a href="A09.html">A09 模式匹配、列表与递归</a></p><p class="sample"><details class="prismCode"><summary>展开示例代码　A10.lean</summary><pre><code>import Std
+
+universe u
+def identity {α : Type u} (x : α) : α := x
+
+#eval identity 8
+#eval identity &quot;Lean&quot;
+#check @identity
+
+#eval identity 8
+#eval identity (α := Nat) 8
+#eval @identity Nat 8
+
+#check (8 : Nat)
+#check Nat
+#check Type
+#check Type 1
+
+#check identity Nat
+#check identity Type
+
+structure SmallNat where
+  value : Nat
+  isSmall : value &lt; 5
+
+def sampleSmall : SmallNat :=
+  { value := 3, isSmall := by decide }
+
+#eval sampleSmall.value
+#check sampleSmall.isSmall
+example : sampleSmall.value &lt; 5 := sampleSmall.isSmall
+
+def threeFin : Fin 5 := { val := 3, isLt := by decide }
+
+#eval threeFin.val
+example : threeFin.val &lt; 5 := threeFin.isLt
+
+#eval (5 : Fin 5).val
+
+def lastIndex (n : Nat) : Fin (n + 1) :=
+  { val := n, isLt := Nat.lt_succ_self n }
+
+#check lastIndex
+#check lastIndex 3
+#check lastIndex 8
+#eval (lastIndex 3).val
+#eval (lastIndex 0).val
+
+def firstEntry {α : Type u} (n : Nat)
+    (xs : Fin (n + 1) -&gt; α) : α :=
+  xs { val := 0, isLt := Nat.zero_lt_succ n }
+
+#eval firstEntry 2 (fun i =&gt; i.val + 10)
+
+inductive Side where
+  | left | right
+  deriving Repr, DecidableEq
+
+def opposite : Side -&gt; Side
+  | .left =&gt; .right
+  | .right =&gt; .left
+
+#eval opposite Side.left
+#eval decide (Side.left = Side.right)
+
+class Tagged (α : Type u) where
+  tag : α -&gt; String
+
+instance : Tagged Nat where
+  tag n := &quot;第&quot; ++ toString n ++ &quot;排&quot;
+
+instance : Tagged Side where
+  tag
+    | .left =&gt; &quot;左侧&quot;
+    | .right =&gt; &quot;右侧&quot;
+
+def showTag {α : Type u} [Tagged α] (x : α) : String :=
+  Tagged.tag x
+
+#check @showTag
+#eval showTag (3 : Nat)
+#eval showTag Side.left
+
+def seatThree : Fin 4 :=
+  { val := 3, isLt := by decide }
+
+#eval seatThree.val
+example : seatThree.val &lt; 4 := seatThree.isLt
+
+def checkedIndex (n k : Nat) : Option (Fin n) :=
+  if h : k &lt; n then
+    some { val := k, isLt := h }
+  else
+    none
+
+#eval checkedIndex 4 3
+#eval checkedIndex 4 4
+#eval checkedIndex 0 0
+</code></pre></details></p></div></div>
+<p>小剧场的座位从 0 开始编号。第一排有 5 个座位，第二排有 8 个。同一个编号 6，在第一排越界，在第二排却合法。能不能让检查编号的工作只做一次，往后每次用它都知道它落在这一排的范围内？</p>
+<h2 id="类型也可以当参数">类型也可以当参数</h2>
+<p>先回忆 <a href="A09.html">A09 模式匹配、列表与递归</a> 的 <code>myLength</code>。数一列自然数和数一列文字，方法完全相同。用一个类型参数代表元素类型，同一段代码就能处理这两种输入，叫<strong>参数多态</strong>。</p>
+<p>先试一个只做一件事的函数，收到什么就原样交回什么。把课头的文件放进 <a href="A07.html">A07 工具链、文件与观察命令</a> 的工程根目录，运行 <code>lake env lean A10.lean</code>。</p>
+<pre class="lean"><code>import Std
+
+universe u
+def identity {α : Type u} (x : α) : α := x
+
+#eval identity 8
+#eval identity &quot;Lean&quot;
+#check @identity</code></pre>
+<p>第一行求值得到 <code>8</code>。Lean 从输入推断出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 是 <code>Nat</code>，把函数的输入和输出都看作自然数。第二次得到 <code>"Lean"</code>，此时 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 换成了 <code>String</code>。<strong>同一条规则，连返回值的类型也跟着输入类型一起变。</strong></p>
+<p>声明里其实有两个参数。<code>α</code> 是某个类型，<code>x</code> 是这个类型的一个值。加上 <code>@</code> 可以查看通常省略的参数，输出形如 <code>@identity : {α : Type u_1} → α → α</code>。这里的 <code>u_1</code> 是 Lean 显示的层级变量名。</p>
+<div class="example">
+<p><strong>例 1　同一次调用能写成几种样子？</strong> 下面三行都得到 8。</p>
+<pre class="lean"><code>#eval identity 8
+#eval identity (α := Nat) 8
+#eval @identity Nat 8</code></pre>
+<p>第一行让 Lean 推断类型。第二行按参数名指明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>。</span>第三行用 <code>@</code> 让所有参数按顺序出现，先给类型 <code>Nat</code>，再给属于这个类型的值 8。</p>
+</div>
+<p>读函数声明时，先看参数外面的括号。第三种括号稍后会用来为座位信息生成文字标签。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">声明中的写法</th>
+<th style="text-align: left;">名称</th>
+<th style="text-align: left;">调用时怎样提供</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>(x : α)</code></td>
+<td style="text-align: left;">显式参数</td>
+<td style="text-align: left;">调用者通常写出来</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{α : Type u}</code></td>
+<td style="text-align: left;">隐式参数</td>
+<td style="text-align: left;">Lean 根据其他参数或期望类型推断</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[Tagged α]</code></td>
+<td style="text-align: left;">实例隐式参数</td>
+<td style="text-align: left;">Lean 查找适用于这个类型的实现</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="类型的层级">类型的层级</h2>
+<p>8 的类型是 <code>Nat</code>，那么 <code>Nat</code> 自己的类型又是什么？把冒号左边的对象逐次换成上一行冒号右边的类型。</p>
+<pre class="lean"><code>#check (8 : Nat)
+#check Nat
+#check Type
+#check Type 1</code></pre>
+<p>得到四行输出。</p>
+<pre class="text"><code>8 : Nat
+Nat : Type
+Type : Type 1
+Type 1 : Type 2</code></pre>
+<p>这些层级叫<strong>宇宙</strong>。<code>Type</code> 是 <code>Type 0</code> 的简写。上面每一层的 <code>Type</code> 都属于更高一层。Lean 还用 <code>Sort</code> 统一表示这些层级，其中 <code>Prop</code> 是 <code>Sort 0</code>，<code>Type u</code> 对应 <code>Sort (u + 1)</code>。</p>
+<p><code>universe u</code> 让我们给层级也留一个参数。于是 <code>identity</code> 既能接收 8，也能接收 <code>Nat</code> 这个类型本身。</p>
+<pre class="lean"><code>#check identity Nat
+#check identity Type</code></pre>
+<p>第一行显示 <code>identity Nat : Type</code>。这次交给函数的 <code>x</code> 是 <code>Nat</code>，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 是 <code>Type</code>。第二行显示 <code>identity Type : Type 1</code>。同一个定义适用于不同的层级，这叫<strong>宇宙多态</strong>。</p>
+<h2 id="把边界写进数据">把边界写进数据</h2>
+<p>回到剧场。先处理固定的 5 个座位。我们想让一份编号记录同时给出数值 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 和证据 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&lt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">k&lt;5</annotation></semantics></math>。</span>Lean 的<strong>结构</strong>可以把这些字段组合成一个新类型。</p>
+<pre class="lean"><code>structure SmallNat where
+  value : Nat
+  isSmall : value &lt; 5
+
+def sampleSmall : SmallNat :=
+  { value := 3, isSmall := by decide }
+
+#eval sampleSmall.value
+#check sampleSmall.isSmall
+example : sampleSmall.value &lt; 5 := sampleSmall.isSmall</code></pre>
+<p><code>value</code> 保存编号，<code>isSmall</code> 保存证明。填写 <code>value := 3</code> 后，第二个字段要证明的就变成了 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>&lt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">3&lt;5</annotation></semantics></math>。</span>自然数的具体大小关系可以判定，<code>by decide</code> 在这里能构造出所需的证明。</p>
+<p><code>#eval</code> 读出编号 3，<code>#check</code> 显示 <code>sampleSmall.isSmall : sampleSmall.value &lt; 5</code>。最后一行直接把保存的证明交给 Lean。即使把记录传给别的函数，这个字段仍然可以用。</p>
+<p>若把编号换成 7，第二个字段就要求证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>&lt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">7&lt;5</annotation></semantics></math>。</span><code>by decide</code> 在构造这条记录时就会失败。把一个字段的值用在另一个字段的类型里，正是<strong>依赖类型</strong>的一种用法。</p>
+<h2 id="从五个座位到任意一排">从五个座位到任意一排</h2>
+<p>不必每换一排就定义一种结构。Lean 已经有 <code>Fin n</code>，表示带有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&lt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">k&lt;n</annotation></semantics></math> 证明的自然数 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>。</span>数据字段叫 <code>val</code>，证明字段叫 <code>isLt</code>。</p>
+<pre class="lean"><code>def threeFin : Fin 5 := { val := 3, isLt := by decide }
+
+#eval threeFin.val
+example : threeFin.val &lt; 5 := threeFin.isLt</code></pre>
+<p><code>Fin 5</code> 允许的编号是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">0,1,2,3,4</annotation></semantics></math>，</span>所以这段代码能得到 3 和它的上界证明。<code>Fin 0</code> 要求一个自然数严格小于 0，因此一个合法编号也没有。</p>
+<div class="care">
+<p><strong>输入数字时，当心取余。</strong> 在 Lean 4.19.0 中试试下面这一行。</p>
+<pre class="lean"><code>#eval (5 : Fin 5).val</code></pre>
+<p>输出是 <code>0</code>。直接把数字字面量解释成 <code>Fin 5</code> 时，它按 5 取余。结果里的 <code>val</code> 确实小于 5，但已经丢掉了原来的 5。若要判断顾客提交的编号本身是否合法，先检查原数，再带着证明构造记录，见练习 6。</p>
+</div>
+<div class="example">
+<p><strong>例 2　怎样取得最后一个座位？</strong> 空排没有最后一个位置，所以把长度写成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math>。</span>编号从 0 开始，对应的最后一个编号就是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>。</span>现在只需要 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&lt;</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n&lt;n+1</annotation></semantics></math> 的证明。</p>
+<pre class="lean"><code>def lastIndex (n : Nat) : Fin (n + 1) :=
+  { val := n, isLt := Nat.lt_succ_self n }
+
+#check lastIndex
+#check lastIndex 3
+#check lastIndex 8
+#eval (lastIndex 3).val
+#eval (lastIndex 0).val</code></pre>
+<p><code>Nat.lt_succ_self n</code> 给出每个自然数都严格小于其后继的证明。输入 3，结果类型显示为 <code>Fin (3 + 1)</code>，即 <code>Fin 4</code>。输入 8，结果类型随之变为 <code>Fin (8 + 1)</code>，即 <code>Fin 9</code>。最后两次求值分别是 3 和 0。输入 0 对应一排只有一个座位，它既是第一个也是最后一个。</p>
+</div>
+<p>把签名写成箭头形式就是 <code>(n : Nat) → Fin (n + 1)</code>。普通翻倍函数无论收到什么自然数，总返回 <code>Nat</code>。这里<strong>返回类型引用了前面的输入值</strong>，这样的函数叫依赖函数。类似地，证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>n</mi><mo>,</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\forall n, P(n)</annotation></semantics></math>，</span>也要对每个输入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 交出一份具有相应类型 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(n)</annotation></semantics></math> 的证明。</p>
+<p>后一个参数的类型也可以依赖前面的值。例如把座位上的票价记录成一个函数，输入合法位置，输出该位置的票价。已知一排有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math> 个座位，就一定能取第一个。</p>
+<pre class="lean"><code>def firstEntry {α : Type u} (n : Nat)
+    (xs : Fin (n + 1) -&gt; α) : α :=
+  xs { val := 0, isLt := Nat.zero_lt_succ n }
+
+#eval firstEntry 2 (fun i =&gt; i.val + 10)</code></pre>
+<p>传入 2，表示共有 3 个位置。匿名函数给编号 0、1、2 的票价分别是 10、11、12。<code>Nat.zero_lt_succ n</code> 证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;n+1</annotation></semantics></math>，</span>保证位置 0 合法。所以取到的是 10，函数里无需约定空排的默认票价。</p>
+<h2 id="列出可能再选择实现">列出可能，再选择实现</h2>
+<p>除了编号，票上还要区分左侧和右侧。前面的结构要求同时提供几个字段。这里每个值只取两种可能中的一种，适合用<strong>归纳类型</strong>列出构造子。</p>
+<pre class="lean"><code>inductive Side where
+  | left | right
+  deriving Repr, DecidableEq
+
+def opposite : Side -&gt; Side
+  | .left =&gt; .right
+  | .right =&gt; .left
+
+#eval opposite Side.left
+#eval decide (Side.left = Side.right)</code></pre>
+<p>结果是 <code>Side.right</code> 和 <code>false</code>。模式里的 <code>.left</code> 是 <code>Side.left</code> 的简写，Lean 可以从期望类型补全名字。<code>deriving Repr</code> 让 Lean 生成显示值的方法，<code>DecidableEq</code> 让两个方向是否相等可以判定。</p>
+<p><a href="A09.html">A09 模式匹配、列表与递归</a> 的列表也属于归纳类型。它的非空构造子里还带着一个更短的列表，所以能造出任意有限长度的列表。<code>Option α</code> 的两个构造子 <code>none</code> 和 <code>some</code> 则分别表示没有结果和有一个结果。</p>
+<div class="example">
+<p><strong>例 3　同一个函数名，怎样印出两种标签？</strong> 给自然数加上排号文字，把方向写成“左侧”或“右侧”。先用<strong>类型类</strong> <code>Tagged</code> 规定共同的要求，给定一个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 类型的值，能把它写成一段文字。再用两个<strong>实例</strong>分别给出实现。</p>
+<pre class="lean"><code>class Tagged (α : Type u) where
+  tag : α -&gt; String
+
+instance : Tagged Nat where
+  tag n := &quot;第&quot; ++ toString n ++ &quot;排&quot;
+
+instance : Tagged Side where
+  tag
+    | .left =&gt; &quot;左侧&quot;
+    | .right =&gt; &quot;右侧&quot;
+
+def showTag {α : Type u} [Tagged α] (x : α) : String :=
+  Tagged.tag x
+
+#check @showTag
+#eval showTag (3 : Nat)
+#eval showTag Side.left</code></pre>
+<p><code>++</code> 把几段文字连起来。最后两行分别输出 <code>"第3排"</code>、<code>"左侧"</code>。看第一行求值，显式输入是 3，Lean 推断出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 为 <code>Nat</code>，接着为方括号里的 <code>Tagged Nat</code> 找到第一份实现。换成 <code>Side.left</code>，就会找到第二份。</p>
+</div>
+<p>回头比较 <code>identity</code> 和 <code>showTag</code>。前者拿到任何值都原样返回，无需知道这种类型能做什么。后者需要一个把值写成标签的办法。寻找合适实现的过程叫<strong>实例搜索</strong>。<a href="A08.html">A08 类型、数与函数</a> 的 <code>==</code> 需要布尔比较的实现，刚才的 <code>decide</code> 需要判定方法，也都用到了实例搜索。</p>
+<div class="care">
+<p><strong>方括号里的要求不能省略。</strong> 如果写 <code>showTag true</code>，Lean 可以推断出输入类型是 <code>Bool</code>，但这个文件没有定义 <code>Tagged Bool</code>。看到 <code>failed to synthesize</code> 时，先读它在寻找哪个实例，再核对是否已定义或已导入。排查其他报错的方法见 <a href="A11.html">A11 定理声明、证明状态与报错</a>。</p>
+</div>
+<h2 id="练习">练习</h2>
+<div class="quiz" data-answer="3">
+<p><strong>1.</strong> 在 <code>showTag Side.right</code> 中，哪一项是由实例搜索提供的？</p>
+<ol type="1">
+<li>值 <code>Side.right</code></li>
+<li>类型 <code>Side</code></li>
+<li><code>Tagged Side</code> 的实现</li>
+</ol>
+<div class="why">
+<p>值是调用者写下的，Lean 根据它推断类型为 <code>Side</code>，然后才为 <code>[Tagged Side]</code> 寻找实现。</p>
+</div>
+</div>
+<div class="quiz" data-answer="1">
+<p><strong>2.</strong> 在 <code>identity Nat</code> 这次调用里，参数 <code>x</code> 是 <code>Nat</code>。那么 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 是什么？</p>
+<ol type="1">
+<li><code>Type</code></li>
+<li><code>Nat</code></li>
+<li><code>Type 1</code></li>
+</ol>
+<div class="why">
+<p><code>x : α</code>，代入后就是 <code>Nat : α</code>。由 <code>Nat : Type</code> 知道 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 为 <code>Type</code>。再往上一层才有 <code>Type : Type 1</code>。</p>
+</div>
+</div>
+<div class="quiz" data-answer="2">
+<p><strong>3.</strong> <code>lastIndex 4</code> 的返回类型按定义计算后是什么？</p>
+<ol type="1">
+<li><code>Fin 4</code></li>
+<li><code>Fin 5</code></li>
+<li><code>Nat</code></li>
+</ol>
+<div class="why">
+<p>代入 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n=4</annotation></semantics></math>，</span>得到 <code>Fin (4 + 1)</code>。返回记录中的 <code>val</code> 是自然数 4，记录本身还带有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>&lt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">4&lt;5</annotation></semantics></math> 的证明。</p>
+</div>
+</div>
+<div class="quiz" data-answer="1">
+<p><strong>4.</strong> 为什么 <code>firstEntry</code> 可以直接读取位置 0？</p>
+<ol type="1">
+<li>输入的长度写成了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math></li>
+<li>空排的票价约定为 0</li>
+<li>所有 <code>Fin n</code> 都有元素 0</li>
+</ol>
+<div class="why">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;n+1</annotation></semantics></math> 对所有自然数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 成立，因此能构造 <code>Fin (n + 1)</code> 中的 0。<code>Fin 0</code> 没有任何元素。</p>
+</div>
+</div>
+<div class="question">
+<p><strong>5.</strong> 构造一个 <code>Fin 4</code> 对象，让它的 <code>val</code> 等于 3。读取编号，并利用已有字段证明它小于 4。若坚持让 <code>val</code> 等于 4，构造过程中的哪一步会失败？</p>
+<details>
+<summary>
+看解答
+</summary>
+<pre class="lean"><code>def seatThree : Fin 4 :=
+  { val := 3, isLt := by decide }
+
+#eval seatThree.val
+example : seatThree.val &lt; 4 := seatThree.isLt</code></pre>
+<p>输出为 3。声明时已经给出了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>&lt;</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">3&lt;4</annotation></semantics></math> 的证据，直接读取 <code>seatThree.isLt</code> 即可复用。若指定 <code>val := 4</code>，证明字段就要求 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>&lt;</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4&lt;4</annotation></semantics></math>，</span>因此 <code>by decide</code> 无法通过。</p>
+</details>
+</div>
+<div class="question">
+<p><strong>6.</strong> 输入一排的座位数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 和顾客提交的自然数编号 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>。</span>只有原编号合法时才保留它，否则返回 <code>none</code>。请为函数选一个返回类型，分别检查 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,3)</annotation></semantics></math>、</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,4)</annotation></semantics></math>、</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math>。</span></p>
+<details>
+<summary>
+看解答
+</summary>
+<p>成功时要同时带回原值和上界证明，所以用 <code>Fin n</code>。还要表示失败，外面再包一层 <code>Option</code>。</p>
+<pre class="lean"><code>def checkedIndex (n k : Nat) : Option (Fin n) :=
+  if h : k &lt; n then
+    some { val := k, isLt := h }
+  else
+    none
+
+#eval checkedIndex 4 3
+#eval checkedIndex 4 4
+#eval checkedIndex 0 0</code></pre>
+<p><code>if h : k &lt; n</code> 在条件成立的分支里给这份证据起名 <code>h</code>。把它填入 <code>isLt</code>，就能保留原来的 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>。</span>三次输出依次是 <code>some 3</code>、<code>none</code>、<code>none</code>。最后一次连编号 0 都不合法，因为那一排没有座位。</p>
+</details>
+</div>
+<div class="note">
+<p>本课按配套讲义的多态函数与边界检查实操改编。剧场示例和练习使用从 0 开始的座位编号。</p>
+</div>
+
+</article>
+<div id="bottom"><button id="done" class="primary" type="button" data-lesson="A10" aria-pressed="false">标记为学完</button><a class="outline" href="A11.html">下一课：A11 定理声明、证明状态与报错</a></div>
+<footer>内容依据《数学形式化与 Lean 证明》§2.7、§2.8、§2.12（PDF 第 24–27、30 页）。学习进度只保存在本机浏览器里。</footer>
+</main></div>
+<script src="assets/shell.js"></script>
+<script src="assets/lesson.js"></script>
+</body>
+</html>

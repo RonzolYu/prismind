@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A15 列表性质、单射与集合分配律 · 数谱</title>
+<meta name="theme-color" content="#101b27">
+<link rel="icon" href="../../KnowledgeGrove/assets/prismind-icon.svg">
+<script src="../../KnowledgeGrove/assets/theme.js"></script>
+<link rel="stylesheet" href="../../KnowledgeGrove/assets/theme.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/A.css">
+</head>
+<body class="lesson">
+<header><div class="top">
+<a class="prism" aria-label="返回知谱首页" href="../../KnowledgeGrove/index.html#home"><img class="brandSign" width="56" src="../../KnowledgeGrove/assets/prismind.svg" alt=""><b>知谱</b></a><a class="brand" href="index.html">数谱 <span>Sumphony</span></a>
+<span class="courseName">数学语言与形式化证明</span>
+<a class="topbtn" href="index.html">全部大类</a>
+<button class="themeSwitch" data-theme-toggle type="button" aria-label="切换到浅色模式"></button></div></header>
+<div class="frame"><div id="shade"></div><aside id="side" aria-label="课程目录"><div class="summary"><div><b>学习进度</b><span class="count" data-count="A">0 / 16 课</span><button id="close" type="button" aria-label="关闭目录"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div><div class="meter"><div data-bar="A"></div></div></div><nav id="nav"><details><summary><small>单元 1</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式语言与逻辑</b></summary><a class="navrow" data-id="A01" href="A01.html"><i>01</i><span>从自然语言到形式系统</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A02" href="A02.html"><i>02</i><span>项、公式与变量绑定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A03" href="A03.html"><i>03</i><span>联结词、量词与边界情形</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A04" href="A04.html"><i>04</i><span>理论、模型与两种完备性</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A05" href="A05.html"><i>05</i><span>集合论与依赖类型论</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A06" href="A06.html"><i>06</i><span>写出可检查的规格</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 2</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>Lean 语言入门</b></summary><a class="navrow" data-id="A07" href="A07.html"><i>07</i><span>工具链、文件与观察命令</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A08" href="A08.html"><i>08</i><span>类型、数与函数</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A09" href="A09.html"><i>09</i><span>模式匹配、列表与递归</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A10" href="A10.html"><i>10</i><span>多态、依赖类型与类型类</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A11" href="A11.html"><i>11</i><span>定理声明、证明状态与报错</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details open><summary><small>单元 3</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式化证明</b></summary><a class="navrow" data-id="A12" href="A12.html"><i>12</i><span>证明状态与基本策略</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A13" href="A13.html"><i>13</i><span>析取、存在与否定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A14" href="A14.html"><i>14</i><span>等式重写与自然数归纳</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow here" aria-current="page" data-id="A15" href="A15.html"><i>15</i><span>列表性质、单射与集合分配律</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A16" href="A16.html"><i>16</i><span>自动化、调试与小项目</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details></nav></aside>
+<main>
+<div class="crumbs"><button id="open" type="button" aria-controls="side" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H21M9 12H21M9 18H21M3 6H4M3 12H4M3 18H4"/></svg> 课程目录</button><span class="trail">单元 3　/　形式化证明</span><div class="jump"><a href="A14.html" aria-label="上一课：等式重写与自然数归纳">上一课</a><a href="A16.html" aria-label="下一课：自动化、调试与小项目">下一课</a></div></div>
+<section class="hero"><svg viewBox="0 0 400 200" aria-hidden="true">
+<defs><linearGradient id="mt" x2="0" y2="1"><stop stop-color="#84b7a4"/><stop offset="1" stop-color="#4a8779"/></linearGradient><g id="pine"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 0V-56"/><path fill="currentColor" d="M0 -69L-11 -43L-4 -45L-17 -28L-6 -30L-22 -9Q0 -14 22 -9L6 -30L17 -28L4 -45L11 -43Z"/></g><path id="bird" d="M0 0Q7 -3 10 3Q13 -5 21 -6" fill="none" stroke="#f6e0b1" stroke-width="1.7" stroke-linecap="round"/></defs>
+<circle cx="237" cy="87" r="57" fill="#f1c68b"/><text x="237" y="83" text-anchor="middle" font-size="46" fill="#6b4a2c">∀</text><path d="M75 145Q130 104 166 120L223 95L271 120L361 62L420 119V205H56Z" fill="url(#mt)"/>
+<path d="M0 201Q80 184 140 126Q168 114 245 150Q320 90 348 114Q390 129 423 104V211H0Z" fill="#367666"/>
+<path d="M48 205Q101 130 161 157T298 108Q332 78 415 146V208Z" fill="#205748"/>
+<g color="#12453c"><use href="#pine" x="343" y="153"/><use href="#pine" x="370" y="171"/><use href="#pine" x="318" y="164"/><use href="#pine" x="156" y="203"/></g>
+<path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
+<g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
+<div><small>第 A15 课</small><h1>列表性质、<wbr>单射与集合分配律</h1><p>一份名单，两种筛选方法，怎样证明选出的人完全一样</p></div></section>
+<nav id="tabs" aria-label="本课小节"><a href="#两份列表拼起来">两份列表拼起来</a><a href="#编号怎样避免冲突">编号怎样避免冲突</a><a href="#点一个区域看两种筛法">点一个区域看两种筛法</a><a href="#从一个点到集合相等">从一个点到集合相等</a><a href="#练习">练习</a></nav>
+<article class="prose">
+<div class="tip"><b>这一课讲</b><div><ul><li>对列表结构归纳，证明拼接后的长度</li><li>单射复合的证明次序</li><li>集合等式转成命题等价</li></ul><p>先修：<a href="A14.html">A14 等式重写与自然数归纳</a>、<a href="A09.html">A09 模式匹配、列表与递归</a></p><p class="sample"><details class="prismCode"><summary>展开示例代码　A15.lean</summary><pre><code>import Std
+
+universe u
+variable {α β γ : Type u}
+
+def myLength : List α → Nat
+  | [] =&gt; 0
+  | _ :: xs =&gt; myLength xs + 1
+
+#eval myLength ([2, 4] ++ [6])
+
+theorem joinLength (xs ys : List α) :
+    myLength (xs ++ ys) = myLength xs + myLength ys := by
+  induction xs with
+  | nil =&gt; simp [myLength]
+  | cons a tail ih =&gt;
+      calc
+        myLength ((a :: tail) ++ ys)
+            = myLength (tail ++ ys) + 1 := rfl
+        _ = (myLength tail + myLength ys) + 1 := by rw [ih]
+        _ = (myLength tail + 1) + myLength ys :=
+            Nat.add_right_comm _ _ _
+        _ = myLength (a :: tail) + myLength ys := rfl
+
+theorem sameLength (xs : List α) : myLength xs = xs.length := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons a tail ih =&gt; simp [myLength, ih]
+
+example (xs : List α) : xs.reverse.reverse = xs :=
+  List.reverse_reverse xs
+
+theorem composeInj (f : α → β) (g : β → γ)
+    (hf : ∀ x y, f x = f y → x = y)
+    (hg : ∀ a b, g a = g b → a = b) :
+    ∀ x y, (g ∘ f) x = (g ∘ f) y → x = y := by
+  intro x y h
+  apply hf x y
+  apply hg (f x) (f y)
+  exact h
+
+def PredSet (α : Type u) := α → Prop
+
+def meet (S T : PredSet α) : PredSet α :=
+  fun x =&gt; S x ∧ T x
+
+def joinSet (S T : PredSet α) : PredSet α :=
+  fun x =&gt; S x ∨ T x
+
+theorem atPoint (S T U : PredSet α) (x : α) :
+    meet S (joinSet T U) x ↔ joinSet (meet S T) (meet S U) x := by
+  constructor
+  · intro h
+    cases h.2 with
+    | inl ht =&gt; exact Or.inl ⟨h.1, ht⟩
+    | inr hu =&gt; exact Or.inr ⟨h.1, hu⟩
+  · intro h
+    cases h with
+    | inl hst =&gt; exact ⟨hst.1, Or.inl hst.2⟩
+    | inr hsu =&gt; exact ⟨hsu.1, Or.inr hsu.2⟩
+
+theorem distribSets (S T U : PredSet α) :
+    meet S (joinSet T U) = joinSet (meet S T) (meet S U) := by
+  funext x
+  exact propext (atPoint S T U x)
+
+#print axioms atPoint
+#print axioms distribSets
+
+theorem injLeft (f : α → β) (g : β → γ)
+    (hgf : ∀ x y, (g ∘ f) x = (g ∘ f) y → x = y) :
+    ∀ x y, f x = f y → x = y := by
+  intro x y h
+  apply hgf x y
+  exact congrArg g h
+
+example (S T : PredSet α) : ∀ x, meet S T x → S x := by
+  intro x h
+  exact h.1
+
+example (S T : PredSet α) : meet S (joinSet S T) = S := by
+  funext x
+  apply propext
+  constructor
+  · intro h
+    exact h.1
+  · intro hs
+    exact ⟨hs, Or.inl hs⟩
+</code></pre></details></p></div></div>
+<p>学校要给参加活动的同学寄证书。教务处先把数学组和编程组的名单合起来，再筛出已报名的人。班长先在每组里各筛一次，最后合并两份结果。</p>
+<p>两种做法选中的人相同吗？如果同学同时参加两个组，证书会寄两遍吗？这两个问题得分开回答。<strong>列表</strong>记得顺序和重复次数，<strong>集合</strong>只记得一个人有没有入选。</p>
+<p>这一课还会追问，若名单里存的是学号，怎样保证两位同学不会被当成同一个人？三个问题分别用到结构归纳、单射和集合的外延性。</p>
+<h2 id="两份列表拼起来">两份列表拼起来</h2>
+<p>先把两张纸上的学号照抄到一张纸上。用 <code>++</code> 表示拼接，<code>::</code> 表示把一个元素放到表头。沿用 <a href="A09.html">A09 模式匹配、列表与递归</a> 的递归思路，空表长度为零，非空表长度为尾表长度加一。以下代码在本课文件中依次运行。</p>
+<pre class="lean"><code>import Std
+
+universe u
+variable {α β γ : Type u}
+
+def myLength : List α → Nat
+  | [] =&gt; 0
+  | _ :: xs =&gt; myLength xs + 1
+
+#eval myLength ([2, 4] ++ [6])</code></pre>
+<p>输出是 <code>3</code>。把最后一行的 <code>[6]</code> 换成 <code>[4]</code>，长度仍是 3，虽然不同的学号只剩两个。</p>
+<div class="example">
+<p><strong>例 1　证明拼接的长度等于两段长度之和</strong></p>
+<p>记长度为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math>。</span>要对任意类型的两个列表证明</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>s</mi><mrow><mi>+</mi><mo>+</mo></mrow><mi>y</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\ell(xs\mathbin{++}ys)=\ell(xs)+\ell(ys).</annotation></semantics></math></span></p>
+<p>拼接要先看左边列表的构造子。若它是空表，拼接直接得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">ys</annotation></semantics></math>。</span>若它是 <code>a :: tail</code>，左边的首项 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> 留在原处，只要把 <code>tail</code> 和 <code>ys</code> 拼起来。因此我们<strong>对左边列表归纳</strong>，让 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">ys</annotation></semantics></math> 在证明中保持不变。</p>
+<p>在非空分支里，假设已经有</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>a</mi><mi>i</mi><mi>l</mi><mrow><mi>+</mi><mo>+</mo></mrow><mi>y</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>a</mi><mi>i</mi><mi>l</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\ell(tail\mathbin{++}ys)=\ell(tail)+\ell(ys).</annotation></semantics></math></span></p>
+<p>把刚才拿开的首项放回去，长度多 1。现在只要把最右边的 1 挪回第一段：</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>a</mi><mi>i</mi><mi>l</mi><mrow><mi>+</mi><mo>+</mo></mrow><mi>y</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>a</mi><mi>i</mi><mi>l</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>a</mi><mi>i</mi><mi>l</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\ell(tail\mathbin{++}ys)+1
+&amp;=(\ell(tail)+\ell(ys))+1\\
+&amp;=(\ell(tail)+1)+\ell(ys).
+\end{aligned}</annotation></semantics></math></span></p>
+</div>
+<pre class="lean"><code>theorem joinLength (xs ys : List α) :
+    myLength (xs ++ ys) = myLength xs + myLength ys := by
+  induction xs with
+  | nil =&gt; simp [myLength]
+  | cons a tail ih =&gt;
+      calc
+        myLength ((a :: tail) ++ ys)
+            = myLength (tail ++ ys) + 1 := rfl
+        _ = (myLength tail + myLength ys) + 1 := by rw [ih]
+        _ = (myLength tail + 1) + myLength ys :=
+            Nat.add_right_comm _ _ _
+        _ = myLength (a :: tail) + myLength ys := rfl</code></pre>
+<p>这里 <code>ih</code> 只谈尾表。第一行 <code>rfl</code> 让拼接和长度各展开一层，<code>rw [ih]</code> 用归纳假设替换拼接后的尾表长度。<code>Nat.add_right_comm</code> 把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">(p+q)+r</annotation></semantics></math> 改写成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">(p+r)+q</annotation></semantics></math>，</span>三个下划线表示让 Lean 从目标推断这三个数。最后再把首项算回去。</p>
+<p>空表分支有一个容易漏掉的细节。右边化为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">0+\ell(ys)</annotation></semantics></math>，</span>还要用零加一个数等于它本身。这里 <code>simp</code> 能用库里的化简规则完成这一步，回顾 <a href="A14.html">A14 等式重写与自然数归纳</a> 中加法的递归方向。</p>
+<div class="care">
+<p><strong>两个函数都叫“长度”，可以直接交换吗？</strong> 我们自己定义的 <code>myLength</code> 和库里的 <code>List.length</code> 有不同的名字。先证明它们对所有输入给出的值相同，再用等式重写，就能把已知结论用在另一个函数上。</p>
+</div>
+<pre class="lean"><code>theorem sameLength (xs : List α) : myLength xs = xs.length := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons a tail ih =&gt; simp [myLength, ih]
+
+example (xs : List α) : xs.reverse.reverse = xs :=
+  List.reverse_reverse xs</code></pre>
+<p>最后两行直接引用库里的“反转两次还原”。它说的是标准库的 <code>reverse</code>。若换成自己写的反转函数，先核对实现和定理中的函数是否一致。</p>
+<h2 id="编号怎样避免冲突">编号怎样避免冲突</h2>
+<p>设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 把学生映到校内学号，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> 把学号映到证书编号。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>,</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">f,g</annotation></semantics></math> 都是单射，复合函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>∘</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">g\circ f</annotation></semantics></math> 也是单射。回忆 <a href="A06.html">A06 写出可检查的规格</a>，单射要求相同输出只能来自相同输入。</p>
+<div class="example">
+<p><strong>例 2　从等式出发，还是从目标出发？</strong></p>
+<p>两份证书编号相同。先用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> 的单射性，得到学号相同。再用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 的单射性，得到两位同学其实是同一人。</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><mi>x</mi><mo>=</mo><mi>y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">g(f(x))=g(f(y))\ \Longrightarrow\ f(x)=f(y)\ \Longrightarrow\ x=y.</annotation></semantics></math></span></p>
+<p>把这串箭头倒着读，就得到下面两次 <code>apply</code> 的顺序。</p>
+</div>
+<pre class="lean"><code>theorem composeInj (f : α → β) (g : β → γ)
+    (hf : ∀ x y, f x = f y → x = y)
+    (hg : ∀ a b, g a = g b → a = b) :
+    ∀ x y, (g ∘ f) x = (g ∘ f) y → x = y := by
+  intro x y h
+  apply hf x y
+  apply hg (f x) (f y)
+  exact h</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">已执行的策略</th>
+<th style="text-align: left;">现在要证明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>intro x y h</code></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x=y</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>apply hf x y</code></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x)=f(y)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>apply hg (f x) (f y)</code></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g(f(x))=g(f(y))</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>exact h</code></td>
+<td style="text-align: left;">目标全部关闭</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果想按第一遍的顺序写，最后三行也可以换成 <code>exact hf x y (hg (f x) (f y) h)</code>。先看括号里最深的一层，就能读出先用 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>、</span>再用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 的理由。</p>
+<h2 id="点一个区域看两种筛法">点一个区域看两种筛法</h2>
+<p>用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> 表示已报名的学生，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 表示数学组，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> 表示编程组。教务处和班长要比较的两个集合是</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>∩</mo><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>∪</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mspace width="1.0em"></mspace><mtext mathvariant="normal">和</mtext><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>∩</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>∪</mo><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>∩</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">S\cap(T\cup U)\quad\text{和}\quad (S\cap T)\cup(S\cap U).</annotation></semantics></math></span></p>
+<p>先挑一个学生 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>。</span>把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 画成点，它在每个圆的里面或外面，对应三个独立的是非问题。点一下图中的任意区域，或者用成员按钮切换 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 所属的集合。</p>
+<div class="widget" data-widget="venn">
+<p>三个集合把平面分成八个区域。若 x 属于 S 且至少属于 T、U 之一，则两边都为真。其余情形两边都为假。启用 JavaScript 可逐区查看。</p>
+</div>
+<p>试一试：</p>
+<ol type="1">
+<li>让 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 同时属于三个集合。右边的两个交集都包含 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>，</span>为什么最后只算入选一次？</li>
+<li>让 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> 中，却不在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> 中。哪一步把它排除了？</li>
+<li>再看三个圆之外。这个区域也要检查吗？想想所有既没报名也没参加活动的同学。</li>
+</ol>
+<p>交与并分别对应“并且”和“或者”。若直接把两张纸拼起来，两个组都参加的人可能出现两次。要得到集合并集的效果，纸面的名单还要去重。</p>
+<h2 id="从一个点到集合相等">从一个点到集合相等</h2>
+<p>和 <a href="A05.html">A05 集合论与依赖类型论</a> 一样，给定一个类型 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>，</span>用谓词 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>→</mo><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></mrow><annotation encoding="application/x-tex">\alpha\to\mathrm{Prop}</annotation></semantics></math> 表示集合。<code>S x</code> 就是“<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 属于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>”。定义交集 <code>meet</code> 和并集 <code>joinSet</code>：</p>
+<pre class="lean"><code>def PredSet (α : Type u) := α → Prop
+
+def meet (S T : PredSet α) : PredSet α :=
+  fun x =&gt; S x ∧ T x
+
+def joinSet (S T : PredSet α) : PredSet α :=
+  fun x =&gt; S x ∨ T x</code></pre>
+<div class="example">
+<p><strong>例 3　先把筛选问题写成命题</strong></p>
+<p>任取 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>，</span>把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(x),T(x),U(x)</annotation></semantics></math> 暂记作 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>Q</mi><mo>,</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">P,Q,R</annotation></semantics></math>。</span>要证的是</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∧</mo><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo>∨</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mo>↔</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo>∧</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mo>∨</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo>∧</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">P\land(Q\lor R)\ \longleftrightarrow\ (P\land Q)\lor(P\land R).</annotation></semantics></math></span></p>
+<p>从左往右，手里有一份 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 和一份 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>∨</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">Q\lor R</annotation></semantics></math>。</span>把后者分成两种情况，分别将 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 与得到的那一份配对。从右往左，先看拿到的是哪一对，再把共同的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 取出来，把另一份放回析取的相应一侧。</p>
+</div>
+<pre class="lean"><code>theorem atPoint (S T U : PredSet α) (x : α) :
+    meet S (joinSet T U) x ↔ joinSet (meet S T) (meet S U) x := by
+  constructor
+  · intro h
+    cases h.2 with
+    | inl ht =&gt; exact Or.inl ⟨h.1, ht⟩
+    | inr hu =&gt; exact Or.inr ⟨h.1, hu⟩
+  · intro h
+    cases h with
+    | inl hst =&gt; exact ⟨hst.1, Or.inl hst.2⟩
+    | inr hsu =&gt; exact ⟨hsu.1, Or.inr hsu.2⟩</code></pre>
+<p><code>constructor</code> 把等价拆成两个方向。正向的 <code>cases h.2</code> 只拆右分量，因为 <code>h.1</code> 在两个分支里都能用。反向的 <code>cases h</code> 则先拆最外面的“或者”。每个分支怎样选 <code>Or.inl</code> 或 <code>Or.inr</code>，可以在图上找一个只参加其中一组的人来检查。</p>
+<p>现在得到的是<strong>任意一点上的成员关系等价</strong>。要进一步写成两个集合对象相等，需要两步：</p>
+<ol type="1">
+<li><code>funext x</code> 使用函数外延性，把两个谓词相等变成任取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 后两个函数值相等。</li>
+<li>这两个值都是命题。<code>propext</code> 使用命题外延性，把刚才的逻辑等价变成命题相等。</li>
+</ol>
+<pre class="lean"><code>theorem distribSets (S T U : PredSet α) :
+    meet S (joinSet T U) = joinSet (meet S T) (meet S U) := by
+  funext x
+  exact propext (atPoint S T U x)
+
+#print axioms atPoint
+#print axioms distribSets</code></pre>
+<p>在配套的 Lean 4.19.0 中，<code>atPoint</code> 不依赖任何公理，<code>distribSets</code> 列出 <code>propext</code> 和 <code>Quot.sound</code>。后者来自这里使用的函数外延性的证明。若题目只问一个元素属于左边当且仅当属于右边，第一条定理就已经回答了它。</p>
+<h2 id="练习">练习</h2>
+<div class="quiz" data-answer="1">
+<p><strong>1.</strong> 对 <code>myLength (xs ++ ys)</code> 展开一层，为什么优先对 <code>xs</code> 归纳？</p>
+<ol type="1">
+<li>拼接按左边的列表分支</li>
+<li>左边的列表一定更短</li>
+<li>归纳只能选第一个参数</li>
+</ol>
+<div class="why">
+<p>拼接会根据左边是空表还是非空表选用不同方程。对左边归纳，子目标就能直接出现尾表上的同一问题。参数先后和长度大小都没有这种保证。</p>
+</div>
+</div>
+<div class="quiz" data-answer="3">
+<p><strong>2.</strong> 已知 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>:</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h:g(f(x))=g(f(y))</annotation></semantics></math>。</span>从这个等式顺推，怎样先得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x)=f(y)</annotation></semantics></math>？</span></p>
+<ol type="1">
+<li>用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 的单射性</li>
+<li>证明 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> 是满射</li>
+<li>用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> 的单射性</li>
+</ol>
+<div class="why">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> 中两边最外层都是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>。</span>它的单射性允许从两个相等的输出还原出相等的输入。若从最终目标反推，策略的出现顺序会颠倒。</p>
+</div>
+</div>
+<div class="quiz" data-answer="2">
+<p><strong>3.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 属于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> 和 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>，</span>不属于 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>。</span>要构造 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>∨</mo><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S(x)\land T(x))\lor(S(x)\land U(x))</annotation></semantics></math>，</span>应当怎样做？</p>
+<ol type="1">
+<li>交出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(x)</annotation></semantics></math> 就够了</li>
+<li>选右支，交出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(x)</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U(x)</annotation></semantics></math></li>
+<li>两支都要证明</li>
+</ol>
+<div class="why">
+<p>右支的两个条件都具备。证明一个析取时，只要给出其中一支的证明。这里左支因 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(x)</annotation></semantics></math> 不成立而无法构造。</p>
+</div>
+</div>
+<div class="quiz" data-answer="1">
+<p><strong>4.</strong> 已证明 <code>P ↔︎ Q</code>，现在需要 <code>P = Q</code>。哪一个工具直接处理这一步？</p>
+<ol type="1">
+<li><code>propext</code></li>
+<li><code>funext</code></li>
+<li><code>Or.inl</code></li>
+</ol>
+<div class="why">
+<p><code>propext</code> 把命题等价转换成命题相等。<code>funext</code> 处理函数的逐点相等与函数相等之间的关系。<code>Or.inl</code> 构造析取的左支。</p>
+</div>
+</div>
+<div class="question">
+<p><strong>5.</strong> 只知道 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>∘</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">g\circ f</annotation></semantics></math> 单射，能推出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 单射吗？能推出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> 单射吗？给出能证明的方向，再为另一方向构造一个反例。</p>
+<details>
+<summary>
+看解答
+</summary>
+<p>能推出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 单射。假设 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x)=f(y)</annotation></semantics></math>，</span>两边作用同一个函数 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>，</span>得到复合值相等。再用复合函数的单射性。<code>congrArg g h</code> 表示“把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> 用到等式 <code>h</code> 两边”。</p>
+<pre class="lean"><code>theorem injLeft (f : α → β) (g : β → γ)
+    (hgf : ∀ x y, (g ∘ f) x = (g ∘ f) y → x = y) :
+    ∀ x y, f x = f y → x = y := by
+  intro x y h
+  apply hgf x y
+  exact congrArg g h</code></pre>
+<p>取定义域为单元素集合 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{a\}</annotation></semantics></math>，</span>令 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(a)=0</annotation></semantics></math>，</span>中间集合为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,1\}</annotation></semantics></math>，</span>令 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">g(0)=g(1)=7</annotation></semantics></math>。</span>复合函数只有一个可能的输入，当然单射。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> 却把两个不同的输入送到同一个输出。复合函数根本没有访问中间集合里的 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>。</span></p>
+</details>
+</div>
+<div class="question">
+<p><strong>6.</strong> 先证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>∩</mo><mi>T</mi><mo>⊆</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">S\cap T\subseteq S</annotation></semantics></math>，</span>再证明吸收律 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>∩</mo><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>∪</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">S\cap(S\cup T)=S</annotation></semantics></math>。</span>第二个目标比第一个多做了哪些事？</p>
+<details>
+<summary>
+看解答
+</summary>
+<p>子集关系说，任给 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>，</span>从它同时属于两者能推出它属于 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>。</span>取左分量即可。吸收律还要证明反向。由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">x\in S</annotation></semantics></math> 可以构造 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>S</mi><mo>∪</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">x\in S\cup T</annotation></semantics></math> 的左支，连同原来的证据就有左侧的成员关系。</p>
+<pre class="lean"><code>example (S T : PredSet α) : ∀ x, meet S T x → S x := by
+  intro x h
+  exact h.1
+
+example (S T : PredSet α) : meet S (joinSet S T) = S := by
+  funext x
+  apply propext
+  constructor
+  · intro h
+    exact h.1
+  · intro hs
+    exact ⟨hs, Or.inl hs⟩</code></pre>
+<p>第二个目标要求集合相等，既要有两个方向，又要把逐点等价变成对象相等。证明时先写的 <code>funext</code>、<code>apply propext</code> 正是从这个最终目标倒推。</p>
+</details>
+</div>
+<div class="note">
+<p>本课按讲义第 3.9–3.11 节改编，习题参考第 3.14 节。集合用谓词表示，配套代码只使用 Lean 核心库和 Std。</p>
+</div>
+
+</article>
+<div id="bottom"><button id="done" class="primary" type="button" data-lesson="A15" aria-pressed="false">标记为学完</button><a class="outline" href="A16.html">下一课：A16 自动化、调试与小项目</a></div>
+<footer>内容依据《数学形式化与 Lean 证明》§3.9、§3.10、§3.11（PDF 第 40–42 页）。学习进度只保存在本机浏览器里。</footer>
+</main></div>
+<script src="assets/shell.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/plane.js"></script>
+<script src="assets/widgets/venn.js"></script>
+</body>
+</html>

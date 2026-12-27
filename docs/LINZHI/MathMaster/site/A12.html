@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A12 证明状态与基本策略 · 数谱</title>
+<meta name="theme-color" content="#101b27">
+<link rel="icon" href="../../KnowledgeGrove/assets/prismind-icon.svg">
+<script src="../../KnowledgeGrove/assets/theme.js"></script>
+<link rel="stylesheet" href="../../KnowledgeGrove/assets/theme.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/A.css">
+</head>
+<body class="lesson">
+<header><div class="top">
+<a class="prism" aria-label="返回知谱首页" href="../../KnowledgeGrove/index.html#home"><img class="brandSign" width="56" src="../../KnowledgeGrove/assets/prismind.svg" alt=""><b>知谱</b></a><a class="brand" href="index.html">数谱 <span>Sumphony</span></a>
+<span class="courseName">数学语言与形式化证明</span>
+<a class="topbtn" href="index.html">全部大类</a>
+<button class="themeSwitch" data-theme-toggle type="button" aria-label="切换到浅色模式"></button></div></header>
+<div class="frame"><div id="shade"></div><aside id="side" aria-label="课程目录"><div class="summary"><div><b>学习进度</b><span class="count" data-count="A">0 / 16 课</span><button id="close" type="button" aria-label="关闭目录"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div><div class="meter"><div data-bar="A"></div></div></div><nav id="nav"><details><summary><small>单元 1</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式语言与逻辑</b></summary><a class="navrow" data-id="A01" href="A01.html"><i>01</i><span>从自然语言到形式系统</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A02" href="A02.html"><i>02</i><span>项、公式与变量绑定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A03" href="A03.html"><i>03</i><span>联结词、量词与边界情形</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A04" href="A04.html"><i>04</i><span>理论、模型与两种完备性</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A05" href="A05.html"><i>05</i><span>集合论与依赖类型论</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A06" href="A06.html"><i>06</i><span>写出可检查的规格</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 2</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>Lean 语言入门</b></summary><a class="navrow" data-id="A07" href="A07.html"><i>07</i><span>工具链、文件与观察命令</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A08" href="A08.html"><i>08</i><span>类型、数与函数</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A09" href="A09.html"><i>09</i><span>模式匹配、列表与递归</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A10" href="A10.html"><i>10</i><span>多态、依赖类型与类型类</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A11" href="A11.html"><i>11</i><span>定理声明、证明状态与报错</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details open><summary><small>单元 3</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>形式化证明</b></summary><a class="navrow here" aria-current="page" data-id="A12" href="A12.html"><i>12</i><span>证明状态与基本策略</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A13" href="A13.html"><i>13</i><span>析取、存在与否定</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A14" href="A14.html"><i>14</i><span>等式重写与自然数归纳</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A15" href="A15.html"><i>15</i><span>列表性质、单射与集合分配律</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="A16" href="A16.html"><i>16</i><span>自动化、调试与小项目</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details></nav></aside>
+<main>
+<div class="crumbs"><button id="open" type="button" aria-controls="side" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H21M9 12H21M9 18H21M3 6H4M3 12H4M3 18H4"/></svg> 课程目录</button><span class="trail">单元 3　/　形式化证明</span><div class="jump"><a href="A11.html" aria-label="上一课：定理声明、证明状态与报错">上一课</a><a href="A13.html" aria-label="下一课：析取、存在与否定">下一课</a></div></div>
+<section class="hero"><svg viewBox="0 0 400 200" aria-hidden="true">
+<defs><linearGradient id="mt" x2="0" y2="1"><stop stop-color="#84b7a4"/><stop offset="1" stop-color="#4a8779"/></linearGradient><g id="pine"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 0V-56"/><path fill="currentColor" d="M0 -69L-11 -43L-4 -45L-17 -28L-6 -30L-22 -9Q0 -14 22 -9L6 -30L17 -28L4 -45L11 -43Z"/></g><path id="bird" d="M0 0Q7 -3 10 3Q13 -5 21 -6" fill="none" stroke="#f6e0b1" stroke-width="1.7" stroke-linecap="round"/></defs>
+<circle cx="237" cy="87" r="57" fill="#f1c68b"/><text x="237" y="83" text-anchor="middle" font-size="46" fill="#6b4a2c">∀</text><path d="M75 145Q130 104 166 120L223 95L271 120L361 62L420 119V205H56Z" fill="url(#mt)"/>
+<path d="M0 201Q80 184 140 126Q168 114 245 150Q320 90 348 114Q390 129 423 104V211H0Z" fill="#367666"/>
+<path d="M48 205Q101 130 161 157T298 108Q332 78 415 146V208Z" fill="#205748"/>
+<g color="#12453c"><use href="#pine" x="343" y="153"/><use href="#pine" x="370" y="171"/><use href="#pine" x="318" y="164"/><use href="#pine" x="156" y="203"/></g>
+<path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
+<g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
+<div><small>第 A12 课</small><h1>证明状态与基本策略</h1><p>同一条蕴含，既能从已知往前推，也能从目标往回找</p></div></section>
+<nav id="tabs" aria-label="本课小节"><a href="#先看目标最外层">先看目标最外层</a><a href="#把合取交换过来">把合取交换过来</a><a href="#逐步看状态变化">逐步看状态变化</a><a href="#蕴含传递的两条路">蕴含传递的两条路</a><a href="#脚本最后构造了什么">脚本最后构造了什么</a><a href="#练习">练习</a></nav>
+<article class="prose">
+<div class="tip"><b>这一课讲</b><div><ul><li>先看目标最外层结构，再选策略</li><li>intro、constructor、exact、apply、have 的准确作用</li><li>实例：合取交换、蕴含传递</li></ul><p>先修：<a href="A11.html">A11 定理声明、证明状态与报错</a></p><p class="sample"><details class="prismCode"><summary>展开示例代码　A12.lean</summary><pre><code>import Std
+
+example : ∀ n : Nat, n = n := by
+  intro n
+  rfl
+
+theorem swapAnd (P Q : Prop) : P ∧ Q → Q ∧ P := by
+  intro h
+  constructor
+  · exact h.2
+  · exact h.1
+
+theorem chainForward (P Q R : Prop)
+    (hPQ : P → Q) (hQR : Q → R) : P → R := by
+  intro hP
+  have hQ : Q := hPQ hP
+  exact hQR hQ
+
+example (P Q R : Prop)
+    (hPQ : P → Q) (hQR : Q → R) : P → R := by
+  intro hP
+  apply hQR
+  apply hPQ
+  exact hP
+
+example (P Q : Prop) : P ∧ Q → Q ∧ P :=
+  fun h =&gt; And.intro h.2 h.1
+
+example (P Q R : Prop)
+    (hPQ : P → Q) (hQR : Q → R) : P → R :=
+  fun hP =&gt; hQR (hPQ hP)
+
+example (P : Prop) : P → P ∧ P := by
+  intro h
+  constructor
+  · exact h
+  · exact h
+
+example (P Q R : Prop) : P ∧ (Q ∧ R) → R ∧ P := by
+  intro h
+  constructor
+  · exact h.2.2
+  · exact h.1
+
+example (P Q R : Prop)
+    (hPQ : P → Q) (hPR : P → R) : P → Q ∧ R := by
+  intro hP
+  constructor
+  · exact hPQ hP
+  · apply hPR
+    exact hP
+</code></pre></details></p></div></div>
+<p>已知“今天有课，并且教室开着门”。要说明“教室开着门，并且今天有课”，你不用跑去看门，也不用查课表。只要从已有的两份证据里先拿出第二份，再拿出第一份。</p>
+<p>把“今天有课”记为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>，</span>“教室开着门”记为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>，</span>这句话就变成了</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo>∧</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo>∧</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(P\land Q)\to(Q\land P).</annotation></semantics></math></span></p>
+<p>式子里有两个“并且”和一个“如果”。第一步究竟该处理哪一个？把课头的 <code>A12.lean</code> 放进 <a href="A07.html">A07 工具链、文件与观察命令</a> 的工程，用 <code>lake env lean A12.lean</code> 核对证明。也可以在编辑器里逐行移动光标，观察 <a href="A11.html">A11 定理声明、证明状态与报错</a> 介绍的证明状态。</p>
+<h2 id="先看目标最外层">先看目标最外层</h2>
+<p>想象把括号里的内容暂时盖住。剩下的是“如果……那么……”，所以第一步是<strong>假设箭头左边成立，转去证明右边</strong>。这时再看右边，最外层才变成“并且”。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">当前目标或已知</th>
+<th style="text-align: left;">数学动作</th>
+<th style="text-align: left;">Lean 写法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">目标 <code>P → Q</code></td>
+<td style="text-align: left;">假设 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>，</span>接着证明 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></td>
+<td style="text-align: left;"><code>intro hP</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">目标 <code>∀ n : Nat, F n</code></td>
+<td style="text-align: left;">取任意自然数 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>，</span>证明 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(n)</annotation></semantics></math></td>
+<td style="text-align: left;"><code>intro n</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">目标 <code>P ∧ Q</code></td>
+<td style="text-align: left;">分别证明 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></td>
+<td style="text-align: left;"><code>constructor</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">已知 <code>h : P ∧ Q</code></td>
+<td style="text-align: left;">取出左、右分量</td>
+<td style="text-align: left;"><code>h.1</code>、<code>h.2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">目标 <code>Q</code>，已知 <code>hQ : Q</code></td>
+<td style="text-align: left;">交出匹配的证明</td>
+<td style="text-align: left;"><code>exact hQ</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>intro</code> 给引入的对象取一个局部名字。在第一行，<code>hP</code> 是一份证明。在第二行，<code>n</code> 是一个自然数。同一条策略引入什么，由目标的类型决定。</p>
+<div class="example">
+<p><strong>例 1　先取一个任意的数。</strong> 每个自然数都等于自己。用 <code>intro</code> 把这句话里的“每个”处理掉。</p>
+<pre class="lean"><code>import Std
+
+example : ∀ n : Nat, n = n := by
+  intro n
+  rfl</code></pre>
+<p><code>intro n</code> 之后，上下文里多了 <code>n : Nat</code>，目标变成 <code>⊢ n = n</code>。无需给 <code>n</code> 填具体数字，<code>rfl</code> 对这个任意的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 就能完成证明。</p>
+</div>
+<h2 id="把合取交换过来">把合取交换过来</h2>
+<p>回到教室的例子。这次把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P,Q</annotation></semantics></math> 作为任意两个命题传给定理，下面的步骤对什么内容的命题都适用。</p>
+<pre class="lean"><code>theorem swapAnd (P Q : Prop) : P ∧ Q → Q ∧ P := by
+  intro h
+  constructor
+  · exact h.2
+  · exact h.1</code></pre>
+<p>先看 <code>intro h</code> 执行之后的状态。</p>
+<pre class="text"><code>P Q : Prop
+h : P ∧ Q
+⊢ Q ∧ P</code></pre>
+<p>上面和下面各有一个合取。上面的是手中已有的证据，可以拆开用。下面的是要交出的证明，需要把两份证据组装起来。</p>
+<p><code>constructor</code> 对当前目标使用构造子。合取的构造子叫 <code>And.intro</code>，它先要左边的证明，再要右边的证明。于是出现两个子目标，共用相同的局部假设。</p>
+<pre class="text"><code>case left            case right
+P Q : Prop           P Q : Prop
+h : P ∧ Q            h : P ∧ Q
+⊢ Q                  ⊢ P</code></pre>
+<p>这里把两个分支并排放，方便比较。代码中的 <code>·</code> 把随后缩进的策略限定在一个分支里。第一个分支要 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>，</span>恰好是 <code>h</code> 的右分量 <code>h.2</code>。第二个分支要 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>，</span>使用左分量 <code>h.1</code>。两边都结束，原目标才关闭。</p>
+<div class="care">
+<p><strong>分支名和分量编号看的是两处。</strong> <code>case left</code> 指新目标 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>∧</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">Q\land P</annotation></semantics></math> 的左边，<code>h.2</code> 指原假设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∧</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P\land Q</annotation></semantics></math> 的右边。若第一步写 <code>exact h.1</code>，手里拿到的是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>，</span>当前目标却是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>。</span></p>
+</div>
+<h2 id="逐步看状态变化">逐步看状态变化</h2>
+<p>下方回放三段预先整理的证明。深绿色一行显示刚执行的策略，左边是可用的上下文，右边依次列出尚未完成的目标。网页按预设状态演示，想改写策略并让 Lean 检查，可以使用课头的源文件。</p>
+<div class="widget" data-widget="proof-steps">
+<p>请启用 JavaScript 回放合取交换与蕴含传递。每条策略的作用也写在相应的代码段和正文中。</p>
+</div>
+<ol type="1">
+<li>选“合取交换”，停在 <code>constructor</code> 后。读出两项目标，猜一猜执行 <code>exact h.2</code> 后哪一项会留下。</li>
+<li>选“蕴含传递 · 顺推”，观察哪一步只增加了一条已知事实，目标仍然是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>。</span></li>
+<li>换成“蕴含传递 · 倒推”，从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> 往回走。留意这次目标在变，已经引入的假设都还在。</li>
+</ol>
+<h2 id="蕴含传递的两条路">蕴含传递的两条路</h2>
+<p>已知 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>→</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P\to Q</annotation></semantics></math>、</span><span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>→</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">Q\to R</annotation></semantics></math>，</span>证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>→</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">P\to R</annotation></semantics></math>。</span>举个具体例子，“能被 8 整除”推出“能被 4 整除”，后者又推出“是偶数”。如果手上有这两条规则，给出能被 8 整除的证据，就能得到偶数的证据。</p>
+<p><strong>顺推。</strong> 先假设有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 的证明。用第一条规则得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>，</span>再用第二条得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>。</span></p>
+<pre class="lean"><code>theorem chainForward (P Q R : Prop)
+    (hPQ : P → Q) (hQR : Q → R) : P → R := by
+  intro hP
+  have hQ : Q := hPQ hP
+  exact hQR hQ</code></pre>
+<p><code>have</code> 建立一个有名字的中间事实。<code>have hQ : Q := hPQ hP</code> 的右边把 <code>hP</code> 交给 <code>hPQ</code>，正像 <a href="A08.html">A08 类型、数与函数</a> 里把参数交给函数。得到的证明取名 <code>hQ</code>，后面就能引用它。此时局部上下文变长了，目标依然是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>。</span></p>
+<pre class="text"><code>P Q R : Prop
+hPQ : P → Q
+hQR : Q → R
+hP : P
+hQ : Q
+⊢ R</code></pre>
+<p><strong>倒推。</strong> 从目标出发，找结论正好是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> 的那条规则。它是 <code>hQR</code>。只要能证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>，</span>就能得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>。</span>再去找结论是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 的规则。</p>
+<pre class="lean"><code>example (P Q R : Prop)
+    (hPQ : P → Q) (hQR : Q → R) : P → R := by
+  intro hP
+  apply hQR
+  apply hPQ
+  exact hP</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">这一行</th>
+<th style="text-align: left;">还要证明什么</th>
+<th style="text-align: left;">原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>intro hP</code></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math></td>
+<td style="text-align: left;">已经有了假设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>apply hQR</code></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></td>
+<td style="text-align: left;"><code>hQR</code> 能给出 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>，</span>需要先提供 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 的证明</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>apply hPQ</code></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></td>
+<td style="text-align: left;"><code>hPQ</code> 能给出 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>，</span>还缺 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 的证明</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>exact hP</code></td>
+<td style="text-align: left;">没有剩余目标</td>
+<td style="text-align: left;"><code>hP</code> 的类型正是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>apply</code> 会让所用规则的结论与当前目标匹配，把还没填上的条件变成子目标。若规则需要几份证据，可能出现多个子目标。这里每次只缺一份。</p>
+<div class="example">
+<p><strong>例 2　能直接写 <code>exact hQR</code> 吗？</strong> 当前目标是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>，</span>而 <code>hQR</code> 的类型是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>→</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">Q\to R</annotation></semantics></math>，</span>还没得到所需的输入。若已经有 <code>hQ : Q</code>，就可以用 <code>exact hQR hQ</code> 一步完成。若还没有，可以用 <code>apply hQR</code> 把寻找 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 的证明留给下一步。</p>
+</div>
+<h2 id="脚本最后构造了什么">脚本最后构造了什么</h2>
+<p>在 <a href="A05.html">A05 集合论与依赖类型论</a> 里看到过，证明一个命题 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 就是构造一个类型为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 的项。这样的表达式叫作<strong>证明项</strong>。<code>by</code> 下面的一连串策略组成<strong>证明脚本</strong>，帮助我们构造证明项。最终交给内核检查的是构造出来的项。</p>
+<p>不妨把上面两道题都各写成一个表达式。</p>
+<pre class="lean"><code>example (P Q : Prop) : P ∧ Q → Q ∧ P :=
+  fun h =&gt; And.intro h.2 h.1
+
+example (P Q R : Prop)
+    (hPQ : P → Q) (hQR : Q → R) : P → R :=
+  fun hP =&gt; hQR (hPQ hP)</code></pre>
+<p>第一段先接收 <code>h</code>，把它的两个分量调换顺序再交给 <code>And.intro</code>。第二段先接收 <code>hP</code>，括号里的 <code>hPQ hP</code> 给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 的证明，外层的 <code>hQR</code> 就能给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> 的证明。</p>
+<p>上面的顺推把括号里的中间结果命名为 <code>hQ</code>。倒推从最外层的 <code>hQR</code> 开始，逐步填满括号。这也解释了为什么两段脚本中用到两条蕴含的顺序相反。</p>
+<div class="care">
+<p><strong>交换还可以有另一个方向。</strong> <code>swapAnd P Q</code> 给出 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∧</mo><mi>Q</mi><mo>→</mo><mi>Q</mi><mo>∧</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P\land Q\to Q\land P</annotation></semantics></math>。</span>要写成等价，还得给出反向蕴含。把参数对调，<code>swapAnd Q P</code> 就是所缺的证明。</p>
+</div>
+<div class="example">
+<p><strong>例 3　同一份证据可以用两次。</strong> 从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 推出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∧</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P\land P</annotation></semantics></math> 时，分出两个目标之后，右边还能看到左边使用过的假设吗？</p>
+<pre class="lean"><code>example (P : Prop) : P → P ∧ P := by
+  intro h
+  constructor
+  · exact h
+  · exact h</code></pre>
+<p>两个分支各有目标 <code>P</code>，也各自保留了 <code>h : P</code>。完成第一个分支只消去了它的目标，所以第二个分支仍可交出 <code>h</code>。</p>
+</div>
+<h2 id="练习">练习</h2>
+<div class="quiz" data-answer="2">
+<p><strong>1.</strong> 目标是 <code>P ∧ Q → Q ∧ P</code>，上下文里只有 <code>P Q : Prop</code>。下面哪一步能先引入整个前件？</p>
+<ol type="1">
+<li><code>constructor</code></li>
+<li><code>intro h</code></li>
+<li><code>exact h.2</code></li>
+</ol>
+<div class="why">
+<p>最外层是箭头，<code>intro h</code> 引入 <code>h : P ∧ Q</code>。此后目标才变成要构造的合取 <code>Q ∧ P</code>。</p>
+</div>
+</div>
+<div class="quiz" data-answer="3">
+<p><strong>2.</strong> 已知 <code>h : P ∧ (Q ∧ R)</code>，当前要证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>。</span>应该交出什么？</p>
+<ol type="1">
+<li><code>h.1</code></li>
+<li><code>h.2.1</code></li>
+<li><code>h.2.2</code></li>
+</ol>
+<div class="why">
+<p>先取 <code>h.2</code> 得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>∧</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">Q\land R</annotation></semantics></math>，</span>再取它的右分量就得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>。</span><code>h.2.1</code> 的类型是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>。</span></p>
+</div>
+</div>
+<div class="quiz" data-answer="1">
+<p><strong>3.</strong> 已知 <code>hQR : Q → R</code>，目标为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>。</span>执行 <code>apply hQR</code> 后，新的目标是什么？</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>→</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">R\to Q</annotation></semantics></math></li>
+</ol>
+<div class="why">
+<p><code>hQR</code> 能输出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> 的证明，现在缺的是输入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 的证明。倒着寻找所需的前提不会把原来的蕴含颠倒。</p>
+</div>
+</div>
+<div class="quiz" data-answer="2">
+<p><strong>4.</strong> 已知 <code>hP : P</code>、<code>hPQ : P → Q</code>，目标为 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>。</span>执行 <code>have hQ : Q := hPQ hP</code>，发生了什么？</p>
+<ol type="1">
+<li>目标改为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></li>
+<li>增加 <code>hQ : Q</code>，目标仍为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math></li>
+<li>所有目标关闭</li>
+</ol>
+<div class="why">
+<p><code>:=</code> 右边已经给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 的证明，<code>have</code> 把它命名后加入上下文。还需要继续证明原目标 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>。</span></p>
+</div>
+</div>
+<div class="question">
+<p><strong>5.</strong> 从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∧</mo><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo>∧</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P\land(Q\land R)</annotation></semantics></math> 推出 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>∧</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">R\land P</annotation></semantics></math>。</span>先写纸笔证明，再用两条 <code>exact</code> 完成分支。解释为什么用不到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 的证明。</p>
+<details>
+<summary>
+看解答
+</summary>
+<p>假设原合取成立。从右边的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>∧</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">Q\land R</annotation></semantics></math> 再取右边，得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>。</span>从原合取直接取左边，得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>。</span>按这个顺序合起来，就是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>∧</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">R\land P</annotation></semantics></math>。</span></p>
+<pre class="lean"><code>example (P Q R : Prop) : P ∧ (Q ∧ R) → R ∧ P := by
+  intro h
+  constructor
+  · exact h.2.2
+  · exact h.1</code></pre>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> 在同一份合取证据里。为了得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>，</span>只需取右分量，目标里也没有别的地方要求 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>，</span>所以不用取出它。</p>
+</details>
+</div>
+<div class="question">
+<p><strong>6.</strong> 已知 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>→</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P\to Q</annotation></semantics></math> 和 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>→</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">P\to R</annotation></semantics></math>，</span>证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>→</mo><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo>∧</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P\to(Q\land R)</annotation></semantics></math>。</span>在第一个分支直接交出证明，在第二个分支用 <code>apply</code> 倒推。两个分支都可以用同一个 <code>hP</code> 吗？</p>
+<details>
+<summary>
+看解答
+</summary>
+<p>先引入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 的证明，再拆开目标合取。因为 <code>hP</code> 在分支出现之前就已经进入上下文，两个分支都可以读取它。</p>
+<pre class="lean"><code>example (P Q R : Prop)
+    (hPQ : P → Q) (hPR : P → R) : P → Q ∧ R := by
+  intro hP
+  constructor
+  · exact hPQ hP
+  · apply hPR
+    exact hP</code></pre>
+<p>第一支把 <code>hP</code> 交给 <code>hPQ</code> 得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>。</span>第二支用 <code>hPR</code> 把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> 的目标换成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>，</span>再交出 <code>hP</code>。同一份证据可以在两个分支重复使用。</p>
+</details>
+</div>
+<div class="note">
+<p>合取交换、蕴含传递和第 5 题改编自讲义第 3 章。步进器并列显示共享的上下文和剩余目标，便于对照两个分支。</p>
+</div>
+
+</article>
+<div id="bottom"><button id="done" class="primary" type="button" data-lesson="A12" aria-pressed="false">标记为学完</button><a class="outline" href="A13.html">下一课：A13 析取、存在与否定</a></div>
+<footer>内容依据《数学形式化与 Lean 证明》§3.1、§3.2、§3.3（PDF 第 33–36 页）。学习进度只保存在本机浏览器里。</footer>
+</main></div>
+<script src="assets/shell.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/plane.js"></script>
+<script src="assets/widgets/proof-steps.js"></script>
+</body>
+</html>
