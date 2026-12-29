@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<title>语言艺术 · 曲谱</title>
+<path d="M15 106 C76 69,132 147,224 79" stroke-width="1.34" opacity="0.76" />
+<path d="M15 116 C76 79,132 157,224 89" stroke-width="1.34" opacity="0.76" />
+<path d="M15 126 C76 89,132 167,224 99" stroke-width="1.34" opacity="0.76" />
+<path d="M15 136 C76 99,132 177,224 109" stroke-width="1.34" opacity="0.76" />
+<path d="M15 146 C76 109,132 187,224 119" stroke-width="1.34" opacity="0.76" />
+<path fill="#000" stroke="none" opacity="1" d="M87 163C56 170 31 144 42 118C51 96 86 83 91 53C93 43 91 35 87 35C79 39 69 56 70 72C72 97 88 151 91 181C93 202 79 213 62 209C47 206 43 187 53 183C60 180 68 185 65 193C63 198 57 199 55 197C58 208 82 210 86 191C91 174 70 108 66 77C63 53 69 32 86 24C93 21 102 46 96 67C89 94 65 104 56 121C44 143 58 164 85 159C108 155 114 127 94 121C77 116 67 136 78 144C80 146 78 148 75 146C56 133 70 108 90 109C126 110 126 154 87 163Z"/>
+<path d="M45 159C56 175 92 175 110 153M99 36Q107 60 91 83" stroke-width="1.1" opacity="0.67" />
+<path fill="#000" stroke="none" opacity="1" d="M144 127V73L197 57V112H194V69L147 83V127Z"/>
+<ellipse cx="135" cy="128" rx="13" ry="8.2" transform="rotate(-26 135 128)" fill="#000" stroke="none"/>
+<ellipse cx="185" cy="113" rx="13" ry="8.2" transform="rotate(-26 185 113)" fill="#000" stroke="none"/>
+<path fill="#000" stroke="none" opacity="1" d="M135 37q0 8 5.92 8q-5.92 0 -5.92 8q0 -8 -5.92 -8q5.92 0 5.92 -8Z"/>
+<circle cx="153.00" cy="34.00" r="2.10" opacity="1" fill="#000" stroke="none"/>
+<circle cx="214.00" cy="49.00" r="2.60" opacity="1" fill="#000" stroke="none"/>
+<path fill="#000" stroke="none" opacity="1" d="M170 171q0 6 4.4399999999999995 6q-4.4399999999999995 0 -4.4399999999999995 6q0 -6 -4.4399999999999995 -6q4.4399999999999995 0 4.4399999999999995 -6Z"/>
+<circle cx="146.00" cy="188.00" r="2.30" opacity="1" fill="#000" stroke="none"/>
+<circle cx="188.00" cy="165.00" r="1.65" opacity="1" fill="#000" stroke="none"/>
+<path d="M113 170q37 7 70-10" stroke-width="1.12" opacity="0.68" />
+</svg>

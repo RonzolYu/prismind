@@ -1,0 +1,11 @@
+html[data-ink][data-theme]{
+ --paper:var(--m-bg);--ink:var(--m-fg);--link:var(--m-sky);--accent:var(--ink);--muted:var(--m-soft);--rule:var(--m-line);
+ --panel:var(--m-wash);--navText:var(--m-soft);--question:var(--ink);--track:var(--rule);--under:var(--m-faint);
+ --song:var(--m-song);--sans:var(--m-hei)
+}
+.mast .brand{font-size:20px}
+.mast,.rail,dialog,.pager{font-family:var(--sans)}
+html[data-ink] :is(button,dialog,.chapter,summary,.turn){border-radius:0;box-shadow:none}
+html[data-ink] .proof[open]{border-inline-start:1px solid var(--under);padding-inline-start:1em}
+@media(max-width:500px){.mast .brand{display:none}.mast nav{margin:0;justify-content:space-between;width:100%}}
+html[data-ink][data-theme] .chapter[data-module]{--line:var(--m-soft);--tint:var(--m-wash);border-block:1px solid var(--rule)}

@@ -1,0 +1,51 @@
+/* 通用版心与字族。课文里的数学、音标、谱表和代码由课程自行排版。 */
+html[data-ink]{
+ --m-bg:#000;--m-fg:#fff;--m-soft:#c1c8ce;--m-faint:#959da2;--m-line:#2c3033;--m-wash:#101112;--m-sky:#eaf6ff;
+ --m-song:"STSong","华文宋体","SimSun","宋体","Songti SC",serif;
+ --m-fang:"STFangsong","华文仿宋","FangSong","仿宋",var(--m-song);
+ --m-hei:"SimHei","黑体","STHeiti","Heiti SC",sans-serif;
+ --m-latin:"Times New Roman",Georgia,var(--m-song);
+ --m-bar:56px;--m-edge:clamp(22px,5.35vw,110px);
+ color-scheme:dark;background:var(--m-bg);color:var(--m-fg);accent-color:var(--m-sky)
+}
+html[data-ink=light]{--m-bg:#fff;--m-fg:#000;--m-soft:#394249;--m-faint:#5c666c;--m-line:#d7dfe3;--m-wash:#eaf7ff;--m-sky:#101519;color-scheme:light}
+html[data-ink] body{margin:0;background:var(--m-bg);color:var(--m-fg);font-family:var(--m-song)}
+html[data-ink] :where(h1,h2,h3,h4,h5,h6){font-family:var(--m-song)}
+html[data-ink] :where(button,input,select,textarea){font-family:var(--m-hei);accent-color:var(--m-fg)}
+html[data-ink] :where(pre,code,kbd,samp){font-family:Consolas,"Courier New",monospace,var(--m-hei)}
+html[data-ink] :where(input,textarea)::placeholder{color:var(--m-faint);opacity:1}
+html[data-ink] :where(button,input,a,summary,textarea,select,[tabindex]):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+html[data-ink] ::selection{background:var(--m-sky);color:var(--m-bg)}
+html[data-ink] #inkbar,html[data-ink] #inkbar *{box-sizing:border-box;letter-spacing:normal;text-indent:0;text-transform:none;white-space:nowrap}
+html[data-ink] #inkbar{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ font:16px/1 var(--m-song);height:var(--m-bar);width:100%;margin:0;padding:0 var(--m-edge);
+ background:var(--m-bg);color:var(--m-fg);border:0;border-bottom:1px solid var(--m-line);
+}
+#inkbar :is(#inktrail,#inktools){display:flex;align-items:center;gap:clamp(12px,1.65vw,28px);margin:0;padding:0}
+#inkbar :is(a,button){
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;margin:0;padding:0;width:auto;min-width:0;height:40px;min-height:0;
+ background:none;box-shadow:none;color:var(--m-fg);border:0;border-radius:0;transform:none;
+ font:18px/1.1 var(--m-song);text-decoration:none;cursor:pointer;transition:opacity .2s ease;
+}
+#inkbar :is(a,button):hover{opacity:.72;text-decoration:none}
+#inkbar :is(a,button):before,#inkbar :is(a,button):after{content:none}
+#inkbar #inktools a{font:14px/1.2 var(--m-hei);color:var(--m-soft)}
+#inkbar #inktools button{width:40px;margin-right:-8px}
+#inkbar img{display:block;flex-shrink:0;object-fit:contain;border:0;border-radius:0;margin:0;padding:0;box-shadow:none;background:none}
+html[data-ink=dark] #inkbar img{filter:invert(1)}
+#inkbar i{color:var(--m-faint);font:18px var(--m-latin)}
+#inkbar small{font:italic 16px var(--m-latin);color:var(--m-soft)}
+html[data-ink=dark] #ink-switch img+img,html[data-ink=light] #ink-switch img:first-child{display:none}
+@media(max-width:680px){
+ html[data-ink]{--m-bar:48px;--m-edge:16px}
+ #inkbar small,#inkbar #inktrail a+a img,#inkbar #inktrail i+a img{display:none}
+ #inkbar #inktrail a{gap:5px;font-size:16px}
+ #inkbar #inktrail img{width:36px;height:28px}
+ #inkbar #inktools a{font-size:13px}
+ #inkbar :is(#inktrail,#inktools){gap:10px}
+}
+@media(max-width:350px){#inkbar #inktrail img{display:none}}
+@media(prefers-reduced-motion:reduce){html[data-ink] *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition:none!important}}
+@media print{html[data-ink] #inkbar{display:none!important}html[data-ink]{--m-bar:0px;--m-bg:white;--m-fg:black;--m-wash:white;--m-soft:#222;--m-faint:#444;--m-line:#999;--m-sky:black;color-scheme:light}}
+html[data-ink] main[tabindex="-1"]:focus{outline:none}

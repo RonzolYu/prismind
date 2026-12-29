@@ -1,11 +1,30 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101b27">
-<link rel="icon" href="../../KnowledgeGrove/assets/prismind-icon.svg">
-<script src="../../KnowledgeGrove/assets/theme.js"></script>
-<link rel="stylesheet" href="../../KnowledgeGrove/assets/theme.css">
-<title>码谱 · 知谱</title>
+<html data-ink="dark" data-school="zhi" data-kind="course" lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>计算机与人工智能 · 知谱</title>
 <link rel="stylesheet" href="reading.css"><script defer src="lessons.js"></script><script defer src="reading.js"></script>
-</head><body><header><div><a class="prism" aria-label="返回知谱首页" href="../../KnowledgeGrove/index.html#home"><img class="brandSign" width="56" src="../../KnowledgeGrove/assets/prismind.svg" alt=""><b>知谱</b></a><a class="current" href="#map">码谱 <i>Algorhythm</i></a>
-<a class="map" href="#map">目录</a><button class="themeSwitch" data-theme-toggle type="button" aria-label="切换到浅色模式"></button></div></header>
-<main id="page" tabindex="-1"></main><noscript>启用 JavaScript 后可阅读课程。</noscript></body></html>
+
+<link rel="icon" type="image/svg+xml" href="../../KnowledgeGrove/mono/art/folio-zhi.svg">
+<link rel="stylesheet" href="../../KnowledgeGrove/mono/course-src/base.css">
+<link rel="stylesheet" href="../../KnowledgeGrove/mono/course-src/public-reader.css">
+<script src="../../KnowledgeGrove/mono/course-src/boot.js"></script>
+</head><body>
+<div id="inkbar" role="navigation" aria-label="知谱总导航">
+ <div id="inktrail">
+  <a href="../../KnowledgeGrove/index.html#home" title="返回总谱"><img src="../../KnowledgeGrove/mono/art/signature.svg" alt="" width="44" height="32">知谱</a>
+  <i aria-hidden="true">/</i>
+  <a href="../../KnowledgeGrove/index.html#zhi" title="在知谱中查看目录"><img src="../../KnowledgeGrove/mono/art/folio-zhi.svg" alt="" width="30" height="30">码谱<small>Algorhythm</small></a>
+ </div>
+ <div id="inktools">
+  <a href="../../KnowledgeGrove/index.html#routes">学习路线</a>
+  <button id="ink-switch" type="button" aria-label="切换亮色模式"><img width="21" height="21" alt="" src="../../KnowledgeGrove/mono/art/day.svg"><img width="21" height="21" alt="" src="../../KnowledgeGrove/mono/art/night.svg"></button>
+ </div>
+</div>
+
+<header><div>
+<a class="current" href="#map">计算机与人工智能</a>
+<select id="unit-picker" aria-label="前往单元第一课" hidden><option value="">跳转单元</option></select>
+<a class="map" href="#map">目录</a>
+</div></header>
+<main id="page" tabindex="-1"></main><noscript>启用 JavaScript 后可阅读课程。</noscript><script defer src="../../KnowledgeGrove/mono/course-src/public-reader.js"></script>
+</body></html>

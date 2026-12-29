@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<title>生活实践 · 菜谱</title>
+<path d="M29 120A91 20 0 0 1 211 120" stroke-width="2.1" opacity="1" />
+<path fill="#000" stroke="none" opacity="1" d="M28 119C32 167 72 195 98 202H144C181 189 206 164 212 119L208 120Q172 151 31 120ZM34 126Q113 158 206 126C193 169 161 187 142 195L98 198C63 184 43 159 34 126Z"/>
+<path d="M28 120C36 150 201 150 212 120M32 133C65 161 176 160 206 132" stroke-width="2.65" opacity="1" />
+<path d="M52 162Q87 202 151 187M60 162Q84 188 122 187M70 164Q89 181 106 181" stroke-width="1.2" opacity="0.9" />
+<path d="M95 199L96 208Q120 213 144 208L145 198" stroke-width="3" opacity="1" />
+<path d="M81 213Q117 222 160 213" stroke-width="1.26" opacity="0.7" />
+<path fill="#000" stroke="none" opacity="1" d="M151 127L203 31Q207 26 210 34L154 127Z"/>
+<path fill="#000" stroke="none" opacity="1" d="M165 125L223 53Q228 50 228 57L168 125Z"/>
+<path fill="#000" stroke="none" opacity="1" d="M81 111C94 84 51 77 67 51Q73 40 91 34C81 41 74 48 74 56C74 72 106 88 81 111Z"/>
+<path fill="#000" stroke="none" opacity="1" d="M114 98C143 68 79 65 113 28Q119 22 133 19C113 29 109 43 122 58Q141 82 114 98Z"/>
+<path fill="#000" stroke="none" opacity="1" d="M142 92C163 72 133 69 149 49Q154 44 166 40Q146 54 156 68Q164 84 142 92Z"/>
+<path d="M47 122Q55 116 74 115M95 115C110 116 122 119 139 114M68 125Q89 129 106 126M124 127Q142 125 155 128" stroke-width="1.65" opacity="1" />
+<path d="M126 159Q148 160 178 152M132 165Q152 165 172 158M140 171Q148 171 164 167" stroke-width="1.22" opacity="0.82" />
+<path fill="#000" stroke="none" opacity="1" d="M41 71q0 7 5.18 7q-5.18 0 -5.18 7q0 -7 -5.18 -7q5.18 0 5.18 -7Z"/>
+<circle cx="50.00" cy="51.00" r="2.70" opacity="1" fill="#000" stroke="none"/>
+<circle cx="104.00" cy="73.00" r="2.40" opacity="1" fill="#000" stroke="none"/>
+<circle cx="176.00" cy="68.00" r="2.10" opacity="1" fill="#000" stroke="none"/>
+<path fill="#000" stroke="none" opacity="1" d="M147 23.5q0 5.5 4.07 5.5q-4.07 0 -4.07 5.5q0 -5.5 -4.07 -5.5q4.07 0 4.07 -5.5Z"/>
+</svg>

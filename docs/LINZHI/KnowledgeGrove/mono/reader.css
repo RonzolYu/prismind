@@ -1,0 +1,460 @@
+/* 目录、检索与正文共用文字层级，行间只留细线。 */
+:where(#sheet, #results, #facets, #kinds, .empty, #notice) {
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+  text-underline-offset:.28em;
+  text-decoration-thickness:1px;
+}
+:is(#sheet,#results,#facets,#kinds,.empty) :is(button,a,select,summary) {
+  cursor:pointer;
+  touch-action:manipulation;
+}
+:is(#sheet,#results,#facets,#kinds,.empty) :focus-visible {
+  outline:1px solid var(--sky);
+  outline-offset:3px;
+}
+:is(#sheet,#results) :is(.sub,.info small,.sample), #total {
+  display:block;
+  color:var(--soft);
+  font:15px/1.7 var(--fang);
+  margin:0;
+}
+:is(#sheet,#results,#facets,.empty) :where(.minor,.go,.more,.textBtn,#back,#show-all) {
+  display:inline-flex;
+  align-items:center;
+  max-width:100%;
+  min-height:38px;
+  font:15px/1.55 var(--hei);
+  text-align:left;
+  color:var(--soft);
+}
+:is(#sheet,#results) .go, .empty #show-all {
+  color:var(--sky);
+  text-decoration:underline;
+  text-decoration-color:var(--faint);
+}
+:is(#sheet,#results) .mark, #sheet .x {
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  color:var(--soft);
+}
+:is(#sheet,#results) .mark svg, #sheet .x svg, #results .metric svg {
+  width:19px;
+  height:19px;
+  stroke-width:1.45;
+  stroke-linejoin:round;
+}
+#sheet .x svg {width:23px;height:23px}
+:is(#sheet,#results) .mark[aria-pressed=true] svg {fill:var(--sky);color:var(--sky)}
+@media (hover:hover) {
+  :is(#sheet,#results,#facets,.empty) :is(.go,.textBtn,.minor,.more,.volumeName,.projectName,#back,#show-all):hover,
+  :is(#sheet,#results) .primary:hover strong, #sheet .chapterLine:hover b, #results .metric:hover span {
+    text-decoration:underline;
+    text-decoration-color:currentColor;
+    color:var(--sky);
+  }
+  :is(#sheet,#results) :is(.mark,.x,summary):hover {color:var(--ink)}
+}
+
+/* 讲义筛选和搜索结果分类 */
+#facets .bar, :is(#shelves,#kinds) {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:4px clamp(18px,2.3vw,38px);
+}
+#facets .bar {justify-content:space-between}
+:is(#shelves,#kinds) button {
+  min-height:41px;
+  color:var(--soft);
+  font:16px/1.6 var(--hei);
+  border-bottom:1px solid transparent;
+}
+:is(#shelves,#kinds) button[aria-pressed=true] {color:var(--ink);border-color:currentColor}
+:is(#shelves,#kinds) button:hover {color:var(--ink)}
+:is(#shelves,#kinds) .num {margin-left:.5em;font:14px/1 var(--latin);color:var(--soft)}
+#facets #selectors {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:16px 24px;
+  margin:25px 0 20px;
+}
+#selectors label {font:14px/1.5 var(--hei);color:var(--soft)}
+#selectors select, #sheet .pageForm input {
+  background:var(--paper);
+  color:var(--ink);
+  border:0;
+  border-bottom:1px solid var(--rule);
+  border-radius:0;
+  font:16px/1.6 var(--song);
+  height:40px;
+}
+#selectors select {display:block;width:100%;padding:0;cursor:pointer;text-overflow:ellipsis}
+#selectors select:hover {border-color:var(--ink)}
+#facets .bar:last-child {padding-bottom:10px;border-bottom:1px solid var(--rule)}
+#results .block + .block, #kinds:not([hidden]) ~ #results .block:first-child {margin-top:46px}
+#results .sectionTitle {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:5px 18px;
+  border-bottom:1px solid var(--faint);
+  padding-bottom:13px;
+  margin:0;
+  font:normal clamp(21px,2vw,26px)/1.5 var(--song);
+  letter-spacing:.06em;
+}
+#results .sectionTitle span {font:15px/1.5 var(--fang);color:var(--soft);letter-spacing:normal}
+
+/* 书目和课目。课程主按钮之外单列跳转与收藏，题名可完整换行。 */
+:is(#results,#sheet) :is(.row,.primary,.actions,.trackButtons),
+#results :is(.projectLine,.languageLine,.trackInfo,.listenIntro,.listenTip,.documents),
+#sheet :is(.detailLine,.subvolume,.pageLinks,.keywords,.clipLine) {
+  display:flex;
+  align-items:center;
+  gap:6px 20px;
+}
+:is(#results,#sheet) .row, #results :is(.projectLine,.languageLine), #sheet .subvolume {
+  padding:18px 0;
+  border-bottom:1px solid var(--rule);
+}
+:is(#results,#sheet) :is(.primary,.info,.trackInfo) {flex:1;min-width:0;text-align:left}
+:is(#results,#sheet) .primary {align-items:baseline;min-height:42px;padding:5px 0}
+:is(#results,#sheet) :is(.badge,.code,.langCode,.chapterLine span,li code) {
+  flex:none;
+  color:var(--soft);
+  font:15px/1.6 var(--fang);
+  letter-spacing:.04em;
+}
+#results .badge {width:5.7em}
+#results :is(.projectLine,.book,.path,.chapter,.work) .badge, #sheet .badge {width:3.6em}
+#sheet .course .badge {display:none}
+:is(#sheet,#results) .code {min-width:3em}
+:is(#sheet,#results) .row[data-key^="yu/"] .code {min-width:7.5em}
+:is(#sheet,#results) :is(.info strong,.volumeName,.projectName,.trackInfo b) {
+  display:block;
+  text-align:left;
+  font:normal 19px/1.55 var(--song);
+  color:var(--ink);
+}
+:is(#sheet,#results) .info :is(small,.sub) {margin-top:4px}
+:is(#sheet,#results) .info .reason {color:var(--sky)}
+:is(#sheet,#results) :is(.actions,.trackButtons), #results .documents, #sheet :is(.keywords,.pageLinks) {
+  flex-wrap:wrap;
+  row-gap:2px;
+}
+:is(#sheet,#results) .actions {justify-content:flex-end;max-width:45%;gap:0 17px}
+#results .more {display:flex;margin:18px auto 0;min-height:44px}
+
+/* 听力目录、选课与本课试听 */
+#results :is(.listenIntro,.listenTip) {justify-content:space-between;gap:15px 32px}
+#results :is(.listenIntro,.listenTip)>div {flex:1;max-width:42em}
+#results :is(.listenIntro strong,.listenTip b) {display:block;font:normal 21px/1.55 var(--song);margin-bottom:5px}
+#results .listenTip {margin:34px 0 16px}
+#listenHub .sectionTitle, #results .projects .sectionTitle {margin:44px 0 14px}
+#results .langCode {width:3em;font-family:var(--latin);letter-spacing:.09em}
+#results .trackInfo {justify-content:space-between;margin-right:5%}
+#sheet .chapterLine {
+  display:grid;
+  width:100%;
+  grid-template-columns:2.3em minmax(0,1fr) auto;
+  gap:10px;
+  align-items:center;
+  padding:14px 0;
+  border-bottom:1px solid var(--rule);
+  text-align:left;
+  line-height:1.6;
+}
+#sheet .chapterLine b {font-weight:normal}
+#sheet :is(.chapterLine,.clipLine) small {font:15px/1.5 var(--latin);color:var(--soft)}
+#listenClip {margin:20px 0 28px;padding:16px 0 10px;border-block:1px solid var(--rule)}
+#sheet .clipLine {margin-top:8px}
+#sheet .clipLine input {flex:1;min-width:0;height:25px;margin:0;accent-color:var(--sky);cursor:pointer}
+#sheet .trackButtons {margin-top:5px}
+
+/* 建设汇总 */
+#results .totals {display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+#results .metric {
+  display:flex;
+  gap:8px 13px;
+  align-items:baseline;
+  flex-wrap:wrap;
+  font:15px/1.6 var(--hei);
+  color:var(--soft);
+}
+#results .metric b {font:normal clamp(28px,3.3vw,45px)/1.2 var(--latin);color:var(--ink)}
+#results .metric svg {align-self:center;width:17px}
+#results .projects>.textBtn {margin-top:8px}
+#results .jobs {display:flex;flex-wrap:wrap;gap:12px 28px;margin:20px 0}
+#results .job {display:flex;gap:10px;align-items:baseline;font:15px/1.35 var(--latin);color:var(--soft)}
+#results .job b {font-size:19px;color:var(--ink);font-weight:normal}
+#results .documents {border-top:1px solid var(--rule);margin:28px 0 12px;padding-top:12px}
+
+/* 详情页分三段，仅正文独立滚动，逐层返回时可恢复阅读位置。 */
+#sheet {
+  --edge:clamp(25px,4.1vw,56px);
+  position:fixed;
+  inset:0;
+  width:min(958px,92vw);
+  max-width:none;
+  max-height:min(89vh,980px);
+  max-height:min(89dvh,980px);
+  margin:auto;
+  padding:0;
+  border:1px solid var(--rule);
+  background:var(--paper);
+  color:var(--ink);
+  font:17px/1.82 var(--song);
+  overflow:hidden;
+  box-sizing:border-box;
+}
+#sheet[open] {display:flex;flex-direction:column}
+#sheet::backdrop {background:rgb(0 0 0 / .78)}
+[data-theme="light"] #sheet::backdrop {background:rgb(255 255 255 / .86)}
+#sheet :is(.sheet-heading,.sheet-foot) {
+  display:flex;
+  flex:none;
+  align-items:center;
+  gap:0 24px;
+  padding-inline:var(--edge);
+}
+#sheet .sheet-heading {
+  padding-block:26px 22px;
+  border-bottom:1px solid var(--rule);
+  max-height:28vh;
+  overflow:auto;
+}
+#sheet .sheet-heading>div {flex:1;min-width:0}
+#sheet #back {flex:none}
+#sheet #eyebrow {color:var(--soft);font:15px/1.55 var(--fang);margin:0 0 5px;letter-spacing:.045em}
+#sheetTitle {font:normal clamp(23px,2.4vw,32px)/1.5 var(--song);margin:0;letter-spacing:.04em;text-wrap:pretty}
+#sheet .x {margin-inline-end:-9px}
+#sheet .sheet-contents {
+  flex:1 1 auto;
+  min-height:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:26px var(--edge) 32px;
+  scrollbar-color:var(--faint) var(--paper);
+  scrollbar-width:thin;
+}
+#sheet .sheet-foot {
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  border-top:1px solid var(--rule);
+  padding-block:13px;
+  max-height:24vh;
+  overflow:auto;
+}
+#sheet .sheet-foot:empty {display:none}
+#sheet .sheet-foot .mark {margin-right:auto;margin-left:-9px}
+#sheet .sheet-foot .sub {flex:1 1 160px;font-size:14px}
+#sheet .pageForm {display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;font:15px/1.5 var(--hei)}
+#sheet .pageForm input {width:4.2em;padding:2px 4px;text-align:center}
+#sheet .pageForm a:not([href]) {opacity:.55;cursor:not-allowed}
+
+#sheet .subvolume {padding:23px 0}
+#sheet .subvolume:first-child {padding-top:0}
+#sheet .subvolume:last-child {border:0;padding-bottom:0}
+#sheet .subvolume>svg {flex:none;width:66px;height:66px}
+#sheet .volumeName {font-size:21px}
+#sheet h3, #sheet summary {font:normal 20px/1.6 var(--song);letter-spacing:.035em;color:var(--sky)}
+#sheet h3 {margin:32px 0 10px}
+#sheet h3:first-child {margin-top:0}
+#sheet .row {padding-block:12px}
+#sheet .info strong {font-size:17px}
+#sheet .task {margin:12px 0 17px;font-size:18px;line-height:1.95}
+#sheet .task:first-child {margin-top:0}
+#sheet .mathLine {font:20px/1.6 var(--latin),var(--song);text-align:center;margin:22px 0}
+#sheet details {border-bottom:1px solid var(--rule)}
+#sheet details[open] {padding-bottom:12px}
+#sheet summary {padding:16px 0;list-style:none}
+#sheet summary::-webkit-details-marker {display:none}
+#sheet summary::after {content:"+";float:right;font:21px/1.4 var(--latin)}
+#sheet details[open]>summary::after {content:"−"}
+#sheet .detailLine {padding:12px 0;line-height:1.7}
+#sheet .detailLine + .detailLine {border-top:1px solid var(--rule)}
+#sheet :is(.info,li)>.textBtn {color:var(--ink);font:17px/1.65 var(--song)}
+#sheet .step {min-width:1.4em;align-self:flex-start;color:var(--soft);font:italic 23px/1.6 var(--latin)}
+#sheet .keywords {margin:8px 0 20px}
+#sheet .keywords .point {margin:2px 0;font:16px/1.75 var(--fang)}
+#sheet .pageLinks {margin-top:6px}
+#sheet :is(.keywords,.pageLinks) .minor {min-height:33px;text-decoration:underline;text-decoration-color:var(--rule)}
+#sheet .keywords .minor:hover, #sheet .pageLinks .minor:hover {text-decoration-color:currentColor}
+#sheet .about {display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 24px;margin:22px 0}
+#sheet .about dt {font:15px/2 var(--hei);color:var(--soft)}
+#sheet .about dd {margin:0}
+#sheet .provenance {padding-block:12px;margin:16px 0 8px;border-top:1px solid var(--rule)}
+#sheet .provenance details {border:0;padding-bottom:0}
+#sheet .provenance summary {font:15px/1.6 var(--hei);padding:8px 0}
+#sheet .depth {display:block;font-size:16px;padding-left:3em}
+#sheet .depth.d1 {font-size:17px;padding:0}
+#sheet .depth.d2 {padding-left:1em}
+#sheet .depth.d3 {padding-left:2em}
+#sheet ol {padding:0;margin:0;list-style:none}
+#sheet li {display:grid;grid-template-columns:3em minmax(0,1fr);align-items:baseline;padding:10px 0}
+#sheet li p {grid-column:2;margin:4px 0;color:var(--soft);font:15px/1.75 var(--fang)}
+#sheet .selected {border-left:2px solid var(--sky);padding-left:12px}
+
+.empty {text-align:center;padding:clamp(44px,10vh,116px) 0}
+.empty h2 {margin:0;font:normal 25px/1.6 var(--song)}
+.empty p {margin:12px auto 18px;max-width:31em;color:var(--soft);font:17px/1.8 var(--fang)}
+#notice {
+  position:fixed;
+  left:50%;
+  bottom:max(34px,env(safe-area-inset-bottom));
+  z-index:100;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:88vw;
+  pointer-events:none;
+  padding:9px 18px;
+  background:var(--paper);
+  color:var(--ink);
+  border-block:1px solid var(--rule);
+  font:15px/1.65 var(--hei);
+}
+#sheet #notice {position:absolute;bottom:86px}
+:is(#kinds,#notice,.empty)[hidden], :is(#facets,#sheet,#results) [hidden] {display:none!important}
+
+/* 窄版先读标题，再选择操作。详情页与独立页面使用同一断点。 */
+@media (max-width:1040px) {
+  #facets #selectors {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #results .metric svg {display:none}
+  #results .trackInfo {display:block;margin:0}
+}
+@media (max-width:860px) {
+  #results .totals {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #results .projectLine, #sheet .subvolume {flex-wrap:wrap;gap:5px 15px}
+  #results .projectLine .actions, #sheet .subvolume .actions {
+    flex-basis:100%;
+    max-width:none;
+    justify-content:flex-start;
+    gap:0 14px;
+  }
+  #sheet .subvolume>svg {width:52px;height:52px}
+  #sheet .subvolume .actions {padding-left:67px}
+  #sheet .subvolume .mark {order:1;margin-left:auto}
+  #sheet .row .actions {gap:0 12px}
+  #results .trackButtons {column-gap:14px}
+}
+@media (max-width:740px) {
+  #facets #selectors {grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px;margin:17px 0}
+  :is(#shelves,#kinds) {gap:0 17px}
+  :is(#shelves,#kinds) button {font-size:14px}
+  :is(#shelves,#kinds) .num {font-size:13px}
+  #results .block + .block, #kinds:not([hidden]) ~ #results .block:first-child {margin-top:34px}
+  :is(#sheet,#results) .row {flex-direction:column;align-items:stretch;gap:4px;padding:14px 0 9px}
+  :is(#sheet,#results) :is(.primary,.info) {flex:1 1 auto}
+  :is(#sheet,#results) .row .primary {flex-wrap:wrap;gap:4px 14px;padding:0}
+  #results .row .primary .info, #sheet .path .primary .info {flex-basis:100%}
+  :is(#sheet,#results) .row :is(.badge,.code) {font-size:14px;width:auto;min-width:0}
+  #sheet .row[data-key^="yu/"] .code {min-width:0}
+  #sheet .course .primary .info {flex:1}
+  :is(#sheet,#results) :is(.actions,.trackButtons) {max-width:none;justify-content:flex-start;gap:0 14px}
+  :is(#sheet,#results) .actions .mark {order:1;margin-left:auto}
+  :is(#sheet,#results) :is(.minor,.textBtn,.go,.more), #facets .textBtn {font-size:14px}
+  :is(#sheet,#results) :is(.info small,.sub) {font-size:14px}
+  #results :is(.info strong,.projectName,.trackInfo b) {font-size:18px}
+  #results .projectLine {align-items:baseline}
+  #results .projectLine .info {flex:1}
+  #results .jobs {column-gap:19px}
+  #results :is(.listenIntro,.listenTip,.languageLine) {flex-wrap:wrap;gap:6px 12px}
+  #results :is(.listenIntro,.listenTip)>div, #results .trackButtons {flex-basis:100%}
+  #results .trackInfo {display:flex;gap:2px 10px;flex-wrap:wrap;align-items:baseline}
+  #results .languageLine {padding:12px 0 7px}
+  #results .langCode {width:2.5em}
+  #sheet {
+    --edge:clamp(16px,5vw,28px);
+    width:100%;
+    height:100vh;
+    height:100dvh;
+    max-height:none;
+    border:0;
+    padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom);
+  }
+  #sheet .sheet-contents {padding-block:15px 24px}
+  #sheet :is(.sheet-heading,.sheet-foot) {column-gap:14px;padding-block:9px}
+  #sheet .sheet-heading {display:grid;grid-template-columns:1fr 40px;align-items:start;max-height:32dvh}
+  #sheet .sheet-heading>div {grid-column:1;min-width:0}
+  #sheet .sheet-heading:has(#back:not([hidden]))>div {grid-column:1/-1;grid-row:2}
+  #sheet .x {grid-area:1/2;justify-self:end}
+  #sheet #eyebrow {font-size:14px;margin-bottom:3px}
+  #sheetTitle {font-size:22px}
+  #sheet .subvolume .info {flex:1}
+  #sheet .subvolume .actions {padding-left:0}
+  #sheet :is(.volumeName,h3,summary) {font-size:18px}
+  #sheet .about {grid-template-columns:1fr;gap:0}
+  #sheet .about dt:not(:first-child) {margin-top:10px}
+  #sheet .detailLine {flex-wrap:wrap;gap:3px 14px;padding-block:10px}
+  #sheet .detailLine .info {flex:1 1 53%}
+  #sheet .task {font-size:17px}
+  #sheet .mathLine {font-size:18px}
+  #sheet .step {min-width:1em}
+  #sheet .clipLine {flex-wrap:wrap;gap:4px 12px;justify-content:space-between}
+  #sheet .clipLine input {order:1;flex-basis:100%;height:33px}
+  #sheet .chapterLine {grid-template-columns:1.6em minmax(0,1fr) auto}
+  #sheet .pageForm {gap:8px;font-size:14px}
+  #sheet .pageForm input {width:3.8em}
+}
+@media (max-width:420px) {
+  #sheet .sheet-foot {gap:0 9px}
+  #sheet .sheet-foot .sub {flex-basis:100%}
+  #sheet .subvolume>svg {width:43px;height:43px}
+  #results .metric {gap:5px 10px}
+  #results .metric b {font-size:25px}
+}
+@media (max-height:500px) {
+  #sheet {max-height:100dvh}
+  #sheet :is(.sheet-heading,.sheet-foot) {padding-block:5px}
+  #sheet .sheet-heading {display:flex;align-items:center}
+  #sheetTitle {font-size:18px;line-height:1.4}
+  #sheet #eyebrow {font-size:13px;margin-bottom:0}
+  #sheet .sheet-contents {padding-block:12px}
+}
+
+/* 语谱使用并排的语言索引。读课时保留单语目录和本地检索。 */
+.languageOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,70px)}
+.languageOption{
+ display:flex;align-items:center;gap:15px;min-width:0;min-height:68px;padding:11px 0;
+ border-bottom:1px solid var(--rule);text-align:left
+}
+.languageName{display:flex;flex:1;align-items:baseline;flex-wrap:wrap;gap:0 16px}
+.languageName strong{font:normal 21px/1.5 var(--song);letter-spacing:.05em}
+.nativeName{font:italic 18px/1.4 var(--latin);color:var(--soft);letter-spacing:0}
+.nativeName:is(:lang(ar),:lang(fa),:lang(ja),:lang(ko),:lang(zh)){font-style:normal}
+#sheetTitle .nativeName{display:inline-block;margin-inline-start:16px;font-size:.76em}
+.languageOption small,.languageCount{font:14px/1.6 var(--fang);color:var(--soft);white-space:nowrap}
+.languageOption svg{width:17px;height:17px;color:var(--faint);margin-right:5px;transition:transform .2s}
+.languageOption:is(:focus-visible,:hover) svg{transform:translateX(4px);color:var(--ink)}
+.languageOption:is(:focus-visible,:hover) strong{text-decoration:underline;text-underline-offset:.32em;text-decoration-thickness:1px}
+#results .languageMatches{margin:22px 0}
+#results .languageMatches h3{font:normal 17px/1.6 var(--hei);color:var(--soft);margin:0 0 10px}
+#sheet .languageTools{display:flex;align-items:center;gap:1em;border-bottom:1px solid var(--rule);margin-bottom:21px}
+#sheet .languageSearch{flex:1;min-width:0;height:40px;font:16px/1.55 var(--song);color:var(--ink);background:none;padding:0;border:0;border-radius:0}
+#sheet .languageSearch::placeholder{color:var(--faint)}
+#sheet .languageCourses .row[data-key] .code{min-width:1.7em;font:17px/1.5 var(--latin)}
+#sheet .languageCourses .row{padding-block:6px}
+#sheet .languageCourses .primary{gap:9px}
+#sheet .languageCourses h3{font:normal 17px/1.6 var(--hei);letter-spacing:.05em;color:var(--soft)}
+@media(max-width:780px){
+ .languageOptions{grid-template-columns:1fr}
+ .languageOption{min-height:52px;padding:7px 0;gap:10px}
+ .languageName{gap:0 12px}
+ .languageName strong{font-size:18px}
+ .nativeName{font-size:16px}
+ #sheet .languageCourses .row{padding-block:9px 4px;gap:0}
+ #sheet .languageCourses .primary{min-height:34px}
+ #sheet .languageCourses .actions{padding-left:38px}
+}
+@media(max-width:360px){
+ .languageOption{gap:7px}
+ .languageName{gap:0 9px}
+ .languageName strong{font-size:17px;letter-spacing:0}
+ .languageOption small{font-size:13px}
+ #sheetTitle .nativeName{margin-inline-start:8px}
+ #sheet .languageCourses .actions{padding-left:0}
+}

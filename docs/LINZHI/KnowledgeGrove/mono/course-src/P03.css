@@ -1,0 +1,95 @@
+/* 物理课：保留轨道几何与薛定谔方程，按实验笔记版式分隔推导和复算。 */
+@media screen {
+:root {
+  --paper:var(--m-bg); --line:var(--m-line); --ink:var(--m-fg); --muted:var(--m-soft);
+  --green:var(--m-sky); --light:var(--m-wash); --gold:var(--m-faint);
+  --mono:Consolas,var(--m-hei),monospace; font-family:var(--m-hei);
+}
+.brand b, .hero h1, h1, h2, h3 { font-family:var(--m-song) }
+:focus-visible { outline:2px solid var(--green); outline-offset:3px }
+button, .btn, .tools a, input, textarea, .lesson-tools button {
+  color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:0
+}
+button:hover, .tools a:hover, .lesson-tools button:hover, .lesson-tools button[aria-pressed=true],
+input:focus, textarea:focus { border-color:var(--ink); background:var(--light) }
+button.primary, .start, #toast { color:var(--paper); background:var(--ink); border-color:var(--ink) }
+button.primary:hover, .start:hover { color:var(--ink); background:var(--light) }
+.skip, header, kbd, .hero, .box, .module, .routes>div, .tabs a, .lesson-head, dialog, .ref {
+  color:var(--ink); background:var(--paper); box-shadow:none
+}
+header nav a, .module i, .row i, .eyebrow, .hero p, .equation>span, .lesson-head p { color:var(--muted) }
+header nav a[aria-current]:after { height:2px; border-radius:0 }
+kbd, .hero, .box, .module, .routes>div, .cap, .mini a, .tabs a, .side a, .lesson-head,
+article .katex-display, .ref, .tip, details[open], dialog, #toast { border-radius:0 }
+.hero { padding-inline:0; border-bottom:1px solid var(--line) }
+.hero:before { display:none }
+.rings { right:20%; opacity:.75 }
+.rings i { border-color:var(--line) }
+.rings i:nth-child(6n) { border-color:var(--m-faint) }
+.hero h1 { font-weight:600 }
+.hero p, .lesson-head p { font-family:var(--m-fang); font-size:18px }
+.see, .equation>div, .lesson-tools span, .warn b, .error { color:var(--green) }
+.equation { text-shadow:none; transform:none }
+.see:hover, .equation:hover>span, .anchors a:hover, .text-link:hover, .ref a:hover {
+  color:var(--ink); text-decoration:underline; text-underline-offset:.35em
+}
+progress { height:3px; background:var(--line); border-radius:0 }
+progress::-webkit-progress-bar { background:var(--line); border-radius:0 }
+progress::-webkit-progress-value { background:var(--green); border-radius:0 }
+.grid, .routes { column-gap:clamp(18px,3vw,38px) }
+.module, .routes>div, .box, article .box { border-width:1px 0 0; padding-inline:0 }
+.module:hover, .books a:hover, .books .active { box-shadow:none; border-color:var(--ink) }
+.cap { color:var(--green); background:none; width:auto; font-size:25px; font-weight:400 }
+.module p { font:17px/1.75 var(--m-fang) }
+.module h3 { font-size:20px }
+.module-top:hover i, .row:hover i { color:var(--ink) }
+.mini a { color:var(--muted); background:var(--paper); border-bottom:1px solid var(--line) }
+.mini a.ok { background:var(--light); color:var(--ink); border-color:var(--ink) }
+.mini a:hover, .tabs .selected, .tabs a:hover { color:var(--paper); background:var(--ink) }
+.row { border-color:var(--line) }
+.side .here, .side a:hover { background:var(--light) }
+.side .here { box-shadow:inset 2px 0 var(--ink) }
+.lesson-head { padding-inline:0; border-block:1px solid var(--line) }
+article .box { font:18px/1.9 var(--m-song) }
+article .box h3 { font-size:19px }
+article .katex-display { background:var(--paper); padding-inline:0 }
+article .fields, article .tools, article summary, article .ref, article textarea, article .lab, article .units {
+  font-family:var(--m-hei)
+}
+.tip, .ref, details[open] { font-size:16px }
+.warn, .ref { background:var(--paper); border-left:2px solid var(--muted) }
+.error { border-left:2px dashed var(--ink); padding-left:12px }
+dialog { border:1px solid var(--line) }
+dialog::backdrop { background:rgba(0,0,0,.62) }
+@media(max-width:870px) {
+  .rings { right:-19%; opacity:.38 }
+  .hero p, .lesson-head p { font-size:16px }
+  .hero .actions { flex-wrap:wrap }
+}
+@media(max-width:640px) {
+  .rings { right:-58%; opacity:.33 }
+  article .box { font-size:17px }
+  .lesson-head, .module, article .box { padding-block:20px }
+  .meter { min-width:0 }
+  .lesson-tools, .end { gap:10px; flex-wrap:wrap }
+}
+}
+
+@media screen {
+  html[data-ink] body { font-family:var(--m-hei) }
+  header .brand { font:600 22px/1.1 var(--m-song); gap:12px; letter-spacing:.035em; white-space:nowrap }
+  header .brand .course-code {
+    display:inline-block; color:var(--m-soft); font:normal 15px/1.2 var(--m-latin);
+    margin:0; padding:0 12px 0 0; border:none; border-right:1px solid var(--m-line); letter-spacing:.06em
+  }
+  @media(max-width:970px) {
+    header .brand { gap:8px; font-size:19px }
+    header .brand .course-code { padding-right:8px; font-size:14px }
+  }
+  @media(max-width:530px) {
+    header .brand { font-size:18px }
+    header .brand .course-code { display:none }
+  }
+  html[data-ink] #inkbar { padding-inline:max(4%,calc((100% - 1192px)/2)) }
+  @media(min-width:841px) and (max-width:1000px) { header .brand .course-code { display:none } }
+}

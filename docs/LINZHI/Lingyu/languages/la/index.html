@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head>
+<!doctype html><html data-ink="dark" data-school="yu" data-kind="course" lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light"><title>语林 Lingyu · 古典拉丁语入门</title><style>*{box-sizing:border-box}
 :root{--bg:#f8f8f3;--panel:#fff;--ink:#19352e;--mut:#526960;--line:#dfe6df;--g:#086450;--mint:#e4f1e9;--orange:#984727;--tan:#fcf1e6;--top:74px;--rad:16px;--serif:"Songti SC",STSong,"Noto Serif SC",serif}
@@ -331,8 +331,25 @@ body.l-ru{font-family:LyCyr,-apple-system,"PingFang SC","Microsoft YaHei",sans-s
 .card a{color:var(--g);text-decoration:none;border:1px solid #c4d5cb;border-radius:99px;padding:6px 14px;font-size:14px}.card a:first-child{background:var(--g);color:#fff}
 .card a:hover{background:#e4f1e9;color:var(--g)}
 footer{flex-wrap:wrap;row-gap:8px}footer a{color:inherit;padding:4px}.exampleForm{padding:4px 10px;border:1px solid var(--line);border-radius:5px}
-</style><link rel="icon" href="../../../KnowledgeGrove/assets/prismind-icon.svg"></head>
+</style><link rel="icon" href="../../../KnowledgeGrove/assets/prismind-icon.svg">
+<link rel="icon" type="image/svg+xml" href="../../../KnowledgeGrove/mono/art/folio-yu.svg">
+<link rel="stylesheet" href="../../../KnowledgeGrove/mono/course-src/base.css">
+<link rel="stylesheet" href="../../../KnowledgeGrove/mono/course-src/yu.css">
+<script src="../../../KnowledgeGrove/mono/course-src/boot.js"></script>
+</head>
 <body class="l-la">
+<div id="inkbar" role="navigation" aria-label="知谱总导航">
+ <div id="inktrail">
+  <a href="../../../KnowledgeGrove/index.html#home" title="返回总谱"><img src="../../../KnowledgeGrove/mono/art/signature.svg" alt="" width="44" height="32">知谱</a>
+  <i aria-hidden="true">/</i>
+  <a href="../../../KnowledgeGrove/index.html#yu" title="在知谱中查看目录"><img src="../../../KnowledgeGrove/mono/art/folio-yu.svg" alt="" width="30" height="30">语谱<small>Linguaria</small></a>
+ </div>
+ <div id="inktools">
+  <a href="../../../KnowledgeGrove/index.html#routes">学习路线</a>
+  <button id="ink-switch" type="button" aria-label="切换亮色模式"><img width="21" height="21" alt="" src="../../../KnowledgeGrove/mono/art/day.svg"><img width="21" height="21" alt="" src="../../../KnowledgeGrove/mono/art/night.svg"></button>
+ </div>
+</div>
+
 <header><div class="top">
 <button class="brand" data-cmd="home" title="回到课程目录"><svg width="34" height="34" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#106354"/><path d="M14.8 26Q2 22 5 10Q16 11 14.8 26M17 26Q15 10 27 7Q29 19 17 26" fill="#fffbea"/><circle cx="13" cy="7" r="3" fill="#ffd08a"/></svg> 语林 <span>Lingyu</span></button>
 <span class="courseName">古典拉丁语入门</span>
@@ -704,4 +721,5 @@ $('modal').addEventListener('click',e=>{if(e.target===$('modal')&&e.target.getBo
 document.documentElement.classList.add('l-'+BOOK.code);const fromPortal=Number(new URLSearchParams(location.search).get('lesson'));
 if(Number.isInteger(fromPortal)&&fromPortal>=1&&fromPortal<=lessons.length){state.index=fromPortal-1;state.tab=0}
 render();initManual();if(!mem)tell('浏览器无法保存本地进度，退出前请导出进度。');
-</script></body></html>
+</script><script defer src="../../../KnowledgeGrove/mono/course-src/yu.js"></script>
+</body></html>

@@ -1,0 +1,93 @@
+/* 方程课保留 STIX 数学排版，让曲线和图例在两种底色上均可区分。 */
+@media screen {
+:root {
+  --paper:var(--m-bg); --ink:var(--m-fg); --mut:var(--m-soft); --line:var(--m-line);
+  --green:var(--m-sky); --pale:var(--m-wash); --rust:var(--m-fg);
+  --title:var(--m-song); --code:Consolas, var(--m-hei), monospace;
+}
+.eyebrow,.crumb,.stat,.guide,small,.meta,footer,#message,.progress,cite { font-family:var(--m-hei) }
+h1,h2,h3,.module h3,.module h2,.prose { font-family:var(--title) }
+.prose strong, .prose { color:var(--ink) }
+:focus-visible { outline:2px solid var(--green); outline-offset:3px }
+.skip, header, .hero, article, .module, .intro, .routes, .asidebox, .sources details,
+.tabs, dialog, #q, .quiz button { background:var(--paper); color:var(--ink) }
+#find, kbd, .hero, .primary, .download, progress, .module, .intro, .routes, .asidebox, article,
+.sources details, .letter, .labs .row b, .tabs a, .scrollTable, .quiz, .problem, .cross,
+.fields, .quiz button, .labpage figure, pre, dialog, #q { border-radius:0 }
+header nav a, .hero .eyebrow, .hero p, .heroGraph .row, .lead, .arr, .module i { color:var(--mut) }
+header nav a[aria-current=page]:after { border-radius:0; height:2px }
+#find:hover, #q:focus { background:var(--pale); border-color:var(--ink) }
+.hero { padding-inline:0; margin-top:10px; border-bottom:1px solid var(--line) }
+.hero h1 { font-weight:600 }
+.hero p, .lead { font-family:var(--m-fang); font-size:18px }
+.hero a, .heroGraph .row b, .tick { color:var(--green) }
+.hero .actions a:not(.primary):hover { text-decoration:underline; text-underline-offset:.4em }
+.primary, .download, .hero .primary { border:1px solid var(--ink); color:var(--paper); background:var(--ink) }
+.primary:hover, .download:hover, .hero .primary:hover { background:var(--pale); color:var(--ink) }
+.heroGraph .row { border-color:var(--line) }
+.heroGraph:hover .row { color:var(--ink); border-color:var(--ink) }
+.heroGraph svg g[stroke] { stroke:var(--mut) }
+.heroGraph svg>path[fill]:not([stroke]) { fill:var(--green) }
+.heroGraph svg>path[stroke] { stroke:var(--m-faint) }
+.heroGraph svg>path[stroke="#f7cd89"], .labpage svg path[stroke="#84948e"] { stroke:var(--mut); stroke-dasharray:6 4 }
+.heroGraph svg>path[stroke="#b5f7da"], .labpage svg path[stroke="#0a7065"] { stroke:var(--green) }
+.heroGraph svg text, .labpage figure svg text { fill:var(--mut) }
+.labpage svg circle { stroke:var(--ink); fill:var(--paper) }
+.legend span::before { border-radius:0; background:var(--green); height:2px }
+.legend span:first-child::before { background:none; border-top:2px dashed var(--mut); height:0 }
+.labpage .legend span:nth-child(3)::before {
+  height:7px; width:7px; border:1.5px solid var(--ink); border-radius:50%; background:var(--paper)
+}
+progress { height:3px }
+.grid { column-gap:clamp(20px,4vw,52px) }
+.module, .routes, .intro, .asidebox, article, .sources details { border-width:1px 0 0; padding-inline:0 }
+.module h2, .module h3 { font-size:21px }
+.module p { font:17px/1.7 var(--m-fang) }
+.letter, .labs .row b { width:auto; background:none; font-size:26px; font-weight:400 }
+.lessonlink { border-color:var(--line) }
+.lessonlink:hover, .current, .quiz, .cross, .fields, .prose blockquote, pre { background:var(--pale); color:var(--ink) }
+.current, .tabs [aria-current] { box-shadow:inset 2px 0 var(--ink) }
+.study { column-gap:clamp(28px,4vw,56px) }
+.prose blockquote, .s3 h3 { border-left:2px solid var(--mut) }
+.scrollTable { border-inline:0 }
+.scrollMath[data-wide], .scrollTable[data-wide], .prose .scrollInline[data-wide] {
+  border-bottom:1px dashed var(--m-faint); background:none
+}
+.quiz, .problem, .cross, .fields { font-family:var(--m-hei) }
+.problem { background:var(--paper); border:solid var(--line); border-width:1px 0 }
+.quiz button:hover, .labs a:hover, .cross:hover { border-color:var(--ink) }
+.quiz button.yes, .cross:hover { background:var(--paper); border-color:var(--ink); box-shadow:inset 3px 0 var(--ink) }
+.quiz button.no { color:var(--mut); background:var(--paper); border:1px dashed var(--mut) }
+.labpage figure { background:var(--paper); border-block:1px solid var(--line) }
+dialog, #q { border:1px solid var(--line) }
+dialog::backdrop { background:rgba(0,0,0,.62) }
+@media(max-width:670px) {
+  .hero p, .lead { font-size:16px }
+  .hero .actions { flex-wrap:wrap }
+  .module h3 { font-size:19px }
+  .labpage figure { padding-inline:0 }
+  .quiz, .problem, .cross, .fields { padding-inline:12px }
+  .study { margin-inline:0 }
+}
+}
+
+@media screen {
+  html[data-ink] body { font-family:var(--m-hei) }
+  header .brand { font:600 22px/1.1 var(--m-song); gap:12px; letter-spacing:.035em; white-space:nowrap }
+  header .brand .course-code {
+    display:inline-block; color:var(--m-soft); font:normal 15px/1.2 var(--m-latin);
+    margin:0; padding:0 12px 0 0; border:none; border-right:1px solid var(--m-line); letter-spacing:.06em
+  }
+  @media(max-width:970px) {
+    header .brand { gap:8px; font-size:19px }
+    header .brand .course-code { padding-right:8px; font-size:14px }
+  }
+  @media(max-width:530px) {
+    header .brand { font-size:18px }
+    header .brand .course-code { display:none }
+  }
+  html[data-ink] #inkbar { padding-inline:max(4%,calc((100% - 1160px)/2)) }
+  @media(max-width:765px) { header .brand .course-code { display:none } }
+  @media(max-width:390px) { .mast { gap:8px } header nav { gap:8px } header .brand { font-size:16px } }
+  @media(max-width:345px) { .mast { gap:5px } header nav { gap:5px } #find { padding:5px 4px } }
+}

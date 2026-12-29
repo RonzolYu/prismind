@@ -1,0 +1,102 @@
+/* 分析课沿用 KaTeX 原生字形和原版的跨页打印规则。 */
+@media screen {
+:root {
+  --bg:var(--m-bg); --bar:var(--m-bg); --paper:var(--m-bg);
+  --ink:var(--m-fg); --text:var(--m-fg); --mut:var(--m-soft); --line:var(--m-line);
+  --g:var(--m-sky); --green:var(--m-fg); --hero:var(--m-bg); --mint:var(--m-wash);
+  --meter:var(--m-line); --cream:var(--m-bg); --rust:var(--m-fg);
+  --sans:var(--m-hei); --serif:var(--m-song);
+}
+.top .brand, .card h2, .reader h2, .heading h2, .rowtitle h2, .reader h3 { font-family:var(--serif) }
+.hero small, .eyebrow { letter-spacing:.1em }
+.menu .main-nav, .card:hover, .term-item:hover, dialog { box-shadow:none }
+:focus-visible { outline:2px solid var(--m-sky); outline-offset:3px }
+a:hover, .eyebrow span { color:var(--m-fg) }
+.actions a:hover, .card h2 a:hover, .route-row a:hover, .course-link:hover { text-decoration:underline; text-underline-offset:.3em }
+input, select, kbd, .search-launch, .primary, .outline, .tag, .chips :is(button,a), .options button,
+.hero, .card, .term-item, .sheet, .route-note, #advice:not(:empty), .navrow, .prior, .step i,
+.glyph, .example, .care, dialog, #toast, .meter, .meter>div { border-radius:0 }
+.hero { color:var(--ink); border-bottom:1px solid var(--line) }
+.hero>div, .reader .hero>div { padding-inline-start:0 }
+.hero h1, .heading h1 { font-weight:600; letter-spacing:.035em }
+.hero small { color:var(--g) }
+.hero p { color:var(--mut); font:18px/1.8 var(--m-fang) }
+/* 让山线、鸟群与课程符号随前景色反转。 */
+.hero>svg { color:var(--ink) }
+.hero>svg>circle { fill:var(--m-wash); stroke:var(--m-soft); stroke-width:.6 }
+.hero>svg>text { fill:var(--m-sky) }
+.hero>svg>path { fill:var(--bg); stroke:var(--m-faint); stroke-width:.75 }
+.hero>svg>g[color] { color:var(--m-faint) }
+.hero #bird { stroke:var(--mut) }
+.primary, .hero .primary, #toast { background:var(--ink); color:var(--bg); border:1px solid var(--ink) }
+.primary:hover, .hero .primary:hover, .hero .outline:hover, .outline:hover, .search-launch:hover {
+  color:var(--ink); background:var(--mint); border-color:var(--ink)
+}
+.hero .outline, .outline { color:var(--ink); border-color:var(--line); background:var(--bg) }
+.meter { height:3px }
+.meter>div { background:var(--m-sky) }
+.cards, .term-list { column-gap:clamp(18px,3vw,40px); row-gap:8px }
+.card, .term-item, .route-note {
+  border-width:1px 0 0; padding-inline:0; transition:border-color .16s ease
+}
+.card:hover, .term-item:hover { border-color:var(--m-fg) }
+.card h2 { font-size:22px }
+.card p, .term-item p { font:17px/1.7 var(--m-fang) }
+.card .actions { border:0; padding-top:0 }
+.glyph { background:none; justify-content:end; font-size:32px; color:var(--m-soft) }
+.unit .sheet, .reader .sheet { border-inline:0 }
+.navrow[aria-current] { background:var(--mint); box-shadow:inset 2px 0 var(--ink); color:var(--ink) }
+.tabs a[aria-current], .tabs a:hover, .main-nav a[aria-current], .main-nav a:hover { border-bottom-width:2px }
+.reader article { font:18px/1.9 var(--serif) }
+.prior, .options button, .reader article summary, .source-row, .related, .tag { font-family:var(--sans) }
+.intuition { font-family:var(--m-fang); border-left:2px solid var(--m-soft) }
+.theorem { border-width:1px 0; border-top-color:var(--ink) }
+.care { color:var(--ink); border-left:2px solid var(--ink) }
+.example, .care, .quiz, .problem { font-size:17px }
+.step i { background:none; border-top:1px solid var(--mut) }
+.options button:enabled:hover, .options .right { border-color:var(--ink); color:var(--ink) }
+.options .right { box-shadow:inset 3px 0 var(--ink) }
+.options .wrong { border:1px dashed var(--mut); color:var(--mut) }
+#done[aria-pressed=true] { border-color:var(--line) }
+dialog { border:1px solid var(--line) }
+dialog::backdrop, .show-side #shade { background:rgba(0,0,0,.62) }
+@media (max-width:900px) {
+  .hero>svg { opacity:.48 }
+  .hero p { font-size:16px }
+}
+@media (max-width:630px) {
+  .hero>svg, .reader .hero>svg { opacity:1; max-height:105px }
+  .reader .hero>svg { max-height:78px }
+  .hero>div, .reader .hero>div { padding-right:0 }
+  .home .hero>div { padding-bottom:96px }
+  .reader article { font-size:17px }
+  .reader .sheet, .quiz, .problem { padding-inline:0 }
+  .prior, .care, .example { padding-inline:14px }
+}
+}
+
+@media screen {
+  html[data-ink] body { font-family:var(--m-hei) }
+  header .brand { font:600 22px/1.1 var(--m-song); gap:12px; letter-spacing:.035em; white-space:nowrap }
+  header .brand .course-code {
+    display:inline-block; color:var(--m-soft); font:normal 15px/1.2 var(--m-latin);
+    margin:0; padding:0 12px 0 0; border:none; border-right:1px solid var(--m-line); letter-spacing:.06em
+  }
+  @media(max-width:970px) {
+    header .brand { gap:8px; font-size:19px }
+    header .brand .course-code { padding-right:8px; font-size:14px }
+  }
+  @media(max-width:530px) {
+    header .brand { font-size:18px }
+    header .brand .course-code { display:none }
+  }
+  header .project { display:none }
+  .hero .birds { filter:grayscale(1) }
+  .wrap, .top, .frame { max-width:1296px }
+  @media(min-width:1121px) {
+    .wrap, .top, .frame { padding-inline:38px }
+    html[data-ink] #inkbar { padding-inline:max(38px,calc((100% - 1220px)/2)) }
+  }
+  @media(min-width:781px) and (max-width:1120px) { html[data-ink] #inkbar { padding-inline:24px } }
+  @media(max-width:780px) { html[data-ink] #inkbar { padding-inline:16px } }
+}

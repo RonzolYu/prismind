@@ -1,22 +1,39 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html data-ink="dark" data-school="shu" data-kind="lesson" lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C14 de Rham 上同调与 Hodge 分解 · 数谱</title>
-<meta name="theme-color" content="#101b27">
-<link rel="icon" href="../../KnowledgeGrove/assets/prismind-icon.svg">
-<script src="../../KnowledgeGrove/assets/theme.js"></script>
-<link rel="stylesheet" href="../../KnowledgeGrove/assets/theme.css">
+<meta name="theme-color" content="#000000">
+
+
+
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/C.css">
+
+<link rel="icon" type="image/svg+xml" href="../../KnowledgeGrove/mono/art/folio-shu.svg">
+<link rel="stylesheet" href="../../KnowledgeGrove/mono/course-src/base.css">
+<link rel="stylesheet" href="../../KnowledgeGrove/mono/course-src/shu.css">
+<script src="../../KnowledgeGrove/mono/course-src/boot.js"></script>
 </head>
 <body class="lesson">
+<div id="inkbar" role="navigation" aria-label="知谱总导航">
+ <div id="inktrail">
+  <a href="../../KnowledgeGrove/index.html#home" title="返回总谱"><img src="../../KnowledgeGrove/mono/art/signature.svg" alt="" width="44" height="32">知谱</a>
+  <i aria-hidden="true">/</i>
+  <a href="../../KnowledgeGrove/index.html#shu" title="在知谱中查看目录"><img src="../../KnowledgeGrove/mono/art/folio-shu.svg" alt="" width="30" height="30">数谱<small>Sumphony</small></a>
+ </div>
+ <div id="inktools">
+  <a href="../../KnowledgeGrove/index.html#routes">学习路线</a>
+  <button id="ink-switch" type="button" aria-label="切换亮色模式"><img width="21" height="21" alt="" src="../../KnowledgeGrove/mono/art/day.svg"><img width="21" height="21" alt="" src="../../KnowledgeGrove/mono/art/night.svg"></button>
+ </div>
+</div>
+
 <header><div class="top">
-<a class="prism" aria-label="返回知谱首页" href="../../KnowledgeGrove/index.html#home"><img class="brandSign" width="56" src="../../KnowledgeGrove/assets/prismind.svg" alt=""><b>知谱</b></a><a class="brand" href="index.html">数谱 <span>Sumphony</span></a>
+<a class="brand" href="index.html">数学与计算<span>基础</span></a>
 <span class="courseName">微分几何与流形</span>
 <a class="topbtn" href="index.html">全部大类</a>
-<button class="themeSwitch" data-theme-toggle type="button" aria-label="切换到浅色模式"></button></div></header>
+</div></header>
 <div class="frame"><div id="shade"></div><aside id="side" aria-label="课程目录"><div class="summary"><div><b>学习进度</b><span class="count" data-count="C">0 / 16 课</span><button id="close" type="button" aria-label="关闭目录"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div><div class="meter"><div data-bar="C"></div></div></div><nav id="nav"><details><summary><small>单元 1</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>从坐标到流形</b></summary><a class="navrow" data-id="C01" href="C01.html"><i>01</i><span>同一个对象，不同的数字</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="C02" href="C02.html"><i>02</i><span>图册与光滑结构</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="C03" href="C03.html"><i>03</i><span>约束集何时是流形</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="C04" href="C04.html"><i>04</i><span>切空间与导子</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="C05" href="C05.html"><i>05</i><span>微分、余切空间与推前拉回</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 2</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>度量与测量</b></summary><a class="navrow" data-id="C06" href="C06.html"><i>06</i><span>黎曼度量、长度与体积</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="C07" href="C07.html"><i>07</i><span>梯度、散度与 Laplace–Beltrami 算子</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="C08" href="C08.html"><i>08</i><span>变分法与测地线</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="C09" href="C09.html"><i>09</i><span>联络与平行移动</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="C10" href="C10.html"><i>10</i><span>曲率</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="C11" href="C11.html"><i>11</i><span>双曲空间</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details open><summary><small>单元 3</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>全局工具</b></summary><a class="navrow" data-id="C12" href="C12.html"><i>12</i><span>单位分解</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="C13" href="C13.html"><i>13</i><span>微分形式与 Stokes 定理</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow here" aria-current="page" data-id="C14" href="C14.html"><i>14</i><span>de Rham 上同调与 Hodge 分解</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details><details><summary><small>单元 4</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg><b>映射与降维</b></summary><a class="navrow" data-id="C15" href="C15.html"><i>15</i><span>映射的失真</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a><a class="navrow" data-id="C16" href="C16.html"><i>16</i><span>流形假设与降维</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick" hidden><path d="M4 12L9 17L20 6"/></svg></a></details></nav></aside>
 <main>
 <div class="crumbs"><button id="open" type="button" aria-controls="side" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H21M9 12H21M9 18H21M3 6H4M3 12H4M3 18H4"/></svg> 课程目录</button><span class="trail">单元 3　/　全局工具</span><div class="jump"><a href="C13.html" aria-label="上一课：微分形式与 Stokes 定理">上一课</a><a href="C15.html" aria-label="下一课：映射的失真">下一课</a></div></div>

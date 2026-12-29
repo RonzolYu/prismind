@@ -1,0 +1,34 @@
+html[data-ink]{
+ --paper:var(--m-bg);--card:var(--paper);--ink:var(--m-fg);--muted:var(--m-soft);--line:var(--m-line);
+ --red:var(--m-sky);--green:var(--ink);--serif:var(--m-song);--sans:var(--m-hei);--mono:Consolas,var(--m-hei)
+}
+html[data-ink] [style*="--tone"]{--tone:var(--ink)!important}
+html[data-ink] :is(.btn,.chip,.module,.card,.sheet,.empty,.task,.brew,.inset,.safe,.observe,.letter,.tag,.portions,.search,input:not([type=checkbox]),textarea,select,.actionLink,.answers button,.axis div,#demo,.progress,#toast){
+ border-radius:0;box-shadow:none;border-color:var(--line)
+}
+#mast .brand b{font:600 21px var(--serif);letter-spacing:0}
+#mast .brand i{font:15px var(--m-latin);color:var(--muted);margin:0}
+html[data-ink] :is(nav,.actions,.eyebrow,.tag,.chip,.hint,.subtle,footer,.crumb,.timer){font-family:var(--sans)}
+.skip{background:var(--paper)}
+.actions a:last-child,.choices,#demo .portions{border-color:var(--line)}
+.intro p,.pagehead p{color:var(--muted)}
+html[data-ink] :is(.btn:not(:disabled):hover,.btn[aria-pressed=true],.observe,.inset,.task,.safe,.answers .wrong,.answers .ok,.brew){background:var(--m-wash);border-color:var(--m-faint)}
+html[data-ink] :is(.safe,.answers .wrong){border-inline-start:3px double var(--ink)}
+html[data-ink] .answers .ok{border-inline-start:2px solid var(--ink)}
+html[data-ink] :is(.module,.card):hover{border-color:var(--m-faint)}
+html[data-ink] :is(.btn.primary,.chip[aria-pressed=true],.stepnums button[aria-pressed=true],#warning,#toast,#timers){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+html[data-ink] .btn.primary:not(:disabled):hover{color:var(--paper);background:var(--muted)}
+.progress,.axis div{background:var(--line)}
+.axis b+div i{background:var(--m-faint)}
+html[data-ink] #demo{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+#demo :is(small,.eyebrow,.totals,.dial span,.legend,.choices button){color:var(--muted)}
+#demo :is(.totals b,.go,button:hover,a:hover,.choices button[aria-pressed=true]){color:var(--ink)}
+.choices [aria-pressed=true]{text-decoration:underline;text-underline-offset:6px}
+.dial{background:conic-gradient(var(--ink) 0 var(--p),var(--line) var(--p) 100%)}
+.dial:before,.dial>div{background:var(--paper)}
+.dial:after{background:repeating-conic-gradient(var(--m-faint) 0 1deg,transparent 1deg 6deg)}
+.legend span:before{background:var(--ink)}
+.legend span+span:before{background:var(--line)}
+.timer{border-color:var(--m-faint)}
+.timer button,.timer button:hover{color:var(--paper)!important}
+.timer.expired,.timer.expired button{color:var(--ink)!important;background:var(--m-wash)}

@@ -1,0 +1,90 @@
+/* 统计课：正态曲线保留可拖动面积，练习状态同时使用轮廓和符号。 */
+@media screen {
+:root {
+  --green:var(--m-sky); --dark:var(--m-fg); --text:var(--m-fg); --dim:var(--m-soft);
+  --line:var(--m-line); --tint:var(--m-wash); --bg:var(--m-bg); --white:var(--m-bg);
+  --mono:Consolas,var(--m-hei),monospace;
+}
+h1, h2, h3, .brand, .hero h1 { color:var(--text); font-family:var(--m-song) }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
+summary:focus-visible { outline:2px solid var(--green); outline-offset:3px }
+header, .sub, .hero .sub, .hero, .paper, .search, .links a, dialog {
+  color:var(--text); background:var(--bg); border-color:var(--line); box-shadow:none
+}
+.sub, .primary, .icon, .hero, .paper, .search, .tabs button, .chapter:first-child, .chapter:last-child,
+.index, .box, .meter, .meter b, .formula, .resume, .caution, .given, .choices label, .grid button, .links a,
+dialog, #notice { border-radius:0 }
+header nav a, .eyebrow, .meta, .plotCap, .ticks small, .tabs button, .chapter>svg, .quick>svg, .icon { color:var(--dim) }
+header nav a { border-bottom-width:2px }
+.primary, .hero .primary, #notice, .grid .entered { background:var(--text); color:var(--bg); border-color:var(--text) }
+.primary:hover:not(:disabled), .hero .primary:hover, .sub:hover:not(:disabled), .hero .sub:hover, .quick:hover,
+.chapter:hover, .tabs button:hover, .links a:hover { color:var(--text); background:var(--tint); border-color:var(--text) }
+.star.saved, .star:hover, .eyebrow b, .plotCap output, .plot, .box, .learnStat strong, .clock { color:var(--green) }
+.hero { padding-inline:0; border-bottom:1px solid var(--line) }
+.hero:before { display:none }
+.eyebrow span, .meta i { background:var(--dim) }
+.axis { background:none; border-color:var(--m-faint) }
+.axis:before { content:""; position:absolute; left:50%; height:100%; border-left:1px solid var(--line) }
+.axis:focus-within { outline:2px dotted var(--green) }
+.density { background:linear-gradient(to right,var(--m-faint) 0 var(--cut),var(--line) var(--cut) 100%); mask-image:none; opacity:.68 }
+.axis .ink { background:var(--green) }
+#cut { border-color:var(--text) }
+#cut i { background:var(--bg); border-color:var(--green); box-shadow:none }
+.paper { border-width:1px 0 0 }
+.paper.pad { padding-inline:0 }
+.tabs .on, .tabs .on:hover { background:var(--bg); color:var(--text); box-shadow:inset 0 -2px var(--text) }
+.chapter+.chapter, .item+.item, .topics+.topics, .quick+.quick { border-color:var(--line) }
+.index, .box { color:var(--text); background:none }
+.dot { color:var(--bg); border-color:var(--m-faint) }
+.meter { height:3px; background:var(--line) }
+.meter b { background:var(--green) }
+article.paper.large { font:18px/1.9 var(--m-song) }
+article .row, .label, .desc, .dim, summary { font-family:var(--m-hei) }
+.formula, .resume { background:var(--tint); color:var(--text) }
+.formula { font-family:"Cambria Math", var(--m-song); overflow-wrap:anywhere }
+.caution { background:var(--bg); color:var(--text); border-left:2px solid var(--dim); font-family:var(--m-fang) }
+input:not([type=range],[type=radio],[type=search]), textarea, select {
+  color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:0
+}
+.choices label:hover, .choices label.picked { border-color:var(--text); background:var(--tint) }
+.incorrect { color:var(--text)!important; text-decoration:underline dashed; text-underline-offset:.32em }
+.grid button { background:var(--bg); border:1px solid var(--line); color:var(--text) }
+.grid .good, .grid .bad { background:var(--tint); color:var(--text) }
+.grid .good:before, .grid .bad:before { margin-right:3px; font-weight:bold }
+.grid .good:before { content:"✓" }
+.grid .bad:before { content:"×" }
+.grid .current { outline:2px solid var(--text) }
+.grid .flagged:after { background:currentColor; border:1px solid var(--bg) }
+.links a { border:1px solid var(--line) }
+dialog { border:1px solid var(--line) }
+dialog::backdrop { background:rgba(0,0,0,.62) }
+#notice { box-shadow:none }
+#alert:not(:empty) { color:var(--text); background:var(--tint); border-left:2px solid var(--text) }
+@media(max-width:700px) {
+  article.paper.large { font-size:17px }
+  .hero .buttons { flex-wrap:wrap }
+  .hero { padding-block:24px }
+  .chapter { padding-inline:0 }
+  .plotCap { flex-wrap:wrap; gap:6px }
+}
+}
+
+@media screen {
+  html[data-ink] body { font-family:var(--m-hei) }
+  header .brand { font:600 22px/1.1 var(--m-song); gap:12px; letter-spacing:.035em; white-space:nowrap }
+  header .brand .course-code {
+    display:inline-block; color:var(--m-soft); font:normal 15px/1.2 var(--m-latin);
+    margin:0; padding:0 12px 0 0; border:none; border-right:1px solid var(--m-line); letter-spacing:.06em
+  }
+  @media(max-width:970px) {
+    header .brand { gap:8px; font-size:19px }
+    header .brand .course-code { padding-right:8px; font-size:14px }
+  }
+  @media(max-width:530px) {
+    header .brand { font-size:18px }
+    header .brand .course-code { display:none }
+  }
+  html[data-ink] #inkbar { padding-inline:max(4.5%,calc((100% - 1180px)/2)) }
+  @media(max-width:1100px) { html[data-ink] #inkbar { padding-inline:3.5% } }
+  @media(max-width:700px) { html[data-ink] #inkbar { padding-inline:4% } }
+}

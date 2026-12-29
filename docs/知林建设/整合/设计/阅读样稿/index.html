@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html data-ink="dark" data-school="article" data-kind="course" lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101b27">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
 <title>数学分析与现代数学基础 · 数谱 Sumphony · 知谱 Prismind</title>
-<link rel="icon" href="../../../../LINZHI/KnowledgeGrove/assets/prismind-icon.svg">
-<link rel="stylesheet" href="../../../../LINZHI/KnowledgeGrove/assets/theme.css">
-<script src="../../../../LINZHI/KnowledgeGrove/assets/theme.js"></script>
+
+
+
 <link rel="stylesheet" href="../../../P01/site/assets/katex/katex.min.css">
 <script defer src="../../../P01/site/assets/katex/katex.min.js"></script>
 <script defer src="../../../P01/site/assets/course.js"></script>
@@ -235,19 +235,36 @@ body:has(dialog[open]) {overflow:hidden}
   h1,h2,h3,summary {break-after:avoid}
 }
 </style>
+
+<link rel="icon" type="image/svg+xml" href="../../../../LINZHI/KnowledgeGrove/mono/art/folio-shu.svg">
+<link rel="stylesheet" href="../../../../LINZHI/KnowledgeGrove/mono/course-src/base.css">
+<link rel="stylesheet" href="../../../../LINZHI/KnowledgeGrove/mono/course-src/article.css">
+<script src="../../../../LINZHI/KnowledgeGrove/mono/course-src/boot.js"></script>
 </head>
 <body>
+<div id="inkbar" role="navigation" aria-label="知谱总导航">
+ <div id="inktrail">
+  <a href="../../../../LINZHI/KnowledgeGrove/index.html#home" title="返回总谱"><img src="../../../../LINZHI/KnowledgeGrove/mono/art/signature.svg" alt="" width="44" height="32">知谱</a>
+  <i aria-hidden="true">/</i>
+  <a href="../../../../LINZHI/KnowledgeGrove/index.html#P01" title="在知谱中查看目录"><img src="../../../../LINZHI/KnowledgeGrove/mono/art/folio-shu.svg" alt="" width="30" height="30">数谱<small>Sumphony</small></a>
+ </div>
+ <div id="inktools">
+  <a href="../../../../LINZHI/KnowledgeGrove/index.html#routes">学习路线</a>
+  <button id="ink-switch" type="button" aria-label="切换亮色模式"><img width="21" height="21" alt="" src="../../../../LINZHI/KnowledgeGrove/mono/art/day.svg"><img width="21" height="21" alt="" src="../../../../LINZHI/KnowledgeGrove/mono/art/night.svg"></button>
+ </div>
+</div>
+
 <a href="#main" class="skip">跳至正文</a>
 <header>
   <div class="mast width">
-    <a class="brand" href="../../../../LINZHI/KnowledgeGrove/index.html#home" aria-label="知谱 Prismind 首页"><img class="brandSign" src="../../../../LINZHI/KnowledgeGrove/assets/prismind.svg" width="60" alt="">知谱<small>Prismind</small></a>
+    <a class="brand" href="../../../../LINZHI/KnowledgeGrove/index.html#home" aria-label="知谱 Prismind 首页">阅读讲义</a>
     <span class="book">数谱 Sumphony<span id="book"></span></span>
     <nav aria-label="阅读导航">
       <a id="previous" class="turn">上一课</a><a id="next" class="turn">下一课</a>
       <button class="menu" data-nav="contents" aria-haspopup="dialog">目录</button>
       <button class="menu" data-nav="outline" aria-haspopup="dialog">本课<span class="optional">导航</span></button>
       <a id="original" target="_blank" rel="noopener"><span class="optional">课程</span>原站<span class="optional"> ↗</span></a>
-      <button type="button" class="themeSwitch" data-theme-toggle aria-label="切换主题"></button>
+
     </nav>
   </div>
 </header>

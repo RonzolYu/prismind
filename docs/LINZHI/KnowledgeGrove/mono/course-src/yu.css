@@ -1,0 +1,272 @@
+/* 语谱 • language library, self-study readers, listening room
+   Let the original engines lay out, paginate and play their own lessons. */
+html[data-school="yu"],html[data-school="yu"] body,html[data-school="yu"] body.dark {
+  --bg:var(--m-bg); --head:var(--m-bg); --panel:var(--m-bg); --paper:var(--m-bg);
+  --ink:var(--m-fg); --g:var(--m-sky); --green:var(--m-sky); --accent:var(--m-fg);
+  --mut:var(--m-soft); --line:var(--m-line); --orange:var(--m-fg); --rust:var(--m-sky);
+  --mint:var(--m-wash); --light:var(--m-wash); --pale:var(--m-wash);
+  --tan:var(--m-wash); --warm:var(--m-wash); --shadow:none; --rad:0px;
+  --serif:var(--m-song);
+}
+html[data-school="yu"] body {background:var(--m-bg);color:var(--m-fg);font-family:var(--m-song);line-height:1.7;color-scheme:inherit}
+html[data-school="yu"] body.dark {color-scheme:inherit}
+html[data-school="yu"] body.l-ru {font-family: LyCyr,var(--m-song)}
+.l-ru [lang=ru] {font-family:LyCyr,Arial,var(--m-song)}
+[lang=zh-HK] {font-family:var(--m-song)}
+html[data-school=yu] body :is(button,.shelf .card h2 span)[lang="ko"] {font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+html[data-school=yu] body :is(button,.shelf .card h2 span)[lang="ja"] {font-family:"Hiragino Sans","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif}
+html[data-school=yu] body :is(button,.shelf .card h2 span):is([lang="ar"],[lang="fa"]) {font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif}
+html[data-school=yu] body :is(button,.shelf .card h2 span)[lang="zh-HK"] {font-family:var(--m-song)}
+body > header {background:var(--m-bg);box-shadow:none}
+body > header .brand {font:600 22px/1.2 var(--m-song);color:var(--m-fg);gap:9px}
+body > header .brand .courseName {display:block!important;font:600 22px/1.3 var(--m-song);color:var(--m-fg);padding:0;margin:0;border:none}
+body > header .brand svg {color:var(--m-sky);width:25px;height:auto}
+body > header .brand:hover {color:var(--m-sky);background:none}
+body > :not(#inkbar) :is(h1,h2,h3,h4) {font-family:var(--m-song);color:var(--m-fg)}
+body > :not(#inkbar) :where(button,select,input,textarea,kbd):not([lang]),
+#player,#notice,#toast,.crumbs,.summary,.navrow,#trail,#tabs,.pos,
+#status,#collection,#details,.track time,#counter,#coverage,#summary,.shelf .card a {
+  font-family:var(--m-hei)
+}
+body > :not(#inkbar) :is(button,input,select,kbd,.finder,.speed),#toast,#notice {
+  border-radius:2px
+}
+body > :not(#inkbar) :is(input,select,textarea) {accent-color:var(--m-fg);caret-color:var(--m-sky)}
+body > :not(#inkbar) option {background:var(--m-bg);color:var(--m-fg)}
+body > :not(#inkbar) :is(button,a,select,summary,input):focus-visible {
+  outline:2px solid var(--m-fg);outline-offset:2px
+}
+body > :not(#inkbar) button:hover {background:var(--m-wash);color:var(--m-fg)}
+body > :not(#inkbar) :is(.primary,.sets button.sel,.listen.isPlaying,.hand-test:hover),
+body > :not(#inkbar) .listen:not(.slot):hover,
+#player #pause,body #play,body.dark #play,#notice,#toast {
+  background:var(--m-fg);color:var(--m-bg);border-color:var(--m-fg);box-shadow:none
+}
+body > :not(#inkbar) :is(.primary:hover,.sets button.sel:hover,.listen.isPlaying:hover),
+#player #pause:hover,body #play:hover {opacity:.82}
+body > :not(#inkbar) .primary :is(small,svg),.listen.isPlaying * {color:inherit}
+body > dialog {color:var(--m-fg);background:var(--m-bg);border:1px solid var(--m-faint);border-radius:0;box-shadow:none}
+body > dialog::backdrop,#shade {background:rgb(0 0 0 / .55);backdrop-filter:blur(3px)}
+#notice,#toast {max-width:95vw}
+@media (max-width:700px) {
+  body > header .brand {font-size:18px;gap:5px}
+  body > header .brand svg {width:21px}
+  body > header .brand .courseName {font-size:17px}
+}
+@media (max-width:500px) {
+  body > header .brand {gap:5px!important}
+  body > header .brand .courseName {font-size:15px;letter-spacing:0}
+  body > header .brand svg {width:18px}
+}
+@media (max-width:369px) {
+  body > header .brand svg {display:none}
+  body > header .brand .courseName {font-size:14px}
+  body > header .top {padding-inline:10px}
+  body > header .top .topbtn svg {width:14px}
+}
+
+/* A numbered catalogue. Native titles stay beside their Chinese names. */
+.shelf {max-width:1220px;width:91%;padding:clamp(20px,4vw,60px) 0 56px}
+.shelf .hero {
+  display:flex;align-items:center;justify-content:space-between;gap:32px;
+  color:var(--m-fg);background:transparent;padding:0 0 clamp(22px,3.4vw,44px);border-radius:0
+}
+.shelf .hero h1 {display:flex;align-items:center;gap:14px;font-size:clamp(36px,3.6vw,52px);font-weight:500;letter-spacing:.08em}
+.shelf .hero p {font:18px/1.7 var(--m-fang);color:var(--m-soft)}
+.shelf .listen-entry,.shelf .listen-entry:hover {
+  padding:8px 12px 8px 24px;background:transparent;color:var(--m-fg);
+  border-radius:0;border-left:1px solid var(--m-line);gap:18px
+}
+.shelf .listen-entry small {color:var(--m-soft);font:15px/1.65 var(--m-fang)}
+.shelf .listen-entry strong {font-size:21px;font-weight:600;letter-spacing:.08em}
+.shelf .listen-entry svg:last-child {width:22px;transition:transform .2s}
+.shelf .listen-entry:hover svg:last-child {transform:translateX(6px)}
+.shelf .cards {counter-reset:languages;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(26px,5vw,78px);margin:0}
+.shelf .card {
+  counter-increment:languages;gap:0;position:relative;background:none;border:0;
+  border-top:1px solid var(--m-line);border-radius:0;padding:16px 0 13px 48px
+}
+.shelf .card::before {
+  content:counter(languages,decimal-leading-zero);position:absolute;left:0;top:19px;
+  font:italic 23px/1.5 var(--m-latin);color:var(--m-faint)
+}
+.shelf .card:nth-child(-n+2) {border-color:var(--m-fg)}
+.shelf .card:hover,.shelf .card:focus-within {border-color:var(--m-fg)}
+.shelf .card h2 {justify-content:flex-start;gap:12px;flex-wrap:wrap;font-size:25px;font-weight:600;letter-spacing:.04em}
+.shelf .card h2 span {font:normal 21px/1.4 var(--m-latin);letter-spacing:normal;color:var(--m-soft)}
+.shelf .card p {font:16px/1.65 var(--m-fang);color:var(--m-soft);padding-block:3px}
+.shelf .card .wait {color:var(--m-faint);border:0;padding:0}
+.shelf .card div {margin:0;gap:0 clamp(14px,1.6vw,28px)}
+.shelf .card a,.shelf .card .listen-link {
+  background:transparent;color:var(--m-soft);border:none;border-radius:0;
+  flex:0 0 auto;padding:5px 0 3px;font-size:14px;line-height:1.4
+}
+.shelf .card h2 a.yu-enter {
+  display:flex;align-items:baseline;gap:inherit;flex:1;flex-wrap:wrap;min-width:0;
+  color:var(--m-fg);font:inherit;text-align:left;padding:3px 0
+}
+.shelf .card h2 a.yu-enter::after {
+  content:"→";font:400 .82em var(--m-song);color:var(--m-faint);margin-left:auto;
+  padding-right:5px;transition:transform .18s ease
+}
+.shelf .card h2 a.yu-enter:is(:hover,:focus-visible) {text-decoration:none}
+.shelf .card h2 a.yu-enter:is(:hover,:focus-visible)::after {color:var(--m-fg);transform:translateX(4px)}
+.shelf .card summary {font:14px/2.5 var(--m-hei);color:var(--m-soft);width:fit-content}
+.shelf .card summary::marker {font-size:.75em}
+.shelf .card summary:hover,.shelf .card details[open] summary {color:var(--m-fg)}
+.shelf .card details a {text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--m-line)}
+#inkbar #inktools a.yu-switch {color:var(--m-fg)}
+@media (max-width:390px) {#inkbar #inktools:has(.yu-switch) {gap:7px}}
+@media (prefers-reduced-motion:reduce) {.shelf .card h2 a.yu-enter::after {transition:none}}
+.shelf .card a:hover {color:var(--m-fg);background:none;text-decoration:underline;text-underline-offset:5px}
+@media (max-width:900px) {
+  .shelf .hero {display:grid;grid-template-columns:1fr;gap:16px}
+  .shelf .listen-entry,.shelf .listen-entry:hover {justify-self:stretch;border:0;border-top:1px solid var(--m-line);padding:14px 0 0;gap:14px}
+  .shelf .card {padding-left:36px}
+  .shelf .card div {column-gap:14px}
+  .shelf .card::before {font-size:19px}
+}
+@media (max-width:760px) {
+  .shelf {max-width:580px;width:89%}
+  .shelf .cards {grid-template-columns:minmax(0,1fr)}
+  .shelf .hero p {font-size:16px}
+  .shelf .card:nth-child(2) {border-color:var(--m-line)}
+  .shelf .card {padding-block:13px;gap:0}
+  .shelf .card::before {top:17px}
+  .shelf .card h2 {font-size:22px;gap:10px}
+  .shelf .card h2 span {font-size:19px}
+  .shelf .card a {min-height:36px;display:flex;align-items:center}
+}
+@media (max-width:375px) {
+  .shelf .card {padding-left:28px}
+  .shelf .card div {column-gap:11px}
+  .shelf .card a {font-size:13px}
+}
+
+/* Lesson reader. Fine rules replace rounded lesson cards. */
+header .topbtn.search,header kbd,#find,.hand-find,.hand-lessons button,.hand-related button,
+#hand-hits:not(:empty),.jump button,.dhead button,.options button,.outline {
+  background:var(--m-bg);border-color:var(--m-line);color:var(--m-fg)
+}
+header .topbtn.search {color:var(--m-soft)}
+header .topbtn.search:hover,.hand-find:focus-within {border-color:var(--m-faint)}
+.meter {background:var(--m-line);height:3px}
+#bar {background:var(--m-sky)}
+#nav {scrollbar-color:var(--m-line) transparent}
+#nav :is(.unit small,.unit svg,.navrow,.navrow i) {color:var(--m-soft)}
+#nav .navrow {border-radius:0}
+#nav .navrow.here,#nav .navrow.here:hover,#nav .navrow.here i {background:var(--m-wash);color:var(--m-fg)}
+#nav .navrow.here {box-shadow:inset 2px 0 var(--m-fg)}
+#nav .unit {font-family:var(--m-song);font-size:16px}
+#hero,.hand-hero,#landscape {background:var(--m-bg);color:var(--m-fg);border-radius:0}
+#hero,.hand-hero {border-block:1px solid var(--m-line)}
+#hero {min-height:clamp(170px,16vw,222px)}
+#heroText {padding:24px 0 28px;max-width:70%;text-shadow:none;color:var(--m-fg)}
+#heroText span,.hand-hero small,.hand-kicker {color:var(--m-soft);font-family:var(--m-hei);letter-spacing:.105em}
+#heroText h1,.hand-hero h1 {font-weight:600;letter-spacing:.04em}
+#heroText p,.hand-hero p {max-width:none;color:var(--m-soft);font:17px/1.7 var(--m-fang)}
+#hero>svg {height:auto;width:min(39%,390px);max-height:100%;right:0;filter:grayscale(1)}
+#hero>svg circle {fill:var(--m-wash);stroke:var(--m-faint);stroke-width:1}
+#hero>svg text {fill:var(--m-sky);font-family:var(--m-song);transform:translateY(-7px)}
+#hero #bird path {stroke:var(--m-soft)}
+#hero>svg>path,#landscape svg>path {fill:var(--m-bg);stroke:var(--m-line);stroke-width:1.4}
+#hero>svg>g,#landscape svg>g[color] {color:var(--m-line)}
+#hero>svg>g:last-of-type,#landscape svg>g[color]:last-of-type {color:var(--m-faint)}
+#hero>svg>path:last-of-type,#landscape svg>path:last-of-type {fill:var(--m-faint);stroke:none}
+#tabs {padding-inline:0;border-bottom-color:var(--m-line)}
+#tabs button {border-radius:0;color:var(--m-soft)}
+#tabs button:hover,#tabs button[aria-current=page] {background:none;color:var(--m-fg);border-bottom-color:var(--m-fg)}
+.prose,.word b,.sets>b,.tip,.tip.accent,.jp {color:var(--m-fg)}
+.prose {line-height:1.95}
+.tip,.tip.accent,.jp {background:transparent;border-radius:0;border:0;border-left:2px solid var(--m-faint);font-size:16px}
+.tip.accent {background:var(--m-wash);border-left-color:var(--m-fg)}
+.line .pos,.pos,.parts span,.parts span:nth-child(even),.turn i,.report {border-radius:2px;background:var(--m-wash);border-color:var(--m-line)}
+.mark {color:var(--m-faint)}
+.mark.marked,.mark:hover {color:var(--m-fg)}
+.marked svg {fill:currentColor}
+.alpha,.board,.glyph,.board .listen,.sets button {background:var(--m-bg);color:var(--m-fg);border-color:var(--m-line);border-radius:0}
+.glyph path {stroke:var(--m-line)}
+.glyph polyline {stroke:var(--m-sky)}
+.glyph circle {fill:var(--m-fg);stroke:var(--m-bg)}
+.glyph text {fill:var(--m-bg)}
+body > :not(#inkbar) .sets button {font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+#body :is(.box,.alpha,.anchor,.question,.pattern) {border-inline:none}
+#body :is(.question,.pattern,.alpha) {padding-inline:0}
+#body .question+.question,#body .pattern+.pattern {border-top:0;margin-top:0}
+#body :is(.sounding,.found),dialog .found {background:var(--m-wash)!important;box-shadow:inset 3px 0 var(--m-fg)}
+.options button {overflow-wrap:anywhere}
+.options button:hover {border-color:var(--m-faint)}
+.options button.good,.options button.bad {color:var(--m-fg)!important;border-color:var(--m-fg)}
+.options button.good {background:var(--m-wash)!important;box-shadow:inset 3px 0 var(--m-fg)}
+.options button.bad {background:var(--m-bg)!important;border-style:dashed}
+.listen.slot,.pending,.listen.slot:hover {border-color:var(--m-line);color:var(--m-soft);background:transparent}
+.hand-hero {padding-inline:0}
+.hand-quick {color:var(--m-fg);border:1px solid var(--m-line);background:transparent}
+.hand-quick:hover,.hand-lessons button:hover,.hand-related button:hover {color:var(--m-fg);background:var(--m-wash)}
+#manual :is(.hand-find,.hand-group,.hand-forms,.hand-row,.hand-test,#hand-hits) {border-radius:0}
+#player {background:var(--m-bg);color:var(--m-fg);border-top:1px solid var(--m-faint);box-shadow:none}
+#player button,#player #speed {color:var(--m-fg);background:transparent;font-family:var(--m-hei)}
+#player button:hover,#player .active {color:var(--m-fg);background:var(--m-wash)}
+#player .active {box-shadow:inset 0 -1px var(--m-fg)}
+#player #pause {border-radius:50%}
+#player #speed {border:1px solid var(--m-line)}
+#player #seek {accent-color:var(--m-fg)}
+#now small {color:var(--m-soft)}
+#now #track {overflow-wrap:anywhere}
+@media (max-width:700px) {
+  #hero {min-height:145px}
+  #heroText {max-width:72%;padding-block:19px}
+  #heroText p {font-size:15px}
+  #hero>svg {width:42%;right:-4%}
+  #heroText h1 {font-size:clamp(22px,5.8vw,30px)}
+  .tip,.tip.accent,.jp {font-size:15px}
+}
+@media (max-width:380px) {
+  #heroText {max-width:78%}
+  #hero>svg {width:36%}
+}
+
+/* The standalone listening room. The native media session, range fill,
+   follow-along text and queue retain the original DOM and event handlers. */
+[data-kind=listening] body:has(#inkbar) #night,[data-kind=listening] header .brand {display:none}
+[data-kind=listening] header {border:0}
+[data-kind=listening] header>.row {height:auto;padding-top:18px}
+[data-kind=listening] #back::before {content:"←";font:20px/1 var(--m-song)}
+[data-kind=listening] .headline {margin-top:16px}
+.headline h1 {font-size:clamp(27px,3vw,37px);font-weight:600;letter-spacing:.06em}
+#picks {gap:clamp(6px,1.2vw,18px)}
+#picks .pick {
+  border:0;border-bottom:1px solid var(--m-line);border-radius:0;
+  background:none;box-shadow:none;color:var(--m-soft);padding-inline:0;justify-content:center
+}
+#picks .pick:hover,#picks .pick[aria-pressed=true] {background:none;color:var(--m-fg);border-color:var(--m-fg)}
+#picks .pick[aria-pressed=true] {box-shadow:inset 0 -1px var(--m-fg)}
+#picks .pick>span {border-radius:0;background:none;color:inherit}
+#picks .pick svg {width:27px;height:27px}
+.desk .card {border-radius:0;box-shadow:none;border-color:var(--m-line)}
+#landscape {border-bottom:1px solid var(--m-line)}
+#landscape svg>rect {fill:var(--m-bg)}
+#landscape svg>circle {fill:none}
+#landscape svg>circle:last-of-type {fill:var(--m-wash);stroke:var(--m-faint)}
+#landscape svg>g[fill] {fill:var(--m-faint)}
+#landscape .shade {background:none}
+#landscape .scenery {opacity:.72;mask-image:linear-gradient(90deg,transparent 10%,#000 95%)}
+#landscape .now .row,#details {color:var(--m-soft);text-shadow:none}
+#status,#title {color:var(--m-fg);text-shadow:none}
+#collection::before {background:var(--m-line)}
+#title {font-family:var(--m-song)}
+#details {font-family:var(--m-fang)}
+body .deck #play {border-radius:50%}
+#script button[aria-current],.track[aria-current] {box-shadow:inset 2px 0 var(--m-fg);background:var(--m-wash)}
+#script button[aria-current] span {color:var(--m-bg)}
+#script button small,.trackName strong {font-family:var(--m-song)}
+#script button b[lang=ru] {font-family:Arial,var(--m-hei)}
+#script button b[lang=ar],#script button b[lang=fa] {font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif}
+body > dialog :is(.chips,.units,.tabs) button[aria-pressed=true] {border-color:var(--m-fg);box-shadow:inset 0 -1px var(--m-fg)}
+@media (max-width:700px) {
+  #picks .pick svg {width:22px;height:22px}
+  .headline h1 {font-size:25px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .shelf .listen-entry svg:last-child {transition:none}
+}

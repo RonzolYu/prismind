@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html data-ink="dark" data-school="P03" data-kind="course" lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#104e49">
@@ -15,8 +15,25 @@
 <script defer src="inquiry.js"></script>
 <script defer src="app.js"></script>
 
+
+<link rel="icon" type="image/svg+xml" href="../../../LINZHI/KnowledgeGrove/mono/art/folio-P03.svg">
+<link rel="stylesheet" href="../../../LINZHI/KnowledgeGrove/mono/course-src/base.css">
+<link rel="stylesheet" href="../../../LINZHI/KnowledgeGrove/mono/course-src/P03.css">
+<script src="../../../LINZHI/KnowledgeGrove/mono/course-src/boot.js"></script>
 </head>
 <body>
+<div id="inkbar" role="navigation" aria-label="知谱总导航">
+ <div id="inktrail">
+  <a href="../../../LINZHI/KnowledgeGrove/index.html#home" title="返回总谱"><img src="../../../LINZHI/KnowledgeGrove/mono/art/signature.svg" alt="" width="44" height="32">知谱</a>
+  <i aria-hidden="true">/</i>
+  <a href="../../../LINZHI/KnowledgeGrove/index.html#P03" title="在知谱中查看目录"><img src="../../../LINZHI/KnowledgeGrove/mono/art/folio-P03.svg" alt="" width="30" height="30">物谱<small>Quantone</small></a>
+ </div>
+ <div id="inktools">
+  <a href="../../../LINZHI/KnowledgeGrove/index.html#routes">学习路线</a>
+  <button id="ink-switch" type="button" aria-label="切换亮色模式"><img width="21" height="21" alt="" src="../../../LINZHI/KnowledgeGrove/mono/art/day.svg"><img width="21" height="21" alt="" src="../../../LINZHI/KnowledgeGrove/mono/art/night.svg"></button>
+ </div>
+</div>
+
 <a class="skip" href="#main">跳至正文</a>
 <header><div class="bar wrap">
 <a class="brand" href="#home" aria-label="理林首页">
@@ -32,4 +49,5 @@
 <div id="hits"></div>
 </dialog>
 <div id="toast" role="status"></div>
+<script defer src="../../../LINZHI/KnowledgeGrove/mono/course-src/P03.js"></script>
 </body></html>

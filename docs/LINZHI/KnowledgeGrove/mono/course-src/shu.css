@@ -1,0 +1,35 @@
+html[data-ink]{
+ --bg:var(--m-bg);--bar:var(--bg);--surface:var(--bg);--ink:var(--m-fg);--text:var(--ink);--mut:var(--m-soft);--line:var(--m-line);
+ --g:var(--m-sky);--on-g:var(--bg);--mint:var(--m-wash);--here:var(--mint);--meter:var(--line);--fill:var(--ink);
+ --orange:var(--ink);--tan:var(--mint);--tan-ink:var(--text);--hero:var(--bg);
+ --good-bg:var(--mint);--good:var(--ink);--good-line:var(--m-sky);
+ --bad-bg:var(--bg);--bad:var(--ink);--bad-line:var(--m-soft);
+ --grid:var(--line);--axis:var(--m-faint);--rad:0px;--serif:var(--m-song);--sans:var(--m-hei)
+}
+html[data-ink] body{line-height:1.72}
+html[data-ink] :is(button,.topbtn,.card,.summary,.entry,.hero,.widget,pre,.prose details,.quiz,.nb,.tag,.jump a,.nav,.pane,.pill,.panel,.task,aside a,.footnav a,.proof-line,.prose section,.prose article){border-radius:0;box-shadow:none}
+html[data-ink] .brand{font:600 21px var(--m-song);gap:0}
+html[data-ink] .brand span{font:inherit;color:inherit}
+body.index header{display:none}
+.hero{border-block:1px solid var(--line);background:transparent}
+.hero>div{color:var(--ink);text-shadow:none;padding-inline:8px}
+.hero small,.hero p{color:var(--mut)}
+/* The cover is ornamental. Preserve native axis colours in the teaching figures. */
+.hero>svg{filter:grayscale(1);opacity:.7}
+html[data-ink=light] .hero>svg{filter:grayscale(1) invert(1)}
+html[data-ink] .prose pre.lean,html[data-ink] .number-inputs ~ details pre,html[data-ink] .proof-line{color:var(--ink);background:var(--mint);border-color:var(--line)}
+.prose pre.lean::before,.proof-line span{color:var(--mut)}
+.proof-line strong{color:var(--ink)}
+html[data-ink] .quiz button.bad{border-style:dashed}
+html[data-ink] .open #shade{background:#0009}
+html[data-ink] :is(.tag,.topbtn,#tabs a,.jump a,.count,.summary,aside,.quiz button,.hero small){font-family:var(--m-hei)}
+html[data-ink] :is(.card,.entry):hover{box-shadow:none;border-color:var(--m-faint);background:var(--mint)}
+@media(max-width:720px){html[data-ink] .brand{font-size:17px}.hero>svg{opacity:.3}}
+@media(max-width:460px){.hero>div{max-width:96%}}
+html[data-ink] :is(.primary,.outline,.tip,.example,.care,.meter,.meter div,#nav summary,.navrow,.widget input[type="number"],.presets button,.plane,.step-buttons button){border-radius:0}
+html[data-ink] :is(.primary,.outline){font:15px/1.5 var(--m-hei);padding:9px 18px}
+html[data-ink] :is(.primary,.outline):hover{border-color:var(--mut);background:var(--mint);color:var(--ink)}
+html[data-ink] :is(.tip,.example,.care){border-inline-start:2px solid var(--m-faint)}
+html[data-ink] .care{border-inline-start-style:double;border-inline-start-width:4px}
+
+html[data-ink] header .top .brand{border:0;padding-left:0}

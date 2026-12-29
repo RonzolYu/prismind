@@ -1,0 +1,13 @@
+html[data-ink][data-theme]{
+ --page:var(--m-bg);--paper:var(--page);--ink:var(--m-fg);--body:var(--ink);--teal:var(--m-sky);--mid:var(--m-soft);
+ --soft:var(--m-wash);--line:var(--m-line);--serif:var(--m-song);--sans:var(--m-hei);--control:var(--m-faint);--edge:var(--m-soft)
+}
+html[data-ink] :is(input,details,article,main,summary,.chapters a,.question,.answer,.criteria,.goal,.example,#formula,.pager a){border-radius:0;box-shadow:none}
+.top{justify-content:space-between}
+.top .brand{font-size:21px}
+.top a:last-child,.controls,.chapter,aside,footer,.pager{font:14px/1.7 var(--m-hei)}
+html[data-ink] main article{font:18px/1.95 var(--m-song)}
+html[data-ink] .question{font:21px/1.8 var(--m-fang)}
+.chapters [aria-current]{border-inline-start:2px solid var(--ink)}
+details.answer[open]{background:var(--soft)}
+@media(max-width:600px){html[data-ink] main article{font-size:17px}}

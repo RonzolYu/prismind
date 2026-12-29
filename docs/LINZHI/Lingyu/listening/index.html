@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html data-ink="dark" data-school="yu" data-kind="listening" lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -7,8 +7,25 @@
 <title>磨耳朵 · 语林 Lingyu</title>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="../../KnowledgeGrove/assets/prismind-icon.svg">
+
+<link rel="icon" type="image/svg+xml" href="../../KnowledgeGrove/mono/art/folio-yu.svg">
+<link rel="stylesheet" href="../../KnowledgeGrove/mono/course-src/base.css">
+<link rel="stylesheet" href="../../KnowledgeGrove/mono/course-src/yu.css">
+<script src="../../KnowledgeGrove/mono/course-src/boot.js"></script>
 </head>
 <body>
+<div id="inkbar" role="navigation" aria-label="知谱总导航">
+ <div id="inktrail">
+  <a href="../../KnowledgeGrove/index.html#home" title="返回总谱"><img src="../../KnowledgeGrove/mono/art/signature.svg" alt="" width="44" height="32">知谱</a>
+  <i aria-hidden="true">/</i>
+  <a href="../../KnowledgeGrove/index.html#yu" title="在知谱中查看目录"><img src="../../KnowledgeGrove/mono/art/folio-yu.svg" alt="" width="30" height="30">语谱<small>Linguaria</small></a>
+ </div>
+ <div id="inktools">
+  <a href="../../KnowledgeGrove/index.html#routes">学习路线</a>
+  <button id="ink-switch" type="button" aria-label="切换亮色模式"><img width="21" height="21" alt="" src="../../KnowledgeGrove/mono/art/day.svg"><img width="21" height="21" alt="" src="../../KnowledgeGrove/mono/art/night.svg"></button>
+ </div>
+</div>
+
 <header>
   <div class="wrap row">
     <div class="brand"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#106354"/><path d="M14.8 26Q2 22 5 10Q16 11 14.8 26M17 26Q15 10 27 7Q29 19 17 26" fill="#fffbea"/><circle cx="13" cy="7" r="3" fill="#ffd08a"/></svg>语林 <span>Lingyu</span></div>
@@ -114,5 +131,6 @@
 <script src="presets.js"></script>
 <script src="player.js"></script>
 <script src="app.js"></script>
+<script defer src="../../KnowledgeGrove/mono/course-src/yu.js"></script>
 </body>
 </html>
