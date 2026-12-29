@@ -191,7 +191,7 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
       line.append(node("span","langCode",t.code.toUpperCase()),info,actions);
       hub.append(line);
     }
-    hub.append(muted("古典拉丁语、波斯语和粤语提供文字课程和练习，可在语谱中学习。"));
+    hub.append(muted("点开语言可按课播放。想轮换收听多门语言，请在磨耳朵里自定义列表。"));
     results.append(hub);
     return tracks.length;
   }
@@ -599,7 +599,7 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
   }
   function localName(lang){
     const label=node('bdi','nativeName',lang.native);
-    const code=lang.track?.code||({'古典拉丁语':'la','粤语':'yue','波斯语':'fa'})[lang.name];
+    const code=lang.track?.code;
     if(code)label.lang=code==='yue'?'zh-HK':code;
     label.dir='auto';
     return label;
