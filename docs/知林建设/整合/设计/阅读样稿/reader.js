@@ -136,6 +136,7 @@
     };
     document.title = l.id+"　"+l.title+" · "+title+" · 数谱 Sumphony · 知谱 Prismind";
     $("#original").href=source+"index.html#"+l.id;
+    $("#returnShelf").href="../../../../LINZHI/KnowledgeGrove/index.html#books/sumphony/P01/"+l.module;
     sidebar(l);
     main.innerHTML = '<article aria-labelledby="headline"><div class="chapter" data-module="'+l.module+'">'+
       '<div class="eyebrow"><b class="number">'+l.id+'</b><span>'+escape(module.title)+'</span></div>'+

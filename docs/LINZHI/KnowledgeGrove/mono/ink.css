@@ -299,14 +299,16 @@ code,kbd,samp,pre{font-family:var(--latin)}
   .signature{width:80px;margin-bottom:10px}
 }
 
-/* 数理科学的六个分谱在窄屏下共用一行，短横屏也为展开标签保留空间。 */
+/* 数理科学和人文社会的六个分谱在窄屏下共用一行，短横屏也为展开标签保留空间。 */
 .unfold .leaf:nth-child(6){transition-delay:0s,.225s,.225s}
-.unfold #under-science{z-index:1}
+.unfold :is(#under-science,#under-society){z-index:1}
 @media(min-width:831px){
-  #under-science:has(:nth-child(6)){width:max-content}
+  :is(#under-science,#under-society):has(:nth-child(6)){width:max-content}
 }
 @media(max-width:620px){
-  #under-science:has(:nth-child(6)){width:200%;right:0;gap:clamp(4px,2vw,17px)}
+  :is(#under-science,#under-society):has(:nth-child(6)){width:200%;gap:clamp(4px,2vw,17px)}
+  #under-science:has(:nth-child(6)){right:0}
+  #under-society:has(:nth-child(6)){left:0}
 }
 @media(min-width:831px) and (max-height:540px){
   .barline{min-height:60px}

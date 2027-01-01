@@ -1,0 +1,10 @@
+/* 教谱。沿用讲义课程站的黑白规则，题卡与分段条改用线条和字重区分。 */
+@import url("P11.css");
+html[data-ink] :is(.quiz,.self,.timer,.script div,.src,.journal,.review,.three,.beat,.data,.flow,.rows em,summary){font-family:var(--m-hei)}
+html[data-ink] :is(.ask-card,.cards li,.model>summary,.quiz h2,.speak h2,.timer output){font-family:var(--m-song)}
+html[data-ink] :is(.answer,.quiz-actions button,.timer button,.mark){border-radius:0}
+html[data-ink] :is(.src,.after,.review) a{text-decoration:underline;text-decoration-color:var(--m-faint);text-underline-offset:5px;text-decoration-thickness:1px;border:0}
+html[data-ink] .review a{text-decoration:none}
+html[data-ink] .answer input,html[data-ink] .self input{accent-color:var(--m-fg)}
+html[data-ink=dark] .cover img{filter:grayscale(1) brightness(.92);mix-blend-mode:normal}
+html[data-ink=light] .cover img{filter:grayscale(1);mix-blend-mode:normal}

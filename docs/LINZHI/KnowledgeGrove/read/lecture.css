@@ -1,0 +1,37 @@
+.plate{grid-area:figure;width:100%;height:clamp(80px,18cqw,139px);object-fit:contain}
+html[data-ink=dark] .plate{filter:invert(1)}
+.mast .book{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:12px}
+.mast .brand,.mast nav{flex:none}
+article h2>span:last-child,#outline a div{min-width:0}
+#outline a,#contents a,#contents summary{overflow-wrap:anywhere}
+#outline div{overflow-x:auto;scrollbar-width:thin}
+#outline .katex{font-size:1em}
+article blockquote{margin:1em 0;padding:.6em 1.2em;border-left:2px solid var(--muted);background:var(--panel)}
+article dl,article ol,article ul{margin:1em 0}
+article dt{font-weight:600;margin:.8em 0 .25em}
+article dd{margin:.2em 0 .8em 1em}
+article ul,article ol{padding-left:1.6em}
+article li+li{margin-top:.7em}
+article details{border-block:1px solid var(--rule);margin:1em 0}
+article details[open]{padding-bottom:1em}
+article details>summary{font-size:16px}
+article details>summary:after{flex:none;margin-right:4px}
+article a{text-decoration:underline;text-decoration-color:var(--under)}
+article bdi[dir=rtl]{line-height:2.1;font-size:1.15em}
+article ruby{line-height:2.35}
+article rt{font-size:.55em}
+article figure{margin:1.4em 0;text-align:center}
+article img:not(.plate){display:block;width:auto;height:auto;max-width:100%;margin:1.1em auto;background:#fff}
+article figcaption{color:var(--muted);font:14px/1.8 var(--sans)}
+/* Keep KaTeX positioning inside the scrollable line or table. */
+.tableScroll,.equation,article pre,.inlineeq,.scrollEq{position:relative}
+.tableScroll,article pre{overflow:auto;max-width:100%;margin:1.2em 0;scrollbar-width:thin}
+article pre{padding:1em;background:var(--panel);border:1px solid var(--rule);tab-size:4}
+article code,article pre{font:normal .9em/1.65 Consolas,monospace}
+article pre code{font-size:1em}
+article table{border-collapse:collapse;min-width:100%;text-align:left;font-size:.93em;line-height:1.8}
+article th,article td{padding:.65em .85em;border-bottom:1px solid var(--rule);vertical-align:top;min-width:6.5em;overflow-wrap:normal}
+article th{background:var(--panel);font:500 .95em/1.6 var(--sans)}
+article td pre{margin:0;padding:.5em;border:0}
+@container(max-width:490px){.plate{height:52px}.chapter .eyebrow{gap:5px;flex-wrap:wrap}}
+@media print{.plate{display:none}.tableScroll,article pre{overflow:visible;white-space:pre-wrap}}

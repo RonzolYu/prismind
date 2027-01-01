@@ -788,6 +788,89 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
     foot.append(link(lang.name+'课程 ↗',lang.site,languageSchool,'go'));
   }
 
+let bookTrail=[];
+  const bookHash=(trail=bookTrail)=>['#books',...trail.map(encodeURIComponent)].join('/');
+  const lectureUrl=o=>(o.school==='P01'?$('#featureText').href.split('#')[0]:'read/'+o.school+'.html')+'#'+encodeURIComponent(o.code);
+  const volumeName=s=>s.id==='yan'?'研究方法手册':s.id==='yu'?'十一门语言':s.name.replace(s.spectrum+' · ','');
+  function showBooks(){
+    const spec=spectra.find(item=>item.en.toLowerCase()===bookTrail[0]);
+    const book=spec?.members.find(s=>s.id===bookTrail[1]);
+    const unit=book&&modulesFor(book).find(m=>m.key===bookTrail[2]);
+    const labels=['全部子谱',spec?.name,book&&volumeName(book),unit?.name].filter(Boolean);
+    bookTrail=bookTrail.slice(0,labels.length-1);
+    const scope=unit?.rows||book?.rows||spec?.members.flatMap(s=>s.rows)||lessons;
+    const q=query.value.trim();
+    const goto=trail=>{
+      bookTrail=trail;
+      changeTab('books',false);
+      $('#heading').focus({preventScroll:true});
+    };
+    const anchor=(name,trail,cls='')=>{
+      const a=node('a',cls,name);
+      a.href=bookHash(trail);
+      a.onclick=e=>{
+        if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+        e.preventDefault();
+        history.pushState(null,'',a.hash);
+        goto(trail);
+      };
+      return a;
+    };
+    const section=node('section','bookShelf'),path=node('nav','shelfPath');
+    path.setAttribute('aria-label','讲义目录');
+    $('#heading').tabIndex=-1;
+    query.placeholder=spec?'在当前目录中搜索课号或标题':'在全部讲义中搜索课号、标题或关键词';
+    (q?labels:labels.slice(0,-1)).forEach((name,i)=>{
+      if(i)path.append(node('span','divider','/'));
+      path.append(anchor(name,bookTrail.slice(0,i)));
+    });
+    if(q)path.append(node('span','divider','/'),node('strong','','搜索结果'));
+    if(path.childElementCount)section.append(path);
+    results.append(section);
+    const amount=rows=>rows.length.toLocaleString('zh-CN')+' 篇';
+    const subtitle=spec?(book?(unit?unit.name:volumeName(book)):spec.name+' · '+spec.en):'按子谱浏览';
+    document.title=(q?'查找讲义':subtitle)+' · 讲义 · 知谱';
+    if(q||unit){
+      const include=new Set(scope);
+      const {course,plan}=q?search(q):{};
+      const found=q?[...course,...plan].sort((a,b)=>b.score-a.score).map(v=>v.o).filter(v=>include.has(v)):scope;
+      section.append(heading(q?'匹配的讲义':subtitle,amount(found)));
+      for(const o of found){
+        const row=node('div','row'),name=link(o.title,lectureUrl(o),o,'primary');
+        row.dataset.key=o.uid;
+        if(q)name.prepend(node('small','',meta(o.s.spectrum,volumeName(o.s),o.module)));
+        row.append(node('span','code',o.school==='yu'&&!q?o.code.split(' ').pop():o.code),name,bookmark(o));
+        section.append(row);
+      }
+      if(!found.length)setEmpty('没有匹配的讲义','试试较短的关键词，或清空搜索返回目录。','返回目录',()=>goto(bookTrail));
+      return found.length;
+    }
+    const choices=book?modulesFor(book):spec?spec.members:spectra;
+    section.append(heading(subtitle,meta(choices.length+(book?' 个大类':spec?' 册':' 个子谱'),!spec?schools.length+' 册':'',amount(scope))));
+    const grid=node('div','shelfGrid'+(!spec?' spectraGrid':''));
+    choices.forEach((item,i)=>{
+      const key=book?item.key:spec?item.id:item.en.toLowerCase();
+      const a=anchor('',[...bookTrail,key],'shelfItem');
+      let name,note;
+      if(!spec){
+        a.append(art('folio-'+item.primary.id));
+        name=item.name;
+        note=meta(item.members.length+' 册',amount(item.members.flatMap(s=>s.rows)));
+      }else{
+        a.append(node('span','shelfCode',book&&book.id!=='yu'?key:String(i+1).padStart(2,'0')));
+        name=book?item.name:volumeName(item);
+        note=meta(book?'':modulesFor(item).length+' 大类',amount(item.rows));
+      }
+      const entry=node('span','shelfLabel'),title=node('strong','',name);
+      if(!spec)title.append(node('small','',item.en));
+      entry.append(title,node('span','',note));
+      a.append(entry,node('span','shelfArrow','›'));
+      grid.append(a);
+    });
+    section.append(grid);
+    return choices.length;
+  }
+
   const paneNames={all:"检索结果",books:"讲义",topics:"学习路线",listen:"磨耳朵",projects:"课程目录",saved:"我的收藏",recent:"最近访问"};
   let finder=false;
   function render(){
@@ -802,7 +885,7 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
     $('#find').setAttribute('aria-expanded',String(!$('#finder').hidden));
     $('#reset').hidden=!query.value;
     $('#cancelFind').hidden=lib;
-    query.placeholder=lib?'查找数学分析课号、标题或关键词':'输入课程、讲义、课号或关键词';
+    query.placeholder=lib?'按课号、标题或关键词查找讲义':'输入课程、讲义、课号或关键词';
     $('#facets').hidden=true;$('#kinds').hidden=!searching||lib;
     $('#routes').hidden=!routes;
     empty.hidden=true;cards.hidden=!home;
@@ -823,18 +906,7 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
       if(!count)setEmpty(activeTab==='saved'?'还没有收藏':'还没有访问记录',
         activeTab==='saved'?'点书签，可收藏课程、讲义和学习路线。':'打开过的学科、课程和讲义会出现在这里。','浏览学科',()=>changeTab('all'));
     }else if(lib){
-      const found=(searching?search(query.value).course:lessons.map(o=>({o}))).filter(v=>v.o.school==="P01");
-      count=found.length;
-      const list=node("section","block");
-      list.append(heading("数学分析与现代数学基础",count+" 课"));
-      for(const {o} of found){
-        const line=node("div","row");
-        line.dataset.key=o.uid;
-        line.append(node("span","code",o.code),link(o.title,$("#featureText").href.split("#")[0]+"#"+o.code,o,"primary"),bookmark(o));
-        list.append(line);
-      }
-      results.append(list);
-      if(!count)setEmpty("没有匹配的讲义","可以按课号、标题或关键词查找。","查看全部讲义",()=>changeTab("books"));
+      count=showBooks();
     }else{
       const groups=search(query.value),total=Object.values(groups).reduce((n,h)=>n+h.length,0);
       const tabs=[];
@@ -851,11 +923,12 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
     $('#status').textContent=home?families.length+' 个领域，'+spectra.length+' 谱':'显示 '+count+' 条结果';
   }
   function syncHash(push=false){
-    const hash=activeTab==='all'?'#home':activeTab==='topics'?'#routes/'+encodeURIComponent(routeId):'#'+activeTab;
+    const hash=activeTab==='all'?'#home':activeTab==='books'?bookHash():activeTab==='topics'?'#routes/'+encodeURIComponent(routeId):'#'+activeTab;
     if(location.hash===hash)return;
     try{history[push?'pushState':'replaceState'](null,'',hash)}catch{}
   }
   function changeTab(tab,push=true){
+    if(tab==='books'&&push)bookTrail=[];
     activeTab=tab;category=kind='all';limits={};filters={};shelf='全部';query.value='';finder=false;
     unfold(null);syncHash(push);render();window.scrollTo(0,0);
   }
@@ -952,7 +1025,7 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
       else foot.append(muted(share?"分享样例未附课程":"课程文件缺失"));
     }
     if(o.school==="yu") listen.clip(o);
-    if(o.school==="P01")foot.append(link("讲义阅读",$("#featureText").href.split("#")[0]+"#"+o.code,o,"minor"));
+    foot.append(link("讲义阅读",lectureUrl(o),o,"minor"));
     if (!o.plan && o.module) body.append(muted("所属单元 · "+o.module));
     if(!o.plan && o.summary) body.append(node("p","task",o.summary));
     if(o.extras.length){
@@ -1298,7 +1371,10 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
       const next=id==='new'?trail.find(p=>p.track):trail.find(p=>p.id===id);
       routeId=(next||trail[0]).id;
       changeTab('topics',false);
-    }else if(['saved','recent','books','listen','projects'].includes(key))changeTab(key,false);
+    }else if(key==='books'||key.startsWith('books/')){
+      bookTrail=key.split('/').slice(1);
+      changeTab('books',false);
+    }else if(['saved','recent','listen','projects'].includes(key))changeTab(key,false);
     else if(key==='new')changeTab('projects',false);
     else {changeTab('all',false);if(byId.has(key))open(byId.get(key))}
   }
