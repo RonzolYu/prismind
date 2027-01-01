@@ -1,0 +1,11 @@
+/* 电谱。P13、P14 共用，正文与图沿用讲义课程站的规则。 */
+@import url("P11.css");
+html[data-ink] :is(.thm,.eg,.look dt,.flow,.ref b,.qs h3,summary){font-family:var(--m-hei)}
+html[data-ink] :is(.thm p,.eg p,.qs p){font-family:var(--m-song)}
+html[data-ink] :is(.thm,pre){border-radius:0}
+html[data-ink] .thm{border-left-width:2px}
+html[data-ink] pre{background:var(--m-bg)}
+/* 正文用颜色名称指认曲线和卡诺图分组，暗色下只反转明暗，保留色相。 */
+html[data-ink] figure.pic.pic img{filter:none}
+html[data-ink=dark] figure.pic.pic img{filter:invert(1) hue-rotate(180deg) brightness(1.2)}
+html[data-ink=dark] .plate img{filter:grayscale(1) invert(1) brightness(1.55)}

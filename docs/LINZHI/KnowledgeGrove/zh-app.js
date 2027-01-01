@@ -346,11 +346,12 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
     const members=ids.map(id=>byId.get(id));
     return {type:"series",name,en,desc,members,group,primary:members[0],size:members.reduce((a,v)=>a+(v.plan?0:v.rows.length),0)};
   });
-  // A named local entry keeps project-level URLs and course progress intact.
+  // Match the home navigation for direct subject links, including future spectra.
+  for(const item of spectra){
+    const alias=item.en.toLowerCase();
+    if(!byId.has(alias))byId.set(alias,item.members.length===1?item.primary:item);
+  }
   const devShelf=spectra.find(item=>item.en==="DevScore");
-  if(devShelf)byId.set("devscore",devShelf);
-  const labretto=spectra.find(item=>item.en==="Labretto");
-  if(labretto)byId.set("labretto",labretto);
   function volumeCount(item){
     const plan=item.members.reduce((n,s)=>n+(s.plan?s.rows.length:0),0);
     return [item.size?item.size+" 课":"",plan?plan+" 条规划":""].filter(Boolean).join(" · ");
@@ -392,7 +393,7 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
       const intro=byId.get("zhi");
       if(intro)foot.append(button("码谱基础",()=>open(intro),"minor"));
       const project=byId.get("P26");
-      if(project)foot.append(link("知谱小站 · 实验与源码 ↗",project.site+"#lab",project,"go"));
+      if(project)foot.append(link("软件工程 · 交互实验 ↗",project.site+"#lab",project,"go"));
     }
   }
   function badge(o,text) {

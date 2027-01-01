@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>知谱 · 程谱</title>
+<style>
+:root{
+ --bg:#000;--fg:#fff;--ink:#e5f4ff;--secondary:#b6c0c7;--line:#31373b;--shade:#101315;
+ --song:SimSun,"宋体","Songti SC","STSong",serif;--hei:SimHei,"黑体","Heiti SC","STHeiti",sans-serif;
+ --fang:FangSong,"仿宋","STFangsong",var(--song);--code:Consolas,"Courier New",var(--hei);
+ color-scheme:dark;accent-color:var(--ink);background:var(--bg);color:var(--fg)
+}
+:root[data-theme=light]{--bg:#fff;--fg:#000;--ink:#091c2b;--secondary:#434d54;--line:#ccd5da;--shade:#edf7ff;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(90%,1320px);font:17px/1.85 var(--song);overflow-wrap:anywhere}
+::selection{background:var(--ink);color:var(--bg)}
+*{scroll-margin-top:24px}
+main:focus{outline:none}
+a,button,summary{cursor:pointer;text-decoration:none;color:inherit;text-underline-offset:5px}
+a:hover,button:hover,summary:hover,a[aria-current],.line{text-decoration:underline;text-decoration-thickness:1px}
+a:hover,button:hover,summary:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+button,input,textarea,select{color:inherit;background:transparent;font:inherit;border:0;padding:0;border-radius:0}
+button{font:15px/1.5 var(--hei);min-height:34px}
+textarea,input[type=search],input[type=text],select{border:1px solid var(--line);padding:10px;font:16px/1.65 var(--hei);min-width:0;max-width:100%}
+textarea{width:100%;display:block;margin:8px 0 20px;resize:vertical;font-family:var(--song);font-size:18px}
+input[type=range]{width:100%;margin:10px 0}
+select,option{background:var(--bg)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,3.1vw,49px);font-weight:400;line-height:1.4;text-wrap:balance;margin:18px 0}
+h2{font-size:clamp(21px,2vw,29px);line-height:1.55;font-weight:400}
+h3{font-size:18px;font-weight:600;line-height:1.6}
+p{margin:1em 0}
+small,.small,nav,.between,.meta,.links,button,.lessonrow small,.source,.rule,label,.actions,.badge{font:14px/1.65 var(--hei)}
+small,.small,.meta,.muted,.badge,.source,.lessonrow small{color:var(--secondary)}
+.big{font:20px/1.85 var(--fang);color:var(--ink)}
+.mono,.id,output{font:16px/1.6 var(--code);color:var(--ink);font-variant-numeric:tabular-nums}
+.between,nav,.links,.actions,.bar,.meta{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+.between,.bar{justify-content:space-between}
+nav{gap:9px clamp(12px,2vw,28px)}
+.bar{padding:17px 0;border-bottom:1px solid var(--line)}
+.bar a,.bar button{display:flex;align-items:center;min-height:36px}
+.brand{font-size:19px;font-weight:600}
+footer{margin:70px 0 25px;border-top:1px solid var(--line);padding-top:15px}
+#tone{font-size:14px}
+.spread{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(44px,8vw,132px);margin-top:clamp(44px,5vw,83px)}
+.cover{align-self:start;position:sticky;top:25px}
+.seal{display:flex;align-items:center;gap:28px;margin-bottom:18px}
+.seal svg{width:76px;height:76px;flex-shrink:0;color:var(--ink)}
+.seal .meta{display:block;letter-spacing:.04em;line-height:2}
+.cover h1{font-size:clamp(33px,3.35vw,53px);margin:22px 0}
+.cover p{line-height:1.8}
+.rule,.unit,.section{border-top:1px solid var(--line)}
+.rule{padding:13px 0;display:grid;grid-template-columns:55px 1fr;gap:10px}
+.rule span{font:16px/1.8 var(--song);color:var(--ink)}
+.rule b{font-weight:400;line-height:2;color:var(--secondary)}
+.actions{margin:24px 0;gap:14px 20px}
+.primary{display:inline-block;font:16px/1.45 var(--hei);background:var(--fg);color:var(--bg);padding:10px 21px;border:1px solid var(--fg)}
+.primary:hover,.primary[aria-pressed=true]{background:var(--bg);color:var(--fg);text-decoration:none}
+.shelf{min-width:0}
+progress{width:100%;appearance:none;display:block;height:3px;border:none;margin:12px 0 15px;background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--ink)}
+progress::-moz-progress-bar{background:var(--ink)}
+.unit>summary{display:flex;align-items:baseline;padding:18px 0;gap:16px;font:20px/1.55 var(--song)}
+.unit summary small{margin-left:auto;white-space:nowrap}
+.unit summary:after{content:'＋';font-size:15px}
+.unit[open] summary:after{content:'－'}
+.lessonrow{display:grid;align-items:baseline;grid-template-columns:44px minmax(0,1fr) auto;padding:9px 5px;gap:6px}
+.lessonrow .id{font-size:14px}
+.lessonrow b{font:16px/1.65 var(--song)}
+.lessonrow small{font-size:13px}
+.lessonrow:hover,.lessonrow[aria-current]{background:var(--shade)}
+.unit[open]{padding-bottom:12px}
+.reading{display:grid;grid-template-columns:minmax(218px,1fr) minmax(0,2.65fr);gap:clamp(35px,7vw,110px);margin:48px auto;max-width:1230px}
+.side{position:sticky;top:20px;max-height:calc(100vh - 45px);align-self:start;overflow:auto;scrollbar-width:thin}
+.side .unit summary{font-size:16px;gap:7px;padding:12px 0}
+.side .lessonrow{grid-template-columns:34px minmax(0,1fr);gap:4px;padding:7px 4px}
+.side .lessonrow b{font-size:14px}
+.side .lessonrow small{display:none}
+.side .lessonrow.done b:after{content:' ✓'}
+.side .links{margin-bottom:16px}
+.lesson,.article{min-width:0;font-size:clamp(17px,1.4vw,20px);line-height:1.95}
+.article{max-width:880px;margin:clamp(34px,5vw,78px) auto}
+.lesson .between{gap:8px}
+.goal{font:21px/1.7 var(--fang);color:var(--ink);margin:8px 0 22px}
+.links{gap:10px 17px}
+.tags{margin:22px 0 12px;gap:6px 16px}
+.tags button{font-size:14px;color:var(--ink)}
+.section{margin-top:32px;padding-top:26px}
+.lead{padding-top:7px;margin-top:12px}
+.example{margin-top:34px}
+.code{padding:20px 22px;background:var(--shade);margin:13px 0 21px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;line-height:1.7;font-size:clamp(14px,1.17vw,17px);font-family:var(--code);color:var(--ink);max-width:100%}
+.tip{border-left:2px solid var(--ink);padding-left:18px;font-family:var(--fang);font-size:1.03em}
+.tip b{font:15px var(--hei);color:var(--ink);margin-right:16px}
+.solution{border-block:1px solid var(--line);padding:11px 0;margin-bottom:24px}
+.solution summary{font:16px/2 var(--hei)}
+.solution p{margin:8px 0 14px}
+.source,.linkrow{display:block;padding:11px 0}
+.linkrow{border-bottom:1px solid var(--line);line-height:1.6}
+.linkrow small{display:block;margin:6px 0}
+.endnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:35px;padding-top:22px;border-top:1px solid var(--line);font-size:17px}
+.endnav a:last-child{text-align:right}
+.endnav small{display:block}
+#record{font:14px/1.8 var(--hei);white-space:pre-wrap;margin-top:16px}
+#record p{margin:8px 0;font:18px/1.75 var(--song)}
+#record article{padding:24px 0;border-top:1px solid var(--line)}
+dialog{background:var(--bg);color:var(--fg);border:1px solid var(--line);width:min(640px,94vw);padding:24px 27px;max-height:90dvh}
+dialog::backdrop{background:#202327aa}
+#term{margin:12px 0;width:100%}
+#hits{max-height:55dvh;overflow:auto}
+#hits a{padding-inline:5px}
+fieldset{border:none;margin:0;padding:0;min-width:0}
+.formgrid,.twins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(182px,100%),1fr));gap:16px 24px;margin:24px 0}
+.formgrid label{display:block}
+.formgrid output{float:right}
+#result{margin-top:28px}
+#result figure{margin:18px 0}
+.diagram{display:grid;gap:2px;background:var(--bg);margin:14px 0}
+.block{min-width:0;display:grid;align-items:center;justify-content:center;height:45px;font:15px var(--code);background:var(--shade);outline:1px solid var(--line)}
+.block.hot,.block[data-job=B]{color:var(--bg);background:var(--ink)}
+.block[data-job=C]{background:var(--secondary);color:var(--bg)}
+#lab table{border-collapse:collapse;width:100%;text-align:left;font:16px/1.8 var(--hei)}
+#lab th,#lab td{border-bottom:1px solid var(--line);padding:9px 4px}
+.twins section{padding:15px;border:1px solid var(--line)}
+.twins .actions{margin:9px 0}
+#sorted{display:flex;gap:6px;flex-wrap:wrap}
+#sorted span{padding:3px 8px;font:16px/1.55 var(--code);background:var(--shade)}
+#sorted span.hot{background:var(--fg);color:var(--bg)}
+@media(max-height:840px){.cover{position:static}}
+@media(max-width:960px){
+ .spread{gap:34px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+ .reading{gap:28px}
+ .cover{position:static}
+}
+@media(max-width:800px){
+ .spread,.reading{display:block;margin-top:34px}
+ .side{display:none}
+ .cover,.shelf{max-width:630px;margin-inline:auto}
+ .shelf{margin-top:34px}
+ .bar{gap:8px 20px}
+ .brand{font-size:17px}
+ .bar .links{gap:10px}
+ .bar .seriesTitle{display:none}
+ .big,.goal{font-size:19px}
+ .lesson h1,.article h1{font-size:30px}
+ .code{padding:15px}
+ .unit>summary{font-size:18px;gap:9px}
+}
+@media(max-width:540px){
+ .bar{display:block;padding:10px 0}
+ .bar .seriesTitle{display:block}
+ nav{justify-content:space-between;gap:3px}
+ nav button,#tone{font-size:14px}
+ .cover h1{font-size:32px}
+ .seal svg{width:57px;height:57px}
+ .seal{gap:17px}
+ .actions{gap:12px 17px}
+ .lessonrow{grid-template-columns:34px minmax(0,1fr) auto;padding-inline:2px}
+ .unit summary small{font-size:12px}
+ dialog{padding:14px}
+ .endnav{font-size:15px}
+ .endnav small{font-size:13px}
+ .bar .links{flex-wrap:nowrap}
+ .bar .brand{white-space:nowrap}
+}
+@media print{.bar,.side,footer,button,.endnav,textarea,.tags,.actions,.links{display:none!important}.reading,.spread{display:block}.cover{position:static}:root{--bg:#fff;--fg:#000;--ink:#000;--secondary:#313131;--shade:#f1f5f8;--line:#aaa;color-scheme:light}body{width:auto;font-size:11pt}.code{break-inside:avoid}}
+/* P24 与 P26 的实验结果和首课示例 */
+.studyChoices{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.studyChoices button{border:1px solid var(--line);padding:6px 12px;min-height:44px}
+.studyChoices [aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor;font-weight:bold}
+.sampleGrid,.metricPair,.workSteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sampleGrid,.workSteps{margin:20px 0;padding-block:18px;border-block:1px solid var(--line);font:16px/1.8 var(--hei)}
+.sampleGrid ul{margin:0}
+.sampleGrid .styled{list-style:none;padding:0}
+.sampleGrid .styled li{background:var(--shade);padding:6px 10px;margin-bottom:5px}
+.workSteps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.workSteps p{margin:8px 0 0}
+.workSteps summary{font-weight:bold}
+#lab.focusLab #result{margin-top:14px}
+.focusLab .taskNote{margin:10px 0;font:16px/1.7 var(--hei)}
+.focusLab #prediction{font-size:15px;padding:6px;min-height:42px;background:var(--bg)}
+.focusLab h3{margin:8px 0}
+.focusLab .diagram .block{height:36px}
+.focusLab .diagram .block:last-child{font-weight:bold;outline:2px solid currentColor;outline-offset:-2px}
+.focusLab .formgrid{grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0}
+.focusLab .formgrid label{font:16px/1.65 var(--hei)}
+.metricPair{gap:8px}
+.metricPair>div{padding:10px;background:var(--shade);font:16px/1.6 var(--hei);overflow-wrap:anywhere}
+.metricPair strong{display:block;font:600 20px/1.5 var(--code)}
+.focusLab .rankedTime{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.focusLab #sorted span{max-width:100%;overflow-wrap:anywhere}
+.focusLab #sorted .hot{text-decoration:underline;text-underline-offset:3px}
+.focusLab .formgrid output{font-variant-numeric:tabular-nums}
+@media(max-width:720px){
+ .sampleGrid,.workSteps{grid-template-columns:minmax(0,1fr);gap:8px}
+ .workSteps summary{padding:8px 0}
+ .sampleGrid .studyChoices{margin-top:0}
+ .article.focusLab{margin:20px auto}
+ .article.focusLab h1{font-size:26px;margin:12px 0}
+ .focusLab .big{font-size:16px;line-height:1.65;margin:10px 0}
+ .focusLab h3{font-size:18px}
+ .focusLab .studyChoices{gap:6px}
+ .focusLab .studyChoices button{padding:6px 8px;font-size:14px}
+ .focusLab .formgrid{gap:8px 14px}
+ .focusLab .formgrid label{font-size:15px}
+ .focusLab .taskNote{font-size:15px}
+ .metricPair>div{font-size:14px;padding:8px}
+ .metricPair strong{font-size:17px}
+}
+@media(max-width:360px){
+ .focusLab .studyChoices button{padding:6px 5px}
+}
+/* Shared study controls keep each chapter's light and dark palettes. */
+.bookline button,.lesson .links button[data-do=jump],.focusLab button,.feedback summary,.legacy summary,.solution summary,.workSteps summary{min-height:44px}
+.bookline button{white-space:nowrap}
+.legacy p{white-space:pre-wrap}
+.recordCount{display:flex;gap:6px 18px;flex-wrap:wrap;font:16px/1.7 var(--hei)}
+.recordCount span{white-space:nowrap}
+#journal label,.stats{font:16px/1.65 var(--hei)}
+#exercise{scroll-margin:12px}
+#exercise h2,.replay h2{font:400 clamp(20px,1.65vw,25px)/1.6 var(--song);margin:10px 0 18px}
+#exercise .actions,.replayNav{margin:16px 0;gap:12px 18px}
+#exercise .actions a,.feedback a,.replayNav a,.replay .between a{display:inline-flex;align-items:center;min-height:44px}
+.choices{display:grid;gap:10px}
+.option{display:grid;grid-template-columns:20px 20px minmax(0,1fr);align-items:baseline;gap:7px;cursor:pointer;min-height:50px;padding:12px 14px;border:1px solid var(--line);font:17px/1.68 var(--hei);color:var(--ink);text-align:left}
+.option input{width:18px;height:18px;align-self:start;margin:5px 0 0;cursor:inherit}
+.option:has(:checked),.option:hover,.option:focus-within{background:var(--shade);border-color:var(--ink)}
+.option[data-mark="漏选"]{border:1px dashed var(--ink)}
+.option strong,.option b,.feedback b{font:600 15px/1.5 var(--hei)}
+.option:has(:disabled){cursor:default}
+#exercise button:disabled{background:var(--shade);border-color:var(--line);color:var(--secondary);cursor:default}
+.feedback{margin-top:18px;padding:14px 18px;background:var(--shade);font:17px/1.7 var(--song);scroll-margin:18px}
+.feedback h3,.trace h3{font:600 18px/1.5 var(--hei);margin:0 0 6px}
+.feedback p,.trace p,.replay p{margin:.65em 0}
+.sampleTimes{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:6px 0 12px}
+.sampleTimes span{font:15px/1.7 var(--code);text-align:center;border:1px solid var(--line)}
+.sampleTimes span:nth-last-child(-n+2){border-color:var(--ink)}
+.gridInfo span{display:inline-block}
+.feedback summary{display:flex;align-items:center;font:15px/1.6 var(--hei);text-decoration:underline}
+.feedback summary:before{content:'＋　'}
+.feedback details[open] summary:before{content:'－　'}
+#exercise:focus,.feedback:focus{outline:none}
+#exercise:focus-visible,.feedback:focus-visible{outline:2px solid var(--ink)}
+.trace,.pathSteps,.verdict,.replay p,.replay .pair{font:16px/1.72 var(--hei)}
+.trace{margin:24px 0}
+.traceRow{width:100%;display:grid;grid-template-columns:1.55fr 1fr .85fr;text-align:center;align-items:center;min-height:44px;border-bottom:1px solid var(--line);font:16px/1.65 var(--hei)}
+.traceRow span:first-child{text-align:left}
+.traceRow[aria-pressed=true],.stops a[aria-current]{background:var(--ink);color:var(--bg);font-weight:bold;text-decoration:none}
+.pathSteps{padding-left:26px;margin:8px 0}
+.pathSteps li{padding:8px 0;border-bottom:1px solid var(--line)}
+#result .axis{margin:6px 0 14px;gap:1px}
+#result .axis .block{font-size:clamp(10px,2.55vw,15px);position:relative;outline:none}
+#result .axis .startJob:after{content:'';position:absolute;height:3px;bottom:-5px;background:var(--ink);width:100%}
+.focusLab input[type=range]{min-height:44px;margin:0}
+.focusLab .studyChoices{margin:8px 0}
+.focusLab .stats{display:block;margin:0 0 6px}
+.focusLab .twins{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}
+.twins h3{display:inline;margin-right:12px}
+.twins .mono{display:inline;font-size:16px}
+.twins .actions{gap:10px;margin:6px 0 0}
+.twins .primary{padding:6px 12px}
+.verdict:not(:empty){border-top:1px solid var(--line);margin-top:9px;padding-top:8px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.pair span{padding:10px;background:var(--shade);border-left:2px solid var(--ink)}
+.stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0 24px}
+.stops a{border:1px solid var(--line);text-align:center;font:16px/1.6 var(--hei);padding:7px}
+.replay{max-width:740px}
+.replay h1{font-size:clamp(26px,3vw,38px)}
+.replay .linkrow{margin:12px 0;font-size:16px;border-top:1px solid var(--line)}
+.replay code{font:15px/1.6 var(--code)}
+#acceptHint:not(:empty){padding:12px;margin-top:14px;background:var(--shade);font:16px/1.65 var(--hei)}
+@media(max-height:1000px){.cover{position:static}}
+@media(max-width:720px){
+ .sampleTimes{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .focusLab .gridInfo{font-size:17px;line-height:1.6}
+ .lesson .links a,.focusLab .between a{display:inline-flex;align-items:center;min-height:44px}
+ .lesson .links{row-gap:4px}
+ .lesson .example .between{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .bookline .unitTitle{display:none}
+ .bookline button,.bookline .small{font-size:15px}
+ .option{font-size:16px;grid-template-columns:18px 15px minmax(0,1fr);padding:10px 9px}
+ .feedback{padding:12px;font-size:16px}
+ #exercise .actions{margin:10px 0}
+ .focusLab .twins{grid-template-columns:1fr;gap:10px}
+ .twins section{padding:10px 12px}
+ .verdict,.pathSteps,.traceRow,.replay p{font-size:15px}
+ .pair{gap:6px;margin:8px 0}
+ .pair span{padding:7px}
+ .replay{margin:20px auto}
+ .replay h1{margin:14px 0}
+ .replay .stops a{font-size:15px;padding:6px 2px}
+ .replay .stops{margin:12px 0 16px}
+ .sampleGrid #demoList{min-height:140px}
+ .focusLab #prediction{min-height:44px}
+ .stats{font-size:15px}
+}
+@media(max-width:365px){
+ .recordCount{font-size:15px;column-gap:12px}
+ .traceRow{font-size:14px}
+ .twins .actions{gap:4px 12px}
+ .pair,.focusLab .stats,.twins .mono{font-size:14px}
+ .twins .primary{font-size:15px}
+ #result .axis .block{font-size:10px}
+}
+
+</style>
+</head>
+<body>
+<header class="bar"><div class="links"><a class="brand" id="back">知谱</a><span aria-hidden="true">/</span><a id="devscore" class="brand">程谱</a><a class="seriesTitle" href="#home"></a></div>
+<nav aria-label="本册导航"><a href="#home">课程</a><a href="#lab">实验</a><a href="#notes">笔记</a><a href="#refs">资料</a><button type="button" id="seek" aria-keyshortcuts="/">查找</button><button type="button" id="tone">亮色</button></nav></header>
+<main id="content" tabindex="-1"><noscript>请在启用 JavaScript 的浏览器中阅读。</noscript></main>
+<footer class="between"><span id="volume"></span><span id="local" role="status">作答、进度与笔记保存在本机浏览器</span></footer>
+<dialog id="find" aria-labelledby="finder"><div class="between"><h3 id="finder">查找本册</h3><button data-do="close">关闭　×</button></div>
+<input id="term" type="search" placeholder="课号、关键词、正文或示例代码" aria-label="检索词" autocomplete="off">
+<div class="small" id="matches" role="status"></div><div id="hits"></div></dialog>
+<script>
+'use strict';
+const D={"project":"P24","count":45,"title":"前端开发与交互设计","en":"FRONTEND DEVELOPMENT","subtitle":"从第一屏到可操作的界面","desc":"从浏览器和语义化页面开始，用 CSS、JavaScript、TypeScript、Vue 3 和 React 构造可操作的课程目录。","guide":"先用纸笔跟踪页面、事件与数据，做完 A 至 E 的原生页面，再学类型约束。G、H 是两条可对照的框架路线。I 单元使用第四册随附的真实小站。框架片段须在对应开发环境运行。","task":"做一张能用键盘查询的课程列表。分别给出等待、空结果、命中和失败时的反馈。用两个先后返回的请求验证列表不会退回旧结果。","prior":"零基础可从第一单元进入","terms":"前端 网页 网页设计 HTML CSS DOM 浏览器 JavaScript JS TypeScript TS Vue React 可访问性","lab":"网格实验","icon":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"10\" width=\"54\" height=\"43\" rx=\"3\"/><path d=\"M5 20h54M12 15h1m5 0h1M23 20v33M30 28h21M30 35h13M30 42h16M12 28h5M12 35h5\"/><\/svg>","units":[{"id":"A","title":"从地址栏到第一屏","lessons":[{"id":"A01","title":"浏览器拿到了什么","goal":"沿一次访问分清文档、样式、脚本和业务数据。","tags":["浏览器","文档","请求"],"body":["打开知谱小站，浏览器向服务器索取一份 HTML 文档。浏览器读到文档里的引用后，才知道还需哪些资源。CSS 规则控制元素怎样排列，JavaScript 程序响应输入、更新页面。三者可以分文件，因而可能各自成功或失败。","课程名可以写在文档里，也可以等脚本取得课程数据后再插入。判断采用哪种做法，先在开发者工具的网络面板查看文档响应，搜索一个课程名，再与元素面板里的页面结构比较。"],"caption":"还原一次模拟访问","code":"GET /index.html       200   text/html\nGET /site.css         200   text/css\nGET /catalog.js       200   text/javascript\nGET /api/lessons      503   application/json","explain":"假设文档只含标题和空列表，脚本只从最后一个地址取课。前三行足以显示排好版的标题。最后一行表示服务暂不可用，列表缺少数据，应留下重试入口。","trap":"文件传输成功只说明拿到响应。脚本内容写错时也可能显示 200。","question":"若文档直接写有三门课，样式文件返回 404，预计还能看到什么？","answer":"浏览器仍会解析三门课，采用默认样式和其他有效规则。若没有额外隐藏逻辑，文字仍可见。应先核对样式地址。","refs":[1,5],"requires":[],"summary":"沿一次访问分清文档、样式、脚本和业务数据。","keywords":["浏览器","文档","请求"]},{"id":"A02","title":"子目录里的相对路径","goal":"手算三种资源引用的最终地址，并识别站点迁移故障。","tags":["URL","相对路径","站点根目录"],"body":["通用资源定位符 URL 把协议、主机、端口和路径等信息组合起来。以网址里的路径为准，浏览器不知道服务器磁盘上有哪些文件夹。未指定 base 元素时，页面资源通常以文档地址为基准解析。","先看引用是否从斜杠开始。若是，则从当前站点根目录计算。对于普通相对路径，先保留基准地址末尾斜杠及其之前的部分，再逐段处理。一个点留在本层，两个点退一层。"],"caption":"把课程站放在 /school/ 下","code":"基准  https://demo.example/school/courses/a.html\n./icon.svg      → /school/courses/icon.svg\n../icon.svg     → /school/icon.svg\n/icon.svg       → /icon.svg","explain":"右列省略相同的协议和主机。若图片存于课程站公共目录 /school/，第二种写法命中。站点从域名根部移到子目录后，第三种写法仍指向域名根部。","trap":"路径末段没有扩展名，也可能被当作最后一个文件段移除。关键在末尾斜杠。","question":"基准路径分别是 /school 和 /school/，引用 css/a.css 各指向哪里？","answer":"第一种最后的 school 段被替换，得到 /css/a.css。第二种保留末尾斜杠前的目录，得到 /school/css/a.css。","refs":[2],"requires":["A01"],"summary":"手算三种资源引用的最终地址，并识别站点迁移故障。","keywords":["URL","相对路径","站点根目录"]},{"id":"A03","title":"页面为何会跳动","goal":"从样式、布局、绘制三个阶段解释一处阅读位置变化。","tags":["渲染","布局","绘制"],"body":["浏览器把 HTML 解析成文档对象模型，即 DOM 树，再结合样式规则决定哪些内容需要显示。布局阶段求位置和尺寸，绘制阶段记录背景、文字等怎样画出来，合成时再把各层按次序组合。","若题图实际高度要等文件到达后才知道，浏览器可能先按零高度安排后文。图片出现后，后文的起点改变。提前给图片设置正确的固有宽高，浏览器就有机会按宽高比预留空间。"],"caption":"给课程插图预留高度","code":"<img src=\"grid.png\" width=\"800\" height=\"400\"\n     alt=\"两列课程卡片在窄屏变成一列\">\nimg { width: 100%; height: auto; }","explain":"前两行放入文档，第三行放入样式表。假设图片比例与声明一致，容器内容宽 360 像素，图高为 360 × 400 ÷ 800，预留 180 像素。","trap":"内联图像可能在文字基线下方留白。测图本身高度时不要把整行高度算进去。","question":"同一张图在宽 600 像素的容器里被误写成正方形比例，加载后后文怎样移动？","answer":"加载前按正方形预留 600 像素，加载后按真实比例取 300 像素。若其他尺寸不变，后文上移 300 像素。","refs":[3,45],"requires":["A02"],"summary":"从样式、布局、绘制三个阶段解释一处阅读位置变化。","keywords":["渲染","布局","绘制"]},{"id":"A04","title":"脚本何时能读到按钮","goal":"用文档解析顺序解释查询结果，并安排初始化时机。","tags":["解析","defer","初始化"],"body":["浏览器按输入顺序构建文档。普通内联脚本执行时，后面的按钮可能还没有被解析。此时即使屏幕最终能显示按钮，脚本查询也只会得到表示缺失的 null。","对于外部经典脚本，defer 允许浏览器继续解析文档，等解析完成再按文档顺序执行。DOMContentLoaded 事件会等这些脚本执行完毕，通常不必等图片全部下载。适合在此之前绑定好基本操作。"],"caption":"在浏览器控制台核对输出","code":"<!doctype html>\n<html lang=\"zh-CN\">\n<title>课程试验<\/title>\n<script>console.log(document.querySelector('button'))<\/script>\n<button>查看课程<\/button>\n<script>console.log(document.querySelector('button'))<\/script>\n<\/html>","explain":"保存为 demo.html 后打开。两次查询都找第一个按钮。第一次记录 null，第二次记录按钮元素。差异来自查询时树中已经存在的节点。","trap":"给没有 src 的内联经典脚本加 defer 不会把它推迟到解析完成后。","question":"若要把两个脚本都移到头部，第二个必须使用第一个准备的数据，怎样安排？","answer":"把代码分别存入外部脚本，按依赖顺序用带 src 和 defer 的经典脚本标签引用。两者都在解析完成后按顺序执行，前提是第一个脚本同步准备数据。","refs":[41,3],"requires":["A03"],"summary":"用文档解析顺序解释查询结果，并安排初始化时机。","keywords":["解析","defer","初始化"]},{"id":"A05","title":"缓存命中与重新验证","goal":"根据响应首部和时间线区分直接复用与条件请求。","tags":["缓存","ETag","网络面板"],"body":["HTTP 缓存能保存先前的响应。对可缓存的 GET 请求，若副本仍新鲜且请求允许复用，浏览器可以直接取用。过了新鲜期后，浏览器手里仍可能保留正文和服务器给出的版本标记 ETag。","重新验证时，浏览器把旧标记放进 If-None-Match。资源未变，服务器可返回 304，浏览器继续用原正文。资源已变，服务器一般返回 200 和新内容。下例假定无中间缓存，初始年龄为零。"],"caption":"跟踪一份课程目录","code":"第 0 秒   GET /catalog.json\n           200   Cache-Control: max-age=60\n                 ETag: \"r3\"\n第 20 秒  再次进入目录\n第 75 秒  GET /catalog.json   If-None-Match: \"r3\"\n           304","explain":"第 20 秒可直接复用，第 75 秒发生一次网络往返，响应没有传输新正文。打开网络面板时保留缓存，观察传输大小和状态列。","trap":"强制刷新可能改变缓存行为。复现实验要保持访问方式一致。","question":"若服务器在第 10 秒把目录换成 r4，用户第 20 秒和第 75 秒各可能看到哪一版？","answer":"直接复用时第 20 秒仍是 r3。第 75 秒验证发现标记不匹配，成功响应会带回 r4 正文，浏览器才更新目录。","refs":[4,5],"requires":["A04"],"summary":"根据响应首部和时间线区分直接复用与条件请求。","keywords":["缓存","ETag","网络面板"]}]},{"id":"B","title":"能读、能填、能操作的页面","lessons":[{"id":"B01","title":"用标题组织课程目录","goal":"在不看排版的情况下，由标签还原页面层级。","tags":["HTML","标题层级","语义"],"body":["HTML 用元素标记内容承担的角色。一对标签通常包住内容，起始标签里可以写属性。浏览器解析这些标签，读屏软件也可以借助浏览器暴露的语义，让用户按标题或区域跳转。","先在纸上写阅读顺序。将全页主标题设为 h1，目录下的分区用 h2，再往下才是 h3。同等级课程适合放在同一个列表里。导航和主要内容分开标记，跳读时就能略过重复入口。"],"caption":"把目录放入文档主体","code":"<nav><a href=\"#list\">跳到在学课程<\/a><\/nav>\n<main>\n  <h1>知谱小站<\/h1>\n  <h2 id=\"list\">在学课程<\/h2>\n  <ul><li>路径解析<\/li><li>表单提交<\/li><\/ul>\n  <h2>近期完成<\/h2>\n  <p>暂时没有完成记录。<\/p>\n<\/main>","explain":"链接通过井号后的标识定位到在学课程。标题清单会按顺序列出一个一级标题和两个二级标题，即使关闭样式也能辨认关系。","trap":"把一段普通文字调大、加粗，并不会给它标题角色。字体大小可以稍后用样式单独调整。","question":"要在“在学课程”里增加“必修”“选修”，应分别用几级标题？“近期完成”呢？","answer":"两个新栏目同属于在学课程，用两个 h3，各接自己的列表。“近期完成”与“在学课程”平级，继续使用 h2。","refs":[6],"requires":[],"summary":"在不看排版的情况下，由标签还原页面层级。","keywords":["HTML","标题层级","语义"]},{"id":"B02","title":"选择链接还是按钮","goal":"根据用户操作的结果选择原生控件，检验键盘顺序。","tags":["链接","按钮","键盘"],"body":["进入另一课，用户往往希望复制地址、在新标签页打开或用后退键返回。带 href 的链接能表达这个目的。对当前页面执行动作，例如清空输入或重置筛选，按钮能传达动作的含义。","键盘操作先移动焦点，再激活选中的控件。在启用完整键盘导航的浏览器中，Tab 通常按文档次序前进，Shift 与 Tab 一起按会后退。看得见的焦点框能提示下一次按键会作用在哪里。"],"caption":"只用键盘走一遍","code":"<a href=\"a01.html\">进入第一课<\/a>\n<form>\n  <label>关键词 <input name=\"q\"><\/label>\n  <button type=\"reset\">重置筛选<\/button>\n<\/form>","explain":"在独立页面依次聚焦链接、输入框、按钮。输入“目录”，移到重置按钮后按空格，输入框恢复初始空值。链接聚焦时按回车才访问另一页。","trap":"表单中的普通 button 若省略 type，通常会触发表单提交。仅执行脚本动作时显式写 type=\"button\"。","question":"能否给普通 div 只加一次鼠标点击处理，让键盘用户也能像原生按钮一样使用？","answer":"不能。它通常不进入 Tab 顺序，也没有按钮角色和回车、空格激活规则。改用原生按钮，再给按钮绑定动作即可利用这些既有行为。","refs":[9,6],"requires":["B01"],"summary":"根据用户操作的结果选择原生控件，检验键盘顺序。","keywords":["链接","按钮","键盘"]},{"id":"B03","title":"一次搜索提交了哪些值","goal":"从表单控件推导查询参数，解释标签和字段名的分工。","tags":["表单","标签","查询参数"],"body":["搜索通常用 GET，请求把字段名与值编码后附到网址的查询部分。浏览器通过表单的 action 选择目标，通过各控件的 name 组成数据。没有 name 的文本输入即使看得见，值也不会跟随这次普通提交发出。","标签把人的问题和输入框联系起来。label 的 for 指向输入框的 id，点标签也能定位控件。字段名则应与服务端约定一致。两套名字可以不同。"],"caption":"读出地址栏里的查询","code":"<form method=\"get\" action=\"/api/lessons\">\n  <label for=\"term\">课程关键词<\/label>\n  <input id=\"term\" name=\"q\" value=\"A 01\">\n  <button type=\"submit\">查询<\/button>\n<\/form>","explain":"直接提交默认值，浏览器访问 /api/lessons?q=A+01。表单编码把空格表示为加号。在本书的练习服务上，浏览器直接显示返回的数据，稍后再学习把结果留在原页面。","trap":"占位提示会在输入时消失，不宜承担唯一的标签职责。id 在同一文档内也应唯一。","question":"把 id 改成 search，保留原 for 和 name，哪些行为发生变化？","answer":"请求仍含 q 字段，因为 name 没变。原标签找不到对应输入框，点它不能再聚焦该框。要把 for 同步改为 search。","refs":[7,42],"requires":["B02"],"summary":"从表单控件推导查询参数，解释标签和字段名的分工。","keywords":["表单","标签","查询参数"]},{"id":"B04","title":"把输入错误停在提交之前","goal":"用原生约束区分空值、格式不合和资源不存在。","tags":["约束验证","required","pattern"],"body":["若要直达某一课，可以要求课号由一个大写字母和两位数字组成。先给用户看示例，再把规则写成浏览器能检查的约束。required 负责拒绝空值，pattern 对非空文本做整串匹配。","方括号表示允许的字符范围，花括号给出前一项的重复次数。匹配成功只说明输入遵守了约定的写法。课程到底存在与否，还要查目录。使用这些约束时应选择支持 pattern 的文本类输入。"],"caption":"试填三种课号","code":"<form action=\"lookup.html\">\n  <label for=\"code\">课号，例如 A01<\/label>\n  <input id=\"code\" name=\"id\" required\n         pattern=\"[A-Z][0-9]{2}\">\n  <button>直达<\/button>\n<\/form>","explain":"按提交按钮时，空串触发必填提示，A1 因少一位数字而被拦下，Z99 可以发出请求。练习中只需观察是否发生导航，目标页可以另建。","trap":"浏览器可以完全不参与请求生成。服务端处理收到的课号时还要独立检查格式和课程范围。","question":"若允许 b03 这样的输入，又想在提交前挡住 b3 和 03，应怎样改？","answer":"把第一段换成 [A-Za-z]，保留 [0-9]{2} 和 required。后两项分别缺一位数字和首字母，均不能通过。查询前还需约定大小写如何统一。","refs":[8],"requires":["B03"],"summary":"用原生约束区分空值、格式不合和资源不存在。","keywords":["约束验证","required","pattern"]},{"id":"B05","title":"让读屏用户知道结果变了","goal":"为动态搜索设计一条简短的状态反馈，并保持输入焦点。","tags":["状态消息","焦点","读屏"],"body":["搜索结果可以在输入框下方更新，用户却可能一直停在输入处。仅改变列表颜色，使用读屏软件的人未必知道这次搜索已完成。可以在页面初次建立时就留下一个状态区域，再把简短的结果摘要写进去。","带 status 角色的区域具有礼貌播报语义。更新内容时，辅助技术通常等待合适时机再播报。输入焦点可以留在搜索框，用户仍可追加关键字。具体语音效果要在目标浏览器和读屏软件上试听。"],"caption":"只更新结果摘要","code":"<label>关键词 <input type=\"search\"><\/label>\n<p id=\"message\" role=\"status\"><\/p>\n<ul id=\"matches\"><\/ul>\n<script>\n  const note = document.querySelector('#message')\n  note.textContent = '找到 2 门课'\n<\/script>","explain":"前三行先建立结构，脚本示范一次文本写入。实际查询完成时再执行写入，并同步渲染两条结果。测试时输入框仍应能继续打字。","trap":"不要在每次按键后把焦点抢到第一条结果，也别把整份长目录当作播报消息。","question":"没有匹配课程和服务器暂时无响应，可以都写“找到 0 门课”吗？","answer":"不能。前者可写“没有匹配课程，请换词”，后者写“未能加载，稍后重试”。后者没有得到有效结果，不能推断集合为空。","refs":[10,9],"requires":["B04"],"summary":"为动态搜索设计一条简短的状态反馈，并保持输入焦点。","keywords":["状态消息","焦点","读屏"]}]},{"id":"C","title":"从一行样式到窄屏布局","lessons":[{"id":"C01","title":"谁决定课程标题的颜色","goal":"分清元素自身的层叠结果与从父元素继承的值。","tags":["选择器","层叠","继承"],"body":["CSS 规则把选择器和一组声明配在一起。选择器挑出元素，声明指定属性和值。类名以点号开头，两个选择器之间留空格表示后者需在前者的后代中出现。将下列规则写在样式文件里即可试验。","假定规则都来自作者、重要性相同、没有层和作用域差别，也没有行内样式或动画。对同一元素的同一属性，先比选择器优先级。类比元素名权重高，权重相同才按出现顺序取后者。"],"caption":"推演一处标题样式","code":"/* 对应 <main class=\"catalog\"><h2>在学<\/h2><\/main> */\n.catalog    { color: gray; }\n.catalog h2 { color: navy; }\nh2          { color: green; }\n.catalog h2 { color: black; }","explain":"直接命中 h2 的规则里，两个含类名的选择器胜过单个元素名，后来者胜出，标题为黑色。父元素的灰色没有参与这场比较。","trap":"继承值只在相应属性需要继承时进入该元素的取值过程。父元素选择器再强也不会自动覆盖子元素的明确声明。","question":"删掉两条含 .catalog h2 的规则，标题会变灰吗？再删掉 h2 规则呢？","answer":"先变绿，因为 h2 仍直接指定绿色。再删掉它，若没有其他颜色声明，color 默认继承，才会从父元素取得灰色。","refs":[11],"requires":[],"summary":"分清元素自身的层叠结果与从父元素继承的值。","keywords":["选择器","层叠","继承"]},{"id":"C02","title":"计算卡片真正占用的宽度","goal":"手算两种盒模型的边框盒宽，找出窄屏横向溢出的来源。","tags":["盒模型","内边距","边框"],"body":["普通块元素的盒子由内容、内边距和边框组成，外边距留在边框之外。默认的 content-box 模式把 width 解释为内容宽度。要知道左右边框之间占据多大空间，还需加上两侧内边距和边框。","切换为 border-box 后，声明的宽度通常已经包括内边距和边框，剩余空间分给内容。若边框和内边距本身超过指定宽度，内容宽度最低降至零，盒子仍可能比目标更宽。"],"caption":"把卡片塞进 320 像素的容器","code":".card {\n  width: 100%;\n  padding: 12px 16px;\n  border: 1px solid;\n  margin: 0;\n}\n.card { box-sizing: border-box; }","explain":"先注释最后一行。容器内容宽 320 像素，卡片边框盒宽为 320 + 32 + 2，达到 354。恢复最后一行后，边框盒宽 320，内容宽 286。","trap":"padding 用两个值时第一个管上下，第二个管左右。border-box 不会把外边距算进去。","question":"要在相同容器中让卡片左右各留 8 像素外边距，保持现有边框与内边距，应给多宽？","answer":"采用 border-box 并将宽度设为 calc(100% - 16px)，得到 304 像素。扣去 34 像素后内容宽 270，两边再各留 8 像素正好排下。","refs":[12],"requires":["C01"],"summary":"手算两种盒模型的边框盒宽，找出窄屏横向溢出的来源。","keywords":["盒模型","内边距","边框"]},{"id":"C03","title":"把多余宽度分给搜索框","goal":"计算一排控件的可用空间，解释输入框为何拒绝收缩。","tags":["Flexbox","主轴","最小宽度"],"body":["弹性布局适合一行中的控件分配。父元素设为 flex 后，直接子元素成为弹性项目。默认在普通横排页面中沿水平方向排列。先扣掉间距和不参与伸缩的控件，再考虑可伸缩项目。","flex 的三个值依次控制放大、收缩和基准尺寸。让查询按钮保持固定宽度，让输入框以零为基准领取剩余空间。控件还有默认最小尺寸，允许输入框缩小时需一并处理。"],"caption":"做一条能收窄的搜索栏","code":"/* .bar 的直接子元素依次为 input 和 button */\n.bar { display: flex; gap: 12px; }\n.bar > * { box-sizing: border-box; margin: 0; }\n.bar input { flex: 1 1 0; min-width: 0; }\n.bar button { flex: 0 0 72px; }","explain":"容器内容宽 360 像素时，输入框外边界可占 360 − 12 − 72，即 276 像素。若容器缩到 240 像素，在边框和内边距能排下时输入框剩 156 像素。","trap":"只设 flex-grow 无法消除内容最小宽度。过窄时还应换行或改用上下排列，保持按钮文字可读。","question":"在宽 400 像素的同一行里再放一个固定宽 64 像素的清空按钮，输入框剩多少？","answer":"三个项目之间有两道间距。400 减去 72、64 和两份 12，还剩 240 像素。若出现第三道间距，应检查是否多了其他项目。","refs":[13],"requires":["C02"],"summary":"计算一排控件的可用空间，解释输入框为何拒绝收缩。","keywords":["Flexbox","主轴","最小宽度"]},{"id":"C04","title":"网格列数由内容决定","goal":"用最小列宽与间距算出书架能排几列。","tags":["Grid","minmax","自适应"],"body":["二维课程目录需要不同行的卡片共享列边界。网格布局把容器分成轨道，子项通常按文档顺序依次填入。先选一张卡片仍能读清标题的最小宽度，再给相邻卡片固定间隔。","repeat 配合 auto-fit 让浏览器按可用宽度尝试尽量多的列，并折叠未使用的空轨道。minmax 给出最小值和最大值。例中上限 1fr 表示各列平分可用宽度中分给弹性轨道的部分。"],"caption":"让五门课自动换行","code":".shelf {\n  display: grid;\n  gap: 16px;\n  grid-template-columns:\n    repeat(auto-fit, minmax(min(100%, 200px), 1fr));\n}","explain":"在 650 像素宽的容器里，三列最低需要 600 加 32，四列至少要 848。因此排三列，每列宽 206，第二行两张卡沿用第一行的列宽。小于 200 像素时，内层 min 可把最小值降到容器宽。","trap":"网格轨道能收窄，超长且不能断行的内容仍可能越界。长网址可另设 overflow-wrap: anywhere。","question":"在相同容器中只剩两门课，每张卡会有多宽？","answer":"第三条轨道在所有行都为空，auto-fit 将它和相邻的多余间距折叠。扣除一道 16 像素间隔，每列分得 317 像素。","refs":[14],"requires":["C03"],"summary":"用最小列宽与间距算出书架能排几列。","keywords":["Grid","minmax","自适应"]},{"id":"C05","title":"用内容选择布局断点","goal":"从阅读宽度反推分栏条件，在临界宽度验证结果。","tags":["媒体查询","视口","响应式"],"body":["窄屏先把目录和正文排在上下两行，够宽再并排。选择断点时列出真正的空间需求。假定正文至少要 32rem，目录要 14rem，间隔 2rem，外侧左右各 1rem，合计 50rem。rem 是相对根元素字号的长度。","下面假设根字号等于浏览器初始字号，页面没有额外横向占用。实际移动页面还应在 head 中声明视口宽度跟随设备。媒体查询按视口判定，若阅读区放进另一条窄侧栏，需重新考察可用空间。"],"caption":"为目录预留一栏","code":"/* head 中另放 <meta name=\"viewport\"\n   content=\"width=device-width,initial-scale=1\"> */\nbody { margin: 0; }\n.reader { margin-inline: 1rem; }\n@media (min-width: 50rem) {\n  .reader { display: grid; gap: 2rem;\n            grid-template-columns: 14rem minmax(0, 1fr); }\n}","explain":"初始字号为 16 像素时，在 799 和 800 像素各试一次。前者上下排列，后者进入双栏。继续用较大字号核对标题有没有遮挡。","trap":"用样式把视觉顺序颠倒，键盘焦点和朗读顺序未必跟着变。先保证源文档顺序合理。","question":"目录要加宽到 17rem，正文最小宽度和间距不变，断点怎样调整？","answer":"增加的 3rem 也要算进总宽，断点为 53rem。初始字号为 16 像素时对应 848 像素，测试时同时检查 847 和 848 像素。","refs":[15],"requires":["C04"],"summary":"从阅读宽度反推分栏条件，在临界宽度验证结果。","keywords":["媒体查询","视口","响应式"]}]},{"id":"D","title":"用 JavaScript 描述课程数据","lessons":[{"id":"D01","title":"从输入框取出的数字","goal":"用类型和转换顺序预测一次页码计算的结果。","tags":["JavaScript","类型","转换"],"body":["JavaScript 中可以用 const 给值起名，之后不能给同一名字重新赋值。若要在计算过程中改变所指的值，可以用 let 声明。等号右边先求值，再把结果放到左边的名字下。用浏览器控制台就能试验本单元的短程序。","用户输入的页码常以字符串进入程序。加号遇到字符串时可能做拼接。要做数值计算，先检查输入再用 Number 转换。三个等号用于严格比较，字符串和数字即使看起来相同也会被区分。"],"caption":"为什么第 2 页之后跳到第 21 页","code":"const input = '2'\nconst page = Number(input)\nconsole.log(input + 1)\nconsole.log(page + 1)\nconsole.log(page === input)","explain":"控制台依次得到字符串 21、数字 3 和布尔值 false。第一行输出把字符 2 和字符 1 接在一起，第二行才是加一，最后一行比较两种不同类型。","trap":"Number('') 和 Number('   ') 都得到 0。若空白意味着未填写，应先调用 trim 去除首尾空白再检查长度。","question":"只接受正整数页码，' 4 '、'3.5' 和 'x' 经转换后怎样判定？","answer":"先去空白并拒绝空串。对转换结果 n 检查 Number.isInteger(n) && n > 0。4 通过，3.5 不是整数，x 转成 NaN 也不能通过。","refs":[16],"requires":[],"summary":"用类型和转换顺序预测一次页码计算的结果。","keywords":["JavaScript","类型","转换"]},{"id":"D02","title":"把完成条件写成函数","goal":"用形参、分支和返回值区分未开始、进行中和已完成。","tags":["函数","条件","返回值"],"body":["函数把可重复的计算和一次具体输入分开。声明时括号里写形参，调用时传入实参。return 立即结束当前调用并交还一个值。把无课程的情况放在最前面处理，能避免把零门中完成零门误判为全部完成。","先约定输入为非负整数，且已完成数不超过总数。下面的箭头函数用两个参数计算显示文字。if 括号里的条件为真才执行随后的语句，其余情况继续往下读。"],"caption":"给目录生成状态","code":"const statusOf = (done, total) => {\n  if (total === 0) return '暂无课程'\n  if (done === 0) return '未开始'\n  if (done === total) return '已完成'\n  return '进行中'\n}\nconsole.log(statusOf(2, 5))","explain":"带入 2 和 5，前三项判断都为假，最后返回“进行中”。同样调用两次，没有改动外部记录，便于独立检验每一条分支。","trap":"只在函数内部打印文字，调用者拿不到那个字符串。走到函数末尾没有明确返回值时，得到 undefined。","question":"若要识别 done 大于 total 的异常，应在何处加入判断？用一组数说明。","answer":"在所有已有判断之前加入 if (done > total) return '数据异常'。输入 1 和 0 时若先处理零门，就会把矛盾数据错当作空目录。","refs":[16],"requires":["D01"],"summary":"用形参、分支和返回值区分未开始、进行中和已完成。","keywords":["函数","条件","返回值"]},{"id":"D03","title":"一组记录和一门课","goal":"用对象、数组与循环按课号定位记录，处理未找到的情况。","tags":["对象","数组","遍历"],"body":["对象把有关联的字段打包在一起，点号后写属性名。数组则给一组元素安排从零开始的位置。课程编号属于课程自身，数组位置取决于当前排列。用户重新排序后，保存的课程编号仍能用于定位。","依次检查数组中的每一项，一旦找到目标就返回该项。只有走完整个数组还没有匹配，才有依据回答没有。约定函数在找不到时返回 null，调用者可以据此显示缺失提示。"],"caption":"按编号读出一门课","code":"const rows = [{id:'A01', done:true}, {id:'A02', done:false}]\nfunction lookup(list, id) {\n  for (const row of list) {\n    if (row.id === id) return row\n  }\n  return null\n}\nconsole.log(lookup(rows, 'A02'))","explain":"先检查 rows[0]，编号不匹配，进入下一轮。第二项匹配，返回包含 id 和 done 的整个对象。没有再次复制对象，修改返回值的属性也会影响数组中的记录。","trap":"把 return null 写在循环内第一次失败之后，第一项以后所有记录都会被漏掉。","question":"查 A03 后立即读取 .done 有什么问题？如何区分找不到和未完成？","answer":"查找返回 null，直接读属性会抛错。先把结果记为 row，若 row === null 就显示“课程不存在”，其余情况才读取 row.done。","refs":[16,17],"requires":["D02"],"summary":"用对象、数组与循环按课号定位记录，处理未找到的情况。","keywords":["对象","数组","遍历"]},{"id":"D04","title":"过滤、映射与局部更新","goal":"从同一份列表计算可见标题，在不改动原记录的情况下更新完成状态。","tags":["filter","map","展开语法"],"body":["filter 给每个元素做真假判断，保留通过的原元素。map 用回调函数的返回值构造等长的新数组。把筛选和投影分开，既能保留用于保存的完整记录，也能得到用于阅读的简短标题列表。","更新某一项时，遍历原数组，未命中的对象可以继续复用。对命中的对象用展开语法复制一层属性，再写入新值。条件表达式的问号前是判断，后面依次是真、假两种结果。"],"caption":"先记录旧列表，再生成新列表","code":"const rows = [\n  {id:'A01', title:'访问', done:false},\n  {id:'A02', title:'路径', done:false}\n]\nconst next = rows.map(x =>\n  x.id === 'A01' ? {...x, done:true} : x)\nconst titles = next.filter(x => !x.done).map(x => x.title)\nconsole.log(titles)","explain":"next 的第一项有了新对象，第二项仍与旧数组共享。感叹号取反，筛选只留下未完成的第二项。最后打印只含“路径”的数组，旧列表里两项仍未完成。","trap":"对象展开是浅复制。若课程内还含嵌套的笔记对象，改笔记时也应复制那一层。","question":"把展开语法写成 {done:true, ...x}，本例最终会有哪些标题？","answer":"同名字段由后出现的值覆盖，原来的 done 为 false，会覆盖前面的 true。因此两门课都被保留，依次得到“访问”和“路径”。","refs":[17,16],"requires":["D03"],"summary":"从同一份列表计算可见标题，在不改动原记录的情况下更新完成状态。","keywords":["filter","map","展开语法"]},{"id":"D05","title":"将筛选逻辑移出页面","goal":"组织两个浏览器模块，验证导入路径和函数边界。","tags":["模块","import","export"],"body":["一个页面可以同时包含读取控件、计算结果和刷新列表三类代码。先把不依赖页面的计算放进独立文件，调用时传入数组和关键词，返回结果。测试这段逻辑就不需要先造一个输入框。","模块中的名字默认留在模块内部。用 export 公开需要复用的函数，再在入口文件中用 import 按名字引入。相对导入路径根据发起导入的模块地址解析。下列注释分隔两个实际文件。"],"caption":"搭建第一个可复用模块","code":"// search.js\nexport function select(rows, q) {\n  const term = q.trim().toLowerCase()\n  return rows.filter(x => x.title.toLowerCase().includes(term))\n}\n// main.js\nimport {select} from './search.js'\nconsole.log(select([{title:'Web 入门'}], ' WEB '))","explain":"把两文件与 HTML 放在同一目录，在 HTML 里写 <script type=\"module\" src=\"./main.js\"><\/script>。通过本地 HTTP 服务打开，忽略首尾空白和大小写后会匹配一条。","trap":"浏览器对本地文件模块有限制。若双击 HTML 后导入受阻，应通过本地服务试验，或将普通无导入示例粘进控制台。","question":"把 main.js 移到 js 子目录，另一个文件不动，需要改哪两处？","answer":"文档里的入口地址改为 ./js/main.js，入口内的导入改为 ../search.js。前者从文档出发，后者从子目录退一层。","refs":[18,16],"requires":["D04"],"summary":"组织两个浏览器模块，验证导入路径和函数边界。","keywords":["模块","import","export"]}]},{"id":"E","title":"让界面响应操作与网络","lessons":[{"id":"E01","title":"把结果变成真实节点","goal":"从一组课程生成列表，并验证二次刷新不会重复追加。","tags":["DOM","节点","文本"],"body":["把 DOM 看成一棵可修改的对象树。先写一个空的 <ul id=\"rows\"><\/ul>，脚本在该元素建立后用选择器取得它。函数每次接收完整的可见课程，负责让列表与这份数据一致。","创建元素只会得到一个新节点，它还没有进入页面。先把标题赋给文本属性，再把节点集合放进列表。replaceChildren 用传入的节点替换全部旧子节点，调用时三个点号把数组逐项展开为参数。"],"caption":"刷新同一个容器","code":"const list = document.querySelector('#rows')\nfunction render(rows) {\n  const nodes = rows.map(row => {\n    const li = document.createElement('li')\n    li.textContent = row.title\n    return li\n  })\n  list.replaceChildren(...nodes)\n}","explain":"第一次传入两门课会产生两个 li，第二次只传一门课就只留下一个。标题若含 <b>，用户看到的是这三个字符。浏览器不会把它解释成加粗标签。","trap":"整批替换会移除旧节点。若列表里有正被编辑的输入框，需保留相应节点或妥善恢复选择和焦点。","question":"若把最后一行改成 list.append(...nodes)，连续调用两次 render([]) 能清空旧列表吗？","answer":"不能。空数组展开后追加零个节点，原内容仍在。用无参数的 replaceChildren() 才会移除所有子节点。","refs":[19,17],"requires":[],"summary":"从一组课程生成列表，并验证二次刷新不会重复追加。","keywords":["DOM","节点","文本"]},{"id":"E02","title":"一处监听多枚按钮","goal":"利用事件冒泡找回被点击课程，区分触发点和监听点。","tags":["事件","冒泡","委托"],"body":["假定每门课的操作区是一个带有 data-id 属性的按钮，按钮中还有图标和标题。点击内部图标时，事件先指向那个具体元素，随后在冒泡路径上经过按钮和列表。把监听器安装在稳定的列表上，新插入的按钮也能参与。","事件对象的 target 指向触发位置，currentTarget 指向正在执行监听器的节点。用 closest 从触发元素向上找最近的目标按钮，再确认它属于此列表。dataset 可以读出自定义数据属性。"],"caption":"区分按钮和空白处","code":"// 列表里有 <button data-id=\"A01\"><b>完成<\/b><\/button>\nconst list = document.querySelector('#rows')\nlist.addEventListener('click', event => {\n  if (!(event.target instanceof Element)) return\n  const button = event.target.closest('button[data-id]')\n  if (!button || !list.contains(button)) return\n  console.log(button.dataset.id)\n})","explain":"点粗体文字，触发点是 b，向上找到按钮，打印 A01。点列表空白处时没有对应按钮，提前结束。替换列表内部内容后监听器仍在。","trap":"替换整个列表元素会一起移除原有监听点。只更新列表内部节点，或者重新绑定监听器。","question":"若直接读取 event.currentTarget.dataset.id，为何点击不同课程可能都得到 undefined？","answer":"监听器绑定在同一份列表上，currentTarget 永远是列表。课程编号存在各自的按钮上，应先通过触发点定位目标按钮再读取。","refs":[20,19],"requires":["E01"],"summary":"利用事件冒泡找回被点击课程，区分触发点和监听点。","keywords":["事件","冒泡","委托"]},{"id":"E03","title":"等待一次异步操作","goal":"按执行先后排列同步代码、等待后的代码和结果回调。","tags":["Promise","async","await"],"body":["Promise 代表一次异步计算。它可以兑现一个值，也可以因错误被拒绝。async 函数调用后返回 Promise。函数内部遇到 await 时暂停本次执行，让当前外层代码继续。","即使等待的值已经就绪，恢复执行也要排到当前同步代码之后。用 then 登记成功时要做的事，就能把实际结果交给后面的操作。"],"caption":"给四次输出排序","code":"async function readCount() {\n  console.log('开始')\n  const count = await Promise.resolve(3)\n  console.log('收到')\n  return count\n}\nreadCount().then(n => console.log(n))\nconsole.log('继续')","explain":"先同步打印“开始”。函数暂停，外部登记回调并打印“继续”。等待结束后打印“收到”，返回 3，函数的 Promise 兑现，随后回调打印 3。","trap":"把 readCount() 直接拿去加一时，拿到的是代表未来结果的对象。应在 then 回调内计算，或在另一个 async 函数内先等待。","question":"若 Promise.resolve(3) 改为 Promise.reject(new Error('断线'))，成功回调还会运行吗？","answer":"不会。等待处抛出错误，未捕获时 readCount 返回的 Promise 被拒绝。“收到”也不会出现。给调用链添加 catch 回调即可显示失败原因。","refs":[22],"requires":["E02"],"summary":"按执行先后排列同步代码、等待后的代码和结果回调。","keywords":["Promise","async","await"]},{"id":"E04","title":"从搜索接口取课","goal":"构造含特殊字符的查询，并分别处理响应状态和响应内容。","tags":["Fetch","查询编码","JSON"],"body":["知谱小站约定，向 /api/lessons 传入 q，成功时返回课程数组。用 URLSearchParams 处理查询字段，避免关键词里的加号或与号被误当作分隔符。示例假设页面和接口部署在同一来源下。","fetch 等到响应首部可用时，就可以交给程序一个响应对象。收到 404 等响应仍可能正常兑现 Promise。先检查 ok，再调用 json 读取并解析正文。转换后的值还须符合应用约定。"],"caption":"查找含加号的标题","code":"async function search(q) {\n  const query = new URLSearchParams({q})\n  const res = await fetch('/api/lessons?' + query)\n  if (!res.ok) throw new Error('HTTP ' + res.status)\n  const rows = await res.json()\n  if (!Array.isArray(rows)) throw new Error('缺少列表')\n  return rows\n}","explain":"search('C++') 发出 q=C%2B%2B。若得到 200 和 []，搜索成功且无匹配。若接口返回 503，则在读取正文之前抛错。调用者可以分别展示空目录和重试提示。","trap":"204 属于成功状态却没有正文。上面的读取逻辑要求成功时返回含数组的 JSON，因此接口不能随意改发 204。","question":"接口返回 200 和一段登录页 HTML，程序停在哪一步？如何查证？","answer":"状态检查会通过，json 解析 HTML 时失败。查看网络面板的最终地址、内容类型和响应开头，核对是否发生了登录重定向。","refs":[21,50],"requires":["E03"],"summary":"构造含特殊字符的查询，并分别处理响应状态和响应内容。","keywords":["Fetch","查询编码","JSON"]},{"id":"E05","title":"让最新一次查询胜出","goal":"构造响应乱序的时间线，防止过期的成功和错误覆盖界面。","tags":["异步","竞态","请求序号"],"body":["连续输入两个关键词可能启动两次搜索。第一次查询数据多，第二次先返回。若回调只管把自己的结果画出来，最终页面可能显示旧词的课程。需要明确规定只有最近开始的查询可以改变当前结果。","为每次查询分配递增序号，暂停以前把本次序号保存为局部常量。恢复时与共享的最新序号比较。沿用上节的 search 和第一节的 render，并假设 note 指向一个状态段落。"],"caption":"对成功与失败使用同一规则","code":"let last = 0\nasync function refresh(q) {\n  const id = ++last\n  try {\n    const rows = await search(q)\n    if (id === last) { render(rows); note.textContent = '已更新' }\n  } catch { if (id === last) note.textContent = '请重试' }\n}","explain":"先调用 refresh('网')，再调用 refresh('网页')。第二次完成时 2 等于 2，可以更新。第一次随后失败，1 不等于 2，其错误提示也被忽略。","trap":"序号比较不会终止已发出的下载。若还想减少无用传输，可以为 fetch 传入可取消信号。","question":"若清空关键词只执行 render([])，在途查询仍可能填回列表。如何处理？","answer":"清空时先把 last 增加一，再清空列表和提示。所有尚未返回的查询都持有较小序号，因此不能再改写界面。","refs":[21,22],"requires":["E04"],"summary":"构造响应乱序的时间线，防止过期的成功和错误覆盖界面。","keywords":["异步","竞态","请求序号"]}]},{"id":"F","title":"用 TypeScript 检查接口约定","lessons":[{"id":"F01","title":"类型检查能拦下什么","goal":"识别一处实参类型错误，分清检查阶段和运行阶段。","tags":["TypeScript","静态检查","编译"],"body":["JavaScript 函数可能接受任何类型的实参。TypeScript 允许把参数的要求写在名字后面，在运行前检查调用位置。下面的函数要求已完成数为数字，也承诺返回数字。读类型时先看输入，再看括号之后的输出。","可以在 TypeScript Playground 中开启严格模式试验。若本地已经安装编译器，可把示例存为 count.ts，执行末行注释中的命令。noEmit 只检查文件，不写出 JavaScript。"],"caption":"拦下一次意外的拼接","code":"function nextCount(n: number): number {\n  return n + 1\n}\nnextCount(2)\nnextCount('2')\n// tsc --strict --noEmit count.ts","explain":"第二次调用会得到类型诊断。去掉引号后两次调用都符合约定。若仅抹去标注并执行原始错误调用，JavaScript 会得到字符串 21，这解释了诊断的价值。","trap":"类型注解在通常的编译输出中会消失。它无法替应用程序检查刚从网络读到的值。","question":"把参数改成 any 能消除诊断。还保留了什么保护？","answer":"any 放行了字符串实参，n + 1 的结果也不再受有效检查。返回值即使标成 number 也可能与实际值不符。应保留数字约束，在调用前验证输入。","refs":[46,24],"requires":[],"summary":"识别一处实参类型错误，分清检查阶段和运行阶段。","keywords":["TypeScript","静态检查","编译"]},{"id":"F02","title":"一条课程记录的形状","goal":"为课程数组定义字段类型，区分只读输入和可修改副本。","tags":["类型别名","对象类型","只读数组"],"body":["项目中多个函数需要同一种记录。用 type 给结构起名，把课程编号和标题标为字符串，完成情况标为布尔值，版本标为数字。函数只要接收到具有这些必需字段且类型兼容的对象，就能使用相应属性。","列表只用于统计时，可以在参数上写 readonly，限制函数通过该参数改动数组结构。数组元素的属性仍受各自声明控制。若连课程字段也不应改动，还要给记录本身增加只读约束。"],"caption":"为完成数统计标注类型","code":"type Lesson = {\n  id: string\n  title: string\n  done: boolean\n  version: number\n}\nfunction count(rows: readonly Lesson[]) {\n  return rows.filter(x => x.done).length\n}","explain":"回调参数 x 会被推断成 Lesson，返回类型由 length 推断成 number。两条记录的 done 分别为 true 和 false 时，只保留第一项，得到 1。","trap":"数字类型并不承诺是合法版本号。负数和小数也属于 number，范围与整数性仍要验证。","question":"在 count 里写 rows.push(item) 和 rows[0].done = true，哪一项受 readonly 数组约束？","answer":"push 改变数组结构会被拒绝。若第一项存在，改它的 done 仍符合当前类型。想限制字段改写可把参数改成 readonly Readonly<Lesson>[]。","refs":[24],"requires":["F01"],"summary":"为课程数组定义字段类型，区分只读输入和可修改副本。","keywords":["类型别名","对象类型","只读数组"]},{"id":"F03","title":"界面一次处于一种状态","goal":"用带标签的联合类型排除“加载失败却展示新结果”的组合。","tags":["联合类型","字面量","收窄"],"body":["分别设置 loading、error 和 rows 容易留下互相矛盾的值。先规定这里的界面策略为每次查询只显示一种状态，再把允许的情况各写成一种对象类型。竖线表示一个值可以属于其中任意一种。","每个分支都有 kind 字段，其值是确定的字符串字面量。检查这个字段，编译器就能缩小候选范围，允许读取只存在于对应分支的属性。下面沿用上一讲定义的 Lesson。"],"caption":"把状态转换成一行提示","code":"type View =\n  | {kind:'loading'}\n  | {kind:'failed', message:string}\n  | {kind:'ready', rows:Lesson[]}\nfunction label(v: View) {\n  if (v.kind === 'loading') return '正在查询'\n  if (v.kind === 'failed') return v.message\n  return '找到 ' + v.rows.length + ' 门课'\n}","explain":"前两个分支都提前返回，最后一行只有 ready 能到达。成功且数组为空时得到“找到 0 门课”，失败时不会把错误伪装成零条结果。","trap":"若产品要求刷新时仍显示旧结果，就要显式增加携带旧列表的状态。类型应当跟随真实交互设计。","question":"给联合类型再加一个 {kind:'idle'}，原函数最后一行为什么会报错？","answer":"排除前两种后还有 idle 和 ready。前者没有 rows。补一个判断，在 idle 时先返回“请输入关键词”，余下路径又只剩 ready。","refs":[25,24],"requires":["F02"],"summary":"用带标签的联合类型排除“加载失败却展示新结果”的组合。","keywords":["联合类型","字面量","收窄"]},{"id":"F04","title":"让查找保留具体类型","goal":"用泛型约束实现可用于课程和章节的共用查找函数。","tags":["泛型","约束","undefined"],"body":["课程和章节都有编号，却有不同的附加字段。如果函数只承诺返回“含一个 id 的对象”，调用者便无法通过类型看出返回的课程还有标题。泛型参数 T 可以在本次调用里记住实际传入的元素类型。","extends 指明函数所依赖的最少结构。这里要求每项都能提供字符串编号，因此能比较 x.id。查找也可能失败，返回值用 T 与 undefined 的联合表示。用之前要排除未找到的情况。"],"caption":"把输入和输出联系起来","code":"function byId<T extends {id:string}>(\n  rows: readonly T[], id: string\n): T | undefined {\n  for (const x of rows) if (x.id === id) return x\n  return undefined\n}\nconst hit = byId([{id:'A', title:'浏览器'}], 'A')\nif (hit) console.log(hit.title)","explain":"T 从数组推断出 id 和 title 两个字段。若传的是带 pages 字段的章节数组，成功结果保留 pages，函数体无需关心页数。","trap":"泛型约束要求每项有编号，不能证明编号唯一。重复时，当前实现只交还第一项。","question":"传入 [{id:3, title:'搜索'}] 并用字符串 '3' 查找，为什么会被拒绝？","answer":"数字编号不符合约束，且严格比较下 3 与 '3' 不等。若双方约定字符串编号，先在数据入口将合法数字转换为字符串，再查找。","refs":[26,25],"requires":["F03"],"summary":"用泛型约束实现可用于课程和章节的共用查找函数。","keywords":["泛型","约束","undefined"]},{"id":"F05","title":"给网络数据设一道检查","goal":"用运行时检查将未知的完成状态收窄到可使用的形状。","tags":["unknown","类型谓词","运行时"],"body":["接口返回的值由另一个程序生成。先按 unknown 接收，读取属性之前逐步排除不合格输入。JavaScript 对 null 求 typeof 也会得到 object，因此必须额外排除 null，再使用 in 检查属性。","下面只验证本次界面用到的两个字段。类型谓词 x is Progress 表示函数返回真时，调用方可以按 Progress 使用 x。使用较新的 TypeScript 和 ES2015 以上标准库即可试验。"],"caption":"验证来自 JSON 的进度片段","code":"type Progress = {done:boolean, version:number}\nfunction valid(x: unknown): x is Progress {\n  if (!x || typeof x !== 'object') return false\n  return 'done' in x && typeof x.done === 'boolean'\n    && 'version' in x && typeof x.version === 'number'\n    && Number.isSafeInteger(x.version) && x.version >= 0\n}","explain":"输入 {done:false, version:0} 可以通过。输入 {done:'false', version:0} 会在布尔类型检查处失败。若要渲染完整课程，还需检查课号和标题。","trap":"写下类型谓词不等于证明了它。若函数错误地总返回真，调用者仍会信任这份承诺。","question":"为什么不能把 version 的存在检查简化为判断它的真假？给出两种反例。","answer":"版本零在布尔判断下为假，却是合法初始值。字符串 '2' 判断为真，却不符合数字约定。要分别检查属性、类型及取值。","refs":[25,24],"requires":["F04"],"summary":"用运行时检查将未知的完成状态收窄到可使用的形状。","keywords":["unknown","类型谓词","运行时"]}]},{"id":"G","title":"Vue 3 的响应式课程目录","lessons":[{"id":"G01","title":"把按钮接到响应式状态","goal":"在单文件组件中解释状态变化如何反映到文本和按钮上。","tags":["Vue","ref","模板"],"body":["本单元使用 Vue 3 组合式 API。可在 Vue 官方演练场的 App.vue 中替换内容，或在已配置 Vue 的本地项目中打开同名组件。单文件组件把脚本和模板写在一起，由工具转换为浏览器可执行的代码。","ref 创建一个可追踪的状态容器。脚本中用 .value 访问其值，模板里引用顶层 ref 会自动解包。双花括号显示表达式结果，@click 在用户激活按钮时调用指定函数。"],"caption":"切换一门课的完成状态","code":"<script setup>\nimport { ref } from 'vue'\nconst done = ref(false)\nfunction toggle() { done.value = !done.value }\n<\/script>\n<template>\n  <button @click=\"toggle\">{{ done ? '已学' : '未学' }}<\/button>\n<\/template>","explain":"初次渲染读取假值，显示“未学”。点击一次把值改为真，Vue 会安排一次界面更新。再点一次恢复假值。程序不需要查询或改写按钮节点。","trap":"状态赋值后界面更新会被批量安排。若要读更新后的节点尺寸，可从 vue 引入 nextTick，在异步函数内先等待它完成。","question":"已知 toggle 连续同步调用两次，初值为真，更新结束后用户会看到什么？","answer":"第一次取反得到假，第二次又得到真。最终显示“已学”，中间值不保证单独显示一帧。","refs":[27,28],"requires":[],"summary":"在单文件组件中解释状态变化如何反映到文本和按钮上。","keywords":["Vue","ref","模板"]},{"id":"G02","title":"用计算属性筛选目录","goal":"从原列表和关键词导出结果，在清空输入时恢复所有课程。","tags":["计算属性","筛选","v-model"],"body":["检索页至少有两项独立输入，即完整的课程列表和用户当前填写的关键词。匹配列表由两者决定。把它写成 computed，就只需维护原始输入。Vue 会跟踪取值时读取的响应式依赖，并在依赖未变时复用计算结果。","文本输入用 v-model 绑定关键词。下例展示脚本主体和模板片段，放入上节相应区域。从 vue 引入 ref 和 computed，删除分隔用的注释即可试验。"],"caption":"观察筛选结果的数量","code":"const q = ref('')\nconst rows = ref(['表单', '网格', '网关'])\nconst hits = computed(() =>\n  rows.value.filter(x => x.includes(q.value.trim())))\n// 下列两行放进 template\n<label>检索 <input v-model=\"q\"><\/label>\n<p>共 {{ hits.length }} 门<\/p>","explain":"初始空串能匹配全部三项。输入“网”后只剩两项，再输入“格”剩一项。清空输入后又得到三项，因为筛选没有改写原列表。","trap":"不要在计算属性内部给 q 赋值或发出请求。计算时引入额外状态变化，会使一次读取的结果依赖读取顺序。","question":"输入“网”后给原数组追加“网络”。是否要手动重新赋值给 hits？","answer":"不需要。执行 rows.value.push('网络') 会改变被追踪的数组。模板下次读取计算结果时匹配三项，界面随之更新。","refs":[29,43],"requires":["G01"],"summary":"从原列表和关键词导出结果，在清空输入时恢复所有课程。","keywords":["计算属性","筛选","v-model"]},{"id":"G03","title":"排序后草稿跟谁走","goal":"为重复渲染的课程选择稳定键，在重排时保留正确的行身份。","tags":["v-for","key","列表"],"body":["课程行可能含有临时输入，例如尚未提交的笔记。若列表发生排序，框架需要知道原来的哪个节点代表现在的哪门课。用 v-for 逐项产生节点，配合绑定的 key 把节点身份与数据身份联系起来。","键只需在同一组兄弟节点中唯一，而且同一门课跨次渲染应当保持相同。冒号是 v-bind 的缩写，表示取表达式的值。假设 rows 是装有两条课程对象的 ref，下面写在模板中。"],"caption":"换序后检查未保存的输入","code":"<button @click=\"rows.reverse()\">倒序<\/button>\n<ul>\n  <li v-for=\"x in rows\" :key=\"x.id\">\n    <label>{{ x.title }} <input><\/label>\n  <\/li>\n<\/ul>","explain":"先把“重看”写进 A01 的输入框，再将 A01、A02 倒序。稳定键让原来的 A01 行连同输入框移到第二位。若用索引作键，第一位的输入可能错误地留给 A02。","trap":"行被过滤掉并卸载后，键不能代替笔记存储。需要跨卸载保留时，应以课号为键另存草稿。","question":"若写成 key=\"x.id\" 少了冒号，两行会得到什么？应怎样修正？","answer":"两行都取字面量 x.id，键冲突。加回冒号使它分别求出两项的编号，并核对数据中确实没有重复课号。","refs":[30],"requires":["G02"],"summary":"为重复渲染的课程选择稳定键，在重排时保留正确的行身份。","keywords":["v-for","key","列表"]},{"id":"G04","title":"一行课程如何通知父组件","goal":"用输入属性传入课程，用自定义事件传回操作意图。","tags":["组件","props","emit"],"body":["当目录行包含标题、状态和按钮时，可以把它抽成单独的 LessonRow.vue。父组件保留完整列表，通过属性交给每行一条记录。子组件只需知道展示什么、用户做了什么，不必知道怎样写回服务器。","在子组件的 script setup 中用 defineProps 声明输入，用 defineEmits 声明允许发出的事件。两者由编译器处理。触发事件时附上课号，父组件才能确定是哪一项发生变化。"],"caption":"编写 LessonRow.vue","code":"<script setup>\ndefineProps({ row: { type: Object, required: true } })\nconst emit = defineEmits(['finish'])\n<\/script>\n<template>\n  <button @click=\"emit('finish', row.id)\">\n    完成 {{ row.title }}\n  <\/button>\n<\/template>","explain":"父组件导入子组件后写 <LessonRow :row=\"item\" @finish=\"save\" />。若 item.id 为 A03，点击按钮会让父组件的 save 收到 A03，父组件可在成功后刷新对应记录。","trap":"对象属性可能共享引用。子组件直接写 row.done 会绕开父组件的保存逻辑，失败时很难恢复一致状态。","question":"若目录与侧栏都显示完成数，计数该放在哪里？","answer":"由两者共同的父组件维护课程列表并计算完成数，再向下传递。行组件只发出请求，避免两个组件分别累加造成偏差。","refs":[31],"requires":["G03"],"summary":"用输入属性传入课程，用自定义事件传回操作意图。","keywords":["组件","props","emit"]},{"id":"G05","title":"用侦听器推迟搜索","goal":"在关键词变化时安排查询，并清理尚未触发的旧计时器。","tags":["watch","防抖","清理"],"body":["本地筛选可以直接由计算属性完成。远程查询会产生外部操作，可以用 watch 侦听搜索词。在 script setup 里从 vue 引入 ref 和 watch，用上节表单的方式把 q 连到输入框。先用打印代替网络，便于数清触发次数。","每次输入后等 300 毫秒再运行，期间又输入就取消上一个计时器。watch 回调第三个参数允许登记清理函数。下一次回调执行前会清理上次安排，侦听器停止时也会清理。"],"caption":"只在停顿后打印关键词","code":"const q = ref('')\nwatch(q, (value, old, onCleanup) => {\n  const timer = setTimeout(() => {\n    console.log(value.trim())\n  }, 300)\n  onCleanup(() => clearTimeout(timer))\n})","explain":"若输入事件在第 0、100、230 毫秒依次发生，且每次回调及时执行，前两个计时器均被取消。最终只打印第三个值，约在第 530 毫秒或更晚。","trap":"计时器已经执行并启动请求后，clearTimeout 无法撤回请求。仍要用取消信号或序号控制返回结果。","question":"用户第 0 毫秒输入“网”，第 500 毫秒输入“网页”，若计时器按时执行，会查询几次？","answer":"两次。第一项约在第 300 毫秒已执行，第二项约在第 800 毫秒执行。防抖只合并彼此间隔短于延迟的输入。","refs":[32,43],"requires":["G04"],"summary":"在关键词变化时安排查询，并清理尚未触发的旧计时器。","keywords":["watch","防抖","清理"]}]},{"id":"H","title":"React 的组件与状态","lessons":[{"id":"H01","title":"用 JSX 描述一行课","goal":"根据组件收到的属性推演最终的文本和元素结构。","tags":["React","JSX","props"],"body":["在 React 中，函数组件根据输入返回界面描述。首字母大写的标签用来引用自定义组件，小写标签表示内置元素。JSX 允许在 JavaScript 里书写类似标签的表达式，需用支持 JSX 的环境运行，例如 React 文档的在线演练区。","父组件传入的属性统称为 props。下面用参数解构分别取出 title 和 done。在标签内用花括号求 JavaScript 表达式的值，可以让同一组件根据不同数据生成不同文字。"],"caption":"渲染一门已完成的课程","code":"function Course({title, done}) {\n  return <li className=\"row\">\n    {title} · {done ? '已学' : '待学'}\n  <\/li>\n}\nexport default function App() {\n  return <ul><Course title=\"网格\" done={true} /><\/ul>\n}","explain":"将代码作为 App.jsx 的主体。外层组件返回列表，内层组件贡献一个列表项，显示“网格 · 已学”。页面上不会多出一个名为 Course 的实际元素。","trap":"done=\"false\" 传入的是非空字符串，在条件表达式中会被当作真。传布尔值应写 done={false}。","question":"想在列表里再展示一门未学的“表单”，要复制 Course 函数吗？","answer":"无需复制。把 <Course title=\"表单\" done={false} /> 放到已有 Course 标签之后、结束 ul 之前。两行各自收到独立属性。","refs":[33,49],"requires":[],"summary":"根据组件收到的属性推演最终的文本和元素结构。","keywords":["React","JSX","props"]},{"id":"H02","title":"为什么点一次只加一","goal":"对比传入新值和传入更新函数的两种状态调用。","tags":["useState","状态快照","队列"],"body":["从 react 引入 useState，在函数组件最外层调用，会得到本次渲染的状态值和请求更新的设置函数。一次渲染生成的事件处理器读取当时的值。调用设置函数后，该处理器已经捕获的变量并不会自动改变。","若下一状态依赖前一次运算的结果，可以传入更新函数。React 按队列依次计算，每个函数取得上一个结果。更新函数应只返回新值，不要在内部发送网络请求。"],"caption":"一次点击记录两道正确答案","code":"import {useState} from 'react'\nexport default function Score() {\n  const [n, setN] = useState(0)\n  function addPair() {\n    setN(x => x + 1)\n    setN(x => x + 1)\n  }\n  return <button onClick={addPair}>答对 {n} 题<\/button>\n}","explain":"第一次点击时队列先把 0 变成 1，再把 1 变成 2。若两行都写 setN(n + 1)，它们读到的 n 都是零，于是两次都要求把状态设为 1。","trap":"onClick 需要收到一个稍后调用的函数。写成 onClick={addPair()} 会在渲染期间立即执行。","question":"当前 n 为 5，先执行 setN(n + 2)，再执行 setN(x => x * 2)，显示多少？","answer":"先把待处理状态替换为 7，第二项以 7 为输入得到 14。交换顺序时先算出 10，随后又会被从原快照算出的 7 覆盖。","refs":[34,35],"requires":["H01"],"summary":"对比传入新值和传入更新函数的两种状态调用。","keywords":["useState","状态快照","队列"]},{"id":"H03","title":"让输入和列表共享关键词","goal":"用受控输入更新唯一的查询状态，并在渲染时求匹配数量。","tags":["受控输入","共享状态","状态提升"],"body":["搜索框和统计文字都关心当前关键词。把这个值放在它们最近的公共父组件中，两个位置就能从同一轮渲染取得相同输入。若继续拆分子组件，父组件可以把值和修改它的回调分别传下去。","受控输入的 value 来自状态。用户编辑时，onChange 读取控件的新值并立即请求更新。下一轮渲染再计算可见课程，不需要另外维护一个可能过时的计数值。"],"caption":"输入“网”后更新数量","code":"import {useState} from 'react'\nexport default function Catalog() {\n  const [q, setQ] = useState('')\n  const rows = ['网络', '网格', '脚本']\n  const hits = rows.filter(x => x.includes(q.trim()))\n  return <label>查课 <input value={q}\n    onChange={e => setQ(e.target.value)} />\n    找到 {hits.length} 门课<\/label>\n}","explain":"空字符串匹配三项，输入“网”后重新计算得到两项。再输入“格”，结果缩小为一项。删除所有文字后数量自动回到三。","trap":"只传 value 而不更新它，页面会把输入框恢复为原来的值。关键词初值宜用空字符串，以保持输入始终受控。","question":"想增加一个清空按钮，是否需要同时重置查询、列表和数量？","answer":"只要在按钮回调里调用 setQ('')。列表由原数组筛选得到，数量由列表长度得到，两者都会在随后的渲染中重新计算。","refs":[37,44],"requires":["H02"],"summary":"用受控输入更新唯一的查询状态，并在渲染时求匹配数量。","keywords":["受控输入","共享状态","状态提升"]},{"id":"H04","title":"只改动被选中的那一课","goal":"为列表选择稳定的键，用新数组表达一条记录的变化。","tags":["不可变更新","列表","key"],"body":["课程的完成情况存入状态数组后，每次渲染都应该能依赖当时的值。直接修改元素再把原数组交还给设置函数，既破坏旧快照，又可能因引用未变而看不到更新。改用 map 保留未命中的记录。","下列代码放在函数组件内部，rows 和 setRows 来自 useState，初始值为有唯一课号的课程数组。渲染列表时，key 帮助 React 在排序前后对应同一项。点击回调再把课号交给更新函数。"],"caption":"反转一门课的状态","code":"function toggle(id) {\n  setRows(prev => prev.map(x =>\n    x.id === id ? {...x, done: !x.done} : x))\n}\nreturn <ul>{rows.map(x =>\n  <li key={x.id}><button onClick={() => toggle(x.id)}>\n    {x.title} · {x.done ? '已学' : '未学'}\n  <\/button><\/li>\n)}<\/ul>","explain":"若 A01 和 A02 都未学，点击 A02 后得到新数组。A01 仍引用原对象，A02 是完成情况为真的新对象。原数组里的 A02 没有改变。","trap":"每次渲染临时生成随机键，会让行反复卸载和重建，行内输入与焦点可能丢失。","question":"若收到两条同名但课号不同的课程，能用标题作为键并按标题切换吗？","answer":"不能。两行会有相同的键，更新条件也会同时命中两条。用唯一课号分别完成渲染识别和更新匹配即可。","refs":[36,33],"requires":["H03"],"summary":"为列表选择稳定的键，用新数组表达一条记录的变化。","keywords":["不可变更新","列表","key"]},{"id":"H05","title":"为远程查询清理旧结果","goal":"根据依赖变化推演 Effect 的建立、清理与下一次建立。","tags":["useEffect","依赖","清理"],"body":["渲染时可以直接计算本地筛选结果。若组件要随着已提交的关键词改变而同步外部搜索结果，可以用 Effect。下面假设 search 为模块中定义的稳定异步函数，q 是已提交的关键词，两个设置函数来自 useState。","从 react 引入 useEffect，把示例放在函数组件顶层。提交界面后，Effect 开始查询。q 变化后，框架会清理上一次 Effect，再建立新的一次。每次建立都有自己的一份局部变量。"],"caption":"旧请求返回时忽略数据","code":"useEffect(() => {\n  let active = true\n  setError('')\n  setRows([])\n  search(q).then(\n    data => { if (active) setRows(data) },\n    () => { if (active) setError('查询失败') })\n  return () => { active = false }\n}, [q])","explain":"提交“网格”后又提交“按钮”。第一次清理完成后，“网格”请求的 active 永远为假。即使它返回得更晚，也不能覆盖此次查询的记录或错误。","trap":"清理标志只阻止写回。它不会取消服务器已接收的工作。开发环境的严格模式还可能额外建立和清理一次，以检查副作用。","question":"若把依赖数组改成空数组，首次加载后再提交新关键词会怎样？","answer":"正常保持挂载时，这个 Effect 不会因新关键词而重新建立。页面可能继续显示首次查询结果。应保留 q，并核对使用的其他响应式依赖。","refs":[38,21],"requires":["H04"],"summary":"根据依赖变化推演 Effect 的建立、清理与下一次建立。","keywords":["useEffect","依赖","清理"]}]},{"id":"I","title":"测试与知谱小站联调","lessons":[{"id":"I01","title":"先检验纯函数","goal":"用固定样例验证筛选规则，区分没有匹配和抛出异常。","tags":["单元测试","断言","边界"],"body":["测试的第一步是写明输入与预期。沿用 D05 的 select，它只按标题搜索，忽略首尾空白和大小写。选两条能区分结果的标题，再检验无匹配和空关键词。每个断言都应当能指出对应的规则。","把 D05 的搜索模块单独保存为 search.mjs。另建 search.test.mjs 写入下列内容。在具备测试运行器的 Node.js 环境中执行 node --test search.test.mjs。测试模块从文件中导入函数，整个过程不需要浏览器。"],"caption":"为筛选模块写第一个测试","code":"import {test} from 'node:test'\nimport assert from 'node:assert/strict'\nimport {select} from './search.mjs'\ntest('按标题筛选', () => {\n  const rows = [{title:'Web'}, {title:'网络'}]\n  assert.deepEqual(select(rows, ' WEB '), [rows[0]])\n  assert.deepEqual(select(rows, '无'), [])\n  assert.deepEqual(select(rows, ''), rows)\n})","explain":"第一条断言检查匹配到的是指定记录，第二条检查空结果用数组表示，第三条检查空查询保留两项。若删除 trim，第一条会失败。","trap":"仅断言返回一项可能错过返回了错误课程的缺陷。要比较数据内容，不能仅比较条数。","question":"若测试函数意外修改原数组，最后一个断言为什么可能仍通过？","answer":"预期值 rows 也指向被改动的数组。测试前保存独立副本，以副本作为预期，并在调用后单独断言原输入仍与副本相等。","refs":[48,18],"requires":[],"summary":"用固定样例验证筛选规则，区分没有匹配和抛出异常。","keywords":["单元测试","断言","边界"]},{"id":"I02","title":"把页面接到本机服务","goal":"在网络面板中核对来源、查询参数和响应结构，定位一次联调故障。","tags":["联调","同源","CORS"],"body":["可直接阅读下方请求记录。若在本机运行示例，进入含 server.py 的目录，以 Python 3.10 或更高版本启动。保持终端运行，从浏览器访问服务给出的地址。页面和接口都由同一服务提供，页面里的根路径会指向它。","比较来源时要看协议、主机和端口。若单独在另一端口启动前端，请求根路径会先发到前端服务器。即使写成后端的完整网址，浏览器读取跨源响应时也会检查服务端给出的许可。"],"caption":"确认一条课程查询","code":"python server.py\n浏览器打开  http://127.0.0.1:8765/\n搜索 A01\nGET /api/lessons?q=A01\n200  [{\"id\":\"A01\",\"title\":\"从点击到请求\",\"done\":false,\"version\":0}]","explain":"末行是新建数据库时的预期响应，旧记录可能已有其他版本。按课号只得到一条记录。网络面板若显示 200 却返回 HTML，应先确认请求地址有没有误指向前端首页。","trap":"localhost 与 127.0.0.1 即使访问同一台电脑，浏览器看到的主机名也不同。","question":"把页面改从 5173 端口打开，仍然按根路径查询，收到 404。先检查什么？","answer":"先看实际请求的端口。若是 5173 且未配置代理，接口根本没有到达 8765。用小站提供的首页重新试验，或明确配置开发代理。","refs":[23,5],"requires":["I01"],"summary":"在网络面板中核对来源、查询参数和响应结构，定位一次联调故障。","keywords":["联调","同源","CORS"]},{"id":"I03","title":"两扇窗口争写同一条进度","goal":"让服务返回一次版本冲突，并为用户保留重新决定的机会。","tags":["PUT","版本冲突","进度"],"body":["打开两个小站窗口，同时查询 A01。两者都读到同一版记录。用户点击完成按钮时，客户端发送目标布尔值和读取时的版本号。服务仅在版本仍匹配时写入，并把版本加一。版本已变时返回 409 和当前记录。","下列函数的参数 row 来自查询，调用者等待它返回后，根据 conflict 决定是否显示冲突提示。无论哪种情况都用服务端返回的记录重新绘制按钮，避免继续持有已经失效的版本。"],"caption":"发送期望状态和原版本","code":"async function save(row) {\n  const res = await fetch('/api/progress/' + row.id, {\n    method: 'PUT',\n    headers: {'Content-Type':'application/json'},\n    body: JSON.stringify({done:!row.done, version:row.version})\n  })\n  if (!res.ok && res.status !== 409) throw Error('请核对进度')\n  return {conflict:res.status === 409, row:await res.json()}\n}","explain":"在两窗均显示版本 0 时让甲先提交，乙随后提交。甲得到 200 和版本 1，乙携带版本 0 得到 409，数据库仍为版本 1。展开“请求记录”核对。","trap":"若网络中断，界面没有收到回执，不能据此认定写入失败。重新读取后再决定下一步。","question":"乙收到 409 后直接对最新记录调用 save，为什么危险？","answer":"甲已经完成，最新 done 为真。函数会取反并把课程改回未学。先展示最新状态，询问用户是否仍要改动，避免多做一次相反操作。","refs":[47,21],"requires":["I02"],"summary":"让服务返回一次版本冲突，并为用户保留重新决定的机会。","keywords":["PUT","版本冲突","进度"]},{"id":"I04","title":"用浏览器验收搜索行为","goal":"编写一条从输入到结果的端到端测试，避免依赖固定等待秒数。","tags":["Playwright","端到端","定位器"],"body":["在已装好 Playwright Test 和对应浏览器的项目里，新建 tests/search.spec.js。让小站继续在 8765 端口运行。下面的测试通过控件的标签与角色查找元素，尽量贴近使用者感知到的名称。","小站打开时会发出一次查询。先等初始结果，再输入足以唯一确定课程的编号。Playwright 的网页断言可以在时限内重复检查，等待真实反馈出现。测试结束后再查看失败原因或报告。"],"caption":"填写查询并检查结果","code":"import {test, expect} from '@playwright/test'\ntest('按课号找课', async ({page}) => {\n  await page.goto('http://127.0.0.1:8765/')\n  const state = page.getByRole('status')\n  await expect(state).toHaveText('找到 3 课')\n  await page.getByLabel('课名或课号').fill('B01')\n  await page.getByRole('button', {name:'查询'}).click()\n  await expect(state).toHaveText('找到 1 课')\n})","explain":"在示例数据库中执行 npx playwright test tests/search.spec.js。初次加载全部三项，输入 B01 后缩减到一项。这个测试能检查提交动作，但还没证明选中的课程正确。","trap":"等待固定一秒会拖慢快速环境，在慢速环境仍可能过早读取。尽量等待可验证的界面结果。","question":"怎样在最后增加一个断言，使错误地返回 A01 也会被发现？","answer":"在最后一条断言之后追加 await expect(page.getByRole('listitem')).toContainText('验证多窗口进度')。一项结果的标题必须与 B01 对应。","refs":[39],"requires":["I03"],"summary":"编写一条从输入到结果的端到端测试，避免依赖固定等待秒数。","keywords":["Playwright","端到端","定位器"]},{"id":"I05","title":"让失败路径也能重复演练","goal":"拦截一次查询，验证错误反馈以及重新查询后的恢复。","tags":["模拟接口","恢复","回归"],"body":["把真实服务器停掉，连网页本身也可能无法加载。要单独观察查询失败，只替换课程接口的一次响应。使用上节的页面和测试环境，在页面导航之前注册请求路由，便能控制首次自动查询。","下列代码替换上一节测试函数体。times 设为 1，拦截器在第一次匹配后退出。首个响应故意给出 503，页面应出现失败提示。第二次由用户操作重新发起，正常的本地服务应接手。"],"caption":"模拟一次暂时不可用","code":"await page.route('**/api/lessons*', r =>\n  r.fulfill({status:503, json:{error:'暂不可用'}}),\n  {times:1})\nawait page.goto('http://127.0.0.1:8765/')\nconst notice = page.getByRole('status')\nawait expect(notice).toContainText('查询失败')\nawait page.getByRole('button', {name:'查询'}).click()\nawait expect(notice).toHaveText('找到 3 课')","explain":"第一次失败被明确显示，第二次返回全部课程。这两处断言合起来，才检验了从故障状态回到可用状态的过程。若第二次也失败，检查拦截次数和真实服务。","trap":"拦截器只能验证页面如何处理约定的回复。服务是否真的按约定返回 JSON，还要通过真实联调和服务测试核对。","question":"若首次响应改成 200 和空数组，第一条断言应怎样调整？","answer":"改为期待“没有匹配的课程”。空数组表示查询成功，不能提示服务器故障。保留再次查询成功的断言，继续验证用户能从空结果恢复。","refs":[40,39],"requires":["I04"],"summary":"拦截一次查询，验证错误反馈以及重新查询后的恢复。","keywords":["模拟接口","恢复","回归"]}]}],"sources":[["MDN · 网站如何工作","https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"],["MDN · 相对地址解析","https://developer.mozilla.org/en-US/docs/Web/API/URL_API/Resolving_relative_references"],["MDN · 浏览器如何渲染页面","https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"],["MDN · HTTP 缓存","https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"],["Chrome DevTools · 查看网络活动","https://developer.chrome.com/docs/devtools/network"],["WAI · 页面结构","https://www.w3.org/WAI/tutorials/page-structure/"],["WAI · 表单标签","https://www.w3.org/WAI/tutorials/forms/labels/"],["MDN · 表单验证","https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation"],["WAI · 键盘交互","https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/"],["W3C · 状态消息","https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"],["MDN · 层叠与继承","https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts"],["MDN · 盒模型","https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model"],["MDN · 弹性布局","https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts"],["MDN · 网格布局","https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts"],["MDN · 响应式设计","https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design"],["MDN · JavaScript 指南","https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"],["MDN · 数组","https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"],["MDN · JavaScript 模块","https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"],["MDN · DOM","https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction"],["MDN · 事件冒泡","https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling"],["MDN · Fetch","https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"],["MDN · Promise","https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"],["MDN · 跨源资源共享","https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"],["TypeScript · 常用类型","https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"],["TypeScript · 类型收窄","https://www.typescriptlang.org/docs/handbook/2/narrowing.html"],["TypeScript · 泛型","https://www.typescriptlang.org/docs/handbook/2/generics.html"],["Vue 3 · 快速上手","https://cn.vuejs.org/guide/quick-start.html"],["Vue 3 · 响应性基础","https://cn.vuejs.org/guide/essentials/reactivity-fundamentals.html"],["Vue 3 · 计算属性","https://cn.vuejs.org/guide/essentials/computed.html"],["Vue 3 · 列表渲染","https://cn.vuejs.org/guide/essentials/list.html"],["Vue 3 · 组件基础","https://cn.vuejs.org/guide/essentials/component-basics.html"],["Vue 3 · 侦听器","https://cn.vuejs.org/guide/essentials/watchers.html"],["React · 快速入门","https://zh-hans.react.dev/learn"],["React · 状态快照","https://zh-hans.react.dev/learn/state-as-a-snapshot"],["React · 队列化一系列状态更新","https://zh-hans.react.dev/learn/queueing-a-series-of-state-updates"],["React · 更新状态中的数组","https://zh-hans.react.dev/learn/updating-arrays-in-state"],["React · 在组件间共享状态","https://zh-hans.react.dev/learn/sharing-state-between-components"],["React · 使用 Effect 同步","https://zh-hans.react.dev/learn/synchronizing-with-effects"],["Playwright · 编写测试","https://playwright.dev/docs/writing-tests"],["Playwright · 模拟接口","https://playwright.dev/docs/mock"],["MDN · DOMContentLoaded","https://developer.mozilla.org/en-US/docs/Web/API/Document/DOMContentLoaded_event"],["MDN · 发送表单数据","https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data"],["Vue 3 · 表单输入绑定","https://cn.vuejs.org/guide/essentials/forms.html"],["React · input","https://zh-hans.react.dev/reference/react-dom/components/input"],["MDN · Resize 与重排","https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path"],["TypeScript · 基本用法","https://www.typescriptlang.org/docs/handbook/2/basic-types.html"],["MDN · 409 Conflict","https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409"],["Node.js · 测试运行器","https://nodejs.org/api/test.html"],["React · JSX 的标记语法","https://zh-hans.react.dev/learn/writing-markup-with-jsx"],["MDN · 204 No Content","https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/204"]],"series":[{"project":"P23","title":"操作系统与 Linux 实践","count":40,"desc":"跟踪一次读取如何经过调度、地址翻译与设备队列，用时间线和 Linux 采样检验推断。"},{"project":"P24","title":"前端开发与交互设计","count":45,"desc":"从浏览器和语义化页面开始，用 CSS、JavaScript、TypeScript、Vue 3 和 React 构造可操作的课程目录。"},{"project":"P25","title":"后端开发与数据库","count":40,"desc":"用 Python、FastAPI 与 SQLite 设计服务。从第一条 HTTP 请求追到数据库事务、版本冲突和接口测试。"},{"project":"P26","title":"软件工程与研发实践","count":40,"desc":"分清开发、研发与软件工程的工作。围绕知谱小站完成需求、实验、架构、Git 协作、测试、部署与交付。"}],"links":[["A01","zhi","C05","从域名到网页","按顺序列出域名、连接、文档、脚本与业务请求，判断空白页从哪一步开始。"],["A05","zhi","C08","缓存与一致性","对比浏览器缓存和应用缓存，分别判断课程改名后应更新哪一份副本。"],["D04","zhi","B16","课程检索小项目","对同一份课表先过滤再映射，检查查找顺序会不会改变课号。"],["E04","zhi","C06","HTTP 请求与接口","分清 404、空数组与根本没有收到响应，分别设计界面反馈。"],["E05","P26","G05","慢响应不能覆盖新查询","故意让第一次查询更晚返回，检查页面最终显示的搜索词。"],["F05","P25","B03","把写入意图限制在两个字段","写下前端运行时检查和服务端校验各自要拒绝的一条记录。"],["I02","P26","G01","把样例跑在自己的电脑上","用真实页面和本机服务验证从浏览器到数据库的完整路径。"],["I03","P26","H03","两个窗口的冲突演练","比较两个窗口同时提交时界面的提示与数据库里的版本。"],["I04","P26","E02","从单元测试到端到端测试","把一个浏览器断言与一条接口测试配对，说明两者覆盖的故障有何区别。"],["B03","P26","A03","从一句抱怨到验收条件","以课号和关键词两个场景核对表单提交的验收条件。"],["I05","P26","H05","交付一份别人能复验的作品","用可复现的失败路径扩展发布验收清单。"]],"choices":{"A01":{"prompt":"HTML 直接写有三门课，只有样式文件返回 404，无额外隐藏逻辑。预计还能看到什么？","options":[["一片空白",false,"文档请求返回 200，样式请求才是 404。浏览器已经拿到课程文字。"],["三门课的文字，使用默认样式",true,"浏览器能从 HTML 读出全部标题，缺失外部样式时仍有默认样式。"],["只出现最后一门",false,"三个标题都已写入文档。样式请求失败不会删掉前两个标题。"]],"related":"A02"},"A02":{"prompt":"同一站点的两个页面最终地址分别以 /school 和 /school/ 结尾。没有额外的基准地址，两个页面中的相对路径 css/a.css 会依次解析到哪两个路径？","options":[["/school/css/a.css 和 /school/css/a.css",false,"第一个地址末尾没有斜杠，解析相对路径时会替换末段 school。"],["/css/a.css 和 /css/a.css",false,"第二个地址以斜杠结尾，/school/ 目录会保留。"],["/css/a.css 和 /school/css/a.css",true,"相对路径从基准地址的最后一个斜杠后接入。两个基准目录分别为 / 和 /school/。"]],"related":"A01"},"A03":{"prompt":"原图宽 800、高 400 像素，HTML 尺寸属性误写成正方形。图片宽度填满 600 像素的容器，高度自动。浏览器先按属性占位，再按原图比例展示，其他布局不变。后文如何移动？","options":[["上移 300 像素",true,"占位高度为 600，原图按比例缩放后高度为 600 × 400 ÷ 800 ＝ 300。后文随高度减少而上移。"],["下移 300 像素",false,"加载后图片更矮，后文的起点会向上移动。"],["上移 200 像素",false,"400 是原图的像素高度，缩放到宽 600 时，实际显示高度只有 300。"]],"related":"C02"},"A04":{"prompt":"两个经典脚本都要从页面头部引入。脚本甲同步准备数据，脚本乙读取这些数据并查找正文中的按钮。两个脚本均能成功加载，哪种安排能保证乙执行时数据和按钮都已就绪？","options":[["依次引入两个外部脚本，均用 async",false,"async 按就绪时间执行，乙可能先于甲执行，也可能早于按钮解析。"],["按甲、乙的顺序引入外部脚本，均用 defer",true,"defer 让这两个外部经典脚本在文档解析后按出现顺序执行，甲会先备好数据。"],["按甲、乙顺序直接写两个内联经典脚本，均加 defer",false,"defer 对内联经典脚本无效。头部执行乙时，解析器可能还没遇到按钮。"]],"related":"D05"},"A05":{"prompt":"第 0 秒缓存目录 r3，有效期 60 秒。服务器第 10 秒换成 r4 并更新 ETag，此后不再改动。浏览器在有效期内直接复用缓存，过期后成功向服务器验证。第 20 秒和第 75 秒分别看到哪一版？","options":[["第 20 秒 r4，第 75 秒 r4",false,"服务器更新不会主动替换本地缓存。第 20 秒仍直接读取 r3。"],["第 20 秒 r3，第 75 秒 r3",false,"第 75 秒服务器发现旧 ETag 与 r4 不匹配，会返回新正文，不能沿用示例中版本未变时的 304。"],["第 20 秒 r3，第 75 秒 r4",true,"20 秒时缓存仍新鲜，75 秒时已过期。带上 r3 的标记验证后，服务器返回 200 和 r4 正文。"]],"related":"A01"},"B01":{"prompt":"目录用 h1 作页名，“在学课程”和“近期完成”同为 h2。现在要给“在学课程”增加平级子栏目“必修”和“选修”。按“必修、选修、近期完成”的顺序，应使用哪组标题？","options":[["h3、h3、h2",true,"两个子栏目同属“在学课程”，都下一级。“近期完成”仍与“在学课程”平级。"],["h3、h4、h2",false,"h4 会让“选修”看起来隶属于“必修”，与两个子栏平级的结构不符。"],["h2、h2、h2",false,"三个 h2 会把“必修”和“选修”提升到与“在学课程”平级。"]],"related":"B02"},"B02":{"prompt":"一个普通 div 只绑定了鼠标点击处理，用于重置筛选。没有额外的键盘或无障碍设置。哪些判断正确？","options":[["按 Tab 通常无法把焦点移到这个 div",true,"普通 div 默认不在顺序键盘导航中，绑定点击处理不会改变这一点。"],["有点击处理后，浏览器会自动补上按钮角色和空格键激活行为",false,"点击监听只规定事件发生后做什么，无法为普通 div 补上按钮语义和键盘规则。"],["换成原生按钮再绑定重置动作，可利用默认键盘行为",true,"可用的原生按钮支持 Tab 聚焦，也能用回车键或空格键激活。"],["只加 tabindex=\"0\" 就完整具备原生按钮的行为",false,"tabindex 可以让焦点到达，按钮角色和键盘激活规则仍然缺失。"]],"related":"B03"},"B03":{"prompt":"GET 表单中，标签和输入框是相邻的独立元素。标签用 for=\"term\" 关联输入框。输入框的 id 从 term 改为 search，name=\"q\" 和值 “A 01” 不变。页面没有其他 id 为 term 的元素。哪些说法正确？","options":[["提交字段名会自动变为 search",false,"提交时取 name 作为字段名，id 用于定位元素。"],["提交仍会包含名为 q 的字段",true,"name 依然是 q，输入框的值仍按该字段名提交。"],["原标签不能再聚焦输入框，把 for 改为 search 可以恢复关联",true,"独立标签的 for 需要与目标输入框的 id 一致。"],["标签失去关联会让这个输入框的值被排除在提交内容之外",false,"标签关联影响定位和聚焦，输入框的 name 仍有效。"]],"related":"B04"},"B04":{"prompt":"课号不能为空，必须由一个英文字母（大小写均可）和两位数字组成。要允许 b03 和 A01，拦住 b3 和 03。保留 required 时，哪条 pattern 符合要求？","options":[["[A-Z][0-9]{2}",false,"第一段只接受大写字母，小写 b 开头的 b03 也会被拒绝。"],["[A-Za-z]?[0-9]{2}",false,"问号让首字母变为可选，03 也会通过。"],["[A-Za-z][0-9]{1,2}",false,"末段允许一位数字，b3 也会通过。"],["[A-Za-z][0-9]{2}",true,"首位必须是一个英文字母，后面恰好两位数字。required 另行拦住空值。"]],"related":"B03"},"B05":{"prompt":"搜索页用 role=\"status\" 播报结果。第一次查询成功但列表为空，第二次查询时服务器无响应。哪组消息准确区分两次结果？","options":[["两次都播报“找到 0 门课”",false,"第二次没有取得列表，无法判断匹配数量。"],["先播报“没有匹配课程，请换词”，再播报“未能加载，稍后重试”",true,"第一次已有有效的空结果，第二次无法获取结果。两次提示分别对应换词和重试。"],["先播报“未能加载，稍后重试”，再播报“没有匹配课程，请换词”",false,"这组提示把空结果与请求失败对调了，成功取得空列表时无需报加载错误。"]],"related":"E04"},"C01":{"prompt":"标题 h2 的父元素 .catalog 指定灰色，h2 规则指定绿色，还有两条 .catalog h2 规则指定其他颜色。先删除两条 .catalog h2 规则，再删除 h2 规则。没有其他颜色声明，目录中的 h2 依次显示什么颜色？","options":[["先灰色，再灰色",false,"第一步仍有直接作用于 h2 的绿色声明，父元素的灰色暂时不会传给标题。"],["先绿色，再灰色",true,"第一步 h2 自己指定绿色，第二步它才从父元素继承灰色。"],["先绿色，再黑色",false,"color 默认会继承，去掉 h2 自身的声明后仍能从 .catalog 得到灰色。"]],"related":"B01"},"C02":{"prompt":"容器内容宽 320 像素。卡片用 border-box，左右外边距各 8 像素，左右内边距各 16 像素，两侧边框各 1 像素。要恰好占满容器，卡片的 width 和内容宽分别是多少像素？","options":[["320 和 286",false,"320 已占满容器，另加两侧外边距会多出 16 像素。"],["304 和 272",false,"扣掉两侧内边距后，还要扣掉共 2 像素的边框。"],["304 和 270",true,"width 为 320 − 2 × 8 ＝ 304。边框和内边距包含在内，内容宽为 304 − 2 × 17 ＝ 270。"]],"related":"C03"},"C03":{"prompt":"横向弹性布局的内容区宽 400 像素。同一行依次放一个可自由伸缩的输入框和两个固定宽度的按钮。按钮各宽 72、64 像素，相邻控件间隔 12 像素，没有外边距。输入框能分到多宽？","options":[["240 像素",true,"三个控件之间只有两道间隔，输入框分到 400 − 72 − 64 − 2 × 12 ＝ 240 像素。"],["252 像素",false,"只扣了一道间隔。第二个按钮与第一个按钮之间也要留 12 像素。"],["228 像素",false,"扣了三道间隔。gap 只出现在相邻控件之间，行尾无需再扣一次。"]],"related":"C02"},"C04":{"prompt":"宽 650 像素的网格使用 auto-fit。每列最小宽 200 像素，最大 1fr，列间距 16 像素。现在只剩两张各占一列、填满列宽的卡片。每张卡片多宽？","options":[["206 像素",false,"这是三列都被占用时的宽度。现在第三列完全空着，会被 auto-fit 折叠。"],["317 像素",true,"空列和多余的间距被折叠，余下两列平分 650 − 16 ＝ 634 像素。"],["325 像素",false,"直接平分 650 忽略了两张卡片之间仍保留的 16 像素间距。"]],"related":"C05"},"C05":{"prompt":"目录从 14rem 加宽到 17rem，正文至少 32rem，列间距 2rem，两侧各留 1rem。没有其他横向占用，根字号和浏览器初始字号均为 16 像素。要在刚好够宽时并排，哪些判断正确？","options":[["并排布局的最小视口宽度应设为 53rem",true,"目录、正文、间距和两侧留白合计 17 ＋ 32 ＋ 2 ＋ 2 ＝ 53rem。"],["达到 51rem 就能容纳全部内容及留白",false,"51rem 只包含目录、正文与列间距，还需要两侧各 1rem。"],["检查 847 和 848 像素可验证断点两侧的布局",true,"53 × 16 ＝ 848。847 像素时尚未达到断点，848 像素时刚好并排。"],["保持原来 50rem 的断点会使正文在并排起点只剩 29rem",true,"在 50rem 下扣除目录的 17rem、列间距的 2rem 和两侧留白的 2rem，正文仅有 29rem，达不到 32rem。"]],"related":"C04"},"D01":{"prompt":"页码先去除两端空白并拒绝空串，再用 Number 转换为 n，要求 Number.isInteger(n) 且 n > 0。下面哪些判断正确？","options":[["字符串 “3.5” 能通过",false,"3.5 大于零，但 Number.isInteger(3.5) 为 false。"],["字符串 “0” 能通过",false,"0 虽然是整数，却不满足 n > 0。"],["字符串 “ 4 ” 能通过",true,"去掉空白后是 “4”，数值 4 为正整数。"],["字符串 “x” 会被拒绝",true,"Number 转换得到 NaN，无法通过整数检查。"]],"related":"B04"},"D02":{"prompt":"完成数 done 和总数 total 都是非负整数。状态函数先在 total 为 0 时返回“暂无课程”，再判断未开始和已完成，最后返回“进行中”。要识别所有 done > total 的异常，包括 done 为 1、total 为 0，应该在哪里检查并返回“数据异常”？","options":[["在判断 total 为 0 之前",true,"先验证数量关系，才能让完成 1 门但总数为 0 的记录进入异常分支。"],["放在“暂无课程”分支之后、“未开始”分支之前",false,"当 total 为 0 时函数已经返回，那条矛盾记录根本到不了后面的检查。"],["只在准备返回“进行中”之前",false,"完成数大于正的总数时可能被识别，但总数为 0 的异常已被提前归入空目录。"]],"related":"D03"},"D03":{"prompt":"课程列表只有 A01 和未完成的 A02。lookup 找到课程时返回记录，找不到时返回 null。查询 A03 得到 row，下列哪些判断成立？","options":[["直接读取 row.done 会得到 false",false,"读取 null 的属性会抛出异常。只有拿到记录后才能检查完成状态。"],["应先检查 row === null，再决定是否读取完成状态",true,"A03 不在列表中，可以先提示“课程不存在”，有记录时再读取 done。"],["若缺失记录也显示“未完成”，用户便无法区分 A03 和 A02",true,"A02 是确实存在但尚未完成的课程，A03 根本没有记录。两种情况需要不同的提示。"],["直接检查 row === false 就能识别找不到的课程",false,"找不到时返回的是 null，严格比较时它与 false 不相等。"]],"related":"D02"},"D04":{"prompt":"列表依次为 A01“访问”和 A02“路径”，两条记录的 done 都是 false。用 map 只把 A01 替换为 {done:true, ...x}，x 是其原记录。再筛出 done 为 false 的记录并按原顺序取标题，结果是什么？","options":[["仅“路径”",false,"展开 x 时，原记录中的 done:false 会覆盖先写的 true，A01 依然保留。"],["仅“访问”",false,"A02 没有参与替换，原本就是未完成的“路径”，仍会通过筛选。"],["“访问”、“路径”",true,"同名属性以后写入的值为准。两条记录最终的 done 都是 false，按原顺序保留。"]],"related":"F02"},"D05":{"prompt":"index.html、main.js 和 search.js 原在同一目录，页面以模块脚本加载 main.js。现在只把 main.js 移入该目录下的 js 文件夹，没有自定义基准地址。哪两个相对地址分别适用于文档中的入口和入口内对 search.js 的导入？","options":[["./js/main.js 和 ./search.js",false,"第二个地址从入口模块所在的 js 目录解析，会误找 js/search.js。"],["./js/main.js 和 ../search.js",true,"文档要进入 js 目录找到入口，入口要退回上一级才找到原处的 search.js。"],["./main.js 和 ../search.js",false,"入口已移入子目录，文档中的 ./main.js 还指向原位置。"]],"related":"A02"},"E01":{"prompt":"页面列表已有两门课。render 把传入的每条记录变成一个新节点，最后执行 list.append(...nodes)。没有其他修改，连续两次调用 render([]) 后会怎样？","options":[["第一次就清空列表",false,"空数组展开后没有参数，append() 只会追加零个节点，原有节点不会被移除。"],["第二次后列表有四门课",false,"两次传入的数组都为空，没有新节点可以追加。"],["仍保留两门课，改用 list.replaceChildren() 可直接清空",true,"append 保留已有内容，无参数的 replaceChildren 会用空集合替换全部子节点。"]],"related":"E05"},"E02":{"prompt":"点击监听器绑定在没有 data-id 的列表上。每门课的按钮有 data-id，按钮里的粗体文字元素没有。点击该文字元素时，怎样可靠取得对应课号？","options":[["读取 event.currentTarget.dataset.id",false,"currentTarget 始终是绑定监听器的列表，列表没有课号。"],["从 event.target 向上用 closest 找带 data-id 的按钮，确认它在列表中后读取按钮的 dataset.id",true,"从点击位置可以找到所属按钮，范围检查确保读到的是列表内的课号。"],["直接读取 event.target.dataset.id",false,"点击文字时 target 是内层粗体元素，课号在它的父按钮上。"]],"related":"E01"},"E03":{"prompt":"异步函数 readCount 先打印“开始”，随后 await 一个以“断线”错误拒绝的 Promise，再打印“收到”并返回数值。函数内没有捕获错误。调用端用 .then(成功回调).catch(失败回调) 处理。哪些行为会发生？","options":[["打印“开始”",true,"第一次打印发生在 await 之前，不会因后续失败而撤销。"],["打印“收到”",false,"await 在这里抛出错误，后面的打印语句被跳过。"],["成功回调会收到一个错误对象",false,"readCount 返回的 Promise 被拒绝，成功回调不会运行。"],["失败回调会接到“断线”错误",true,"错误从等待处传到调用链，最终由 catch 处理。"]],"related":"E04"},"E04":{"prompt":"搜索接口最终响应状态是 200，正文是一份完整的 HTML 登录页。程序依次检查 res.ok、等待 res.json()、检查解析结果是否为数组。最先失败的是哪一步？","options":[["检查 res.ok",false,"200 属于成功状态码。仅检查状态码无法确定正文格式。"],["等待 res.json() 解析正文",true,"登录页 HTML 不是合法 JSON。核对最终地址、内容类型和正文开头，可以排查登录重定向。"],["判断解析结果是否为数组",false,"要做数组检查，必须先成功解析正文。当前 HTML 在解析时已经出错。"]],"related":"B05"},"E05":{"prompt":"每次查询用 id = ++last 取得序号，成功和失败都只在 id === last 时更新界面。用户清空关键词时，旧查询仍在等待。怎样让所有旧结果和旧错误都无法重新出现？","options":[["先给 last 加一，再清空列表与提示",true,"清空动作占用新序号，所有在途旧查询的 id 都小于 last，两个分支都会忽略它们。"],["只清空列表与提示",false,"最后发出的旧查询依然持有与 last 相同的序号，返回时还能更新界面。"],["把 last 重置为 0，清空后下一次查询重新从 1 开始",false,"重用序号时，尚未返回的旧请求可能与新的查询撞号，再次取得更新界面的机会。"]],"related":"E01"},"F01":{"prompt":"TypeScript 函数 nextCount 的返回类型声明为 number，函数体直接返回 n + 1。把参数类型从 number 改为 any 后，用字符串 “2” 调用。哪些判断正确？","options":[["检查器仍会因字符串实参而拒绝这次调用",false,"any 接受字符串，原来在调用点的数字类型检查已经失效。"],["运行时可能得到字符串 “21”",true,"参数实际是字符串，JavaScript 的加号会执行拼接，得到 “21”。"],["返回类型声明会自动把结果转成数字 21",false,"类型标注不会在运行时插入数值转换，拼接结果仍为字符串。"],["保留数字参数类型，并在调用前验证和转换输入，可恢复数值约束",true,"先核对输入再交给需要 number 的函数，既能挡住无效输入，也可继续检查调用处的类型。"]],"related":"D01"},"F02":{"prompt":"TypeScript 中 rows 的类型为 readonly Lesson[]，Lesson 的 done 是可写的布尔字段。已确认首项存在，item 是合法课程对象。哪项符合这个类型约束？","options":[["rows.push(item) 和修改首项的 done 都会被拒绝",false,"readonly 限制数组本身，元素对象的 done 字段仍可写。"],["两种修改都允许",false,"只读数组不提供可改变数组长度的 push 方法。"],["rows.push(item) 会被拒绝，但能把首项的 done 设为 true",true,"数组结构受保护。若也要限制课程字段，可再把元素的各个属性声明为只读。"]],"related":"D04"},"F03":{"prompt":"TypeScript 联合类型 View 原有 loading、failed、ready 三个分支，只有 ready 带 rows。函数遇到 loading 或 failed 就返回，最后读取 v.rows.length。新增不含 rows 的 idle 分支后，为什么最后一行报错？","options":[["执行到这一行时仍可能是 idle，需要先处理 idle 或明确判断 ready",true,"排除前两个分支后还剩 idle 和 ready，只有进一步缩小范围才可安全读取 rows。"],["新增分支会自动把 ready 的 rows 数组改成可选字段",false,"原有 ready 的字段没有改变，新增的是另一个不带 rows 的分支。"],["只要是联合类型，检查 kind 就无法推断具体字段",false,"kind 的字面量可以区分各分支。问题在于还有一个未被排除的 idle。"]],"related":"F05"},"F04":{"prompt":"泛型查找函数要求每条记录都有字符串 id，查找键也是字符串，内部用 === 比较。传入记录 {id:3, title:\"搜索\"} 和查找键 \"3\"。哪些说法正确？","options":[["即使跳过类型检查，=== 也会把数字 3 和字符串 \"3\" 判成相等",false,"严格相等比较不做这种类型转换，两者的类型不同。"],["记录中的数字 id 不满足泛型约束",true,"泛型可以保留 title 等具体字段，但 id 仍必须是字符串。"],["若编号约定为字符串，可先验证数字编号并在数据入口统一转成字符串",true,"编号类型统一后既符合泛型约束，又能与同为字符串的查找键进行严格比较。"],["删掉 title 就能让这条记录满足约束",false,"额外的 title 字段不影响 id 的类型。删掉它之后 id 仍为数字。"]],"related":"D03"},"F05":{"prompt":"进度接口的 version 必须存在且为非负安全整数。如果只按 version 的布尔真假判断是否合法，真就接收、假就拒绝，哪些值会被误判？","options":[["数字 2",false,"数字 2 为真，且确实是合法的非负安全整数，判断恰好正确。"],["数字 0",true,"初始版本 0 合法，但布尔值为假，会被误拒。"],["字符串 \"2\"",true,"非空字符串为真，却不满足数字类型要求，会被误收。"],["缺失字段时读到的 undefined",false,"undefined 为假，缺失字段也确实应当被拒绝。"],["数字 −1",true,"非零数字为真，但版本不能小于零。只看真假会误收负数。"]],"related":"F01"},"G01":{"prompt":"Vue 组件中 done 是初值为 true 的 ref。为真时按钮显示“已学”，为假时显示“未学”。每次调用 toggle 都会将 done.value 取反。连续同步调用两次后，哪些判断正确？","options":[["第二次调用结束时 done.value 为 true",true,"第一次从 true 变成 false，第二次读取到 false 再取反，回到 true。"],["用户一定先看到一帧“未学”，再看到“已学”",false,"响应式值同步变化，界面更新可以合并，浏览器未必显示中间状态。"],["界面更新完毕后按钮显示“已学”",true,"两次取反后最终值仍为真，模板会使用“已学”。"],["两次调用都会取反初始值，最终显示“未学”",false,"每次调用都读取当前的 done.value，第二次读取的已是第一次改过的值。"]],"related":"H02"},"G02":{"prompt":"Vue 的 rows 是一个 ref，数组里有“表单”“网格”“网关”三项，计算属性 hits 按标题是否包含关键词筛选。关键词是“网”，随后向 rows.value 追加“网络”。模板再次读取 hits.length 时会怎样？","options":[["仍为 2，必须给 hits 手动赋值",false,"普通 ref 内的数组变化会被追踪。依赖发生变化后，计算属性能重新求值。"],["变为 3，无需单独更新 hits",true,"新增的“网络”和原有的“网格”“网关”都包含“网”。模板读取时就能取得新的筛选结果。"],["变为 4，追加会让原来的筛选条件失效",false,"追加只改变数据，没有清除关键词。“表单”仍然不匹配。"]],"related":"H03"},"G03":{"prompt":"Vue 用 v-for=\"x in rows\" 遍历两门课，课号互不相同。每行带一个保留草稿的输入框，绑定键时写成了 key=\"x.id\"。倒序后希望草稿跟着原课程走，应如何理解和修正？","options":[["两行已经分别使用各自的课号，无需修改",false,"缺少冒号时，x.id 会当作普通字符串，Vue 不会读取当前课程的 id。"],["两行的键都为空，改用当前行号就能跟踪课程",false,"现有的键是相同的字符串。行号在排序后代表新的课程，仍会让草稿跟着位置走。"],["两行的键都是字面量 x.id，应改为 :key=\"x.id\"",true,"冒号启用动态绑定。每行取自己的唯一课号，倒序后仍可按同一课号识别原来的行。"]],"related":"H04"},"G04":{"prompt":"Vue 的目录和侧栏都要显示同一份课程完成数。行组件能发出携带课号的 finish 事件。哪种安排可以让两处计数始终由同一份数据决定？","options":[["共同父组件维护课程列表，按课号更新后计算完成数，再传给两处",true,"课程状态只在一处更新，两处都读取从同一列表算出的完成数，重复的完成通知也无需重复累加。"],["目录和侧栏各存一个计数，每收到一次通知就各加一",false,"通知可能重复，两个计数也可能错过不同的通知，无法保证它们与实际列表一致。"],["每个行组件只保存自己的计数，侧栏在首次显示时读取总数",false,"只在首次读取一次，课程状态改变后侧栏就会保留旧值。"]],"related":"G02"},"G05":{"prompt":"Vue 侦听关键词变化，每次变化安排 300 毫秒后的查询，并清除上次尚未执行的计时器。第 0 毫秒关键词为“网”，第 500 毫秒变成“网页”。两次变化都立即触发侦听，计时器按时执行。共查询几次？","options":[["一次，只在第 800 毫秒查询“网页”",false,"第二次变化发生时，第一次计时器在第 300 毫秒就已执行，无法再被撤销。"],["两次，第 300 毫秒查“网”，第 800 毫秒查“网页”",true,"两次变化相隔 500 毫秒，超过了 300 毫秒的等待时间，每次都能独立触发查询。"],["两次，第 0 毫秒查“网”，第 500 毫秒查“网页”",false,"这两个时刻只启动计时器，实际查询还要分别等 300 毫秒。"]],"related":"E05"},"H01":{"prompt":"React 的 Course 组件通过 title 展示课名，done 为真时显示“已学”，否则显示“待学”。现有列表中有已学的“网格”，要在它后面再展示待学的“表单”。哪种做法合适？","options":[["把现有 Course 的 title 改成“表单”，done 改为布尔值 false",false,"这会替换“网格”那一行，列表仍只有一门课。"],["在同一列表追加一个 Course，title 为“表单”，done 传入字符串 \"false\"",false,"非空字符串 \"false\" 在条件判断中为真，结果会显示“已学”。"],["在同一列表追加一个 Course，title 为“表单”，done 传入布尔值 false",true,"同一个组件可以复用，两行分别接收自己的属性，已有“网格”不受影响。"]],"related":"H04"},"H02":{"prompt":"React 组件本次渲染时 n 为 5。同一次点击中先调用 setN(n + 2)，再调用 setN(x => x * 2)，没有其他更新。下一次显示多少？","options":[["10",false,"第二次传入的是更新函数，它会收到队列中前一步得到的 7，无需重新从 5 开始。"],["14",true,"第一项先把待处理值设为 5 ＋ 2 ＝ 7，第二项再把 7 乘以 2，得到 14。"],["7",false,"7 只是队列处理完第一项后的值，第二项还会执行乘二。"]],"related":"G01"},"H03":{"prompt":"React 搜索框的 value 由 q 控制。列表每次渲染时按标题是否包含 q.trim() 筛选“网络”“网格”“脚本”三门课，数量取筛选结果的长度。当前 q 为“网”。清空按钮只调用 setQ(\"\")，下一次渲染时哪些判断正确？","options":[["搜索框显示空值",true,"输入框由 q 控制，清空 q 会使显示值同步变为空字符串。"],["三门课都显示，数量为 3",true,"每个标题都包含空字符串，筛选结果恢复为全部课程，长度也随之更新。"],["还要单独重置数量，否则仍显示 2",false,"数量取自当次筛选结果的长度，没有单独保存旧计数。"],["必须重新加载原数组才能找回“脚本”",false,"filter 生成筛选结果时没有从原数组中删除“脚本”，重新筛选即可恢复。"]],"related":"G02"},"H04":{"prompt":"React 列表有两门同名课程，课号各不相同。要在切换一门课的完成状态时只更新该行，并让重新排序后各行身份保持稳定。哪些判断正确？","options":[["课名相同也能放心用作这两行的 key",false,"同一列表中的两行会拿到重复的键，框架无法据此区分课程。"],["用唯一课号作 key，并在更新时也按课号匹配",true,"稳定课号能同时标识渲染中的行和需要更新的记录。"],["即使用课号作 key，若更新按同名标题匹配，仍会同时切换两条记录",true,"key 供渲染时识别行，map 中哪些记录被改动仍由匹配条件决定。"],["当前行号用作 key 时，重新排序可能让行内状态跟着位置走",true,"排序会改变课程所在的位置，行号无法持续代表同一门课。"]],"related":"G03"},"H05":{"prompt":"React 组件用 useEffect 按关键词 q 发起远程搜索，清理时忽略旧结果。若把依赖数组从 [q] 改成 []，组件保持挂载，且没有其他搜索入口，首次查询后再更改 q 会怎样？","options":[["不会因新关键词重新查询，可能继续显示首次结果",true,"空依赖数组无法跟踪 q 的变化。应把 q 保留在依赖中，并核对其他响应式依赖。"],["只要 q 改变，Effect 就会自动重新查询",false,"Effect 闭包使用了 q，并不意味着空依赖数组会随 q 的变化触发更新。"],["每次渲染都会清理旧查询并发出新查询",false,"省略依赖参数与传入空数组行为不同。空数组下，普通重渲染不会让这个 Effect 重建。"]],"related":"E05"},"I01":{"prompt":"测试要求 select(rows, \"\") 返回全部课程且不改动原数组。若函数偷偷改了 rows 并把它原样返回，结果与 rows 的深相等断言仍可能通过。哪些判断正确？","options":[["深相等断言会自动记住调用前的数组内容",false,"断言在执行时比较当下的值，无法回溯调用前的数据。"],["把 rows 自身当作预期值，预期也会随输入一起被改动",true,"函数返回的和断言用的 rows 指向同一份数组，即使内容被改过，比较仍可能通过。"],["调用之后再复制被修改的 rows 就能恢复原来的预期",false,"复制只能保留复制当时的值，已经发生的改动也会一起被复制。"],["调用前保存独立副本，调用后分别核对返回值和原输入",true,"独立副本保留初始内容。两次比较可以分别检验筛选结果和输入是否被修改。"]],"related":"D05"},"I02":{"prompt":"服务只在本机 8765 端口提供 /api/lessons。页面改从同一主机的 5173 端口打开，仍用 /api/lessons?q=A01 查询，未配置代理，也没有自定义基准地址。收到 404，先核对什么？","options":[["先认定 A01 不在课程库中",false,"404 也可能来自页面所在的开发服务器，尚未确认请求到达课程服务。"],["只核对主机名，同一主机的两个端口能自动共用接口",false,"端口也是来源的一部分。没有代理时，浏览器不会从 5173 自动转发到 8765。"],["核对请求的实际端口，看看它去了 5173 还是 8765",true,"以斜杠开头的路径会沿用页面的端口。可改用 8765 提供的首页，或配置开发代理。"]],"related":"A02"},"I03":{"prompt":"甲乙都想把同一门课从未学改为已学。甲先保存成功，乙收到 409 和最新记录，记录的 done 已为 true。save 会把传入记录的 done 取反并带上该记录的版本提交。乙直接对最新记录再调用 save 有何风险？","options":[["服务器一定还会返回 409，所以没有覆盖风险",false,"这次提交用的是最新版本。若没有其他写入，服务器可能接受它。"],["可能把甲刚保存的“已学”改回“未学”",true,"最新值已是 true，取反会提交 false。应先展示最新状态，确认是否还需改动。"],["再次调用只会读取最新状态，不会发出写入请求",false,"save 会构造新的写入内容并提交，无法当成单纯刷新使用。"]],"related":"F05"},"I04":{"prompt":"浏览器测试查询 B01 后只检查“找到 1 课”。B01 的标题为“验证多窗口进度”，A01 的标题为“从点击到请求”。哪项新增断言能发现服务错误地返回了唯一一条 A01？","options":[["唯一结果行包含“验证多窗口进度”",true,"这条断言核对了 B01 对应的标题，返回 A01 时即使数量相同也会失败。"],["结果列表恰好只有一行",false,"错误返回一条 A01 也满足数量为一，无法确认课程身份。"],["搜索框当前显示 B01",false,"搜索框显示查询条件，不能证明返回内容与条件一致。"]],"related":"I05"},"I05":{"prompt":"一次浏览器测试只拦截首次搜索。现在将首次响应从 503 改为 200 和空数组，页面约定成功空结果提示“没有匹配的课程”。再次查询会正常返回三门课。应依次断言哪些提示？","options":[["先“查询失败”，再“找到 3 课”",false,"第一次请求已成功，空数组代表零项匹配，不能沿用原来的失败提示。"],["两次都为“没有匹配的课程”",false,"拦截只生效一次。第二次由正常服务返回三门课，应验证界面随之恢复。"],["先“没有匹配的课程”，再“找到 3 课”",true,"先核对成功但无匹配的状态，再核对重新查询后能显示三门课。"]],"related":"B05"}}};
+const $=s=>document.querySelector(s),main=$('#content'),root=document.documentElement
+const E=s=>String(s??'').replace(/[<>&"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]))
+const mono=true,portal='../../LINZHI/KnowledgeGrove/index.html'
+const list=D.units.flatMap(u=>u.lessons.map(l=>({...l,unit:u.title}))),byId=new Map(list.map(l=>[l.id,l]))
+const key='prismind.'+D.project+'.v1',themeKey='prismind.theme.v1'
+const S={last:'',answers:{},notes:{},done:{},marked:{},picks:{},theme:'dark'}
+function fail(){$('#local').textContent='浏览器未允许保存，请在关闭前导出笔记。'}
+try{
+  Object.assign(S,JSON.parse(localStorage.getItem(key)||'{}'))
+  if(mono)S.theme=localStorage.getItem(themeKey)||S.theme
+}catch{fail()}
+const maps=['answers','notes','done','marked','picks']
+for(const name of maps)if(!S[name]||typeof S[name]!=='object'||Array.isArray(S[name]))S[name]={}
+let savedState=JSON.stringify(S)
+function persist(){
+ try{
+  // Merge only fields changed in this tab so reading a linked lesson cannot wipe another tab's notes.
+  const previous=JSON.parse(savedState),latest=JSON.parse(localStorage.getItem(key)||'{}')
+  for(const field of maps){
+   const updates=Object.entries(S[field]).filter(([id,value])=>JSON.stringify(previous[field][id])!==JSON.stringify(value))
+   S[field]={...S[field],...latest[field],...Object.fromEntries(updates)}
+  }
+  if(previous.theme===S.theme&&!mono&&latest.theme)S.theme=latest.theme
+  const text=JSON.stringify({...latest,...S})
+  localStorage.setItem(key,text);savedState=text
+  return true
+ }catch{fail();return false}
+}
+function tone(){
+ root.dataset.theme=S.theme
+ const light=S.theme==='light'
+ $('#tone').textContent=light?'暗色':'亮色'
+ $('#tone').setAttribute('aria-label',light?'切换至暗色':'切换至亮色')
+ $('meta[name="theme-color"]').content=light?'#ffffff':'#000000'
+}
+tone()
+$('#tone').onclick=()=>{S.theme=S.theme==='light'?'dark':'light';tone();persist();if(mono)try{localStorage.setItem(themeKey,S.theme)}catch{fail()}}
+$('#back').href=portal+'#'+D.project
+$('#devscore').href=portal+'#devscore'
+$('.seriesTitle').textContent=D.title
+$('#volume').textContent=D.project+'　/　'+D.title
+const route=()=>location.hash.slice(1)||'home',lesson=l=>'#lesson/'+l.id
+const title=l=>l.id+'　'+E(l.title),count=()=>list.filter(l=>S.done[l.id]).length
+const link=l=>`<a class="line" href="${lesson(l)}">${title(l)}</a>`
+const labName={P23:'比较调度策略',P24:'课程网格试排',P25:'两扇窗口的写入',P26:'尾部延迟与 P95'}[D.project]
+function shelf(focus=''){
+ return D.units.map(u=>`<details class="unit" data-unit="${u.id}" ${!focus||focus.startsWith(u.id)?'open':''}><summary><span class="id">${u.id}</span>${E(u.title)}<small>${u.lessons.filter(l=>S.done[l.id]).length} / ${u.lessons.length}</small></summary>${u.lessons.map(l=>`<a class="lessonrow ${S.done[l.id]?'done':''}" ${focus===l.id?'aria-current="page"':''} href="${lesson(l)}"><span class="id">${l.id}</span><b>${S.marked[l.id]?'◇ ':''}${E(l.title)}</b><small>${S.done[l.id]?'已学':'进入 →'}</small></a>`).join('')}</details>`).join('')
+}
+function series(){
+ return `<section class="section"><h2>程谱 · 开发四册</h2>${D.series.map(v=>`<a class="linkrow" href="${v.project===D.project?'#home':'../'+v.project+'/index.html'}"><span class="id">${v.project}</span>　${E(v.title)}　<small style="display:inline">${v.count} 讲${v.project===D.project?'　·　本册':' ↗'}</small><small>${E(v.desc)}</small></a>`).join('')}</section>`
+}
+function home(){
+ const l=byId.get(S.last)||list[0], next=list.find(x=>!S.done[x.id])
+ const start=S.done[l.id]&&next?next:l
+ return `<div class="spread"><section class="cover"><div class="seal">${D.icon}<div class="meta">程谱　/　开发系列　·　${D.project}<br>${D.units.length} 单元　${list.length} 讲</div></div>
+ <h1>${E(D.title)}</h1><p class="big">${E(D.desc)}</p>
+ <div class="actions"><a class="primary" href="${lesson(start)}">${S.last?'继续学习':'开始学习'}　${start.id} →</a></div>
+ <div class="rule"><b>串读</b><span><a href="#replay" class="line">点了两次「标为完成」，会写入几次？ →</a></span></div>
+ <div class="rule"><b>实验</b><span><a href="#lab" class="line">${labName}　→</a></span></div>
+ <div class="rule"><b>路径</b><span>${E(D.guide)}</span></div>
+ <div class="rule"><b>选读</b><span>${E(D.task)}</span></div>
+ </section>
+ <div class="shelf"><div class="between"><h2>课程目录</h2><span>${count()} / ${list.length} 讲已学</span></div>
+ <progress value="${count()}" max="${list.length}" aria-label="本册学习进度"></progress>
+ <div class="between"><a href="#notes">书签与笔记 · 待复习 ${reviewList().length} ↗</a><button data-do="fold">收起全部</button></div>
+ ${shelf()}${series()}</div></div>`
+}
+function sources(ids){
+ return ids.map(n=>{const r=D.sources[n-1]
+ return r?`<a class="source" target="_blank" rel="noopener noreferrer" href="${E(r[1])}">[${n}]　${E(r[0])} ↗</a>`:''}).join('')
+}
+function turn(l,prev){
+ const s=l?(prev?'← 上一讲':'下一讲 →'):(prev?'← 从头浏览':'全册目录 →')
+ return `<a href="${l?lesson(l):'#home'}"><small>${s}</small>${l?title(l):E(D.title)}</a>`
+}
+function marks(l){
+ const m=$('[data-do=mark]'),d=$('[data-do=done]')
+ m.textContent=S.marked[l.id]?'◆ 已收藏':'◇ 收藏'
+ d.textContent=S.done[l.id]?'已学完　✓':'标记学完'
+ m.setAttribute('aria-pressed',!!S.marked[l.id]);d.setAttribute('aria-pressed',!!S.done[l.id])
+ $('#total').textContent=count()+' / '+list.length+' 讲已学'
+}
+function openingExample(l){
+ if(l.id!=='A01')return ''
+ if(D.project==='P23')return trace()
+ if(D.project==='P25')return connectDemo()
+ if(D.project==='P24')return `<section class="sampleGrid" aria-label="模拟网页和资源清单"><div>
+  <div class="studyChoices" role="group" aria-label="样式文件"><button data-style="on" aria-pressed="true">正常</button><button data-style="off" aria-pressed="false">样式缺失</button></div>
+  <ul id="demoList" class="styled">${list.slice(0,3).map(x=>'<li>'+E(x.title)+'</li>').join('')}</ul></div>
+  <div><strong>模拟请求 · 课程名写在文档里</strong><div>index.html　200</div><div id="cssResponse" role="status">site.css　200</div><div>catalog.js　200</div></div></section>`
+ if(D.project==='P26'){
+  const steps=[['开发 · 复现问题','操作记录　保存后重新打开课程，核对完成标记。'],['研发 · 比较方案','对照表　对同一组冲突，分别记录自动合并和人工确认的误覆盖次数。'],['工程 · 决定是否交付','验收单　旧版本写入必须被拒绝，若覆盖新进度就暂停发布。']]
+  return '<section class="workSteps" aria-label="一次保存的三份记录">'+steps.map(([title,record],i)=>`<details ${i===0||matchMedia('(min-width:721px)').matches?'open':''}><summary>${title}</summary><p>${record}</p></details>`).join('')+'</section>'
+ }
+ return ''
+}
+function session(l){
+ const i=list.indexOf(l),prior=l.requires.map(k=>byId.get(k)).filter(Boolean)
+ const relates=(D.links||[]).filter(r=>r[0]===l.id)
+ return `<div class="reading"><aside class="side"><div class="links"><a href="#home">← 全册目录</a><a href="#lab">实验</a><a href="#notes">笔记</a></div><div id="outline">${shelf(l.id)}</div></aside>
+ <article class="lesson">${returnLink()}<div class="between bookline"><a href="#home" class="small"><span>${D.project}　/　${l.id}</span><span class="unitTitle">　·　${E(l.unit)}</span></a><button data-do="mark">收藏</button></div>
+ <h1>${E(l.title)}</h1><p class="goal">${E(l.goal)}</p>
+ <div class="links"><a href="#lab/${l.id}">交互实验</a><a href="#replay/1/${l.id}">两窗口回放</a><button data-do="jump">自测与笔记 ↓</button></div>
+ ${prior.length?'<p class="links">先修　'+prior.map(link).join('')+'</p>':''}
+ <div class="tags links">${l.tags.map(s=>`<button data-term="${E(s)}"># ${E(s)}</button>`).join('')}</div>
+ <section class="section lead">${l.body.map(t=>'<p>'+E(t)+'</p>').join('')}</section>
+ ${openingExample(l)}
+ <section class="example"><div class="between"><h3>${E(l.caption)}</h3><button data-do="copy">复制</button></div>
+ <pre class="code"><code>${E(l.code)}</code></pre><p>${E(l.explain)}</p><p class="tip"><b>辨误</b>${E(l.trap)}</p></section>
+ <section class="section" id="exercise" tabindex="-1">${exercise(l)}</section>
+ <section class="section" id="journal">
+ ${S.answers[l.id]?'<details class="legacy"><summary>旧版文字记录（只读）</summary><p>'+E(S.answers[l.id])+'</p></details>':''}
+ <label>本课笔记（可选）<textarea rows="3" data-field="notes" placeholder="不影响作答和学完标记">${E(S.notes[l.id])}</textarea></label>
+ <div class="between"><button class="primary" data-do="done">标记学完</button><span class="small" id="saved" role="status"></span><span id="total"></span></div></section>
+ ${relates.length?`<section class="section"><h3>课程联读</h3>${relates.map(([,p,c,t,n])=>`<a class="linkrow" href="${p==='zhi'?portal+'#zhi/'+c:'../'+p+'/index.html#lesson/'+c}">${p==='zhi'?'码谱基础':p} / ${c}　${E(t)} ↗<small>${E(n)}</small></a>`).join('')}</section>`:''}
+ <section class="section"><h3>本讲参考</h3>${sources(l.refs)}</section>
+ <div class="endnav">${turn(list[i-1],true)}${turn(list[i+1],false)}</div></article></div>`
+}
+function records(){return list.filter(l=>S.notes[l.id]||S.answers[l.id]||S.done[l.id]||S.marked[l.id]||attempt(l).last||attempt(l).draft)}
+function notes(){
+ const rows=records()
+ return `<article class="article"><div class="between"><a href="#home">← 返回目录</a><button data-do="export">导出记录 ↓</button></div><h1>书签与笔记</h1>
+ <p class="recordCount"><span>${count()} 讲已学</span><span>${rows.filter(x=>S.marked[x.id]).length} 项收藏</span><span>${rows.filter(x=>attempt(x).last).length} 题已答</span></p>
+ ${reviewList().length?'<h2>待复习 · 最近一次答错</h2>'+reviewList().map(l=>quizLink(l)).join(''):''}
+ <h2>按课号查看</h2><div id="record">${rows.map(l=>`<article>${S.marked[l.id]?'◆　':''}${link(l)}　${S.done[l.id]?'已学':''}${summaryLine(l)?quizLink(l,summaryLine(l)):''}${S.answers[l.id]?'<p>旧版文字记录　'+E(S.answers[l.id])+'</p>':''}${S.notes[l.id]?'<p>笔记　'+E(S.notes[l.id])+'</p>':''}</article>`).join('')||'还没有学习记录。打开一讲，点击收藏或试答一道题。'}</div></article>`
+}
+function references(){
+ return `<article class="article"><div class="between"><a href="#home">← 返回目录</a></div><h1>参考资料</h1>
+ <div class="actions"><a href="#lab">打开本册实验 →</a></div>
+ <p class="small">下列外部文档需要联网，编号与各讲末尾的标注一致。</p>
+ ${sources(D.sources.map((_,i)=>i+1))}${series()}</article>`
+}
+function download(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function exportNotes(){
+ const lines=records().map(l=>[l.id+'　'+l.title,S.marked[l.id]?'已收藏':'',S.done[l.id]?'已学':'',exportQuiz(l),S.answers[l.id]?l.question+'\n旧版文字记录　'+S.answers[l.id]:'',S.notes[l.id]?'笔记　'+S.notes[l.id]:''].filter(Boolean).join('\n'))
+ download(new Blob(['\uFEFF',D.title+'\n\n',lines.join('\n\n')],{type:'text/plain;charset=utf-8'}),D.project+'学习记录.txt')
+}
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,'')
+function filter(){
+ const t=norm($('#term').value)
+ const rows=list.filter(l=>[l.id,l.title,l.unit,l.goal,...l.tags,...l.body,l.caption,l.code,l.explain,l.trap,l.question,l.answer,D.choices[l.id].prompt].some(x=>norm(x).includes(t)))
+ $('#matches').textContent='找到 '+rows.length+' 讲'
+ $('#hits').innerHTML=rows.map(l=>`<a href="${lesson(l)}" class="linkrow">${title(l)}<small>${E(l.goal)}</small></a>`).join('')||'换一个关键词，或输入课号。'
+ $('#hits').scrollTop=0
+}
+function find(q=''){
+ $('#term').value=q;filter();$('#find').showModal();$('#term').focus();$('#term').select()
+}
+$('#seek').onclick=()=>find()
+$('#term').oninput=filter
+$('#hits').onclick=e=>{if(e.target.closest('a'))$('#find').close()}
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('#find').open&&!e.target.matches('textarea,input,select')){e.preventDefault();find()}
+})
+const slide=(id,label,min,max,value,step=1)=>`<label>${label}<output for="${id}">${value}</output><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`
+const num=id=>Number($('#'+id).value)
+const timings=[18,20,22,21,25,19,21,23,24,20,26,22,25,24,23,20,19,24,210,820]
+function lab(){
+ const [prompt,controls,task]={
+ P23:['单核处理三项任务，三者同时到达并按 A、B、C 入队。只计算 CPU 时间，忽略切换开销与阻塞。时间片用完时，尚未完成的任务回到队尾。',
+ slide('a','A 运行时间',1,10,6)+slide('b','B 运行时间',1,10,3)+slide('c','C 运行时间',1,10,2)+slide('q','轮转时间片',1,10,2),
+ '把时间片调到不短于最长任务，再观察两行时间表。尝试只增加 A 的运行时间，比较 B、C 首次获得处理器的时间。'],
+ P24:['调节容器内容宽度和最小列宽。模拟同宽网格，卡片自动换行，空轨道会折叠。预览按比例缩放，计算以输入的 CSS 像素为准。',
+ slide('width','内容宽度',260,1000,650,10)+slide('minimum','最小列宽',100,260,200,10)+slide('gap','间距',0,30,16)+slide('cards','卡片数量',1,12,5),
+ '保持最小列宽 200、间距 16、卡片数量 5，在 630 与 640 像素之间切换。再把卡片减至两张，观察空轨道折叠时的列宽。'],
+ P25:['先点 A 写入，再点 B。服务器只接受版本匹配的写入。这里模拟同一条记录，不改动学习进度。',
+ '<div class="twins">'+['A','B'].map(x=>`<section><h3>窗口 ${x}</h3><div id="view${x}" class="mono"></div><div class="actions"><button data-save="${x}" class="primary">切换并写入</button><button class="line" data-read="${x}">重新读取</button></div><div class="verdict" id="msg${x}" role="status"></div></section>`).join('')+'</div>',
+ '先让 A 写入，再让 B 用旧版本写入。收到冲突后在 B 重新读取，比较用户原来想做的操作与当前状态，再决定是否继续。'],
+ P26:['点选示例就能比较两组数据。按从小到大排序，使用最近秩法，P95 取第 ⌈0.95 × n⌉ 个值，从第 1 项开始数。',
+ '<label>自定耗时（可选，1 至 200 个非负毫秒数，以空格、逗号或换行分隔）<textarea id="values" rows="3">'+timings.join(' ')+'</textarea></label>',
+ '只把最大值 820 改成 8200，比较平均值和 P95 的变化。再删除末尾这一项，比较 19 条记录与 20 条记录的取值位置。不同工具的分位数算法可能有差异。']
+ }[D.project]
+ const focus=D.project!=='P25'
+ const from=byId.get(route().split('/')[1])
+ const result='<section id="result" aria-live="polite"></section>'
+ const presets=D.project==='P23'?`<div class="studyChoices" role="group" aria-label="轮转时间片"><button data-quantum="2">时间片 2</button><button data-quantum="1">时间片 1</button></div><div class="studyChoices" role="group" aria-label="对齐首次运行">${[...'ABC'].map(x=>'<button data-pick-job="'+x+'">任务 '+x+'</button>').join('')}</div>`:
+ D.project==='P24'?`<div class="studyChoices" role="group" aria-label="切换内容宽度"><button data-width="630">630 px</button><button data-width="640">640 px</button></div>`:
+ D.project==='P26'?`<label class="taskNote">把 820 放大十倍，<select id="prediction" aria-label="预测哪项改变"><option value="">猜猜哪项会变</option><option value="mean">只变平均值</option><option value="p95">只变 P95</option><option value="both">两项都变</option><option value="neither">都不变</option></select></label>
+ <div class="studyChoices" role="group" aria-label="用示例替换输入"><button data-sample="original">原样</button><button data-sample="larger">放大最大值</button><button data-sample="shorter">删去最大值</button></div>`:''
+ return `<article class="article focusLab" id="lab"><div class="between"><a href="#home">← 返回目录</a>${from?'<a href="'+lesson(from)+'">← '+from.id+' 原课</a>':''}<button data-do="reset">重置实验 ↺</button></div>
+ <h1>${labName}</h1><p class="big">${prompt}</p>
+ ${focus?presets+result:''}
+ <fieldset class="${['P23','P24'].includes(D.project)?'formgrid':''}">${controls}</fieldset>
+ ${focus?D.project==='P24'?'<div id="gridCode"></div>':D.project==='P26'?'<small>切换预设会用示例数据替换输入。</small>':'<div id="scheduleTables"></div>':result}
+ <a href="#replay/1/${from?from.id:'lab'}" class="line">看同一条进度怎样被两个窗口写入 →</a>
+ <p class="tip">${task}</p>
+ </article>`
+}
+function schedule(){
+ const t=[num('a'),num('b'),num('c')],q=num('q')
+ function run(quantum,label){
+  const left=[...t],queue=[0,1,2],line=[],finish=[],first=[]
+  while(queue.length){
+   const i=queue.shift(),n=Math.min(left[i],quantum)
+   first[i]??=line.length
+   for(let k=0;k<n;k++)line.push('ABC'[i])
+   left[i]-=n
+   if(left[i])queue.push(i);else finish[i]=line.length
+  }
+  const wait=finish.map((f,i)=>f-t[i])
+  const mean=(wait.reduce((a,b)=>a+b)/3).toFixed(2)
+  return {label,first,mean,line,table:`<section class="section"><h3>${label}</h3>
+  <table><thead><tr><th>任务</th><th>首次运行</th><th>完成时刻</th><th>等待</th></tr></thead><tbody>${t.map((_,i)=>`<tr><td>${'ABC'[i]}</td><td>${first[i]}</td><td>${finish[i]}</td><td>${wait[i]}</td></tr>`).join('')}</tbody></table>
+  <p>平均等待时间　(${wait.join(' + ')}) ÷ 3 ≈ ${mean}</p></section>`}
+ }
+ const runs=[run(Infinity,'先来先服务'),run(q,'时间片轮转　q = '+q)]
+ const job=$('#lab').dataset.job||'B',i='ABC'.indexOf(job)
+ document.querySelectorAll('[data-quantum]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.quantum===q))
+ document.querySelectorAll('[data-pick-job]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pickJob===job))
+ $('#scheduleTables').innerHTML='<p class="taskNote">等待时间等于完成时刻减去运行时间。</p>'+runs.map(x=>x.table).join('')
+ return `<strong class="stats">平均等待　先来 ${runs[0].mean}　轮转 ${runs[1].mean}</strong>
+ <div class="small">从 0 开始，每格 1 单位。下划线标出 ${job} 首次运行。</div>`+
+ runs.map(({label,line,first})=>`<div class="between">${label}<b>${job} 首次　${first[i]}</b></div>
+ <figure class="diagram axis" style="grid-template-columns:repeat(${line.length},minmax(0,1fr))">${line.map((x,n)=>`<span class="block ${n===first[i]?'startJob':''}" data-job="${x}" title="时刻 ${n}">${x}</span>`).join('')}</figure>`).join('')
+}
+function grid(){
+ const w=num('width'),min=num('minimum'),gap=num('gap'),n=num('cards')
+ const capacity=Math.max(1,Math.floor((w+gap)/(min+gap))),cols=Math.min(capacity,n)
+ const cell=(w-(cols-1)*gap)/cols
+ document.querySelectorAll('[data-width]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.width===w))
+ $('#gridCode').innerHTML=`<pre class="code">grid-template-columns:
+  repeat(auto-fit, minmax(${min}px, 1fr));
+gap: ${gap}px;</pre><p>每排 k 张卡，留 k − 1 道间距。最多可排 ⌊(${w} + ${gap}) ÷ (${min} + ${gap})⌋ = ${capacity} 列。现有 ${n} 张卡，实际占 ${cols} 列，扣去 ${(cols-1)*gap} 像素间隔后平分剩余空间。</p>`
+ const rows=Math.ceil(n/cols)
+ return `<h3 class="gridInfo">${cols} 列 · ${rows} 行 · <span>每列 ${+cell.toFixed(2)} px</span></h3>
+ <figure class="diagram" style="grid-template-columns:repeat(${cols}, minmax(0,1fr));column-gap:${gap*100/w}%;row-gap:${gap}px">${Array.from({length:n},(_,i)=>`<span class="block">${i+1}</span>`).join('')}</figure>
+ <p class="taskNote">三列至少需要 3 × ${min} ＋ 2 × ${gap} ＝ ${3*min+2*gap} px。<br>第 ${n} 张卡在第 ${rows} 行、第 ${(n-1)%cols+1} 列。${capacity>n?'空列已折叠。':''}</p>`
+}
+let db,clients,log,requests
+function stale(action){
+ const row=x=>`版本 ${x.v}　·　${x.done?'已学':'未学'}`
+ if(!action){db={v:0,done:false};clients={A:{...db},B:{...db}};log=[];requests={}}
+ else if(action.read){
+  const x=action.read
+  clients[x]={...db};log.unshift(x+'　重新读取　'+row(db))
+  if(requests[x])requests[x].read=true
+ }
+ else {
+  const x=action.save,c=clients[x]
+  requests[x]={version:c.v,target:!c.done,conflict:c.v!==db.v}
+  if(db.v!==c.v)log.unshift(`${x}　409 冲突　提交版本 ${c.v}，服务器版本 ${db.v}，未写入。请重新读取。`)
+  else{db={v:db.v+1,done:!c.done};clients[x]={...db};log.unshift(x+'　200 成功　'+row(db))}
+ }
+ for(const x of ['A','B']){
+  $('#view'+x).textContent=row(clients[x])
+  const r=requests[x],msg=$('#msg'+x)
+  if(!r)continue
+  const status=r.read?'已重新读取':r.conflict?'409 冲突':'200 已保存'
+  if(!r.read&&!r.conflict){
+   msg.textContent='200 已保存 · 版本 '+r.version+' → '+(r.version+1)
+   continue
+  }
+  const tip=r.conflict&&!r.read?'请先重新读取。':r.target===db.done?'目标已达到，再次切换会改变状态。':'请核对最新状态，再决定是否切换。'
+  msg.innerHTML=`<b>${status}</b> · 提交时读到版本 ${r.version}，服务器现为版本 ${db.v}。<div class="pair"><span>目标　${r.target?'已学':'未学'}</span><span>实际　${db.done?'已学':'未学'}</span></div>${tip}`
+ }
+ return '<h3>服务器　'+row(db)+'</h3><p class="small">最近操作在上方</p>'+log.slice(0,10).map(v=>'<div class="source">'+v+'</div>').join('')
+}
+function sample(kind){
+ const items=$('#values').defaultValue.trim().split(/\s+/)
+ if(kind==='larger')items[items.length-1]*=10
+ if(kind==='shorter')items.pop()
+ return items.join(' ')
+}
+function percentile(){
+ document.querySelectorAll('[data-sample]').forEach(b=>b.setAttribute('aria-pressed',sample(b.dataset.sample)===$('#values').value.trim()))
+ const fields=$('#values').value.trim().split(/[\s,，]+/),values=fields.map(Number).sort((a,b)=>a-b)
+ const n=values.length
+ if(n>200||fields.some(f=>!/^(?:\d+\.?\d*|\.\d+)$/.test(f))||values.some(x=>!Number.isFinite(x))||!Number.isFinite(values.reduce((a,b)=>a+b,0)))return '<p>请输入 1 至 200 个有效的非负十进制毫秒数。</p>'
+ const rank=Math.ceil(n*95/100),mean=values.reduce((a,b)=>a+b,0)/n
+ const prediction=$('#prediction').value
+ const hint=prediction&&$('#values').value.trim()===sample('larger')?
+  '<p class="taskNote">'+(prediction==='mean'?'预测相符。':'再看第 19 项。')+'第 20 项变大，拉高了平均值。第 19 项仍为 210&nbsp;ms，所以 P95 不变。</p>':''
+ return `<div class="metricPair"><div>平均值<strong>${+mean.toFixed(2)} ms</strong>${n} 个样本</div>
+ <div>P95<strong>${values[rank-1]} ms</strong>第 ${rank} 项</div></div>
+ <p class="taskNote"><span class="rankedTime">第 ${rank} 项 ${values[rank-1]}&nbsp;ms</span>${rank===n?'（最大值）':'　<span class="rankedTime">第 '+n+' 项 '+values[n-1]+'&nbsp;ms（最大值）</span>'}</p><div id="sorted">${values.map((v,i)=>`<span class="${i===rank-1?'hot':''}">${v}</span>`).join('')}</div>${hint}`
+}
+function refresh(action){
+ document.querySelectorAll('#lab output').forEach(o=>o.value=num(o.getAttribute('for')))
+ $('#result').innerHTML=({P23:schedule,P24:grid,P25:stale,P26:percentile})[D.project](action)
+}
+let active=null
+// Keep independent first, last and unfinished selections. Lesson completion stays manual.
+const letter=i=>'ABCDE'[i]
+const answerOf=q=>q.options.map((o,i)=>o[1]?letter(i):'').join('')
+const attempt=l=>S.picks[l.id]||{}
+const reviewList=()=>list.filter(l=>attempt(l).last&&attempt(l).last!==answerOf(D.choices[l.id]))
+const quizLink=(l,text)=>`<a class="linkrow" href="${lesson(l)}/quiz/notes">${text?E(text):title(l)} →</a>`
+function summaryLine(l){
+ const p=attempt(l),parts=[]
+ if(p.first)parts.push('首次 '+p.first)
+ if(p.last)parts.push('最近 '+p.last+' · '+(p.last===answerOf(D.choices[l.id])?'答对':'待复习'))
+ if(!p.locked&&p.draft)parts.push('待提交 '+p.draft)
+ return parts.join('　')
+}
+function exportQuiz(l){
+ const q=D.choices[l.id],p=attempt(l)
+ if(!summaryLine(l))return ''
+ return [q.prompt,...q.options.map(([a],i)=>letter(i)+'　'+a),summaryLine(l),
+  p.last?'正确组合　'+answerOf(q):'',
+  ...q.options.map(([,b,why],i)=>p.last&&p.last.includes(letter(i))!==b?(b?'漏选 ':'误选 ')+letter(i)+'　'+why:'')
+ ].filter(Boolean).join('\n')
+}
+function returnLink(){
+ const [,,where,from]=route().split('/')
+ const l=byId.get(from)
+ if(l&&where==='read')return `<a class="line small" href="${lesson(l)}/quiz">← 回到 ${l.id} 作答与反馈</a>`
+ if(where==='quiz'&&from==='notes')return '<a class="line small" href="#notes">← 返回复习记录</a>'
+ return ''
+}
+function exercise(l){
+ const q=D.choices[l.id],p=attempt(l),multi=answerOf(q).length>1
+ const type=multi?'checkbox':'radio',selected=p.locked?p.last:p.draft||''
+ return `<small>课后自测　/　${l.id}　·　${multi?'多选 · 选全才算正确':'单选'}</small>
+ <h2 id="prompt">${E(q.prompt)}</h2>
+ <fieldset aria-labelledby="prompt" class="choices">${q.options.map(([text,ok],i)=>{
+  const x=letter(i),checked=selected.includes(x)
+  const tag=!p.locked?'':checked?(ok?'选对':'误选'):ok?'漏选':''
+  return `<label class="option" data-mark="${tag}">
+   <input name="choice" type="${type}" value="${x}" ${checked?'checked':''} ${p.locked?'disabled':''}>
+   <b>${x}</b><span>${E(text)}${tag?'<strong>　'+tag+'</strong>':''}</span></label>`
+ }).join('')}</fieldset>
+ ${p.locked?feedback(l):`<div class="actions"><button class="primary" data-do="grade" ${selected?'':'disabled'}>提交选择</button>
+ <span class="small" role="status" id="choiceStatus">${selected?'已选 '+E(selected):'请选择后提交'}</span></div>`}
+ `
+}
+function feedback(l){
+ const q=D.choices[l.id],p=attempt(l),key=answerOf(q),pass=p.last===key
+ const hints=[],more=[]
+ q.options.forEach(([text,ok,why],i)=>{
+  const x=letter(i),chosen=p.last.includes(x),miss=chosen!==ok
+  const label=(miss?(ok?'漏选':'误选'):(ok?'应选':'排除'))+' '+x
+  const explanation=`<p data-why="${x}"><b>${label}</b>　${E(why)}</p>`
+  ;(miss?hints:more).push(explanation)
+ })
+ const r=byId.get(q.related)
+ return `<div class="feedback" tabindex="-1" data-pass="${pass}" role="status">
+ <h3>${pass?'答对了':'再看这一步'}　·　正确选项 ${key}</h3>
+ <small>${E(summaryLine(l))}</small>
+ ${hints.join('')}${l.id==='A01'?firstHint(p.last):''}
+ ${q.erratum?'<p class="tip">补充说明　'+E(q.erratum)+'</p>':''}
+ ${pass?more.join(''):more.length?'<details><summary>其余选项为什么这样判断</summary>'+more.join('')+'</details>':''}</div>
+ <div class="actions"><button class="primary" data-do="retry">重新作答</button><a class="line" href="${lesson(r)}/read/${l.id}">对读　${title(r)} →</a><a href="#notes">复习记录 ↗</a></div>
+ <details class="solution"><summary>对照讲义原例与参考解答</summary><p>${E(l.question)}</p><p>${E(l.answer)}</p></details>`
+}
+function firstHint(last){
+ if(D.project==='P24'){
+  if(last==='A')return '<div class="pair"><span>文档　200</span><span>样式　404</span></div>'
+  if(last==='C')return '<ol>'+list.slice(0,3).map(l=>'<li>文档中已有　'+E(l.title)+'</li>').join('')+'</ol>'
+ }
+ if(D.project==='P25'&&last!=='C')return pathSteps('8001')
+ if(D.project==='P23'&&last!=='B')return '<div class="pair"><span>进入 3 ＋ 返回 3</span><span>线程 7 → 7</span></div>'
+ if(D.project==='P26'&&last.includes('D')){
+  const sorted=[...timings].sort((a,b)=>a-b)
+  return `<div class="pair"><span>最快　${sorted[0]} ms</span><span>第 19 项　${sorted[18]} ms</span></div>
+   <small>实验的 20 次耗时（毫秒，从小到大）</small>
+   <div class="sampleTimes">${sorted.map(t=>'<span>'+t+'</span>').join('')}</div>
+   <a class="line" href="#lab/A01">放大最后一项，再比较平均值与 P95 →</a>`
+ }
+ return ''
+}
+function jumpQuiz(){
+ const box=$('#exercise')
+ box.focus({preventScroll:true});box.scrollIntoView({block:'start'})
+}
+function choose(l){
+ const draft=Array.from(document.querySelectorAll('#exercise :checked'),x=>x.value).join('')
+ S.picks[l.id]={...attempt(l),draft}
+ $('[data-do=grade]').disabled=!draft
+ $('#choiceStatus').textContent=(draft?'已选 '+draft:'请选择后提交')+(persist()?'':' · 仅本页有效')
+}
+function grade(l,action){
+ const p=attempt(l)
+ if(action==='grade'){
+  if(!p.draft||p.locked)return
+  S.picks[l.id]={first:p.first||p.draft,last:p.draft,draft:'',locked:true}
+ }else S.picks[l.id]={...p,locked:false,draft:''}
+ const saved=persist()
+ $('#exercise').innerHTML=exercise(l)
+ if(!saved)$('#saved').textContent='仅本页有效，请导出记录。'
+ if(action==='retry')jumpQuiz()
+ else{
+  const box=$('.feedback')
+  box.focus({preventScroll:true});box.scrollIntoView({block:'nearest'})
+ }
+}
+
+// The same four rows illustrate a cache hit in both the opening lesson and the replay.
+const steps=['调用 read','检查描述符','复制缓存数据','检查返回值']
+const crossings=['尚未跨界。','进入内核，累计跨界 1 次。','仍在内核，累计跨界 1 次。','返回用户态，累计跨界 2 次。']
+function trace(){
+ return `<section class="trace" aria-label="一次缓存命中的读取"><h3>一次读取，谁在执行？</h3><div class="traceRow small"><span>选择步骤</span><span>执行权限</span><span>当前线程</span></div>
+ ${steps.map((s,i)=>`<button class="traceRow" data-step="${i+1}" aria-pressed="${i===0}"><span>${i+1}　${s}</span><span>${i===1||i===2?'内核态':'用户态'}</span><span>7</span></button>`).join('')}
+ <p class="taskNote" role="status">${crossings[0]} 假设全程由线程 7 执行，线程切换 0 次。</p></section>`
+}
+function markStep(b){
+ const box=b.closest('.trace')
+ box.querySelectorAll('[data-step]').forEach(x=>x.setAttribute('aria-pressed',x===b))
+ box.querySelector('p').textContent=crossings[+b.dataset.step-1]+' 当前线程仍是 7，线程切换 0 次。'
+}
+function pathSteps(port){
+ const off=port==='8001',missing=port==='missing'
+ return `<ol class="pathSteps"><li>连接服务　${off?'8001 无监听，连接失败':'8000 已连接'}</li>
+ <li>发送路径　${off?'尚未到达，连接未建立':missing?'/missing.json':'/lessons.json'}</li>
+ <li>处理请求　${off?'尚未到达，服务器未收到请求':missing?'404 找不到资源':'200 返回课程数据'}</li></ol>`
+}
+function connectDemo(){
+ return `<section id="connectDemo"><h3>同一台机器，在哪一步停下？</h3>
+ <div class="studyChoices" role="group" aria-label="模拟服务">
+ <button data-port="8000" aria-pressed="true">8000 正常</button><button data-port="8001" aria-pressed="false">8001 无监听</button><button data-port="missing" aria-pressed="false">8000 路径错</button></div>
+ <div role="status">${pathSteps('8000')}</div></section>`
+}
+function showPath(b){
+ document.querySelectorAll('[data-port]').forEach(x=>x.setAttribute('aria-pressed',x===b))
+ $('#connectDemo [role=status]').innerHTML=pathSteps(b.dataset.port)
+}
+
+// A deterministic, offline illustration of 知谱小站/app.js and server.py. No requests or course updates.
+const stations=[
+ ['P24','按钮','I03','两扇窗口争写同一条进度'],
+ ['P25','写入','D05','分清数据库忙与版本冲突'],
+ ['P23','读取','A01','谁有权执行下一步'],
+ ['P26','验收','H03','两个窗口的冲突演练']
+]
+function replay(id,origin){
+ const index=['1','2','3','4'].includes(id)?Number(id)-1:0
+ const [pid,name,code,caption]=stations[index]
+ const from=byId.get(origin)
+ const hash=i=>'#replay/'+(i+1)+(from?'/'+from.id:origin==='lab'?'/lab':'')
+ const back=from?`<a href="${lesson(from)}">← 返回原课 ${D.project} · ${from.id}</a>`:
+  origin==='lab'?'<a href="#lab">← 返回实验</a>':'<a href="#home">← 返回本册</a>'
+ const read=(pid===D.project?'':'../'+pid+'/index.html')+'#lesson/'+code
+ const views=[
+  `<h2>两个窗口都读到了版本 0</h2>
+   <p>小站 A01「从点击到请求」尚未完成。按顺序点两次，看看哪个窗口先变。</p>
+   <div id="windows">${windows(0)}</div>`,
+  `<h2>为什么第二次没有写入？</h2>
+   <p>两个窗口都发出 <code>PUT /api/progress/A01</code>，目标均为已完成，携带的版本都是 0。</p>
+   <div id="writes">${writes(0)}</div>`,
+  `<h2>读取时，线程一定会切换吗？</h2><p>系统层概念示意。假设服务线程调用 read，数据已在缓存中。这里没有采集小站的系统调用日志。</p>${trace()}`,
+  `<h2>这次冲突处理能通过验收吗？</h2>
+   <p>验收条件为旧版本不能覆盖新记录，冲突窗口能显示最新状态并提示用户。</p>
+   <div class="pair"><span>A　200 成功<br>已完成 · 版本 1</span><span>B　409 冲突<br>已完成 · 版本 1</span></div>
+   <p>B 已提示「记录已在别处修改」，并载入响应中的当前记录。</p>
+   <fieldset class="choices"><legend>单选 · 哪项判断有证据支持？</legend>
+   ${['不通过，只要出现 409 就是服务故障','通过本例，第二次写入被拒绝，窗口也已更新','通过所有场景，断网也一定能恢复'].map((text,i)=>`<label class="option"><input type="radio" name="accept" value="${i}"><b>${letter(i)}</b><span>${text}</span></label>`).join('')}</fieldset>
+   <div id="acceptHint" role="status"></div>`
+ ]
+ return `<article class="article replay"><div class="between">${back}<small>知谱小站　·　离线模拟</small></div>
+ <h1>两次点击，几次写入？</h1><div class="stops" role="navigation" aria-label="四册串读">
+ ${stations.map(([p,n],i)=>`<a href="${hash(i)}" ${i===index?'aria-current="step"':''}>${p}<br>${n}</a>`).join('')}</div>
+ <section>${views[index]}</section>
+ <div class="between replayNav">${index?'<a href="'+hash(index-1)+'">← '+stations[index-1][1]+'</a>':'<small>可跳到任意一站</small>'}
+ <a class="primary" href="${hash((index+1)%4)}">${index===3?'重新回放 ↺':'下一站 · '+stations[index+1][1]+' →'}</a></div>
+ <a href="${read}" class="linkrow" target="_blank" rel="noopener">另页对读　${pid} / ${code}　${caption} ↗</a>
+ <small>根据配套小站的处理流程模拟，不连接服务器，不计入本册自测或学习进度。</small></article>`
+}
+function windows(n){
+ const labels=['窗口 A · 标为完成','窗口 B · 标为完成','回到点击前']
+ const notes=['两个窗口的起点相同。先模拟在 A 点击「标为完成」。','A 用响应中的记录更新按钮。B 还显示先前读到的状态。','B 提示「记录已在别处修改」，自动载入最新状态。两个按钮一样，写入结果也一样吗？']
+ return `<div class="pair">${['A','B'].map((x,i)=>`<span>窗口 ${x} · 版本 ${Number(n>i)}<br><strong>${n>i?'已完成 ✓':'标为完成'}</strong></span>`).join('')}</div>
+ <button class="primary" data-windows="${(n+1)%3}">${labels[n]}</button><p role="status">${notes[n]}</p>`
+}
+function writes(n){
+ return `<div class="pair"><span>服务器版本　${n?1:0}</span><span>${n?'已完成':'未完成'}</span></div>
+ <div role="status">${n?'<p>A · 200　版本匹配，写入一次。版本从 0 变成 1。</p>':'<p>初始记录尚未完成，版本为 0。</p>'}
+ ${n===2?'<p>B · 409　0 与 1 不同，未写入。响应直接带回已完成、版本 1，小站据此刷新 B。无需再发一次切换。</p>':''}</div>
+ <button class="primary" data-writes="${(n+1)%3}">${['先提交 A','按旧版本提交 B','重放写入'][n]}</button>`
+}
+main.addEventListener('click',e=>{
+ const b=e.target.closest('[data-windows],[data-writes]')
+ if(!b)return
+ const win=b.hasAttribute('data-windows')
+ if(win)$('#windows').innerHTML=windows(Number(b.dataset.windows))
+ else $('#writes').innerHTML=writes(Number(b.dataset.writes))
+ $(win?'[data-windows]':'[data-writes]').focus({preventScroll:true})
+})
+main.addEventListener('change',e=>{
+ if(e.target.name==='accept')$('#acceptHint').textContent=[
+  '再看冲突条件。409 表示拒绝旧版本，本例恰好需要这个保护。',
+  '判断正确。只有 A 写入，B 既提示冲突又显示了最新版本，两条条件都满足。',
+  '证据不足。这里只验证了版本冲突，连接中断后的恢复还需另测。'
+ ][e.target.value]
+})
+
+function draw(){
+ const [path,id,section]=route().split('/')
+ active=path==='lesson'?byId.get(id):null
+ if(active){S.last=active.id;persist()}
+ main.innerHTML=active?session(active):path==='notes'?notes():path==='refs'?references():path==='lab'?lab():path==='replay'?replay(id,section):home()
+ const tab=active?'home':path
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
+ if(active){
+  marks(active)
+  const side=$('.side'),row=$('.side [aria-current]')
+  if(row)side.scrollTop=Math.max(0,row.offsetTop-side.clientHeight/2)
+ }
+ if(path==='lab')refresh()
+ document.title=(active?active.id+' '+active.title+' · ':'')+D.title+' · 程谱'
+ window.scrollTo(0,0)
+ main.focus({preventScroll:true})
+ if(active&&section==='quiz')jumpQuiz()
+}
+main.oninput=e=>{
+ const el=e.target,field=el.dataset.field
+ if(field&&active){
+  S[field][active.id]=el.value
+  $('#saved').textContent=persist()?'已保存在本机':'请导出记录'
+ }else if(el.name==='choice'&&active)choose(active)
+ else if($('#lab'))refresh()
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ const act=b.dataset.do
+ if(b.dataset.term)find(b.dataset.term)
+ if(act==='close')$('#find').close()
+ if(act==='jump')jumpQuiz()
+ if(act==='grade'||act==='retry')grade(active,act)
+ if(b.dataset.step)markStep(b)
+ if(b.dataset.port)showPath(b)
+ if(b.dataset.quantum){$('#q').value=b.dataset.quantum;refresh()}
+ if(b.dataset.pickJob){$('#lab').dataset.job=b.dataset.pickJob;refresh()}
+ if(act==='fold'){
+  const all=[...document.querySelectorAll('.unit')],expand=all.every(x=>!x.open)
+  all.forEach(d=>d.open=expand);b.textContent=expand?'收起全部':'展开全部'
+ }
+ if(act==='done'||act==='mark'){
+  const obj=act==='done'?S.done:S.marked
+  obj[active.id]=!obj[active.id]
+  persist();marks(active)
+  const top=$('.side').scrollTop
+  $('#outline').innerHTML=shelf(active.id);$('.side').scrollTop=top
+ }
+ if(act==='copy'){
+  try{await navigator.clipboard.writeText(active.code);b.textContent='已复制'}
+  catch{const r=document.createRange();r.selectNodeContents($('.code'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='已选中，请复制'}
+  setTimeout(()=>b.textContent='复制',2200)
+ }
+ if(act==='export')exportNotes()
+ if(b.dataset.style){
+  const styled=b.dataset.style==='on'
+  $('#demoList').classList.toggle('styled',styled)
+  $('#cssResponse').textContent='site.css　'+(styled?'200':'404')
+  document.querySelectorAll('[data-style]').forEach(x=>x.setAttribute('aria-pressed',x===b))
+ }
+ if(b.dataset.width){$('#width').value=b.dataset.width;refresh()}
+ if(b.dataset.sample){$('#values').value=sample(b.dataset.sample);refresh()}
+ if(act==='reset'){main.innerHTML=lab();refresh()}
+ if(b.dataset.save||b.dataset.read)refresh(b.dataset)
+})
+window.addEventListener('hashchange',draw)
+draw()
+</script>
+</body>
+</html>

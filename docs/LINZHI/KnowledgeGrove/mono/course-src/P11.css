@@ -1,0 +1,16 @@
+/* 讲义课程站。P11、P12 共用，章节颜色在黑白版中统一为前景色。 */
+html[data-ink]{--paper:var(--m-bg);--card:var(--m-bg);--ink:var(--m-fg);--body:var(--m-fg);--soft:var(--m-soft);--line:var(--m-line);--wash:var(--m-wash);--accent:var(--m-fg);--song:var(--m-song);--hei:var(--m-hei)}
+html[data-ink] [data-tone]{--accent:var(--m-fg)}
+html[data-ink] body{font-family:var(--m-song);font-size:18px}
+html[data-ink] :is(nav,.facts,.from,.rail,.no,.links,footer,.mark,.go,.crumb,.rows b,.brand span){font-family:var(--m-hei)}
+html[data-ink] .top{min-height:58px}
+html[data-ink] :is(.read,.page) :is(p,td,dd) a:not(.go),html[data-ink] :is(.crumb,.links,.rail p,.cross) a{text-decoration:underline;text-decoration-color:var(--m-faint);text-underline-offset:5px;text-decoration-thickness:1px}
+html[data-ink] :is(.go,.mark[aria-pressed=true]){background:var(--m-fg);color:var(--m-bg)}
+html[data-ink] :is(.go,.mark,.twin,.ask,textarea,#toast){border-radius:0}
+html[data-ink] textarea{border-color:var(--m-faint)}
+html[data-ink] :is(.cover,figure,.plate,.map) img{filter:grayscale(1);mix-blend-mode:multiply}
+html[data-ink=dark] :is(.cover,figure,.plate,.map) img{filter:grayscale(1) invert(1);mix-blend-mode:screen}
+html[data-ink=dark] :is(figure.scroll,.map) img{filter:grayscale(1) invert(1) brightness(1.55)}
+html[data-ink] .map a:is(:hover,:focus-visible){background:none;outline:1px solid var(--m-fg)}
+@media(max-width:560px){html[data-ink] body{font-size:17px}}
+html [tabindex="-1"]:is(:focus,:focus-visible){outline:0!important}

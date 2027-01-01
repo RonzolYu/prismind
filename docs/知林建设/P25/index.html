@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>知谱 · 程谱</title>
+<style>
+:root{
+ --bg:#000;--fg:#fff;--ink:#e5f4ff;--secondary:#b6c0c7;--line:#31373b;--shade:#101315;
+ --song:SimSun,"宋体","Songti SC","STSong",serif;--hei:SimHei,"黑体","Heiti SC","STHeiti",sans-serif;
+ --fang:FangSong,"仿宋","STFangsong",var(--song);--code:Consolas,"Courier New",var(--hei);
+ color-scheme:dark;accent-color:var(--ink);background:var(--bg);color:var(--fg)
+}
+:root[data-theme=light]{--bg:#fff;--fg:#000;--ink:#091c2b;--secondary:#434d54;--line:#ccd5da;--shade:#edf7ff;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(90%,1320px);font:17px/1.85 var(--song);overflow-wrap:anywhere}
+::selection{background:var(--ink);color:var(--bg)}
+*{scroll-margin-top:24px}
+main:focus{outline:none}
+a,button,summary{cursor:pointer;text-decoration:none;color:inherit;text-underline-offset:5px}
+a:hover,button:hover,summary:hover,a[aria-current],.line{text-decoration:underline;text-decoration-thickness:1px}
+a:hover,button:hover,summary:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+button,input,textarea,select{color:inherit;background:transparent;font:inherit;border:0;padding:0;border-radius:0}
+button{font:15px/1.5 var(--hei);min-height:34px}
+textarea,input[type=search],input[type=text],select{border:1px solid var(--line);padding:10px;font:16px/1.65 var(--hei);min-width:0;max-width:100%}
+textarea{width:100%;display:block;margin:8px 0 20px;resize:vertical;font-family:var(--song);font-size:18px}
+input[type=range]{width:100%;margin:10px 0}
+select,option{background:var(--bg)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,3.1vw,49px);font-weight:400;line-height:1.4;text-wrap:balance;margin:18px 0}
+h2{font-size:clamp(21px,2vw,29px);line-height:1.55;font-weight:400}
+h3{font-size:18px;font-weight:600;line-height:1.6}
+p{margin:1em 0}
+small,.small,nav,.between,.meta,.links,button,.lessonrow small,.source,.rule,label,.actions,.badge{font:14px/1.65 var(--hei)}
+small,.small,.meta,.muted,.badge,.source,.lessonrow small{color:var(--secondary)}
+.big{font:20px/1.85 var(--fang);color:var(--ink)}
+.mono,.id,output{font:16px/1.6 var(--code);color:var(--ink);font-variant-numeric:tabular-nums}
+.between,nav,.links,.actions,.bar,.meta{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+.between,.bar{justify-content:space-between}
+nav{gap:9px clamp(12px,2vw,28px)}
+.bar{padding:17px 0;border-bottom:1px solid var(--line)}
+.bar a,.bar button{display:flex;align-items:center;min-height:36px}
+.brand{font-size:19px;font-weight:600}
+footer{margin:70px 0 25px;border-top:1px solid var(--line);padding-top:15px}
+#tone{font-size:14px}
+.spread{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(44px,8vw,132px);margin-top:clamp(44px,5vw,83px)}
+.cover{align-self:start;position:sticky;top:25px}
+.seal{display:flex;align-items:center;gap:28px;margin-bottom:18px}
+.seal svg{width:76px;height:76px;flex-shrink:0;color:var(--ink)}
+.seal .meta{display:block;letter-spacing:.04em;line-height:2}
+.cover h1{font-size:clamp(33px,3.35vw,53px);margin:22px 0}
+.cover p{line-height:1.8}
+.rule,.unit,.section{border-top:1px solid var(--line)}
+.rule{padding:13px 0;display:grid;grid-template-columns:55px 1fr;gap:10px}
+.rule span{font:16px/1.8 var(--song);color:var(--ink)}
+.rule b{font-weight:400;line-height:2;color:var(--secondary)}
+.actions{margin:24px 0;gap:14px 20px}
+.primary{display:inline-block;font:16px/1.45 var(--hei);background:var(--fg);color:var(--bg);padding:10px 21px;border:1px solid var(--fg)}
+.primary:hover,.primary[aria-pressed=true]{background:var(--bg);color:var(--fg);text-decoration:none}
+.shelf{min-width:0}
+progress{width:100%;appearance:none;display:block;height:3px;border:none;margin:12px 0 15px;background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--ink)}
+progress::-moz-progress-bar{background:var(--ink)}
+.unit>summary{display:flex;align-items:baseline;padding:18px 0;gap:16px;font:20px/1.55 var(--song)}
+.unit summary small{margin-left:auto;white-space:nowrap}
+.unit summary:after{content:'＋';font-size:15px}
+.unit[open] summary:after{content:'－'}
+.lessonrow{display:grid;align-items:baseline;grid-template-columns:44px minmax(0,1fr) auto;padding:9px 5px;gap:6px}
+.lessonrow .id{font-size:14px}
+.lessonrow b{font:16px/1.65 var(--song)}
+.lessonrow small{font-size:13px}
+.lessonrow:hover,.lessonrow[aria-current]{background:var(--shade)}
+.unit[open]{padding-bottom:12px}
+.reading{display:grid;grid-template-columns:minmax(218px,1fr) minmax(0,2.65fr);gap:clamp(35px,7vw,110px);margin:48px auto;max-width:1230px}
+.side{position:sticky;top:20px;max-height:calc(100vh - 45px);align-self:start;overflow:auto;scrollbar-width:thin}
+.side .unit summary{font-size:16px;gap:7px;padding:12px 0}
+.side .lessonrow{grid-template-columns:34px minmax(0,1fr);gap:4px;padding:7px 4px}
+.side .lessonrow b{font-size:14px}
+.side .lessonrow small{display:none}
+.side .lessonrow.done b:after{content:' ✓'}
+.side .links{margin-bottom:16px}
+.lesson,.article{min-width:0;font-size:clamp(17px,1.4vw,20px);line-height:1.95}
+.article{max-width:880px;margin:clamp(34px,5vw,78px) auto}
+.lesson .between{gap:8px}
+.goal{font:21px/1.7 var(--fang);color:var(--ink);margin:8px 0 22px}
+.links{gap:10px 17px}
+.tags{margin:22px 0 12px;gap:6px 16px}
+.tags button{font-size:14px;color:var(--ink)}
+.section{margin-top:32px;padding-top:26px}
+.lead{padding-top:7px;margin-top:12px}
+.example{margin-top:34px}
+.code{padding:20px 22px;background:var(--shade);margin:13px 0 21px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;line-height:1.7;font-size:clamp(14px,1.17vw,17px);font-family:var(--code);color:var(--ink);max-width:100%}
+.tip{border-left:2px solid var(--ink);padding-left:18px;font-family:var(--fang);font-size:1.03em}
+.tip b{font:15px var(--hei);color:var(--ink);margin-right:16px}
+.solution{border-block:1px solid var(--line);padding:11px 0;margin-bottom:24px}
+.solution summary{font:16px/2 var(--hei)}
+.solution p{margin:8px 0 14px}
+.source,.linkrow{display:block;padding:11px 0}
+.linkrow{border-bottom:1px solid var(--line);line-height:1.6}
+.linkrow small{display:block;margin:6px 0}
+.endnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:35px;padding-top:22px;border-top:1px solid var(--line);font-size:17px}
+.endnav a:last-child{text-align:right}
+.endnav small{display:block}
+#record{font:14px/1.8 var(--hei);white-space:pre-wrap;margin-top:16px}
+#record p{margin:8px 0;font:18px/1.75 var(--song)}
+#record article{padding:24px 0;border-top:1px solid var(--line)}
+dialog{background:var(--bg);color:var(--fg);border:1px solid var(--line);width:min(640px,94vw);padding:24px 27px;max-height:90dvh}
+dialog::backdrop{background:#202327aa}
+#term{margin:12px 0;width:100%}
+#hits{max-height:55dvh;overflow:auto}
+#hits a{padding-inline:5px}
+fieldset{border:none;margin:0;padding:0;min-width:0}
+.formgrid,.twins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(182px,100%),1fr));gap:16px 24px;margin:24px 0}
+.formgrid label{display:block}
+.formgrid output{float:right}
+#result{margin-top:28px}
+#result figure{margin:18px 0}
+.diagram{display:grid;gap:2px;background:var(--bg);margin:14px 0}
+.block{min-width:0;display:grid;align-items:center;justify-content:center;height:45px;font:15px var(--code);background:var(--shade);outline:1px solid var(--line)}
+.block.hot,.block[data-job=B]{color:var(--bg);background:var(--ink)}
+.block[data-job=C]{background:var(--secondary);color:var(--bg)}
+#lab table{border-collapse:collapse;width:100%;text-align:left;font:16px/1.8 var(--hei)}
+#lab th,#lab td{border-bottom:1px solid var(--line);padding:9px 4px}
+.twins section{padding:15px;border:1px solid var(--line)}
+.twins .actions{margin:9px 0}
+#sorted{display:flex;gap:6px;flex-wrap:wrap}
+#sorted span{padding:3px 8px;font:16px/1.55 var(--code);background:var(--shade)}
+#sorted span.hot{background:var(--fg);color:var(--bg)}
+@media(max-height:840px){.cover{position:static}}
+@media(max-width:960px){
+ .spread{gap:34px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+ .reading{gap:28px}
+ .cover{position:static}
+}
+@media(max-width:800px){
+ .spread,.reading{display:block;margin-top:34px}
+ .side{display:none}
+ .cover,.shelf{max-width:630px;margin-inline:auto}
+ .shelf{margin-top:34px}
+ .bar{gap:8px 20px}
+ .brand{font-size:17px}
+ .bar .links{gap:10px}
+ .bar .seriesTitle{display:none}
+ .big,.goal{font-size:19px}
+ .lesson h1,.article h1{font-size:30px}
+ .code{padding:15px}
+ .unit>summary{font-size:18px;gap:9px}
+}
+@media(max-width:540px){
+ .bar{display:block;padding:10px 0}
+ .bar .seriesTitle{display:block}
+ nav{justify-content:space-between;gap:3px}
+ nav button,#tone{font-size:14px}
+ .cover h1{font-size:32px}
+ .seal svg{width:57px;height:57px}
+ .seal{gap:17px}
+ .actions{gap:12px 17px}
+ .lessonrow{grid-template-columns:34px minmax(0,1fr) auto;padding-inline:2px}
+ .unit summary small{font-size:12px}
+ dialog{padding:14px}
+ .endnav{font-size:15px}
+ .endnav small{font-size:13px}
+ .bar .links{flex-wrap:nowrap}
+ .bar .brand{white-space:nowrap}
+}
+@media print{.bar,.side,footer,button,.endnav,textarea,.tags,.actions,.links{display:none!important}.reading,.spread{display:block}.cover{position:static}:root{--bg:#fff;--fg:#000;--ink:#000;--secondary:#313131;--shade:#f1f5f8;--line:#aaa;color-scheme:light}body{width:auto;font-size:11pt}.code{break-inside:avoid}}
+/* P24 与 P26 的实验结果和首课示例 */
+.studyChoices{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.studyChoices button{border:1px solid var(--line);padding:6px 12px;min-height:44px}
+.studyChoices [aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor;font-weight:bold}
+.sampleGrid,.metricPair,.workSteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sampleGrid,.workSteps{margin:20px 0;padding-block:18px;border-block:1px solid var(--line);font:16px/1.8 var(--hei)}
+.sampleGrid ul{margin:0}
+.sampleGrid .styled{list-style:none;padding:0}
+.sampleGrid .styled li{background:var(--shade);padding:6px 10px;margin-bottom:5px}
+.workSteps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.workSteps p{margin:8px 0 0}
+.workSteps summary{font-weight:bold}
+#lab.focusLab #result{margin-top:14px}
+.focusLab .taskNote{margin:10px 0;font:16px/1.7 var(--hei)}
+.focusLab #prediction{font-size:15px;padding:6px;min-height:42px;background:var(--bg)}
+.focusLab h3{margin:8px 0}
+.focusLab .diagram .block{height:36px}
+.focusLab .diagram .block:last-child{font-weight:bold;outline:2px solid currentColor;outline-offset:-2px}
+.focusLab .formgrid{grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0}
+.focusLab .formgrid label{font:16px/1.65 var(--hei)}
+.metricPair{gap:8px}
+.metricPair>div{padding:10px;background:var(--shade);font:16px/1.6 var(--hei);overflow-wrap:anywhere}
+.metricPair strong{display:block;font:600 20px/1.5 var(--code)}
+.focusLab .rankedTime{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.focusLab #sorted span{max-width:100%;overflow-wrap:anywhere}
+.focusLab #sorted .hot{text-decoration:underline;text-underline-offset:3px}
+.focusLab .formgrid output{font-variant-numeric:tabular-nums}
+@media(max-width:720px){
+ .sampleGrid,.workSteps{grid-template-columns:minmax(0,1fr);gap:8px}
+ .workSteps summary{padding:8px 0}
+ .sampleGrid .studyChoices{margin-top:0}
+ .article.focusLab{margin:20px auto}
+ .article.focusLab h1{font-size:26px;margin:12px 0}
+ .focusLab .big{font-size:16px;line-height:1.65;margin:10px 0}
+ .focusLab h3{font-size:18px}
+ .focusLab .studyChoices{gap:6px}
+ .focusLab .studyChoices button{padding:6px 8px;font-size:14px}
+ .focusLab .formgrid{gap:8px 14px}
+ .focusLab .formgrid label{font-size:15px}
+ .focusLab .taskNote{font-size:15px}
+ .metricPair>div{font-size:14px;padding:8px}
+ .metricPair strong{font-size:17px}
+}
+@media(max-width:360px){
+ .focusLab .studyChoices button{padding:6px 5px}
+}
+/* Shared study controls keep each chapter's light and dark palettes. */
+.bookline button,.lesson .links button[data-do=jump],.focusLab button,.feedback summary,.legacy summary,.solution summary,.workSteps summary{min-height:44px}
+.bookline button{white-space:nowrap}
+.legacy p{white-space:pre-wrap}
+.recordCount{display:flex;gap:6px 18px;flex-wrap:wrap;font:16px/1.7 var(--hei)}
+.recordCount span{white-space:nowrap}
+#journal label,.stats{font:16px/1.65 var(--hei)}
+#exercise{scroll-margin:12px}
+#exercise h2,.replay h2{font:400 clamp(20px,1.65vw,25px)/1.6 var(--song);margin:10px 0 18px}
+#exercise .actions,.replayNav{margin:16px 0;gap:12px 18px}
+#exercise .actions a,.feedback a,.replayNav a,.replay .between a{display:inline-flex;align-items:center;min-height:44px}
+.choices{display:grid;gap:10px}
+.option{display:grid;grid-template-columns:20px 20px minmax(0,1fr);align-items:baseline;gap:7px;cursor:pointer;min-height:50px;padding:12px 14px;border:1px solid var(--line);font:17px/1.68 var(--hei);color:var(--ink);text-align:left}
+.option input{width:18px;height:18px;align-self:start;margin:5px 0 0;cursor:inherit}
+.option:has(:checked),.option:hover,.option:focus-within{background:var(--shade);border-color:var(--ink)}
+.option[data-mark="漏选"]{border:1px dashed var(--ink)}
+.option strong,.option b,.feedback b{font:600 15px/1.5 var(--hei)}
+.option:has(:disabled){cursor:default}
+#exercise button:disabled{background:var(--shade);border-color:var(--line);color:var(--secondary);cursor:default}
+.feedback{margin-top:18px;padding:14px 18px;background:var(--shade);font:17px/1.7 var(--song);scroll-margin:18px}
+.feedback h3,.trace h3{font:600 18px/1.5 var(--hei);margin:0 0 6px}
+.feedback p,.trace p,.replay p{margin:.65em 0}
+.sampleTimes{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:6px 0 12px}
+.sampleTimes span{font:15px/1.7 var(--code);text-align:center;border:1px solid var(--line)}
+.sampleTimes span:nth-last-child(-n+2){border-color:var(--ink)}
+.gridInfo span{display:inline-block}
+.feedback summary{display:flex;align-items:center;font:15px/1.6 var(--hei);text-decoration:underline}
+.feedback summary:before{content:'＋　'}
+.feedback details[open] summary:before{content:'－　'}
+#exercise:focus,.feedback:focus{outline:none}
+#exercise:focus-visible,.feedback:focus-visible{outline:2px solid var(--ink)}
+.trace,.pathSteps,.verdict,.replay p,.replay .pair{font:16px/1.72 var(--hei)}
+.trace{margin:24px 0}
+.traceRow{width:100%;display:grid;grid-template-columns:1.55fr 1fr .85fr;text-align:center;align-items:center;min-height:44px;border-bottom:1px solid var(--line);font:16px/1.65 var(--hei)}
+.traceRow span:first-child{text-align:left}
+.traceRow[aria-pressed=true],.stops a[aria-current]{background:var(--ink);color:var(--bg);font-weight:bold;text-decoration:none}
+.pathSteps{padding-left:26px;margin:8px 0}
+.pathSteps li{padding:8px 0;border-bottom:1px solid var(--line)}
+#result .axis{margin:6px 0 14px;gap:1px}
+#result .axis .block{font-size:clamp(10px,2.55vw,15px);position:relative;outline:none}
+#result .axis .startJob:after{content:'';position:absolute;height:3px;bottom:-5px;background:var(--ink);width:100%}
+.focusLab input[type=range]{min-height:44px;margin:0}
+.focusLab .studyChoices{margin:8px 0}
+.focusLab .stats{display:block;margin:0 0 6px}
+.focusLab .twins{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}
+.twins h3{display:inline;margin-right:12px}
+.twins .mono{display:inline;font-size:16px}
+.twins .actions{gap:10px;margin:6px 0 0}
+.twins .primary{padding:6px 12px}
+.verdict:not(:empty){border-top:1px solid var(--line);margin-top:9px;padding-top:8px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.pair span{padding:10px;background:var(--shade);border-left:2px solid var(--ink)}
+.stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0 24px}
+.stops a{border:1px solid var(--line);text-align:center;font:16px/1.6 var(--hei);padding:7px}
+.replay{max-width:740px}
+.replay h1{font-size:clamp(26px,3vw,38px)}
+.replay .linkrow{margin:12px 0;font-size:16px;border-top:1px solid var(--line)}
+.replay code{font:15px/1.6 var(--code)}
+#acceptHint:not(:empty){padding:12px;margin-top:14px;background:var(--shade);font:16px/1.65 var(--hei)}
+@media(max-height:1000px){.cover{position:static}}
+@media(max-width:720px){
+ .sampleTimes{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .focusLab .gridInfo{font-size:17px;line-height:1.6}
+ .lesson .links a,.focusLab .between a{display:inline-flex;align-items:center;min-height:44px}
+ .lesson .links{row-gap:4px}
+ .lesson .example .between{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .bookline .unitTitle{display:none}
+ .bookline button,.bookline .small{font-size:15px}
+ .option{font-size:16px;grid-template-columns:18px 15px minmax(0,1fr);padding:10px 9px}
+ .feedback{padding:12px;font-size:16px}
+ #exercise .actions{margin:10px 0}
+ .focusLab .twins{grid-template-columns:1fr;gap:10px}
+ .twins section{padding:10px 12px}
+ .verdict,.pathSteps,.traceRow,.replay p{font-size:15px}
+ .pair{gap:6px;margin:8px 0}
+ .pair span{padding:7px}
+ .replay{margin:20px auto}
+ .replay h1{margin:14px 0}
+ .replay .stops a{font-size:15px;padding:6px 2px}
+ .replay .stops{margin:12px 0 16px}
+ .sampleGrid #demoList{min-height:140px}
+ .focusLab #prediction{min-height:44px}
+ .stats{font-size:15px}
+}
+@media(max-width:365px){
+ .recordCount{font-size:15px;column-gap:12px}
+ .traceRow{font-size:14px}
+ .twins .actions{gap:4px 12px}
+ .pair,.focusLab .stats,.twins .mono{font-size:14px}
+ .twins .primary{font-size:15px}
+ #result .axis .block{font-size:10px}
+}
+
+</style>
+</head>
+<body>
+<header class="bar"><div class="links"><a class="brand" id="back">知谱</a><span aria-hidden="true">/</span><a id="devscore" class="brand">程谱</a><a class="seriesTitle" href="#home"></a></div>
+<nav aria-label="本册导航"><a href="#home">课程</a><a href="#lab">实验</a><a href="#notes">笔记</a><a href="#refs">资料</a><button type="button" id="seek" aria-keyshortcuts="/">查找</button><button type="button" id="tone">亮色</button></nav></header>
+<main id="content" tabindex="-1"><noscript>请在启用 JavaScript 的浏览器中阅读。</noscript></main>
+<footer class="between"><span id="volume"></span><span id="local" role="status">作答、进度与笔记保存在本机浏览器</span></footer>
+<dialog id="find" aria-labelledby="finder"><div class="between"><h3 id="finder">查找本册</h3><button data-do="close">关闭　×</button></div>
+<input id="term" type="search" placeholder="课号、关键词、正文或示例代码" aria-label="检索词" autocomplete="off">
+<div class="small" id="matches" role="status"></div><div id="hits"></div></dialog>
+<script>
+'use strict';
+const D={"project":"P25","count":40,"title":"后端开发与数据库","en":"BACKEND DEVELOPMENT","subtitle":"让每一次写入都可验证","desc":"用 Python、FastAPI 与 SQLite 设计服务。从第一条 HTTP 请求追到数据库事务、版本冲突和接口测试。","guide":"建议先读码谱 C05 至 C07，掌握 Python 函数、字典和异常处理。按次序学习接口和建模，再将分层、错误与并发放回同一请求。框架示例使用独立的 Python 环境。","task":"为保存进度设计一份接口契约。用空库验证第一次写入，再令两个请求携带相同旧版本。保存每次响应和最终数据库结果，解释各层如何协作。","prior":"能读写 Python 函数，了解 HTTP 请求","terms":"后端 API Python FastAPI 服务器 路由 HTTP Pydantic SQL SQLite 数据库 索引 事务 缓存 测试","lab":"并发写入","icon":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"30\" cy=\"14\" rx=\"21\" ry=\"8\"/><path d=\"M9 14v33c0 10 42 10 42 0V14M9 25c0 10 42 10 42 0M9 36c0 10 42 10 42 0M17 25v1m0 10v1m0 10v1\"/><\/svg>","units":[{"id":"A","title":"从 Python 进程到 HTTP 响应","lessons":[{"id":"A01","title":"让第一条请求找到本机服务","goal":"能把一次网页访问分成客户端、监听端口和服务进程三部分。","tags":["Python","进程","端口","回环地址"],"body":["在码谱 C05 中，浏览器用域名找到地址。现在把客户端和服务端放在同一台电脑上。127.0.0.1 是本机回环地址，端口把同一地址上的不同服务区分开。浏览器发起请求，监听该端口的程序接收请求并生成响应。","在空练习目录新建 public 子目录，只放一份内容为 [] 的 lessons.json。以下命令用于 Windows PowerShell，需已安装 Python 3.11 或以上。虚拟环境把项目依赖与其他项目分开，首个实验只用标准库。"],"caption":"在练习目录启动服务，末行地址在浏览器中打开","code":"python -m venv .venv\n.\\.venv\\Scripts\\python.exe -m http.server 8000 `\n    --bind 127.0.0.1 --directory public\nhttp://127.0.0.1:8000/lessons.json","explain":"浏览器取得空数组，终端留下带 GET 的记录。改成 missing.json 后，若文件不存在，服务仍会返回 404。按 Ctrl+C 停止进程，再刷新且禁用缓存，连接会失败。这次根本收不到 HTTP 状态码。","trap":"虚拟环境不隔离文件。只能在本机用练习目录演示，切勿用这个静态服务器发布业务服务。","question":"电脑上只有 8000 端口在监听。为何访问 8001 时，修改文件名无济于事？","answer":"先要连上正确的端口才能发送资源路径。8001 无监听者，换路径无法越过连接阶段。改回 8000，再根据返回状态检查文件名。","refs":[1,2],"requires":[],"summary":"能把一次网页访问分成客户端、监听端口和服务进程三部分。","keywords":["Python","进程","端口","回环地址"]},{"id":"A02","title":"拆开路径与查询参数","goal":"能区分路径与查询串，并给重复参数和空参数规定清晰的处理规则。","tags":["URL","查询参数","百分号编码"],"body":["搜索课程时，路径 /api/lessons 确定资源集合，问号后的 q 给出筛选条件。用户输入的字符也可能是 URL 的分隔符。先按结构取出查询串，再按约定解析键值，才能保住输入中的加号和空格。","Python 的 parse_qs 按表单规则解释查询串，把普通加号当成空格，把 %2B 还原成加号。它按键返回值列表。知谱小站只允许一个 q，约定未传或传空字符串都显示全部，重复则报告参数错误。"],"caption":"保留两次输入再判断","code":"from urllib.parse import urlsplit, parse_qs\nurl = \"/api/lessons?q=C%2B%2B&q=\"\nparts = urlsplit(url)\nargs = parse_qs(parts.query, keep_blank_values=True)\nprint(parts.path, args.get(\"q\", []))","explain":"输出路径 /api/lessons 和列表 ['C++', '']。即使第二项为空，也算提供了两次 q。若用默认设置丢弃空值，就无法判断这次重复。这里先观察解析，下一单元再把规则放进路由。","trap":"不要先把整个地址解码。用户输入的 %26 会变成 &，随后拆分可能多出一个参数。","question":"若关键词恰好是 A+B 与一个空格再接 C，应怎样写查询串？写 q=A+B+C 会得到什么？","answer":"可以写 q=A%2BB+C。%2B 表示字面加号，后一个普通加号表示空格。写成 q=A+B+C 时两个加号都按空格处理，得到 A B C。","refs":[3],"requires":["A01"],"summary":"能区分路径与查询串，并给重复参数和空参数规定清晰的处理规则。","keywords":["URL","查询参数","百分号编码"]},{"id":"A03","title":"让处理器只回答它认识的路径","goal":"能用标准库写一个最小 GET 处理器，并定位状态码的产生位置。","tags":["HTTPServer","请求处理器","GET","状态码"],"body":["静态服务把路径映射到文件。动态服务还可以根据路径选择一段 Python 代码。HTTPServer 负责监听，每次请求交给处理器。对于 GET，标准库调用名为 do_GET 的方法。方法里的 self.path 可能带查询串。","先做一次不访问数据库的连通性检查。将示例另存为 probe.py，停止前面的服务，执行 python probe.py。成功时选择 204，表示请求完成且无响应正文。其他路径明确返回 404。"],"caption":"两个路径只有一个应答成功","code":"from http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlsplit\nclass Probe(BaseHTTPRequestHandler):\n    def do_GET(self):\n        if urlsplit(self.path).path != \"/health\":\n            return self.send_error(404)\n        self.send_response(204)\n        self.end_headers()\nHTTPServer((\"127.0.0.1\", 8000), Probe).serve_forever()","explain":"访问 /health?brief=1 会命中成功分支，因为比较的是路径。访问 /health/ 多了一个斜杠，按本例的精确匹配得到 404。没有给 204 写正文，响应头由 end_headers 结束。","trap":"send_error 写完错误响应后仍需退出函数。删掉 return，错误路径还会继续向同一连接写成功响应。","question":"这个探针能证明课程库可读吗？若数据库关闭，怎样解释探针仍返回 204？","answer":"它只执行路径判断，整个分支没有访问课程库。204 能证明处理器应答了请求。若要表示数据库就绪，应另设探针执行有限查询，并按查询结果返回状态。","refs":[2,3,5],"requires":["A02"],"summary":"能用标准库写一个最小 GET 处理器，并定位状态码的产生位置。","keywords":["HTTPServer","请求处理器","GET","状态码"]},{"id":"A04","title":"算清中文 JSON 的字节数","goal":"能把 Python 数据编码成 JSON，并为响应填写准确的长度和类型。","tags":["JSON","UTF-8","Content-Length","序列化"],"body":["浏览器和服务器不共享 Python 对象。服务器先把列表、字典、布尔值序列化为 JSON 文本，再将文本编码成字节。浏览器按媒体类型和接口约定解释这些字节。Python 中的 False 对应 JSON 的 false。","在上一课 Probe 的 do_GET 中，用下列代码替换成功分支，并把检查路径改成 /api/lessons。示例先返回一个只含字符串的数组来测量传输，下课再定义正式的课程对象。此处没有压缩或分块传输。"],"caption":"发送一项中文数据","code":"import json\ndata = json.dumps([\"课\"], ensure_ascii=False)\nraw = data.encode(\"utf-8\")\nself.send_response(200)\nself.send_header(\"Content-Type\", \"application/json\")\nself.send_header(\"Content-Length\", str(len(raw)))\nself.end_headers()\nself.wfile.write(raw)","explain":"文本 [\"课\"] 共 5 个字符。两枚方括号和两枚引号各占一个字节，课字在 UTF-8 中占三个字节，所以长度是 7。若声明为 5，接收者可能只读到中文末尾，缺了引号和右括号。","trap":"str([\"课\"]) 常输出单引号，不能当作合规 JSON。应交给 JSON 编码器处理引号和转义。","question":"照上述选项序列化仅含“中A文”的列表，Content-Length 应填多少？改用转义输出后还能沿用吗？","answer":"两字各占 3 字节，A 占 1，括号与引号共占 4，合计 11。若两字都变成六个 ASCII 字符的转义序列，长度变为 17。实际总以最终字节数为准。","refs":[2,4,5],"requires":["A03"],"summary":"能把 Python 数据编码成 JSON，并为响应填写准确的长度和类型。","keywords":["JSON","UTF-8","Content-Length","序列化"]},{"id":"A05","title":"把检索和进度写成接口约定","goal":"能写出读取课程和更新进度的请求、响应及失败后的下一步。","tags":["REST","PUT","版本冲突","接口契约"],"body":["浏览器展示的是课程集合，用户修改的是自己在某一课上的进度。小站用 GET 获取按课号排序的课程数组，用 PUT 把指定进度设为目标值。请求只提交目标布尔值和上次读取的版本，标题由服务器掌握。","约定更新前必须匹配当前版本。一次有效写入将版本加一并返回完整课程项。版本过期返回 409，客户端重新读取并让用户决定。这个规则让两个页面无法用旧副本默默覆盖彼此，也使测试有据可依。"],"caption":"在同一个用户下手推三次请求","code":"GET /api/lessons?q=A01\n200  [{\"id\":\"A01\",\"title\":\"起步\",\"done\":false,\"version\":0}]\nPUT /api/progress/A01\n{\"done\":true,\"version\":0}\n200  {\"id\":\"A01\",\"title\":\"起步\",\"done\":true,\"version\":1}\nPUT /api/progress/A01\n{\"done\":false,\"version\":0}\n409  {\"detail\":\"version_conflict\"}","explain":"检索返回数组，更新成功返回单个对象。第二次写仍带 0，与服务器的 1 不同，进度保持已完成。这里用 JSON 正文表达版本条件，若另用 HTTP 的 If-Match 请求头，还要按该机制处理前置条件。","trap":"GET 只读，不要把“查看标题”顺便做成“标记已学”。预取网页也可能触发 GET。","question":"第一次写已提交但回执丢失。客户端原样重发，收到 409，能断定第一次失败吗？","answer":"不能。重发仍带 0，已有写入会令它冲突。重新获取 A01，若显示目标状态可停止重发，仍不能仅凭当前状态确认是哪次操作写入。","refs":[5,4],"requires":["A04"],"summary":"能写出读取课程和更新进度的请求、响应及失败后的下一步。","keywords":["REST","PUT","版本冲突","接口契约"]}]},{"id":"B","title":"FastAPI 路由与数据校验","lessons":[{"id":"B01","title":"用路由表替换手写分支","goal":"能启动 FastAPI 的最小应用，并预测路径或方法不匹配时的结果。","tags":["FastAPI","Uvicorn","路由","装饰器"],"body":["在 A01 的练习目录启动 PowerShell。停掉旧服务，执行最初两行命令。它们使用同一虚拟环境，安装框架及开发依赖并选用 Pydantic 2。将 main.py 下的四行存为 main.py，回到终端执行末行。每段按标明的环境分别执行。","Uvicorn 监听网络，FastAPI 负责路由。Python 导入 main 模块会生成 app。装饰器把方法、路径及下方函数关联起来。请求到达才调用函数，框架再将返回列表转成 JSON 响应。"],"caption":"从模块名找到应用对象","code":"$py = \".\\.venv\\Scripts\\python.exe\"\n& $py -m pip install \"fastapi[standard]\" \"pydantic>=2,<3\"\n# main.py\nfrom fastapi import FastAPI\napp = FastAPI()\n@app.get(\"/api/lessons\")\ndef lessons(): return []\n# PowerShell\n& $py -m uvicorn main:app --host 127.0.0.1 --port 8000","explain":"打开 /docs 查看 GET 的交互说明。执行请求得到 200 和 []，表示集合存在但为空。应用只定义这个业务路由时，将方法换成 PUT 访问相同路径得到 405，换成 GET /api/other 则为 404。","trap":"编辑文件后要重启这个进程。新建了第二个 app 并把它作为入口，会丢掉登记在前一个对象上的路由。","question":"把文件改为 station.py 并把应用变量改成 api，哪两处引用也要改？","answer":"启动目标换成 station:api，装饰器写为 @api.get(...)。模块名决定导入哪个文件，变量名决定服务器从中取哪个对象。","refs":[6],"requires":[],"summary":"能启动 FastAPI 的最小应用，并预测路径或方法不匹配时的结果。","keywords":["FastAPI","Uvicorn","路由","装饰器"]},{"id":"B02","title":"把搜索词作为查询参数","goal":"能让路由区分缺省、重复和过长输入，并按课号或标题筛选。","tags":["Query","Annotated","列表推导","搜索"],"body":["在 main.py 顶部从 typing 导入 Annotated，从 fastapi 另导入 Query 和 HTTPException。准备 rows 变量，内容为 A05 首次检索返回的数组，Python 中把 false 改写为 False。用示例替换原来的 GET 定义。","Query 明确要求从查询串收集字符串列表，保留重复键。缺省时 q 为 None，提供空值时通常得到含空串的列表。两个分支都将关键词归为 \"\"。小站限定最多一个 q，长度至多 60 个字符，按字面子串匹配，区分大小写。"],"caption":"让相同的规则处理三种输入","code":"@app.get(\"/api/lessons\")\ndef lessons(q: Annotated[list[str] | None, Query()] = None):\n    terms = q or [\"\"]\n    if len(terms) != 1 or len(terms[0]) > 60:\n        raise HTTPException(422, \"invalid_query\")\n    s = terms[0]\n    return [r for r in sorted(rows, key=lambda r: r[\"id\"])\n            if s in r[\"id\"] or s in r[\"title\"]]","explain":"q=起 会命中“起步”。q=缺席 没有命中，结果仍是 200 和 []。两个 q 即使内容完全一致也触发 422。规则把“找不到课”和“查询不合约”分开。","trap":"直接把 q 声明为普通字符串，可能只取得重复值中的最后一项，丢掉判断重复所需的信息。","question":"若 q 是一个空格，标题只有“起步”，为何结果与不传 q 不同？","answer":"空格是长度为一的字符，课号和标题都不含它。未传时空串匹配任意字符串。若希望二者相同，须约定何时修剪两端空白，并加回归用例。","refs":[7,12],"requires":["B01"],"summary":"能让路由区分缺省、重复和过长输入，并按课号或标题筛选。","keywords":["Query","Annotated","列表推导","搜索"]},{"id":"B03","title":"把写入意图限制在两个字段","goal":"能用 Pydantic 2 拒绝类型错误、负版本和意外字段。","tags":["Pydantic","请求体","严格模式","字段约束"],"body":["课程对象含四个字段。进度请求只需要 done 和 version。若前端把整个展示对象交给更新接口，服务端可能误以为它还能修改标题。单独定义输入模型，读写边界就能从字段列表里看出来。","字段未提供默认值，调用者必须显式给出。严格模式要求此次输入的布尔值和整数保持类型。额外字段设为禁止，就能及时看见客户端拼错键名或误传显示字段。版本从 0 起，提交后还要加一，故预留一位增量，不超出 JavaScript 安全整数范围。"],"caption":"在 Python 中独立验证输入","code":"from pydantic import BaseModel, ConfigDict, Field\nclass ProgressIn(BaseModel):\n    model_config = ConfigDict(strict=True, extra=\"forbid\")\n    done: bool\n    version: int = Field(ge=0, lt=2**53-1)\np = ProgressIn.model_validate({\"done\": False, \"version\": 2})\nprint(p.done, p.version)","explain":"这一组值合法并打印 False 2。把 2 换成字符串 \"2\" 会触发验证异常。FastAPI 将模型作为请求体参数时，可在调用路由函数前拦下这些错误，默认对无效请求体返回 422。","trap":"版本是非负整数只说明格式合理。当前版本是否真为 2，必须读取用户对应的记录再判断。","question":"若传入 done 为 0，version 为 -1，并夹带 title，有几处不合约？怎样改？","answer":"三处。将数字 0 改成 JSON 的 false，回到检索结果取真实版本，移除 title。不能把负数强行截成 0 来碰运气。","refs":[8,9,10],"requires":["B02"],"summary":"能用 Pydantic 2 拒绝类型错误、负版本和意外字段。","keywords":["Pydantic","请求体","严格模式","字段约束"]},{"id":"B04","title":"让更新路径指向一门课","goal":"能按路径、请求体和当前记录区分三种更新失败。","tags":["Path","HTTPException","冲突","路径模板"],"body":["用大写字母加两位数字表示本册实验课号。路径模板里的 lesson_id 指向课程，ProgressIn 接受 JSON 正文。在 main.py 另从 fastapi 导入 Path。示例沿用 B02 的 rows，短时间只让一个客户端顺序发送请求。","路径校验只判断课号形状。格式有效才查列表，没找到返回 404，找到后才比较版本。通过检查才同时写入目标状态并将版本推进一位。更新结果带回新版本，浏览器下次操作要以它为起点。"],"caption":"在单用户内存样例中更新一项","code":"Key = Annotated[str, Path(pattern=r\"^[A-Z][0-9]{2}$\")]\n@app.put(\"/api/progress/{lesson_id}\")\ndef update(lesson_id: Key, body: ProgressIn):\n    r = next((x for x in rows if x[\"id\"] == lesson_id), None)\n    if r is None: raise HTTPException(404, \"lesson_missing\")\n    if r[\"version\"] != body.version:\n        raise HTTPException(409, \"version_conflict\")\n    r.update(done=body.done, version=body.version + 1)\n    return r","explain":"给已有 A01 传合法的第 0 版，首次成功得到第 1 版。再传第 0 版进入冲突分支。改用不存在的 Z99，查找先失败。若课号为 A1，路径参数在执行函数前就被拒绝。","trap":"列表保存在进程内，重启会丢失数据。检查和修改分开执行也挡不住并发写，后文要用数据库条件更新。","question":"当前记录版本为 3，收到格式正确的第 4 版。可否直接认为它更先进？","answer":"不可。请求携带的是调用方读取过的版本。比 3 大也不匹配，应返回 409 并保持原记录。客户端需要重新读取。","refs":[8,12,13],"requires":["B03"],"summary":"能按路径、请求体和当前记录区分三种更新失败。","keywords":["Path","HTTPException","冲突","路径模板"]},{"id":"B05","title":"规定浏览器能看到的响应","goal":"能写出集合与单项的响应模型，并解释输入错误与输出错误的区别。","tags":["response_model","输出过滤","数据契约","OpenAPI"],"body":["数据库行可能还含内部编号、诊断时间等字段。对外只约定 id、title、done、version。用单独的响应模型描述这四个字段，既给前端生成清晰的接口说明，也让框架在发出 JSON 前检查返回值。","在 main.py 两个路由之前声明 LessonOut，再分别替换先前的装饰器。检索承诺列表，更新承诺对象。普通字典作为返回值时，FastAPI 按响应模型处理。这里使用模型默认的额外字段忽略策略。"],"caption":"同一份模型用于两种响应形状","code":"class LessonOut(BaseModel):\n    id: str\n    title: str\n    done: bool\n    version: int = Field(ge=0)\n# 分别替换 GET 与 PUT 原来的装饰器，保留原函数\n@app.get(\"/api/lessons\", response_model=list[LessonOut])\n@app.put(\"/api/progress/{lesson_id}\", response_model=LessonOut)","explain":"若源字典比模型多一个 internal_note，响应中不会包含它。若源字典漏了 title，服务器违反输出契约，默认会产生服务端错误。此时应修复查询或映射，要求用户重新填写无法补足标题。","trap":"示例末两行各自属于不同函数。直接返回自建 Response 还可能跳过模型处理，不要依靠输出过滤代替权限校验。","question":"为何查到一门课仍返回长度为一的数组？若结果空，前端应看什么？","answer":"查询的是集合，数量变化不改顶层类型。先判断请求成功，再检查数组长度。空数组展示空结果，客户端无需兼容单对象和数组两种分支。","refs":[10,11,12],"requires":["B04"],"summary":"能写出集合与单项的响应模型，并解释输入错误与输出错误的区别。","keywords":["response_model","输出过滤","数据契约","OpenAPI"]}]},{"id":"C","title":"把课程与个人进度存进 SQLite","lessons":[{"id":"C01","title":"决定一行记录代表什么","goal":"能把公共课程与个人状态分开，写出每张表的唯一标识。","tags":["关系模型","主键","复合键","数据冗余"],"body":["知谱小站开始支持两名学习者。若用 id 作为整个进度表的唯一键，甲保存 A01 会被乙的记录挤掉。若改成每人复制一份完整目录，改课名时又得找到所有副本。设计表之前，先问一句“哪几项可以独立变化”。","课程表 lesson 中，课号决定标题。学习者表 learner 中，学员号决定该用户的显示名。进度表 progress 中，学员号与课号一起决定完成标记和版本。组合中的每个字段单独都不足以定位进度，这正是复合主键的用途。"],"caption":"从四条进度反推两条课程","code":"lesson                 learner\nA01 起步               7  甲\nA02 索引               9  乙\nprogress\nuid   lid   done   version\n  7   A01     1       3\n  7   A02     0       0\n  9   A01     0       0\n  9   A02     1       1","explain":"把 A01 改名为“第一步”只改 lesson 一行。把甲的 A01 改成未完成，只动键为 (7,A01) 的进度。乙的 A01 仍为第 0 版。结构把这两类改动限制在不同位置。","trap":"显示名可能重复或改变，不宜把它用作进度表的用户标识。改名不应触发批量重写。","question":"小站有 60 人、40 门课，预建全部进度。又新增 2 门课和 1 名学员，需增加几条进度？","answer":"原来 2400 条，新增后 61×42 等于 2562 条，多 162 条。可先为原有 60 人各补两条，再给新人补 42 条。新增课程只占课程表两行。","refs":[15,16],"requires":[],"summary":"能把公共课程与个人状态分开，写出每张表的唯一标识。","keywords":["关系模型","主键","复合键","数据冗余"]},{"id":"C02","title":"从空数据库建立两张主表","goal":"能在同一连接里运行建表语句并验证唯一性约束。","tags":["SQLite","连接","建表","NOT NULL"],"body":["将本组 Python 片段按顺序写入同一个练习脚本。每个普通 :memory: 连接都有独立数据库，关闭后数据消失。","执行 CREATE TABLE 时，列名后面写存储类型和约束。课号必须唯一且不可缺失。标题允许重名，但必须有内容。显式把 isolation_level 设为 None，并在 Python 3.12 及以上指定兼容事务模式，使后续实验由 SQL 主动划定事务范围。"],"caption":"在新进程中初始化","code":"import sqlite3\nopts = dict(isolation_level=None)\nif hasattr(sqlite3, \"LEGACY_TRANSACTION_CONTROL\"):\n    opts[\"autocommit\"] = sqlite3.LEGACY_TRANSACTION_CONTROL\ndb = sqlite3.connect(\":memory:\", **opts)\ndb.execute(\"CREATE TABLE learner(uid INTEGER PRIMARY KEY, \"\n           \"name TEXT NOT NULL)\")\ndb.execute(\"CREATE TABLE lesson(id TEXT PRIMARY KEY NOT NULL,\"\n           \" title TEXT NOT NULL CHECK(length(title)>0))\")","explain":"执行 db.execute(\"PRAGMA table_info(lesson)\").fetchall() 可看到列与约束。再次建同名表会报错，说明首次定义已生效。","trap":"只写 CHECK(length(title)>0) 仍会让 NULL 通过，因为检查结果也为 NULL。要同时声明 NOT NULL。","question":"标题是三个普通空格，能通过当前约束吗？若要求去掉首尾普通空格后仍有内容，应怎样改？","answer":"能，长度为 3。改为 CHECK(length(trim(title))>0)，并保留 NOT NULL。SQLite 默认 trim 只去两端普通空格，其他空白还需按产品规则处理。","refs":[14,15,18],"requires":["C01"],"summary":"能在同一连接里运行建表语句并验证唯一性约束。","keywords":["SQLite","连接","建表","NOT NULL"]},{"id":"C03","title":"用外键守住进度表的边界","goal":"能预测重复记录、悬空引用和非法状态在写入时的结果。","tags":["外键","CHECK","复合主键","完整性"],"body":["进度表引用已有学员与课程。外键约束要求引用对象存在，复合主键要求同一学员同一课只有一行。若在不同列上分别加唯一约束，每名学员最多只能出现一次，无法再学习第二门课。","在 C02 的连接中先执行 db.execute(\"PRAGMA foreign_keys=ON\")，确认查询 PRAGMA foreign_keys 的结果是 1，再将下列 SQL 作为一段字符串交给 db.execute。SQLite 的外键开关按连接管理，须在事务外设置。"],"caption":"为每对学员与课程定义一行状态","code":"CREATE TABLE progress(\n  uid INTEGER NOT NULL REFERENCES learner(uid),\n  lid TEXT NOT NULL REFERENCES lesson(id),\n  done INTEGER NOT NULL DEFAULT 0 CHECK(done IN (0,1)),\n  version INTEGER NOT NULL DEFAULT 0\n    CHECK(typeof(version)='integer' AND version>=0),\n  PRIMARY KEY(uid,lid)\n)","explain":"若还没有任何用户和课程，此时写入 (7,A01,0,0) 会因外键失败。补齐两端后第一条可成功，第二条同键记录会因主键重复失败。即使更换成有效新键，done 为 2 仍会被检查约束拒绝。","trap":"SQLite 普通表使用类型亲和性。单写 INTEGER 和非负检查对某些非整数值不够严格，故增加存储类型检查。","question":"已存在甲的 A01 进度，能否直接删除 lesson 里的 A01？为什么本例不自动清除进度？","answer":"开启外键且未约定级联删除时，这会留下无所依附的进度，语句失败。课程下线应先决定是否保留历史，再明确采取归档、迁移或删除策略。","refs":[15,16,18],"requires":["C02"],"summary":"能预测重复记录、悬空引用和非法状态在写入时的结果。","keywords":["外键","CHECK","复合主键","完整性"]},{"id":"C04","title":"批量写入并绑定查询值","goal":"能用参数绑定存入特殊字符，并为全部学员初始化进度。","tags":["占位符","executemany","笛卡尔积","参数绑定"],"body":["SQL 决定操作结构，参数向已经确定的位置提供值。Python 的 sqlite3 可以用问号占位，通过第二个参数交付一组值。驱动负责把值与语句分开处理，因此含单引号的标题也能按原样存储。","沿用三张空表。executemany 会对每组参数执行一次语句。这里的 CROSS JOIN 将每名学习者与每门课配对一次，省略 done 与 version，使两列均取默认值。此处使用小型练习库，批量导入的整体回滚在下一单元实现。"],"caption":"为两人两课预建四条进度","code":"db.executemany(\"INSERT INTO learner VALUES(?,?)\",\n               [(7,\"甲\"), (9,\"乙\")])\ndb.executemany(\"INSERT INTO lesson VALUES(?,?)\",\n               [(\"A01\",\"起步\"), (\"A02\",\"Lee's SQL\")])\ndb.execute(\"INSERT INTO progress(uid,lid) \"\n           \"SELECT uid,id FROM learner CROSS JOIN lesson\")\nrow = db.execute(\"SELECT title FROM lesson WHERE id=?\",\n                 (\"A02\",)).fetchone()\nprint(row[0])","explain":"控制台显示 Lee's SQL。查询 fetchone 返回一行元组，索引 0 取得标题。换成 Z99 时返回 None，应分支处理。进度表已有 4 行，若重复执行初始化语句会撞上复合主键。","trap":"(\"A02\") 只是字符串。单元素元组需要结尾的逗号，否则驱动会尝试把字符串中的字符逐个绑定。","question":"再新增 A03，如何只给这门课补齐记录？假定该课尚无进度。","answer":"先插入课程，再执行 INSERT INTO progress(uid,lid) SELECT uid,? FROM learner，并绑定 (\"A03\",)。查询为两名学员各产出一行，不会重复生成旧课的记录。此题可在纸面完成。","refs":[14,17],"requires":["C03"],"summary":"能用参数绑定存入特殊字符，并为全部学员初始化进度。","keywords":["占位符","executemany","笛卡尔积","参数绑定"]},{"id":"C05","title":"把三张表还原为课程卡片","goal":"能写出按用户限定的连接查询，检验关键词匹配与输出顺序。","tags":["JOIN","instr","排序","查询投影"],"body":["前端要四个字段，数据库却把它们分布在两张表中。按课号把课程接到进度，再按已确认的用户编号限制进度行。卡片无需姓名，可略去 learner。","把下列 SQL 存为 SEARCH，调用 db.execute(SEARCH,(7,q,q))。instr 在命中时返回从 1 开始的位置，未命中返回 0。空串能匹配全部非空文本。按大小写精确匹配，% 和 _ 只表示自身。"],"caption":"查找甲的全部匹配课程","code":"SELECT l.id, l.title, p.done, p.version\nFROM lesson AS l\nJOIN progress AS p ON p.lid=l.id\nWHERE p.uid=?\n  AND (instr(l.id,?)>0 OR instr(l.title,?)>0)\nORDER BY l.id","explain":"取 q 为 SQL，只有 A02 命中。初始数据库返回 ('A02',\"Lee's SQL\",0,0)。返回前，按列名构造对象并把受约束的 0 转为 False。若 q 为空，按 A01、A02 排列。此查询假设进度已经全部预建。","trap":"若把 OR 两侧的括号去掉，AND 优先结合，标题命中的分支便不再受 p.uid 限制。所有分支都必须受用户条件约束。","question":"漏掉 A02 为甲预建的那行，为什么搜索标题也看不到它？怎样保留课程并发现缺失？","answer":"内连接只保留成功配对的行。诊断时从 lesson 做 LEFT JOIN，把 p.uid 条件移入 ON，检查 p.lid IS NULL。这样可找到需要补齐的课号，不把缺失误当已完成。","refs":[14,17,18],"requires":["C04"],"summary":"能写出按用户限定的连接查询，检验关键词匹配与输出顺序。","keywords":["JOIN","instr","排序","查询投影"]}]},{"id":"D","title":"查询计划与并发写入","lessons":[{"id":"D01","title":"让没有选课记录的人也出现在报表中","goal":"能用左连接和聚合区分总人数、已建进度数与已完成数。","tags":["LEFT JOIN","GROUP BY","COUNT","SUM"],"body":["假设维护人员要核对进度预建是否完整。有人尚未分配课程，报表也必须保留姓名。用 learner 做左表，右侧没有匹配时仍会有一行，只是右侧的列都为 NULL。计算数量时就得想清楚这一行算不算课程。","COUNT(*) 统计结果行，COUNT(p.lid) 只数非空课号。SUM(p.done) 把各行的 0 和 1 加起来，如果全是 NULL 则返回 NULL，用 COALESCE 补成 0。下面的练习统计仅向维护人员展示。"],"caption":"把空白分配显示为两个零","code":"SELECT u.uid,\n       COUNT(p.lid) AS assigned,\n       COALESCE(SUM(p.done),0) AS finished\nFROM learner AS u\nLEFT JOIN progress AS p ON u.uid=p.uid\nGROUP BY u.uid\nORDER BY u.uid","explain":"给定甲有两条记录，其中一条完成，乙没有记录。左连接生成三行，按人聚合后甲为 2 和 1，乙为 0 和 0。若使用 COUNT(*)，乙会变成分配了 1 门课，妨碍查出预建缺口。","trap":"把 p.done=1 写进 WHERE 会滤掉未完成行和空行。若还要显示全部学员，保留左连接并在聚合里处理完成条件。","question":"甲、乙的完成率该怎样显示？能把两个百分数平均当作所有进度的完成比例吗？","answer":"甲为 1÷2 即 50%，乙的分母为 0，标“尚未分配”。按全部进度统计时，先求完成总数 1 和已分配总数 2，再相除，得到 50%。不能把未定义的比例擅自记成 0。","refs":[17,18,24],"requires":[],"summary":"能用左连接和聚合区分总人数、已建进度数与已完成数。","keywords":["LEFT JOIN","GROUP BY","COUNT","SUM"]},{"id":"D02","title":"从执行计划选择索引顺序","goal":"能解释复合索引的最左列，并用查询计划检查设计。","tags":["索引","EXPLAIN","覆盖索引","写入成本"],"body":["进度主键 (uid,lid) 适合查某个人的某一课。如果维护报表经常问“完成 A01 的有哪些用户”，条件从课号开始。把原索引想成按人分组的通讯录，课号相同的人散布在不同组内，难以直接截出连续的一段。","另建 (lid,done,uid) 时，前两列相同的项相邻，内部又按用户排列。对给定查询，从这个索引即可取得 uid，无需另外查表时称为覆盖索引。先在相同数据上分别运行建索引前后的查询计划。"],"caption":"在练习库比较两份计划","code":"EXPLAIN QUERY PLAN\nSELECT uid FROM progress WHERE lid='A01' AND done=1;\nCREATE INDEX by_lesson_done ON progress(lid,done,uid);\nEXPLAIN QUERY PLAN\nSELECT uid FROM progress WHERE lid='A01' AND done=1;","explain":"用 db.execute 分三次执行并读取两份结果。计划中的 SCAN 通常表示遍历，SEARCH 表示按约束定位子集。小表即使走遍历也可能更便宜。先看选择，再用接近真实的数据计时，不能保证新索引一定被采用。","trap":"索引要占空间，更新 done 也得维护它。计划输出的文字可能随版本变化，勿把完整字符串当作业务接口。","question":"若最常见的是查某用户的未完成课程并按课号排，怎样调整列序？","answer":"先固定 uid 和 done，剩下按 lid 递增排列，可考虑 (uid,done,lid)。还需与仅用现有主键并过滤 done 的方案比较读写成本。","refs":[19,20],"requires":["D01"],"summary":"能解释复合索引的最左列，并用查询计划检查设计。","keywords":["索引","EXPLAIN","覆盖索引","写入成本"]},{"id":"D03","title":"用一次条件更新裁决两次保存","goal":"能把版本比较放在 UPDATE 中，并从影响行数判断是否写入。","tags":["乐观并发","版本号","UPDATE","rowcount"],"body":["码谱 C07 已提出版本冲突。若先 SELECT 检查，再用不带版本的 UPDATE 覆盖，另一个连接能在两句之间写入。应把用户、课号与旧版本一起放进同一条 UPDATE 的条件，使决定与写入成为一个不可拆开的步骤。","下面的单句实验从 C04 的初始进度开始，连接沿用显式事务设置，此处没有外层事务。done 已在入口校验，存入 0 或 1。Python 游标的 rowcount 能报告这种普通 UPDATE 影响的行数。复合主键把上限钉在一行。"],"caption":"让甲的两个页面都使用第 0 版","code":"SQL = \"\"\"UPDATE progress\nSET done=?, version=version+1\nWHERE uid=? AND lid=? AND version=?\"\"\"\none = db.execute(SQL, (1,7,\"A01\",0)).rowcount\ntwo = db.execute(SQL, (0,7,\"A01\",0)).rowcount\nprint(one, two)","explain":"第一次匹配，写入已完成并把版本推到 1。第二次检查要求版本仍为 0，条件失败。打印 1 和 0，最后保留已完成。两个请求若调换顺序，先成功的那一个决定新状态。","trap":"影响零行也可能因为记录不存在。只有确认该用户拥有对应记录后，才能据此判断版本冲突。","question":"若两个页面都请求设为已完成并携带相同旧版本，版本会加两次吗？为何？","answer":"不会。第一条成功就推进版本，即使目标值相同，第二条的旧版本也不再匹配。重复请求改变不了已提交的状态，响应却可分别为 200 和 409。","refs":[14,22,23],"requires":["D02"],"summary":"能把版本比较放在 UPDATE 中，并从影响行数判断是否写入。","keywords":["乐观并发","版本号","UPDATE","rowcount"]},{"id":"D04","title":"把更新和读取包进一笔事务","goal":"能在成功提交后才发出回执，并在第二步失败时撤销第一步。","tags":["原子性","COMMIT","ROLLBACK","事务边界"],"body":["小站写入后还要带回标题和新版本。若 UPDATE 已经单独提交，而另一个人立即改了这份进度，稍后 SELECT 看到的可能是下一版。让写入和取回结果位于同一笔短事务里，就能明确这次响应对应哪个版本。","下面是服务函数内部的片段。延续 C02 的连接选项，调用前不能有活动事务。update_one 执行 D03 的条件更新并检查行数，read_one 读取同一条记录，二者都用传入的连接，均不自行提交。BEGIN IMMEDIATE 先申请写入资格。"],"caption":"把提交放在成功返回之前","code":"db.execute(\"BEGIN IMMEDIATE\")\ntry:\n    update_one(db)\n    result = read_one(db)\n    db.execute(\"COMMIT\")\nexcept BaseException:\n    if db.in_transaction: db.execute(\"ROLLBACK\")\n    raise\nreturn result","explain":"设原版为 2。写完在当前事务里能看到 3。如果读取抛出异常而回滚成功，其他普通连接仍只看到 2。若提交成功，即使随后客户端掉线，数据库也保持第 3 版，回滚代码不会倒转已提交的状态。","trap":"不要拿着写事务等待浏览器确认。连接断开并不等同于数据库提交失败，等待还会挡住其他写入。","question":"若 update_one 自己提交，接下来的 read_one 抛错，外层回滚还能恢复原值吗？","answer":"不能。提交已经结束更改所在的事务。应让最外层业务用例统一控制开始、提交与回滚，内部函数只执行本次操作需要的语句。","refs":[14,21,22],"requires":["D03"],"summary":"能在成功提交后才发出回执，并在第二步失败时撤销第一步。","keywords":["原子性","COMMIT","ROLLBACK","事务边界"]},{"id":"D05","title":"分清数据库忙与版本冲突","goal":"能从两条连接的时间线判断该重试、刷新数据还是报告服务器故障。","tags":["SQLite_BUSY","WAL","写入竞争","快照"],"body":["版本冲突说明请求依据的数据已经过期。数据库忙表示当前没拿到所需资源，此时语句可能尚未执行。把两者都报成 409，会诱导用户不断刷新，却没有解释写入为何迟迟无法开始。","取两个独立连接访问同一个练习文件，设忙等待上限为零，使用 WAL 日志模式，且没有其他活动事务。WAL 允许读者使用稳定快照，同时仍只有一个写者。已有的写事务不结束，下一位就拿不到写入资格。"],"caption":"同一课的两次写尝试","code":"时间     连接甲                      连接乙\nt0       BEGIN IMMEDIATE\nt1       更新 A01 到版本 5\nt2                                   BEGIN IMMEDIATE → BUSY\nt3       COMMIT\nt4                                   重新开始写事务\nt5                                   按版本 4 更新 → 0 行","explain":"在 t2 乙还没检查版本。若允许重试，乙应先结束残余事务，再经过有上限的等待重新开始。到 t5 才有依据说旧版本已失效。写锁持续占用可以按短时服务不可用处理，确定旧版本则反馈 409。","trap":"两个单独的 :memory: 连接通常看不到对方的数据，不能据此复现同一文件上的锁竞争。WAL 也不适合把数据库跨机器放到网络文件系统上。","question":"若甲在 t3 回滚且无人再写，乙持有正确的第 4 版，t5 的结果有何不同？","answer":"甲的变化未提交，记录仍是第 4 版。乙按第 4 版更新可以影响一行，提交后才成为第 5 版。t2 曾经忙并不预告最终冲突。","refs":[21,22,25,26],"requires":["D04"],"summary":"能从两条连接的时间线判断该重试、刷新数据还是报告服务器故障。","keywords":["SQLite_BUSY","WAL","写入竞争","快照"]}]},{"id":"E","title":"拆分路由、业务与数据库","lessons":[{"id":"E01","title":"给一条写请求划分三层职责","goal":"能把一次更新分成传输入口、业务决策与持久化三个可分别验证的部分。","tags":["分层设计","业务用例","数据访问","契约"],"body":["在 B04 中，路由函数同时检查课号、寻找记录、比较版本和修改列表。把列表换成数据库时，若每个入口都重新写一遍版本检查，网页与批量导入就可能采用不同规则。先按变化原因拆分这些工作。","入口负责理解 HTTP 和确认身份，业务用例决定允许的状态变化，数据访问函数负责用当前连接兑现原子条件。各层约定返回值或异常。让数据库报告实际改了几行，业务据此解释结果，入口最后决定状态码。"],"caption":"沿着甲的 A01 保存请求走一遍","code":"路由层    ProgressIn(done=True, version=3)\n          uid=7，由已验证的会话提供\n业务层    save(db, 7, \"A01\", body)\n数据层    条件更新，实际影响 0 行\n数据层    确认用户 7 的 A01 进度存在\n业务层    抛出 Stale\n路由层    HTTP 409","explain":"数据库层无需导入 FastAPI。若命令行也调用 save，它可以把同一个 Stale 翻译成“请再次读取”，无需构造 HTTP 响应。数据层查找也须限定用户，不能用其他人的记录证明当前用户的进度存在。","trap":"把代码移进三个文件不保证职责分开。若 SQL 函数直接生成网页提示，换提示文案仍要触动数据库模块。","question":"把新版客户端的请求字段 version 改名为 revision，而内部规则不变，最小修改落在哪里？","answer":"在 HTTP 输入模型或适配位置将外部 revision 映射到内部 version，并更新文档及兼容测试。业务只使用规范化后的版本值，数据库列仍可保留原名。","refs":[8,14,27],"requires":[],"summary":"能把一次更新分成传输入口、业务决策与持久化三个可分别验证的部分。","keywords":["分层设计","业务用例","数据访问","契约"]},{"id":"E02","title":"把连接的寿命限制在一次操作内","goal":"能区分连接关闭与事务结束，并安排连接的创建和释放。","tags":["连接生命周期","closing","线程","上下文管理器"],"body":["把 C02 的数据库名换成单独的练习文件 study.db，在离线初始化脚本中顺序执行 C02 到 C04。把连接选项 opts 放入应用模块。每次同步业务调用开始后打开该文件，使用完毕立即关闭，勿为每次 GET 重新建表。","sqlite3.Connection 的上下文管理处理适用的提交与回滚，但退出时不会替你关闭连接。这里用 contextlib.closing 管寿命，业务用例仍自行控制事务。在同一次同步调用中创建、使用和关闭连接，保留默认线程检查。"],"caption":"由同步调用者持有连接","code":"from contextlib import closing\nDB = \"study.db\"\ndef find(uid, q):\n    with closing(sqlite3.connect(DB, **opts)) as db:\n        db.execute(\"PRAGMA foreign_keys=ON\")\n        return [item(r) for r in db.execute(SEARCH,(uid,q,q))]\ndef item(r):\n    return dict(id=r[0], title=r[1], done=bool(r[2]),\n                version=r[3])","explain":"把 C05 的 SQL 放进 SEARCH。返回前列表推导已经读完游标并转换了布尔值。关闭连接后，响应模型仍能安全处理结果。若查询抛错，退出 with 也会执行关闭动作。","trap":"相对文件名由启动目录决定。从另一个目录运行可能连到新文件。固定数据路径，先验证初始化是否成功。","question":"把列表推导的方括号换成小括号会怎样？如何验证？","answer":"得到惰性的生成器。函数返回时连接已关闭，在调用方用 list 消费生成器会遇到关闭的数据库。应在 with 内完成结果读取，或明确让流式响应持有独立连接。","refs":[14,28,29],"requires":["E01"],"summary":"能区分连接关闭与事务结束，并安排连接的创建和释放。","keywords":["连接生命周期","closing","线程","上下文管理器"]},{"id":"E03","title":"让数据访问函数报告可核对的事实","goal":"能写出按用户及课号查找的函数，并区分更新未命中与记录缺失。","tags":["数据访问层","参数绑定","异常语义","条件更新"],"body":["沿用 D03 的 SQL 常量。把条件更新的语句与行数读取封装到 change 中，函数只返回实际影响的记录数。查找操作 one 只按学员和课号读取一行。两个函数都不管理事务，调用者可以把它们组合在同一个写事务里。","若数据库已承诺每名学员有一份完整目录，one 返回 None 表示这个组合找不到可供修改的进度。此时对外不必再披露其他人的信息。若课号有效且应当已预建进度，还要在内部核查初始化过程。"],"caption":"复用 C05 的行转换与 D03 的更新","code":"def change(db, uid, lid, body):\n    values = (int(body.done), uid, lid, body.version)\n    return db.execute(SQL, values).rowcount\ndef one(db, uid, lid):\n    query = \"\"\"SELECT l.id,l.title,p.done,p.version\n    FROM lesson l JOIN progress p ON l.id=p.lid\n    WHERE p.uid=? AND p.lid=?\"\"\"\n    row = db.execute(query, (uid, lid)).fetchone()\n    return None if row is None else item(row)","explain":"甲读到 A01 第 6 版却提交了第 5 版时，change 返回 0，one 取得第 6 版。若甲没有对应记录，两次结果分别为 0 和 None。业务层据此作不同决定。","trap":"数据库异常不能一概按“没有记录”处理。读表失败时连记录是否存在都不知道，应让异常上报，不能返回 None。","question":"学员号 7 与 9 都有 A01。one 的查询若省略 uid 条件，会破坏哪两个保证？","answer":"至多一行的保证消失，fetchone 可能丢下另一条。用户隔离也消失，甲有机会收到乙的结果。应在 SQL 中同时绑定两项，并用两名学员的不同状态测试。","refs":[14,17,23,31],"requires":["E02"],"summary":"能写出按用户及课号查找的函数，并区分更新未命中与记录缺失。","keywords":["数据访问层","参数绑定","异常语义","条件更新"]},{"id":"E04","title":"把提交规则集中到保存用例","goal":"能在一个事务内区分缺失、冲突和成功，并保证发生异常时没有部分提交。","tags":["业务层","异常","事务上下文","上下文管理器"],"body":["将 D04 的事务骨架做成名为 writing 的上下文管理器。在函数前使用 contextlib.contextmanager 装饰器，函数只收 db，把 try 中的 update_one 和 read_one 两行替换为一行 yield，保留其后的提交与异常处理，删去末尾返回。","下列 save 函数只依赖已经打开的连接和 E03 的两个函数。抛出的领域异常表达“当前进度不存在”或“版本已过期”。进入写事务后，其他写入者不能在这两次数据库操作之间改变这一行。"],"caption":"让一个用例承诺三种互斥的结果","code":"class Missing(Exception): pass\nclass Stale(Exception): pass\ndef save(db, uid, lid, body):\n    with writing(db):\n        n = change(db, uid, lid, body)\n        row = one(db, uid, lid)\n        if row is None: raise Missing()\n        if n == 0: raise Stale()\n    return row","explain":"命中的更新会先变更版本，再把已更新的对象读出。直到退出 with 且提交成功，调用者才能收到 row。版本过期时抛出的 Stale 会沿 yield 回到事务管理器，触发回滚，之后继续传给上层。","trap":"在事务管理器里捕获异常后若没有重新抛出，调用者可能把失败误当成功。回滚和告知失败缺一不可。","question":"若 one 在更新一行后因表结构错误抛出异常，外部是否应回传新版本？应检查哪些记录？","answer":"不应。回滚成功后旧版本与旧状态均应保留。用独立连接重新检查原记录，同时确认调用方收到了失败，不能根据回滚前的临时变化报告成功。","refs":[14,21,29],"requires":["E03"],"summary":"能在一个事务内区分缺失、冲突和成功，并保证发生异常时没有部分提交。","keywords":["业务层","异常","事务上下文","上下文管理器"]},{"id":"E05","title":"通过依赖传入已经确认的用户","goal":"能把用户身份从请求正文移到受控依赖，并将业务异常映射成响应。","tags":["Depends","用户上下文","HTTPException","依赖注入"],"body":["从 fastapi 导入 Depends。先写 def current_uid(): return 7 作为本机测试替身，表示预先指定的甲。它没有认证能力，不能用于多人服务。","FastAPI 在进入路由前先调用依赖，将结果作为 uid 传入。从 sqlite3 导入 connect，用下例替换 B04 的 PUT 定义及其装饰器，每次调用独立使用一个连接。GET 也改成返回 find(uid,s)。"],"caption":"把错误类型翻译成稳定的接口信号","code":"User = Annotated[int, Depends(current_uid)]\n@app.put(\"/api/progress/{lesson_id}\", response_model=LessonOut)\ndef update(lesson_id: Key, body: ProgressIn, uid: User):\n    with closing(connect(DB, **opts)) as db:\n        db.execute(\"PRAGMA foreign_keys=ON\")\n        try:\n            return save(db, uid, lesson_id, body)\n        except Missing: raise HTTPException(404, \"missing\")\n        except Stale: raise HTTPException(409, \"version_conflict\")","explain":"若请求带过期版本，Stale 先触发事务回滚，再被路由转成 409。若客户端额外提交 uid，严格模型会拒绝该字段。用户选择权始终留在已经验证的身份依赖中。","trap":"GET 的签名也要加入 uid。Python 中有默认值的 q 应放在无默认值的 uid 之后。改完检查 /docs，用户编号不应作为可填写的查询参数出现。","question":"把查询参数 uid=9 加到请求上，在此练习中会读到谁的记录？如何测试乙？","answer":"依赖只返回 7，未声明的 uid 查询键不参与身份选择，仍读取甲。测试环境应替换依赖，让它在受控测试里返回 9，再验证乙。","refs":[12,27,31],"requires":["E04"],"summary":"能把用户身份从请求正文移到受控依赖，并将业务异常映射成响应。","keywords":["Depends","用户上下文","HTTPException","依赖注入"]}]},{"id":"F","title":"身份、授权与服务边界","lessons":[{"id":"F01","title":"从登录结果取得身份","goal":"能分清身份认证与资源授权，写出受保护请求的检查顺序。","tags":["认证","授权","身份提供方","主体"],"body":["甲与乙都能登录知谱。登录成功证明了当前使用者的身份，并未授予查看另一人进度的权利。对外提供多人服务时，应使用经过维护的身份组件，依照其正式接入方式验证凭据，把验证结果映射到小站已有的学员编号。","身份提供方给出的主体标识需结合签发方解释。两个不同系统都可能把各自的用户标为 7。小站可为每对受信任的签发方和主体建立唯一映射，再由 E05 的依赖取得本地编号。未验证的字段始终只是输入。"],"caption":"在纸面模拟三个登录结果","code":"校验结果    签发方   主体   本地账户   后续动作\n有效          甲校    7      19        检查 19 的权限\n有效          乙校    7      32        检查 32 的权限\n失效          甲校    7      未取用    要求重新认证","explain":"第一、二行主体的字面值相同，归属却不同。第三行即使携带看似正确的用户号，也不能跳过校验。实际登录失败提示要避免透露某个账户是否存在，内部只按受控原因分类。","trap":"不要让浏览器自己声明已经登录，也不应把可变的昵称当成稳定主体。身份验证失败时，不能退回测试账号。","question":"甲校把用户的显示名改为“小河”，主体仍为 7，乙校也有同名用户。小站应怎样找回甲校原进度？","answer":"核验受信任登录结果，按甲校和主体 7 找到本地 19，再查询 19 的记录。显示名可单独更新，不参与关联。若没有有效映射，应进入明确的账号绑定流程。","refs":[30,31],"requires":[],"summary":"能分清身份认证与资源授权，写出受保护请求的检查顺序。","keywords":["认证","授权","身份提供方","主体"]},{"id":"F02","title":"让每次进度操作都检查所有权","goal":"能按主体、对象和动作建立权限表，并把条件落实到查询。","tags":["对象授权","最小权限","资源所有权","权限矩阵"],"body":["沿用码谱 C11 的虚构用户。小站把公开目录与个人视图分开。公开目录只显示课号和标题，带 done、version 的 /api/lessons 属于个人视图。查看公开信息的许可不能自动延伸到个人进度。","先列出允许的组合，其余默认拒绝。课程编辑能修改被分配的课程标题，不因此获得查看个人成绩的许可。服务端在每次请求中取出已验证的主体，把资源归属写入查询条件，不能只在网页上隐藏按钮。"],"caption":"为三种身份和四项操作验收","code":"操作                     访客   学员甲   课程编辑\n查公开标题                是      是        是\n读甲的完成进度            否      是        否\n改乙的完成进度            否      否        否\n改已分配给编辑的标题      否      否        是","explain":"矩阵假定三者是不同的人。甲写自己进度时，路由只接收课号和目标状态，学员号来自身份依赖。数据层限定 uid 和 lid，写不着乙的行。公开列表走独立的两字段输出模型。","trap":"不要先读出所有人的进度再只靠浏览器过滤。用户能接触到响应中的全部数据，哪怕页面只展示了一行。","question":"若编辑同时也是学员甲，应该合并哪些权利？能读取乙的进度吗？","answer":"按规则分别判断每项操作。可以编辑被分配的标题，也可以读写本人的进度。两项许可都未授予读取乙的权限，仍应拒绝。测试应核对拒绝后乙的版本没有改变。","refs":[31,11],"requires":["F01"],"summary":"能按主体、对象和动作建立权限表，并把条件落实到查询。","keywords":["对象授权","最小权限","资源所有权","权限矩阵"]},{"id":"F03","title":"给一次登录规定有效期","goal":"能算出会话最迟失效时刻，并说明服务端为什么也要使旧会话失效。","tags":["会话","Cookie","空闲超时","绝对期限"],"body":["会话使一段时间内的多个请求使用同一身份。常见做法是让成熟组件签发不可预测的会话标识，由浏览器以 Cookie 携带，服务器保留对应状态。登录和权限变化时应更新会话标识，让旧标识失效。退出时同时清理浏览器和服务端状态。","假设练习策略规定连续空闲 20 分钟失效，首次登录满 60 分钟也失效，达到任一边界即停止受理。空闲期限从最后一次有效活动起算，绝对期限从创建起算。真实期限需要根据用途与风险决定。"],"caption":"计算下一次检查的边界","code":"09:00   创建会话               绝对期限 10:00\n09:16   有效请求               空闲期限 09:36\n09:34   有效请求               空闲期限 09:54\n09:50   有效请求               空闲期限 10:10\n10:00   达到较早的期限         要求重新登录","explain":"09:50 更新的是空闲计时，无法把最早失效时间从 10:00 推迟到 10:10。若 09:55 已经主动退出，即使浏览器没有成功删除 Cookie，服务端也应拒绝旧会话。","trap":"HTTPS 部署中需合理设置 Secure、HttpOnly 与 SameSite 等属性。浏览器保存多久无法代替服务器对撤销与期限的判断。","question":"若 09:16 之后直到 09:36 才发下一次请求，是否接受？成功重新登录后能沿用旧标识吗？","answer":"到 09:36 恰好达到空闲期限，应先要求重新认证。重新登录建立新的会话标识，旧标识失效，新期限从本次登录开始计算。","refs":[32,30],"requires":["F02"],"summary":"能算出会话最迟失效时刻，并说明服务端为什么也要使旧会话失效。","keywords":["会话","Cookie","空闲超时","绝对期限"]},{"id":"F04","title":"辨认跨源访问与跨站请求","goal":"能判断两个地址是否同源，并为使用 Cookie 的进度写入安排独立防护。","tags":["CORS","同源策略","CSRF","预检"],"body":["浏览器用协议、主机和端口判断来源。路径不参与比较。本地页面在 5173 端口，接口在 8000 端口，即使地址都写 127.0.0.1 也属于跨源。CORS 允许服务器告诉浏览器哪些来源可以跨源读取响应。","浏览器携带 Cookie 时，还要防止其他站点诱导用户发出违背意愿的写请求。可采用框架提供的跨站请求防护机制，核验令牌并按策略检查来源。SameSite 有帮助，但“同站”与“同源”的边界不同。"],"caption":"给本地开发前端明确授权","code":"from fastapi.middleware.cors import CORSMiddleware\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://127.0.0.1:5173\"],\n    allow_methods=[\"GET\", \"PUT\"],\n    allow_headers=[\"Content-Type\", \"X-CSRF-Token\"],\n    allow_credentials=True,\n)","explain":"从该来源发送跨源 JSON PUT，浏览器通常会先发 OPTIONS 预检，确认方法和请求头是否许可。预检获准才可继续实际请求。真实写入仍要逐项验证会话、跨站防护和资源所有权。","trap":"示例只配置 CORS，列出 X-CSRF-Token 仅允许携带该请求头，未验证令牌。身份和令牌校验仍要独立实现。","question":"把前端改成 http://localhost:5173 为何仍可能失败？直接开放所有来源合适吗？","answer":"主机字符串已不同，原允许列表不再命中。可以统一启动地址或显式增加受信的开发来源。带凭据的跨源访问需要明确来源，不能图方便改成通配符。","refs":[33,35,36],"requires":["F03"],"summary":"能判断两个地址是否同源，并为使用 Cookie 的进度写入安排独立防护。","keywords":["CORS","同源策略","CSRF","预检"]},{"id":"F05","title":"记录一次失败而不记录用户秘密","goal":"能设计用于诊断进度冲突的事件字段，并区分用户提示和内部日志。","tags":["结构化日志","关联编号","数据最小化","错误分类"],"body":["用户说“刚才点保存失败”。维护者需要把这次请求和服务器的处理过程对应起来。可由服务端生成不携带个人信息的请求编号，在返回提示和内部日志中都使用它。记录方法、路由模板、结果类别、耗时，常能定位问题发生在哪一层。","避免把整个请求原样写进日志。登录凭据、会话标识、完整 Cookie 和个人学习内容都可能随请求进入系统。先列出允许记录的字段，再让记录组件按结构化格式输出，限制读取权限并规定保留期。"],"caption":"把两种失败分别交给合适的人","code":"请求号    路由模板             状态   结果类别       耗时\nr31       /api/progress/{id}   409    stale            9ms\nr32       /api/progress/{id}   503    store_busy     240ms\n给 r31 的操作提示    请重新读取课程后确认\n给 r32 的操作提示    稍后重新查询进度再决定","explain":"第一行指向版本冲突，先检查客户端是否仍拿着旧版本。第二行表示服务临时无法处理，应排查数据库负载。仅两条记录不足以断定整体故障率，还需统计同一时段的全部相关请求。","trap":"公开错误页不要展示服务器文件路径或内部异常堆栈。客户端发来的自由文本也不宜拼进单行日志，换行会破坏记录边界。","question":"为了分析重复提交，有人提议把用户 Cookie 作为请求编号。这个做法哪里不合适？如何替换？","answer":"Cookie 可能授予会话访问能力，而且多次请求共用它，无法唯一标识一次请求。为每次调用分配独立编号，必要时另加不含凭据的业务操作编号来关联重试。","refs":[34,32],"requires":["F04"],"summary":"能设计用于诊断进度冲突的事件字段，并区分用户提示和内部日志。","keywords":["结构化日志","关联编号","数据最小化","错误分类"]}]},{"id":"G","title":"并发、缓存与失败恢复","lessons":[{"id":"G01","title":"找到真正会阻塞的那一步","goal":"能根据调用性质选择同步路由或异步等待，估算并行等待的收益。","tags":["asyncio","阻塞调用","并发","事件循环"],"body":["一次课程请求大部分时间可能花在等待文件或远端响应。协程在 await 处遇到尚未完成的异步操作时，可把执行机会交给其他任务。普通的 sqlite3 调用却会阻塞当前线程。仅把函数头改成 async def 不会让磁盘读取自动让出执行机会。","在 FastAPI 中，同步 def 路由可让框架在线程池中执行。若已有异步路由，需要同时读两份互不依赖的数据，可把完整同步操作交给工作线程。每个工作函数自行打开和关闭连接，避免跨线程传递 sqlite3 连接。"],"caption":"把两个互不依赖的查询排进同一段时间","code":"import asyncio\nasync def panel(uid):\n    courses, notices = await asyncio.gather(\n        asyncio.to_thread(find, uid, \"\"),\n        asyncio.to_thread(read_notices, uid)\n    )\n    return courses, notices","explain":"假设 E02 的 find 耗时 70 毫秒，另一个同步函数 read_notices 耗时 40 毫秒。有两个空闲工作线程，忽略调度与争用，串行需要 110 毫秒，重叠等待后约为 70 毫秒。实际收益要靠测量确定。","trap":"两次查询可观察到不同时间的快照。若报表必须与课程状态严格对应，应优先考虑同一读事务。","question":"若第二次查询要先拿到第一项返回的课号，还能把两次同时发出吗？","answer":"不能。第二项缺少输入，依赖顺序限定了总耗时。可先取课号，再把相关项合成一次批量查询，或让数据库通过连接一次取回。","refs":[28,38],"requires":[],"summary":"能根据调用性质选择同步路由或异步等待，估算并行等待的收益。","keywords":["asyncio","阻塞调用","并发","事件循环"]},{"id":"G02","title":"给服务设置有限的等待和重试","goal":"能用请求总预算推导最多尝试次数，说明何时应停止重试。","tags":["超时预算","退避","抖动","重试放大"],"body":["超时只说明客户端没有按时取得结果。只读检索遇到短暂故障，可以考虑有限重试。若同一份请求在浏览器、网关和服务层都自动重试，少量用户操作也会变成一串重复查询，挤占恢复所需的容量。","先确定一次用户操作能接受的总等待。每次调用前检查剩余时间，只有连下一段等待和请求都容得下才继续。退避让连续尝试之间的间隔逐步拉开，加入有限随机量可以避免同批客户端在同一时刻重新发起请求。"],"caption":"为课程检索安排 800 毫秒总预算","code":"每次调用上限 180 ms，另留 50 ms 用于绘制结果\n第 1 次      0 至 180       等待 40\n第 2 次    220 至 400       等待 80\n第 3 次    480 至 660       等待计划 160\n第 4 次最早从 820 开始","explain":"按表中已经取定的等待值，三次调用至多消耗 660 毫秒。若都超时，下一次等待结束时就已经超过总预算，应该停止并显示可重试提示。格式错误的 422 无需按同样计划重试。","trap":"调用者放弃等待不能证明服务器已经停止工作。不要自动把一个可能成功的写请求改成全新的业务操作。","question":"若两层各允许首次调用加两次重试，底层每次都失败，忽略总时限，最多实际调用多少次？","answer":"外层共 3 次尝试，每次可能触发内层 3 次，底层合计 9 次。只在一个明确负责的层重试，限制整个操作总时限，可把放大程度控制在可测范围内。","refs":[5,43],"requires":["G01"],"summary":"能用请求总预算推导最多尝试次数，说明何时应停止重试。","keywords":["超时预算","退避","抖动","重试放大"]},{"id":"G03","title":"从回执丢失恢复到可解释的状态","goal":"能区分重复操作的最终效果和服务器能否重放首次回执。","tags":["幂等性","请求编号","去重","回执"],"body":["同一份 PUT 反复发送，A05 的版本条件会限制它只成功写一次。若回执丢失，重发可能得到 409。数据没有重复变化，但客户端不一定知道第一次写入是否成功。若产品只要求显示当前状态，重新读取即可。","若业务还需要证明某次操作得到过怎样的结果，可让一次逻辑提交携带固定操作号。数据表以用户和操作号作唯一键，记录目标、输入与响应。查重、状态变更、写入结果在同一写事务中完成，重试时仍先验证当前权限。"],"caption":"给可选扩展设计事务内的三条分支","code":"用户 7，操作 R8，目标 A01，输入 (true,4)\n未见 R8          检查版本，写第 5 版并记录回执\n已见 R8 同输入   核对目标相同，再返回已存回执\n已见 R8 异输入   拒绝重复使用该编号","explain":"示例要求操作号在同一学员范围内唯一。首次提交成功后，重发即使仍带版本 4，也能从已存回执知道该操作曾写入第 5 版。若先检查当前版本再查重，重发会被误判为普通冲突。","trap":"这属于新增协议。基础小站只支持版本条件，不提供操作号重放。清理旧回执前还要约定保证重放的时间范围。","question":"若另一个窗口随后写到第 6 版，重放第 5 版回执可否直接覆盖界面里的第 6 版？","answer":"不可。回执说明 R8 当时的结果，当前状态可能已经变化。保留已知的较新版本，必要时重新检索，再提示用户 R8 曾经提交成功。","refs":[5,15,21,22],"requires":["G02"],"summary":"能区分重复操作的最终效果和服务器能否重放首次回执。","keywords":["幂等性","请求编号","去重","回执"]},{"id":"G04","title":"把公共目录与私人视图区分缓存","goal":"能为课程标题和个人进度选择不同的缓存范围并计算预期耗时。","tags":["缓存键","旁路缓存","命中率","no-store"],"body":["公共目录中，多个用户看到的标题可能相同。可按目录版本、语言和查询词缓存搜索出的有序课号。返回个人进度时，再按当前主体读取这些课号的状态。若直接把带进度的数组放到仅按 q 区分的公共缓存，同一查询可能得到别人的状态。","旁路缓存由程序先查缓存，未命中再查存储并填回。给个人接口发送 Cache-Control 的 no-store 指令，可要求遵守规范的 HTTP 缓存不要存储这次响应。应用内部自建的缓存还须单独管理。"],"caption":"估算只缓存目录匹配结果的平均耗时","code":"查目录缓存                 2 ms\n未命中时额外查库并回填    24 ms\n每次都查个人进度           8 ms\n命中率                    75%\n命中一次 10 ms，未命中一次 34 ms","explain":"按一百次访问估算，75 次命中耗时 750 毫秒，25 次未命中耗时 850 毫秒，平均 16 毫秒。即使全部命中，每次仍有 8 毫秒的个性化查询。进一步优化应先测量这一步。","trap":"no-store 不会自动清掉应用进程里已有的字典，也不能保证先前缓存的旧地址已被所有副本删除。","question":"若不使用缓存，目录查询用 20 毫秒，个人查询仍用 8 毫秒。命中率至少超过多少才更快？","answer":"设命中率为 h，平均耗时为 34 减 24h。要求小于 28，得 h 大于 25%。等于 25% 只持平，额外内存和失效维护开销还未计入。","refs":[37,42,31],"requires":["G03"],"summary":"能为课程标题和个人进度选择不同的缓存范围并计算预期耗时。","keywords":["缓存键","旁路缓存","命中率","no-store"]},{"id":"G05","title":"解释改名后旧标题为什么重现","goal":"能画出一次过期回填的并发时序，并设计可检验的修正办法。","tags":["缓存失效","竞态条件","版本键","最终一致性"],"body":["在码谱 C08 的顺序模型中，修改标题后删除缓存可以让下一次查询重新读库。实际请求可能重叠。一个较慢的读请求在改名之前取到了旧值，却等到改名和删除全部完成后才写入缓存。此时新请求又能命中旧标题。","一种办法是给公共目录单独设版本号。改名与递增目录版本在同一事务内提交。读取端取得同一快照内的版本和结果，只向该版本的键写入。每次新搜索还须有可靠方式取得当前目录版本，并定期清理旧键。"],"caption":"逐格比较同键与分代键","code":"时刻   读者甲                  编辑乙\nt1     读取版本 4 及旧标题\nt2                             提交版本 5 及新标题\nt3                             删除公共键\nt4     延迟回填旧标题\nt5     新读者查询当前版本 5","explain":"若 t4 写入不带版本的公共键，t5 可能读到旧标题。若 t4 写在目录 4 下，t5 查目录 5 就不会命中它。版本化只保护后续能取得正确版本的读者，不能改变甲已经读取的快照。","trap":"课程目录版本与个人进度版本由不同事件改变。拿甲的完成次数当目录版本，乙改名时可能根本没有触发换键。","question":"若当前目录版本本身缓存 30 秒，新的读者还可能出现什么现象？怎样验证？","answer":"版本缓存未更新时，新读者仍可能访问第 4 版。测试时固定旧版本缓存，提交改名，再分别在过期前后检索并记录实际键。若要求写后立即可见，就要读取可靠的最新版本或绕过旧缓存。","refs":[22,42],"requires":["G04"],"summary":"能画出一次过期回填的并发时序，并设计可检验的修正办法。","keywords":["缓存失效","竞态条件","版本键","最终一致性"]}]},{"id":"H","title":"测试、联调与项目验收","lessons":[{"id":"H01","title":"给每个测试一间干净的数据库","goal":"能在独立临时库里运行用例，排除测试间共享进度造成的假结果。","tags":["测试夹具","临时数据库","可重复性","初始状态"],"body":["连续运行两次“第 0 版保存成功”的测试，第二次若直接复用第一次的文件，就会读到第 1 版。失败源于前一轮留下的状态。测试夹具用一套固定步骤准备输入、执行环境和清理动作，每个用例从已知状态出发。","用 Python 的临时目录装一个专用练习库。把 C02 到 C04 中的三张建表语句和样本插入整理成 seed(db)，不在其中新开连接。FastAPI 可能在工作线程中重新连接，同一临时文件能让测试和请求看见同一份数据。"],"caption":"让初始化连接与检查连接分别工作","code":"from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"sample.db\"\n    with closing(connect(path, **opts)) as db:\n        db.execute(\"PRAGMA foreign_keys=ON\")\n        seed(db)\n    with closing(connect(path, **opts)) as db:\n        assert one(db, 7, \"A01\")[\"version\"] == 0","explain":"第一个连接退出时应已提交初始化数据。第二个连接查到第 0 版，证明结果已经对其他连接可见。后续接口测试应在临时目录仍有效时进行，并把服务指向这个练习路径。离开目录前关闭所有连接。","trap":"不要为省事把测试写入个人学习库。目录名虽可变，夹具的课名、用户编号和版本必须固定，否则断言没有稳定依据。","question":"若 seed 误用了另一个内存库，第二个连接会看到什么？怎样定位？","answer":"即使 seed 成功，临时文件中也没有对应的表或记录。先在两个连接分别检查 PRAGMA database_list 和初始化行数，核对数据库路径，再让 seed 只使用传入的连接。","refs":[14,29,39],"requires":[],"summary":"能在独立临时库里运行用例，排除测试间共享进度造成的假结果。","keywords":["测试夹具","临时数据库","可重复性","初始状态"]},{"id":"H02","title":"不启网络也能检查真实路由","goal":"能用 TestClient 检验搜索、输出字段、身份依赖和非法输入。","tags":["TestClient","依赖替换","集成测试","断言"],"body":["单独调用 find 无法验证路由、校验与响应过滤。装好 httpx，导入 fastapi.testclient 中的 TestClient，即可在进程内发送请求，覆盖这些环节。","在 H01 临时目录内，让 E05 独立测试应用的 DB 指向 path，以依赖替换选中甲。这里检验的是已知身份下的业务，不能证明登录可靠。"],"caption":"先验正确结果，再验重复参数","code":"app.dependency_overrides[current_uid] = lambda: 7\ntry:\n    with TestClient(app) as c:\n        r = c.get(\"/api/lessons\", params={\"q\":\"起步\"})\n        assert r.status_code == 200\n        assert r.json() == [dict(id=\"A01\", title=\"起步\",\n                                 done=False, version=0)]\n        assert c.get(\"/api/lessons?q=1&q=2\").status_code == 422\nfinally: app.dependency_overrides.pop(current_uid)","explain":"完整比较数组能发现多出内部列、遗漏标题或误把对象包成两层。重复 q 用例还检查自定义规则在替换为数据库查询后是否仍然生效。两次调用都不需要开放本机端口。","trap":"Python 中 0 等于 False。若要严格检查 JSON 布尔类型，另断言 r.json()[0][\"done\"] is False。路径与依赖的全局替换不可供并行测试共享。","question":"搜不到关键词时，为什么只断言 200 还不够？给出一条补充断言。","answer":"200 只能表明请求成功。错误地返回整个目录也可能得到 200。用不存在的关键词查询后断言 r.json() == []，把空结果形状和数量都固定下来。","refs":[39,40,11],"requires":["H01"],"summary":"能用 TestClient 检验搜索、输出字段、身份依赖和非法输入。","keywords":["TestClient","依赖替换","集成测试","断言"]},{"id":"H03","title":"把两窗口冲突写成回归用例","goal":"能用两次携带同一版本的请求，证明旧副本没有覆盖先提交的进度。","tags":["回归测试","版本冲突","持久化","用户隔离"],"body":["测试版本冲突无需让两次操作在毫秒级同时到达。关键条件是两个页面先读到同一版，随后各自保存。使用 H02 的测试客户端 c 和新建的临时库，两个页面都代表甲，初始进度均为未完成、第 0 版。","第一个请求写入已完成。第二个请求用同一旧版本尝试设成未完成，故意取相反的目标值，才能暴露覆盖问题。检查完状态码还应重新读取，排除应用先错误写入、再返回冲突的情况。"],"caption":"让第二个请求暴露旧值覆盖","code":"url = \"/api/progress/A01\"\na = c.put(url, json={\"done\": True, \"version\": 0})\nb = c.put(url, json={\"done\": False, \"version\": 0})\nassert (a.status_code, b.status_code) == (200, 409)\nrows = c.get(\"/api/lessons?q=A01\").json()\nassert rows[0][\"done\"] is True\nassert rows[0][\"version\"] == 1","explain":"若实现只按课号更新，第二次可能成功并写回未完成。若返回了 409 却偷偷增加版本，最后一条断言会失败。再用独立连接检查甲的 A01，可排除只修改内存副本的情况。","trap":"顺序测试验证旧版本规则，不足以验证真正并发的锁和超时行为。锁竞争需要按 D05 再做双连接实验。","question":"如何证明甲写入未串改乙的进度？请补充一次读取的条件和预期值。","answer":"在同一临时库里读取 one(db,9,\"A01\")，要求 done 为 False，version 为 0。也可把身份依赖切换到乙后再发 GET，核对整条用户隔离链。","refs":[39,40,23],"requires":["H02"],"summary":"能用两次携带同一版本的请求，证明旧副本没有覆盖先提交的进度。","keywords":["回归测试","版本冲突","持久化","用户隔离"]},{"id":"H04","title":"让浏览器区分冲突、失败和未知结果","goal":"能从 Fetch 的响应判断能否更新界面，并处理断线后的重读。","tags":["Fetch","HTTP状态码","联调","重新读取"],"body":["前端提交进度时，保存一份点击时看到的版本。把浏览器和后端置于同一来源，使用相对路径访问接口。下面用真实布尔值与整数构造 JSON。若改为跨源开发，另按 F04 明确配置允许来源与写入防护。","fetch 收到 HTTP 409 时仍可得到 Response。只有检查状态码才能发现冲突。若连接中断，客户端可能连响应头都没有读到，无法断言写入没有发生。把这种情况标为待核对，让用户先重新查询。"],"caption":"把保存结果交给不同的界面分支","code":"async function save(row, done) {\n  const r = await fetch(\"/api/progress/\" + row.id, {\n    method: \"PUT\", headers: {\"Content-Type\":\"application/json\"},\n    body: JSON.stringify({done, version: row.version})\n  })\n  if (r.status === 409) return {kind: \"reload\"}\n  if (!r.ok) return {kind: \"failed\", status: r.status}\n  return {kind: \"ok\", row: await r.json()}\n}","explain":"调用方用 try 和 catch 包住 await save。收到 ok 才采用新版本，收到 reload 就重新搜索该课并请用户确认。若抛出连接异常或响应无法解析，保留原先显示的版本并标注状态未确认。","trap":"只在按钮点击后立即翻转本地布尔值，会让拒绝写入看上去也像成功。等待期间可禁用该按钮，结束后再恢复。","question":"服务器完成提交后连接断开，用户想立即再按一次“切换”。为什么先读一次更合适？","answer":"重复切换可能把已保存的目标又改回去。先读取当前进度，与最初目标比较。若已经一致，直接显示最新记录。若不一致，让用户基于新版本再决定。","refs":[41,5,35],"requires":["H03"],"summary":"能从 Fetch 的响应判断能否更新界面，并处理断线后的重读。","keywords":["Fetch","HTTP状态码","联调","重新读取"]},{"id":"H05","title":"把同一份验收表交给两套实现","goal":"能比较 FastAPI 练习版与 P26 标准库小站，并说明哪些断言可以共享。","tags":["端到端测试","接口兼容","验收标准","故障定位"],"body":["在 P26 的知谱小站目录运行 python server.py --port 0 --db demo.db，选用新的练习文件。用两个窗口打开终端打印的本机地址。小站使用标准库、文件数据库和单一演示身份。","本册采用 FastAPI 和多人进度表，样本标题不同。两套实现共享四个响应字段与冲突状态码，错误正文和参数校验则有差异。先按 A01 读取本机样本，记录旧版本。"],"caption":"对照正常写入和两种失败","code":"检查项                 本册练习版         P26 小站\n检索 A01               数组               数组\n合法写入               200 和新课项       200 和新课项\n携带旧版本             409 和错误说明     409 和当前课项\ndone 是字符串          422                400\n个人进度表             每人每课一行       单人演示","explain":"两个窗口同查 A01。甲窗口先保存，乙窗口不刷新就提交，P26 会提示记录已变并展示当前项。刷新两边后，版本只比初值多一。关闭服务再用同一文件启动，重新进入打印出的地址，核对进度持久化。","trap":"P26 的页面会直接使用 409 中的当前课项。要接入 E05，应改用 H04 的重读分支，或先统一冲突响应体。","question":"若前端只支持 409 后重新读取，能同时兼容两套实现吗？还应补测哪一项？","answer":"可以，这个分支无需解释冲突正文。还要验证重新读取失败时保留待核对提示，并检查成功后只渲染对应课号。校验失败的 400 和 422 需分别映射到输入提示。","refs":[39,41,5],"requires":["H04"],"summary":"能比较 FastAPI 练习版与 P26 标准库小站，并说明哪些断言可以共享。","keywords":["端到端测试","接口兼容","验收标准","故障定位"]}]}],"sources":[["Python · 虚拟环境 venv","https://docs.python.org/3/library/venv.html"],["Python · 本机 HTTP 服务器","https://docs.python.org/3/library/http.server.html"],["Python · URL 解析与查询串","https://docs.python.org/3/library/urllib.parse.html"],["Python · JSON 编解码","https://docs.python.org/3/library/json.html"],["IETF · RFC 9110 HTTP 语义","https://www.rfc-editor.org/rfc/rfc9110.html"],["FastAPI · 第一个应用","https://fastapi.tiangolo.com/tutorial/first-steps/"],["FastAPI · 查询参数与字符串约束","https://fastapi.tiangolo.com/tutorial/query-params-str-validations/"],["FastAPI · 请求体","https://fastapi.tiangolo.com/tutorial/body/"],["Pydantic · 严格模式","https://docs.pydantic.dev/latest/concepts/strict_mode/"],["Pydantic · 模型配置","https://docs.pydantic.dev/latest/api/config/"],["FastAPI · 响应模型","https://fastapi.tiangolo.com/tutorial/response-model/"],["FastAPI · 错误处理","https://fastapi.tiangolo.com/tutorial/handling-errors/"],["FastAPI · 路径参数校验","https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/"],["Python · sqlite3 连接与参数绑定","https://docs.python.org/3/library/sqlite3.html"],["SQLite · 建表与约束","https://www.sqlite.org/lang_createtable.html"],["SQLite · 外键约束","https://www.sqlite.org/foreignkeys.html"],["SQLite · SELECT 及连接","https://www.sqlite.org/lang_select.html"],["SQLite · 标量函数","https://www.sqlite.org/lang_corefunc.html"],["SQLite · 查询规划","https://www.sqlite.org/queryplanner.html"],["SQLite · 解释查询计划","https://www.sqlite.org/eqp.html"],["SQLite · 事务","https://www.sqlite.org/lang_transaction.html"],["SQLite · 隔离与可见性","https://www.sqlite.org/isolation.html"],["SQLite · 更新记录","https://www.sqlite.org/lang_update.html"],["SQLite · 聚合函数","https://www.sqlite.org/lang_aggfunc.html"],["SQLite · 预写日志与读写并发","https://www.sqlite.org/wal.html"],["SQLite · 返回码及扩展错误码","https://sqlite.org/rescode.html"],["FastAPI · 依赖注入","https://fastapi.tiangolo.com/tutorial/dependencies/"],["FastAPI · 同步与异步函数","https://fastapi.tiangolo.com/async/"],["Python · 资源管理与 closing","https://docs.python.org/3/library/contextlib.html"],["OWASP · 身份认证","https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"],["OWASP · 授权检查","https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"],["OWASP · 会话管理","https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"],["OWASP · 跨站请求防护","https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"],["OWASP · 应用日志","https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"],["FastAPI · 跨源请求","https://fastapi.tiangolo.com/tutorial/cors/"],["MDN · 浏览器跨源资源共享","https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"],["IETF · RFC 9111 HTTP 缓存","https://www.rfc-editor.org/rfc/rfc9111.html"],["Python · asyncio 任务与线程调度","https://docs.python.org/3/library/asyncio-task.html"],["FastAPI · TestClient 应用测试","https://fastapi.tiangolo.com/tutorial/testing/"],["FastAPI · 替换测试依赖","https://fastapi.tiangolo.com/advanced/testing-dependencies/"],["MDN · 使用 Fetch API","https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"],["Microsoft Learn · 旁路缓存","https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"],["AWS · 超时、重试、退避与随机抖动","https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"]],"series":[{"project":"P23","title":"操作系统与 Linux 实践","count":40,"desc":"跟踪一次读取如何经过调度、地址翻译与设备队列，用时间线和 Linux 采样检验推断。"},{"project":"P24","title":"前端开发与交互设计","count":45,"desc":"从浏览器和语义化页面开始，用 CSS、JavaScript、TypeScript、Vue 3 和 React 构造可操作的课程目录。"},{"project":"P25","title":"后端开发与数据库","count":40,"desc":"用 Python、FastAPI 与 SQLite 设计服务。从第一条 HTTP 请求追到数据库事务、版本冲突和接口测试。"},{"project":"P26","title":"软件工程与研发实践","count":40,"desc":"分清开发、研发与软件工程的工作。围绕知谱小站完成需求、实验、架构、Git 协作、测试、部署与交付。"}],"links":[["B03","P24","F05","给网络数据设一道检查","写下前端运行时检查和服务端校验各自要拒绝的一条记录。"],["A01","P23","G05","同时等待读取和关闭","区分连接到达前的等待和服务开始执行后的等待。"],["A04","P23","A02","把短读拼成一条记录","从一次短读出发，解释为什么字节数和字符数不能混用。"],["B01","zhi","C06","HTTP 请求与接口","从状态码表推回框架的路由表，找出资源地址与参数解析各自的职责。"],["C01","P26","C04","从单人表推到多人模型","比较单人与多人数据的主键选择，解释为什么不能让不同学习者共用同一条进度。"],["D02","zhi","B08","二分查找与边界","对照有序查找和索引范围扫描，解释为何任意位置的子串更难直接定位。"],["D03","zhi","C07","数据库与事务","用同一条旧版本写入复算成功数和受影响的行数。"],["D05","P23","D04","从等待环辨认死锁","画出谁持有资源、谁在等待，区分暂时繁忙与环形依赖。"],["F02","zhi","C11","权限与数据隔离","从用户、操作和资源三个位置逐一检查读取权限。"],["G03","zhi","C09","消息、超时与重试","区分保存失败与回执丢失，说明哪些操作重发后可能产生副作用。"],["G05","zhi","C08","缓存与一致性","分别跟踪缓存命中、失效和回填时的版本。"],["H03","P26","E03","不用睡眠猜测并发顺序","写出并发测试中须保持的不变量，再列出可以互换的执行顺序。"],["H05","P26","H02","让一次更新不可分割","比较框架版与标准库版如何拒绝同一条过期请求。"],["B04","P26","C03","把接口写成可检查的约定","在契约和实现两侧核对更新参数与冲突响应。"],["B03","P26","D03","评审里怎样提出有用的问题","选取一个看似整数的输入，同时复查框架规则和标准库实现。"],["C04","P26","E04","从一次失败建立回归测试","比较参数绑定、字面子串和模式匹配各自解决的问题。"]],"choices":{"A01":{"prompt":"已知本机只有端口 8000 在监听，在 8001 下换了文件名仍无法连接。先做什么？","options":[["换请求路径",false,"发送路径这一步尚未到达。先连上监听端口，处理器才有机会检查请求路径。"],["继续改文件名",false,"发送路径这一步尚未到达。服务还没有收到请求，无法检查文件名。"],["改回 8000",true,"本机服务监听的是 8000。连接成功后，再根据响应判断路径和文件名是否正确。"]],"related":"A03"},"A02":{"prompt":"按表单查询串规则解码一次，普通加号代表空格。要得到关键词“A+B C”，哪些查询串可用？","options":[["q=A%2BB+C",true,"%2B 还原为字面加号，后面的普通加号变为空格。"],["q=A+B+C",false,"两个普通加号都会变为空格，得到的是“A B C”，少了字面加号。"],["q=A%2BB%20C",true,"%2B 表示加号，%20 表示空格，两个位置都符合原词。"]],"related":"B02"},"A03":{"prompt":"本机探针只检查 GET 的路径是否为 /health，命中就直接返回 204。课程库离线时，探针仍返回 204，能得出什么结论？","options":[["课程库仍能成功读取",false,"探针没有执行数据库查询，无法给出课程库可读的证据。"],["本次探针请求获得了处理器的响应",true,"处理器只检查路径就能应答。要判断课程库是否就绪，还需要检查一次有明确时限的数据库操作。"],["课程表为空，所以没有正文",false,"204 在此表示探针成功且没有响应正文，与课程条数无关。"]],"related":"A01"},"A04":{"prompt":"Python 将只含“中A文”的列表转成 JSON，再用 UTF-8 编码，无换行、压缩或分块。先保留原汉字，再将每个汉字分别写成六个 ASCII 字符的转义序列。两次 Content-Length 依次是多少？","options":[["11、17",true,"两枚引号和两枚方括号共占 4 字节，A 占 1 字节。两个汉字先占 6 字节，转义后共占 12 字节。"],["7、17",false,"第一次的 7 是字符数。按 UTF-8 编码，两个汉字各占 3 字节。"],["11、11",false,"接收者解析后得到的文字相同，传输字节数仍会因转义方式改变。"]],"related":"B05"},"A05":{"prompt":"一条进度写入只在版本相等时成功，并将版本加一。客户端带版本 0 提交“已完成”，回执丢失。原样重发得到 409。哪些判断成立？","options":[["409 证明第一次没有提交成功",false,"第一次若成功就会推进版本，重发反而可能因仍带版本 0 而冲突。"],["重新读取后若当前已完成，可以停止重发",true,"目标已经达到。再改用新版本写一次会额外推进版本。"],["仅凭重读时的完成状态无法确认是哪次请求写入",true,"同一账号的其他窗口也可能改过进度。当前状态没有标明是哪一次操作产生的。"]],"related":"G03"},"B01":{"prompt":"同一目录下，FastAPI 的文件已改名为 station.py，应用对象只保存在变量 api，路由直接登记在它上面。Uvicorn 启动目标和 GET 路由装饰器应怎样配对？","options":[["station:app 与 @api.get(...)",false,"模块名正确，但其中没有名为 app 的应用变量，启动时无法取得目标。"],["api:station 与 @station.get(...)",false,"冒号左边应为模块名，右边应为对象名。路由还需登记到 api 对象上。"],["station:api 与 @api.get(...)",true,"先导入 station，再取出 api。装饰器和服务器由此使用同一个应用实例。"]],"related":"A03"},"B02":{"prompt":"只有一门课，课号 A01、标题“起步”。接口按字面子串查课号或标题，不修剪空白。未传 q 时按空串查，重复 q 按参数校验失败处理。哪些响应符合约定？","options":[["未传 q，返回 200 和一门课组成的数组",true,"空串是任意字符串的子串，唯一一门课会命中。"],["传 q=%20，返回 200 和空数组",true,"解码后是一个空格，课号和标题都不含空格。这是有效查询。"],["传 q=%20，返回 404",false,"没有命中课程不代表查找课程集合的路径不存在。这里应返回成功的空集合。"],["传 q=起&q=起，返回 422",true,"两个键的值相同，仍然提供了两次 q，违反数量约束。"]],"related":"A02"},"B03":{"prompt":"输入模型严格要求 done 为布尔值、version 为非负整数，禁止额外字段。请求中 done 为数字 0、version 为 −1，另有 title。哪些修改有助于按约定修正请求？","options":[["把 done 改为 JSON 的 false",true,"严格布尔字段不接受数字 0，false 才直接表达未完成状态。"],["按重新读取的实际版本修正 version",true,"负数不合约。记录的实际版本由服务器管理，客户端应按读取结果提交。"],["删除 title",true,"此接口只修改进度，标题不属于允许写入的两个字段。"],["固定把 version 改成 0 就能保证通过版本比较",false,"0 在格式上合法，但只有服务器当前版本恰为 0 才匹配。"]],"related":"B04"},"B04":{"prompt":"课程 A01 存在，进度当前为版本 3。接口要求请求携带上次读取的版本，只有相等时才写入并加一。合法请求带版本 4，应该怎样处理？","options":[["接受并直接把记录变为版本 4",false,"请求中的版本用于比较，调用方不能用它指定下一版本。"],["返回 409，保留版本 3，提示重新读取",true,"4 与 3 不相等。无论请求版本较大还是较小，本次都不满足写入条件。"],["返回 422，因为 4 不是合法的版本格式",false,"4 是合法的非负整数。要与数据库中的当前记录比较，才能发现冲突。"]],"related":"D03"},"B05":{"prompt":"检索接口声明成功时返回课程数组，更新接口声明成功时返回一条课程对象。前端处理检索响应时，哪些做法符合约定？","options":[["只命中一门课时，仍读取长度为 1 的数组",true,"检索的是集合，项目数变化不改变顶层类型。"],["检索失败时直接显示没有匹配的课程",false,"失败时没有取得可靠的检索结果，错误提示和空结果需要区分。"],["先检查请求成功，再将合法的空数组显示为空结果",true,"成功且数组长度为 0 表示筛选无命中，前端无需切换为单对象解析。"]],"related":"B02"},"C01":{"prompt":"每名学员每门课都预建一条进度。原有 60 名学员、40 门课，再加 1 人和 2 门课，进度表应新增多少行？","options":[["160 行",false,"给老学员补两门课需 120 行，给新学员只补原有 40 门会漏掉两门新课。"],["162 行",true,"原有 60 人各补两行，新学员补齐 42 行，共 120＋42＝162 行。"],["2562 行",false,"61×42 是扩充后的总行数，其中原有的 2400 行无需重建。"]],"related":"C03"},"C02":{"prompt":"SQLite 标题列约束为 NOT NULL CHECK(length(title)>0)。若要拒绝 NULL、空串和仅含普通空格的标题，哪些说法成立？","options":[["当前约束允许三个普通空格",true,"三个空格的长度为 3，满足大于零的条件。"],["只需把列约束换成 CHECK(length(trim(title))>0)",false,"遇到 NULL 时表达式结果为 NULL，单独的 CHECK 不能拒绝它。"],["保留 NOT NULL，把检查改为 CHECK(length(trim(title))>0)",true,"trim 会去掉两端的普通空格，纯空格变成空串。NOT NULL 另外拦住空值。"]],"related":"C03"},"C03":{"prompt":"SQLite 已开启外键，progress.lid 引用 lesson.id，使用默认即时检查，未指定删除动作。甲仍有 A01 进度，直接删除课程表的 A01 会怎样？","options":[["课程和引用它的进度一起删除",false,"自动删除关联行需要明确配置级联删除。这里没有这项约定。"],["课程被删除，进度仍指向 A01",false,"删除后外键将引用不存在的课号，开启的即时检查会阻止它。"],["删除语句失败，两条记录都保留",true,"进度仍依赖这门课。应先决定如何保留、迁移或清理历史进度。"]],"related":"C01"},"C04":{"prompt":"用 Python 的 sqlite3 给两位学员补齐 A03 进度。两人已有 A01、A02 进度，A03 刚加入课程表，进度表以 (uid,lid) 为主键。给 INSERT INTO progress(uid,lid) 接哪段查询？","options":[["SELECT uid,? FROM learner，绑定单元素元组 (\"A03\",)",true,"查询给每位学员配同一个新课号，恰好生成两行。逗号使参数成为单元素元组。"],["SELECT uid,id FROM learner CROSS JOIN lesson",false,"全量配对会再生成旧课记录，违反复合主键的唯一性。"],["SELECT uid,? FROM learner，绑定 (\"A03\")",false,"括号内没有逗号，得到的仍是字符串。三个字符不能对应一个占位符。"]],"related":"C01"},"C05":{"prompt":"A02 的标题命中搜索条件，乙有该课进度，甲没有。原查询按课号内连接 lesson 与 progress，再限定甲。怎样解释遗漏并查出甲缺失的记录？","options":[["改用 LEFT JOIN 并在 WHERE 中限定 p.uid 为甲即可",false,"乙的记录能按课号配对，却会被 WHERE 排除。即使无人配对，空值也无法通过这个条件。"],["内连接无法给甲返回没有进度的课程",true,"A02 只能与乙的进度配对，筛选甲时这行也被排除了。"],["以 lesson 为左表，LEFT JOIN 的 ON 同时限定课号相同和 p.uid 为甲，再查 p.lid IS NULL",true,"先限定匹配的是甲的进度，无法配对时仍保留课程行。右侧课号为空就能标出缺口。"]],"related":"D01"},"D01":{"prompt":"报表保留全部学员。甲已分配两门、完成一门，乙尚未分配。按全部已分配的进度统计完成率，哪些展示或算法恰当？","options":[["甲显示 50%，乙显示“尚未分配”",true,"甲的比例为 1÷2。乙的分母是 0，当前没有可计算的个人完成率。"],["整体按完成总数除以分配总数，显示 50%",true,"两人的完成总数为 1，分配总数为 2。左连接给乙保留的空行不算分配。"],["乙按 0% 计，与甲取平均得到整体 25%",false,"这样会人为给未分配者赋一个完成率。简单平均也没有按每人的分配数加权。"]],"related":"C05"},"D02":{"prompt":"常查某位学员的未完成课程。查询条件为 uid=? AND done=0，并按 lid 升序。希望索引先用两个等值条件锁定连续的一段，再按课号顺序读出。哪种列序符合？","options":[["(uid,lid,done)",false,"同一学员的记录按课号先排，完成和未完成可能交错，仍要过滤状态。"],["(lid,done,uid)",false,"没有锁定最前面的课号，同一学员的目标记录可能分散在许多课号下。"],["(uid,done,lid)",true,"固定学员和状态后，剩余条目按课号有序。是否值得增加索引还需比较实际读写成本。"]],"related":"D01"},"D03":{"prompt":"同一进度初始未完成、版本 0。两个页面依次要求设为已完成，都限定版本为 0，更新匹配时版本加一。没有其他写入，前一次已提交。两次影响行数和最终版本分别为？","options":[["各 1 行，最终版本 2",false,"即使想设置的值相同，第二次仍必须满足旧版本条件。"],["先 1 行、后 0 行，最终版本 1",true,"第一次已把版本改为 1，第二次按版本 0 找不到匹配行。"],["先 1 行、后 0 行，最终版本 0",false,"第二次未命中不会撤销第一笔已提交的版本变化。"]],"related":"B04"},"D04":{"prompt":"保存用例在同一连接中先更新再读取。更新函数已自行提交，随后读取抛错，外层希望回滚整次保存。哪些判断成立？","options":[["已提交的更新无法由外层回滚撤销",true,"提交已结束包含更新的事务，外层没有机会把这次更改一并回滚。"],["只要复用同一个连接，外层仍能撤销上次提交",false,"连接可以先后执行多笔事务，回滚只作用于当前尚未结束的事务。"],["由外层统一开事务，写入和读取都成功后再提交",true,"内层函数不自行提交，读取失败时外层才能回滚尚未提交的更新。"]],"related":"E04"},"D05":{"prompt":"两个连接使用同一 SQLite 文件。甲把版本 4 更新为 5，尚未提交时乙申请写事务遇到 BUSY。甲随后回滚，无人再写。乙成功重开事务，按版本 4 更新并加一，结果如何？","options":[["命中 1 行，乙提交后是第 5 版",true,"甲回滚后仍是第 4 版，乙持有的版本有效。先前的 BUSY 仅说明当时拿不到写入资格。"],["命中 0 行，甲的第 5 版仍有效",false,"甲没有提交，第 5 版随回滚被撤销。"],["乙必须按版本冲突处理，不能再次尝试",false,"BUSY 发生在申请写事务时，当时还没有执行版本比较。"]],"related":"D03"},"E01":{"prompt":"新版客户端把请求字段 version 改名为 revision，数据库列和版本比较规则不变。哪些属于最小改动范围？","options":[["改名数据库列，并让保存用例分两套比较规则",false,"外部字段改名没有改变持久化需求或业务含义，两套比较规则会让两种入口行为分叉。"],["在 HTTP 输入模型或适配层把 revision 映射为内部 version",true,"在请求入口统一名称，业务和数据层就能沿用同一个版本值。"],["同步接口文档，测试新版输入和约定保留的旧版兼容行为",true,"字段名属于客户端可见的契约，应明确哪些名称被接受并检查映射结果。"]],"related":"E05"},"E02":{"prompt":"Python 在 with closing(sqlite3.connect(...)) 内，原本返回 [item(r) for r in db.execute(...)]。查询有结果，若把外层方括号换成圆括号，哪些说法正确？","options":[["函数返回后才把生成器转成列表，会遇到数据库已关闭的错误",true,"生成器还没有读完游标，退出 closing 代码块时连接已经关闭。"],["只要生成器还握有游标，closing 就会推迟关闭连接",false,"closing 在退出上下文时调用 close，不会等待外部消费者。"],["可以在代码块内先把生成器转成列表，再返回列表",true,"读取和转换都在连接有效期内完成，返回的数据不再需要游标。"]],"related":"D04"},"E03":{"prompt":"进度表主键为 (uid,lid)。学员 7 和 9 都有 A01，查询函数只用课号 A01 过滤，再调用 fetchone。这样会失去哪两项保证？","options":[["查询结果最多只有一行",true,"两个主键的课号相同，查询可匹配两行。fetchone 只取一行，无法证明匹配唯一。"],["返回的进度一定属于当前学员",true,"没有用经过确认的 uid 限定范围，取到的可能是另一名学员的记录。"],["数据库能阻止重复写入相同的 (uid,lid)",false,"查询遗漏条件不会改变表上的复合主键约束。"]],"related":"F02"},"E04":{"prompt":"保存事务已经更新一行，随后读取因表结构错误抛出异常，事务回滚成功且无人再写。验收时应看到什么？","options":[["客户端收到新版本，另一个连接能读到新状态",false,"事务内的临时更新已被回滚，外部看不到这次写入。"],["调用方收到失败，独立连接查到原状态和原版本",true,"要同时核对异常是否传出、状态和版本是否一同恢复，避免误报成功。"],["调用方收到失败，完成状态恢复但版本仍加一",false,"版本和状态属于同一笔更新，成功回滚会一并撤销。"]],"related":"D04"},"E05":{"prompt":"本机练习中，FastAPI 的 current_uid 依赖固定返回甲的编号 7。路由未声明 uid 查询参数，忽略多余查询键。加上 ?uid=9 后会读谁的记录？如何测试乙？","options":[["读乙，查询参数会覆盖依赖",false,"未声明的查询键不会参与这条路由的身份选择。"],["读甲，测试乙时把 uid 放进 GET 的请求体",false,"路由仍从依赖取编号，更换客户端传值的位置无法替换这个依赖。"],["读甲，在受控测试中替换依赖，使它返回乙的编号 9",true,"查询限定来自依赖的身份。测试时可以分别指定两名学员，并核对各自的进度。"]],"related":"F01"},"F01":{"prompt":"可信登录映射中，甲校主体 7 对应本地 19，乙校主体 7 对应本地 32。甲校用户改名为“小河”，乙校也有同名用户。如何找回甲校原进度？","options":[["核验登录结果，按甲校和主体 7 映射到 19，再查 19 的记录",true,"签发方和主体共同确定映射。显示名可另行更新，无需改变进度归属。"],["按显示名“小河”查到谁就用谁的记录",false,"昵称会重复，也可能变化，无法稳定地标识原账户。"],["只看主体 7，把两个本地账户的进度合并",false,"不同签发方可以使用相同的主体编号，现有映射明确对应两个账户。"]],"related":"E05"},"F02":{"prompt":"学员只能读写本人进度，课程编辑只能维护分配给自己的课程标题。甲兼有两种身份，且负责 A01。哪些操作应获准？","options":[["修改 A01 标题",true,"甲拥有课程编辑身份，A01 也在其分配范围内。"],["读取乙在 A01 的完成进度",false,"维护课程标题的权限没有授予个人进度访问权，甲的学员身份也仅覆盖本人。"],["查看并更新甲自己的 A01 进度",true,"学员权限允许本人读写，服务端仍应以甲的已验证编号限定记录。"],["修改未分配给甲的 A02 标题",false,"编辑权限受分配范围限制，增加学员身份不会扩大标题编辑范围。"]],"related":"E03"},"F03":{"prompt":"会话 09:00 创建，连续空闲满 20 分钟或创建满 60 分钟即失效。09:16 有一次有效活动，之后到 09:36 才有下一次请求。此时怎样处理？","options":[["仍接收请求，到 10:00 才要求登录",false,"绝对期限虽未到，空闲期限已先达到。两者只需满足其一即失效。"],["要求重新认证，登录成功后启用新会话标识",true,"09:36 恰好空闲满 20 分钟。旧会话失效，新期限从重新登录开始计算。"],["要求重新认证，成功后恢复使用原会话标识",false,"已经失效的标识应继续失效，重新登录需要新的标识。"]],"related":"F01"},"F04":{"prompt":"带凭据的跨源接口只允许 http://127.0.0.1:5173。前端改用 http://localhost:5173，其他设置不变。哪些判断正确？","options":[["两个地址都指本机，把允许来源改为通配符即可",false,"带凭据的跨源读取要求明确的允许来源，通配符不能满足这项条件。"],["主机名不同，原允许列表不再命中",true,"浏览器比较协议、主机和端口。即便主机解析到同一地址，来源仍有区别。"],["可以统一开发地址，或显式加入可信的新来源",true,"这样能匹配实际的前端来源。写操作仍需独立校验会话、跨站防护和资源权限。"]],"related":"F02"},"F05":{"prompt":"为了追踪一次保存和后续重试，有人提议直接用完整 Cookie 作为日志中的请求编号。哪些判断正确？","options":[["完整 Cookie 可能含有会话凭据",true,"原样写入会让可访问日志的人接触到敏感信息。日志应只记录必要字段。"],["同一会话多次请求可能共用 Cookie，区分不了每次调用",true,"会话与单次调用的范围不同，共用值无法指出是哪一次请求失败。"],["只给每次重试分配相同的请求号就够了",false,"相同编号可以关联重试，却无法分别追踪每次调用的结果与耗时。"],["每次调用分配独立请求号，另以不含凭据的操作号关联重试",true,"请求号区分各次尝试，操作号标明它们属于同一次业务意图。"]],"related":"G03"},"G01":{"prompt":"第一次查询需要 70 毫秒才能给出课号，第二次必须用这些课号再查 40 毫秒。忽略调度开销，仅把这两次同步调用交给两个空闲线程，结果如何？","options":[["可以同时开始，总耗时约 70 毫秒",false,"第二次查询开始前还没有必需的课号，无法把 40 毫秒全部重叠到第一段时间中。"],["仍需先后执行，约 110 毫秒。可评估用数据库连接查询一次取回",true,"数据依赖决定了当前两次调用的顺序。若能在库内按课号关联，才有机会减少往返。"],["把外层函数声明成 async def，就能直接同时取得结果",false,"函数声明不会让同步调用自动让出线程，也不会提前产生第二次所需的输入。"]],"related":"E02"},"G02":{"prompt":"只读查询有外、内两层重试。每层都允许首次调用加两次重试，每次外层尝试都会重新启动内层流程。底层每次均失败且忽略总时限，最多触发几次底层调用？","options":[["5 次",false,"把两层的重试次数相加漏算了外层每次重新触发的内层重试。"],["6 次",false,"外层共尝试 3 次，每次内层除了两次重试还有首次调用。"],["9 次",true,"每层最多尝试 3 次，底层共 3×3＝9 次。可指定一层负责重试并限制总时长。"]],"related":"A05"},"G03":{"prompt":"扩展协议为每次操作保留回执。操作 R8 写到了第 5 版，另一窗口随后写到第 6 版。当前界面已显示第 6 版，此时收到 R8 的重放回执，应怎样处理？","options":[["保留第 6 版，提示 R8 曾成功，必要时重新查询",true,"回执能证明 R8 当时写到第 5 版。当前界面已有更新的记录，不能用历史结果替换它。"],["最后收到的是第 5 版，将界面回退到第 5 版",false,"响应到达的先后不一定等于写入时间的先后，重放的回执可能更旧。"],["第 6 版说明 R8 已失败，应再次保存",false,"后续写入可以建立在 R8 成功的基础上。版本继续增加不表示先前失败。"]],"related":"A05"},"G04":{"prompt":"不缓存时，查目录用 20 毫秒，查个人进度用 8 毫秒。使用缓存后，每次先查缓存用 2 毫秒，未命中再花 24 毫秒，每次仍需查进度。忽略其他开销，平均耗时严格低于原方案的充要条件是？","options":[["命中率至少为 25%",false,"恰好 25% 时，平均为 2＋24×0.75＋8＝28 毫秒，与原方案持平。"],["命中率高于 25%",true,"设命中率为 h，平均用时为 2＋24×(1−h)＋8。要小于 28 毫秒，需 24h 大于 6。"],["命中率高于 50%",false,"这个条件太严。例如命中率 40% 时平均为 24.4 毫秒，已经更快。"]],"related":"G05"},"G05":{"prompt":"目录结果按版本缓存，“当前版本”也缓存 30 秒。版本缓存刚记下 4，编辑就提交了新标题和版本 5，未主动刷新版本缓存。哪些判断正确？","options":[["过期前的新读者仍可能命中版本 4 的旧标题",true,"按版本隔离结果的前提是读者拿到了正确的版本号。此时读者仍可能查旧键。"],["既然结果分版本存放，改名后所有新请求都立即读到版本 5",false,"结果键已分开，但提供版本号的缓存也会过期，在刷新前仍可能指向 4。"],["可固定版本缓存的初始值，分别在过期前后搜索并核对实际键和标题",true,"对比两次检索取得的版本、缓存键和返回内容，就能区分版本滞后与结果回填问题。"]],"related":"G04"},"H01":{"prompt":"测试新建了空的临时数据库文件。初始化函数却另开普通 :memory: 连接，在其中建表并插入样本。第二个连接打开临时文件时，哪些判断成立？","options":[["初始化已提交，第二个连接一定能看到样本",false,"提交只对初始化实际使用的数据库生效，独立的内存库不会自动复制到临时文件。"],["临时文件中仍缺少样本表，直接查询可能报表不存在",true,"建表和插入都发生在另一个数据库中，打开临时文件看不到这些变化。"],["应对照两个连接的 PRAGMA database_list、表和样本行数，再让初始化只用传入的文件连接",true,"先确定写入与检查是否指向同一处，再核对初始化结果，可以定位误用连接的问题。"]],"related":"E02"},"H02":{"prompt":"Python 测试中，检索成功应返回课程数组。用确定无匹配的关键词请求后，已断言状态码为 200。哪条补充断言能同时锁定空结果的形状与数量？","options":[["assert r.json() is not None",false,"非空目录也不是 None，错误返回全量课程时仍会通过。"],["assert len(r.json()) == 0",false,"空对象和空字符串的长度也是 0，无法保证返回数组。"],["assert r.json() == []",true,"解析后的值必须恰好为空列表，可同时排除全量目录和错误的顶层类型。"]],"related":"B05"},"H03":{"prompt":"临时库中甲、乙的 A01 都是未完成、版本 0。甲先成功保存为已完成，再用旧版本提交被拒。乙的编号为 9。要核对乙的状态和版本均未被误改，哪些检查有效？","options":[["在同一库读取 one(db,9,\"A01\")，断言 done 为 False 且 version 为 0",true,"按乙的编号和课号核对持久化结果，既查状态又查版本。"],["测试身份切换到乙，再用 GET 核对 A01 仍是未完成、第 0 版",true,"这条路径能从身份选择到响应内容一起检查乙看到的进度。"],["只检查甲的第二次请求返回 409",false,"拒绝旧版本只能证明返回了冲突信号，仍有可能错误地修改了乙的进度。"]],"related":"F02"},"H04":{"prompt":"用户想把未完成改为已完成。服务器已提交，浏览器却因断线没收到回执。界面仍显示旧状态，用户想再次切换。此时怎样处理最合适？","options":[["提示保存失败，并对服务器当前状态再切换一次",false,"断线无法证明写入失败。若第一次已生效，再切换会把已完成改回未完成。"],["标为待核对，先重读并对比原目标，一致则采用最新记录，否则让用户重新决定",true,"先恢复可确认的状态和版本，再决定是否有必要提交，能避免重复切换。"],["直接把界面改成已完成，并自行把旧版本加一",false,"浏览器还没有可靠回执，也无法排除后续写入，推算出的版本可能已经过期。"]],"related":"G03"},"H05":{"prompt":"两套接口都用 409 表示版本冲突。一套返回错误说明，另一套返回当前课项。格式校验失败时分别返回 422 和 400。共用前端应通过哪些验收？","options":[["遇到 409 就按原课号重新读取，不依赖冲突正文",true,"两套实现共享冲突状态码，重读可以取得统一的课程数据。"],["把所有 409 正文直接当作最新课项渲染",false,"错误说明可能没有课号、进度和版本，无法直接填进课程卡片。"],["重读失败时保留待核对提示，成功后只更新相应课号",true,"重读也可能出错，成功时还需防止更新到其他课的卡片。"],["分别覆盖本例的 400 和 422，将两种校验失败映射为输入提示",true,"两套实现对输入格式错误采用不同状态码，都需要与版本冲突分开处理。"]],"related":"H04"}}};
+const $=s=>document.querySelector(s),main=$('#content'),root=document.documentElement
+const E=s=>String(s??'').replace(/[<>&"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]))
+const mono=true,portal='../../LINZHI/KnowledgeGrove/index.html'
+const list=D.units.flatMap(u=>u.lessons.map(l=>({...l,unit:u.title}))),byId=new Map(list.map(l=>[l.id,l]))
+const key='prismind.'+D.project+'.v1',themeKey='prismind.theme.v1'
+const S={last:'',answers:{},notes:{},done:{},marked:{},picks:{},theme:'dark'}
+function fail(){$('#local').textContent='浏览器未允许保存，请在关闭前导出笔记。'}
+try{
+  Object.assign(S,JSON.parse(localStorage.getItem(key)||'{}'))
+  if(mono)S.theme=localStorage.getItem(themeKey)||S.theme
+}catch{fail()}
+const maps=['answers','notes','done','marked','picks']
+for(const name of maps)if(!S[name]||typeof S[name]!=='object'||Array.isArray(S[name]))S[name]={}
+let savedState=JSON.stringify(S)
+function persist(){
+ try{
+  // Merge only fields changed in this tab so reading a linked lesson cannot wipe another tab's notes.
+  const previous=JSON.parse(savedState),latest=JSON.parse(localStorage.getItem(key)||'{}')
+  for(const field of maps){
+   const updates=Object.entries(S[field]).filter(([id,value])=>JSON.stringify(previous[field][id])!==JSON.stringify(value))
+   S[field]={...S[field],...latest[field],...Object.fromEntries(updates)}
+  }
+  if(previous.theme===S.theme&&!mono&&latest.theme)S.theme=latest.theme
+  const text=JSON.stringify({...latest,...S})
+  localStorage.setItem(key,text);savedState=text
+  return true
+ }catch{fail();return false}
+}
+function tone(){
+ root.dataset.theme=S.theme
+ const light=S.theme==='light'
+ $('#tone').textContent=light?'暗色':'亮色'
+ $('#tone').setAttribute('aria-label',light?'切换至暗色':'切换至亮色')
+ $('meta[name="theme-color"]').content=light?'#ffffff':'#000000'
+}
+tone()
+$('#tone').onclick=()=>{S.theme=S.theme==='light'?'dark':'light';tone();persist();if(mono)try{localStorage.setItem(themeKey,S.theme)}catch{fail()}}
+$('#back').href=portal+'#'+D.project
+$('#devscore').href=portal+'#devscore'
+$('.seriesTitle').textContent=D.title
+$('#volume').textContent=D.project+'　/　'+D.title
+const route=()=>location.hash.slice(1)||'home',lesson=l=>'#lesson/'+l.id
+const title=l=>l.id+'　'+E(l.title),count=()=>list.filter(l=>S.done[l.id]).length
+const link=l=>`<a class="line" href="${lesson(l)}">${title(l)}</a>`
+const labName={P23:'比较调度策略',P24:'课程网格试排',P25:'两扇窗口的写入',P26:'尾部延迟与 P95'}[D.project]
+function shelf(focus=''){
+ return D.units.map(u=>`<details class="unit" data-unit="${u.id}" ${!focus||focus.startsWith(u.id)?'open':''}><summary><span class="id">${u.id}</span>${E(u.title)}<small>${u.lessons.filter(l=>S.done[l.id]).length} / ${u.lessons.length}</small></summary>${u.lessons.map(l=>`<a class="lessonrow ${S.done[l.id]?'done':''}" ${focus===l.id?'aria-current="page"':''} href="${lesson(l)}"><span class="id">${l.id}</span><b>${S.marked[l.id]?'◇ ':''}${E(l.title)}</b><small>${S.done[l.id]?'已学':'进入 →'}</small></a>`).join('')}</details>`).join('')
+}
+function series(){
+ return `<section class="section"><h2>程谱 · 开发四册</h2>${D.series.map(v=>`<a class="linkrow" href="${v.project===D.project?'#home':'../'+v.project+'/index.html'}"><span class="id">${v.project}</span>　${E(v.title)}　<small style="display:inline">${v.count} 讲${v.project===D.project?'　·　本册':' ↗'}</small><small>${E(v.desc)}</small></a>`).join('')}</section>`
+}
+function home(){
+ const l=byId.get(S.last)||list[0], next=list.find(x=>!S.done[x.id])
+ const start=S.done[l.id]&&next?next:l
+ return `<div class="spread"><section class="cover"><div class="seal">${D.icon}<div class="meta">程谱　/　开发系列　·　${D.project}<br>${D.units.length} 单元　${list.length} 讲</div></div>
+ <h1>${E(D.title)}</h1><p class="big">${E(D.desc)}</p>
+ <div class="actions"><a class="primary" href="${lesson(start)}">${S.last?'继续学习':'开始学习'}　${start.id} →</a></div>
+ <div class="rule"><b>串读</b><span><a href="#replay" class="line">点了两次「标为完成」，会写入几次？ →</a></span></div>
+ <div class="rule"><b>实验</b><span><a href="#lab" class="line">${labName}　→</a></span></div>
+ <div class="rule"><b>路径</b><span>${E(D.guide)}</span></div>
+ <div class="rule"><b>选读</b><span>${E(D.task)}</span></div>
+ </section>
+ <div class="shelf"><div class="between"><h2>课程目录</h2><span>${count()} / ${list.length} 讲已学</span></div>
+ <progress value="${count()}" max="${list.length}" aria-label="本册学习进度"></progress>
+ <div class="between"><a href="#notes">书签与笔记 · 待复习 ${reviewList().length} ↗</a><button data-do="fold">收起全部</button></div>
+ ${shelf()}${series()}</div></div>`
+}
+function sources(ids){
+ return ids.map(n=>{const r=D.sources[n-1]
+ return r?`<a class="source" target="_blank" rel="noopener noreferrer" href="${E(r[1])}">[${n}]　${E(r[0])} ↗</a>`:''}).join('')
+}
+function turn(l,prev){
+ const s=l?(prev?'← 上一讲':'下一讲 →'):(prev?'← 从头浏览':'全册目录 →')
+ return `<a href="${l?lesson(l):'#home'}"><small>${s}</small>${l?title(l):E(D.title)}</a>`
+}
+function marks(l){
+ const m=$('[data-do=mark]'),d=$('[data-do=done]')
+ m.textContent=S.marked[l.id]?'◆ 已收藏':'◇ 收藏'
+ d.textContent=S.done[l.id]?'已学完　✓':'标记学完'
+ m.setAttribute('aria-pressed',!!S.marked[l.id]);d.setAttribute('aria-pressed',!!S.done[l.id])
+ $('#total').textContent=count()+' / '+list.length+' 讲已学'
+}
+function openingExample(l){
+ if(l.id!=='A01')return ''
+ if(D.project==='P23')return trace()
+ if(D.project==='P25')return connectDemo()
+ if(D.project==='P24')return `<section class="sampleGrid" aria-label="模拟网页和资源清单"><div>
+  <div class="studyChoices" role="group" aria-label="样式文件"><button data-style="on" aria-pressed="true">正常</button><button data-style="off" aria-pressed="false">样式缺失</button></div>
+  <ul id="demoList" class="styled">${list.slice(0,3).map(x=>'<li>'+E(x.title)+'</li>').join('')}</ul></div>
+  <div><strong>模拟请求 · 课程名写在文档里</strong><div>index.html　200</div><div id="cssResponse" role="status">site.css　200</div><div>catalog.js　200</div></div></section>`
+ if(D.project==='P26'){
+  const steps=[['开发 · 复现问题','操作记录　保存后重新打开课程，核对完成标记。'],['研发 · 比较方案','对照表　对同一组冲突，分别记录自动合并和人工确认的误覆盖次数。'],['工程 · 决定是否交付','验收单　旧版本写入必须被拒绝，若覆盖新进度就暂停发布。']]
+  return '<section class="workSteps" aria-label="一次保存的三份记录">'+steps.map(([title,record],i)=>`<details ${i===0||matchMedia('(min-width:721px)').matches?'open':''}><summary>${title}</summary><p>${record}</p></details>`).join('')+'</section>'
+ }
+ return ''
+}
+function session(l){
+ const i=list.indexOf(l),prior=l.requires.map(k=>byId.get(k)).filter(Boolean)
+ const relates=(D.links||[]).filter(r=>r[0]===l.id)
+ return `<div class="reading"><aside class="side"><div class="links"><a href="#home">← 全册目录</a><a href="#lab">实验</a><a href="#notes">笔记</a></div><div id="outline">${shelf(l.id)}</div></aside>
+ <article class="lesson">${returnLink()}<div class="between bookline"><a href="#home" class="small"><span>${D.project}　/　${l.id}</span><span class="unitTitle">　·　${E(l.unit)}</span></a><button data-do="mark">收藏</button></div>
+ <h1>${E(l.title)}</h1><p class="goal">${E(l.goal)}</p>
+ <div class="links"><a href="#lab/${l.id}">交互实验</a><a href="#replay/1/${l.id}">两窗口回放</a><button data-do="jump">自测与笔记 ↓</button></div>
+ ${prior.length?'<p class="links">先修　'+prior.map(link).join('')+'</p>':''}
+ <div class="tags links">${l.tags.map(s=>`<button data-term="${E(s)}"># ${E(s)}</button>`).join('')}</div>
+ <section class="section lead">${l.body.map(t=>'<p>'+E(t)+'</p>').join('')}</section>
+ ${openingExample(l)}
+ <section class="example"><div class="between"><h3>${E(l.caption)}</h3><button data-do="copy">复制</button></div>
+ <pre class="code"><code>${E(l.code)}</code></pre><p>${E(l.explain)}</p><p class="tip"><b>辨误</b>${E(l.trap)}</p></section>
+ <section class="section" id="exercise" tabindex="-1">${exercise(l)}</section>
+ <section class="section" id="journal">
+ ${S.answers[l.id]?'<details class="legacy"><summary>旧版文字记录（只读）</summary><p>'+E(S.answers[l.id])+'</p></details>':''}
+ <label>本课笔记（可选）<textarea rows="3" data-field="notes" placeholder="不影响作答和学完标记">${E(S.notes[l.id])}</textarea></label>
+ <div class="between"><button class="primary" data-do="done">标记学完</button><span class="small" id="saved" role="status"></span><span id="total"></span></div></section>
+ ${relates.length?`<section class="section"><h3>课程联读</h3>${relates.map(([,p,c,t,n])=>`<a class="linkrow" href="${p==='zhi'?portal+'#zhi/'+c:'../'+p+'/index.html#lesson/'+c}">${p==='zhi'?'码谱基础':p} / ${c}　${E(t)} ↗<small>${E(n)}</small></a>`).join('')}</section>`:''}
+ <section class="section"><h3>本讲参考</h3>${sources(l.refs)}</section>
+ <div class="endnav">${turn(list[i-1],true)}${turn(list[i+1],false)}</div></article></div>`
+}
+function records(){return list.filter(l=>S.notes[l.id]||S.answers[l.id]||S.done[l.id]||S.marked[l.id]||attempt(l).last||attempt(l).draft)}
+function notes(){
+ const rows=records()
+ return `<article class="article"><div class="between"><a href="#home">← 返回目录</a><button data-do="export">导出记录 ↓</button></div><h1>书签与笔记</h1>
+ <p class="recordCount"><span>${count()} 讲已学</span><span>${rows.filter(x=>S.marked[x.id]).length} 项收藏</span><span>${rows.filter(x=>attempt(x).last).length} 题已答</span></p>
+ ${reviewList().length?'<h2>待复习 · 最近一次答错</h2>'+reviewList().map(l=>quizLink(l)).join(''):''}
+ <h2>按课号查看</h2><div id="record">${rows.map(l=>`<article>${S.marked[l.id]?'◆　':''}${link(l)}　${S.done[l.id]?'已学':''}${summaryLine(l)?quizLink(l,summaryLine(l)):''}${S.answers[l.id]?'<p>旧版文字记录　'+E(S.answers[l.id])+'</p>':''}${S.notes[l.id]?'<p>笔记　'+E(S.notes[l.id])+'</p>':''}</article>`).join('')||'还没有学习记录。打开一讲，点击收藏或试答一道题。'}</div></article>`
+}
+function references(){
+ return `<article class="article"><div class="between"><a href="#home">← 返回目录</a></div><h1>参考资料</h1>
+ <div class="actions"><a href="#lab">打开本册实验 →</a></div>
+ <p class="small">下列外部文档需要联网，编号与各讲末尾的标注一致。</p>
+ ${sources(D.sources.map((_,i)=>i+1))}${series()}</article>`
+}
+function download(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function exportNotes(){
+ const lines=records().map(l=>[l.id+'　'+l.title,S.marked[l.id]?'已收藏':'',S.done[l.id]?'已学':'',exportQuiz(l),S.answers[l.id]?l.question+'\n旧版文字记录　'+S.answers[l.id]:'',S.notes[l.id]?'笔记　'+S.notes[l.id]:''].filter(Boolean).join('\n'))
+ download(new Blob(['\uFEFF',D.title+'\n\n',lines.join('\n\n')],{type:'text/plain;charset=utf-8'}),D.project+'学习记录.txt')
+}
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,'')
+function filter(){
+ const t=norm($('#term').value)
+ const rows=list.filter(l=>[l.id,l.title,l.unit,l.goal,...l.tags,...l.body,l.caption,l.code,l.explain,l.trap,l.question,l.answer,D.choices[l.id].prompt].some(x=>norm(x).includes(t)))
+ $('#matches').textContent='找到 '+rows.length+' 讲'
+ $('#hits').innerHTML=rows.map(l=>`<a href="${lesson(l)}" class="linkrow">${title(l)}<small>${E(l.goal)}</small></a>`).join('')||'换一个关键词，或输入课号。'
+ $('#hits').scrollTop=0
+}
+function find(q=''){
+ $('#term').value=q;filter();$('#find').showModal();$('#term').focus();$('#term').select()
+}
+$('#seek').onclick=()=>find()
+$('#term').oninput=filter
+$('#hits').onclick=e=>{if(e.target.closest('a'))$('#find').close()}
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('#find').open&&!e.target.matches('textarea,input,select')){e.preventDefault();find()}
+})
+const slide=(id,label,min,max,value,step=1)=>`<label>${label}<output for="${id}">${value}</output><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`
+const num=id=>Number($('#'+id).value)
+const timings=[18,20,22,21,25,19,21,23,24,20,26,22,25,24,23,20,19,24,210,820]
+function lab(){
+ const [prompt,controls,task]={
+ P23:['单核处理三项任务，三者同时到达并按 A、B、C 入队。只计算 CPU 时间，忽略切换开销与阻塞。时间片用完时，尚未完成的任务回到队尾。',
+ slide('a','A 运行时间',1,10,6)+slide('b','B 运行时间',1,10,3)+slide('c','C 运行时间',1,10,2)+slide('q','轮转时间片',1,10,2),
+ '把时间片调到不短于最长任务，再观察两行时间表。尝试只增加 A 的运行时间，比较 B、C 首次获得处理器的时间。'],
+ P24:['调节容器内容宽度和最小列宽。模拟同宽网格，卡片自动换行，空轨道会折叠。预览按比例缩放，计算以输入的 CSS 像素为准。',
+ slide('width','内容宽度',260,1000,650,10)+slide('minimum','最小列宽',100,260,200,10)+slide('gap','间距',0,30,16)+slide('cards','卡片数量',1,12,5),
+ '保持最小列宽 200、间距 16、卡片数量 5，在 630 与 640 像素之间切换。再把卡片减至两张，观察空轨道折叠时的列宽。'],
+ P25:['先点 A 写入，再点 B。服务器只接受版本匹配的写入。这里模拟同一条记录，不改动学习进度。',
+ '<div class="twins">'+['A','B'].map(x=>`<section><h3>窗口 ${x}</h3><div id="view${x}" class="mono"></div><div class="actions"><button data-save="${x}" class="primary">切换并写入</button><button class="line" data-read="${x}">重新读取</button></div><div class="verdict" id="msg${x}" role="status"></div></section>`).join('')+'</div>',
+ '先让 A 写入，再让 B 用旧版本写入。收到冲突后在 B 重新读取，比较用户原来想做的操作与当前状态，再决定是否继续。'],
+ P26:['点选示例就能比较两组数据。按从小到大排序，使用最近秩法，P95 取第 ⌈0.95 × n⌉ 个值，从第 1 项开始数。',
+ '<label>自定耗时（可选，1 至 200 个非负毫秒数，以空格、逗号或换行分隔）<textarea id="values" rows="3">'+timings.join(' ')+'</textarea></label>',
+ '只把最大值 820 改成 8200，比较平均值和 P95 的变化。再删除末尾这一项，比较 19 条记录与 20 条记录的取值位置。不同工具的分位数算法可能有差异。']
+ }[D.project]
+ const focus=D.project!=='P25'
+ const from=byId.get(route().split('/')[1])
+ const result='<section id="result" aria-live="polite"></section>'
+ const presets=D.project==='P23'?`<div class="studyChoices" role="group" aria-label="轮转时间片"><button data-quantum="2">时间片 2</button><button data-quantum="1">时间片 1</button></div><div class="studyChoices" role="group" aria-label="对齐首次运行">${[...'ABC'].map(x=>'<button data-pick-job="'+x+'">任务 '+x+'</button>').join('')}</div>`:
+ D.project==='P24'?`<div class="studyChoices" role="group" aria-label="切换内容宽度"><button data-width="630">630 px</button><button data-width="640">640 px</button></div>`:
+ D.project==='P26'?`<label class="taskNote">把 820 放大十倍，<select id="prediction" aria-label="预测哪项改变"><option value="">猜猜哪项会变</option><option value="mean">只变平均值</option><option value="p95">只变 P95</option><option value="both">两项都变</option><option value="neither">都不变</option></select></label>
+ <div class="studyChoices" role="group" aria-label="用示例替换输入"><button data-sample="original">原样</button><button data-sample="larger">放大最大值</button><button data-sample="shorter">删去最大值</button></div>`:''
+ return `<article class="article focusLab" id="lab"><div class="between"><a href="#home">← 返回目录</a>${from?'<a href="'+lesson(from)+'">← '+from.id+' 原课</a>':''}<button data-do="reset">重置实验 ↺</button></div>
+ <h1>${labName}</h1><p class="big">${prompt}</p>
+ ${focus?presets+result:''}
+ <fieldset class="${['P23','P24'].includes(D.project)?'formgrid':''}">${controls}</fieldset>
+ ${focus?D.project==='P24'?'<div id="gridCode"></div>':D.project==='P26'?'<small>切换预设会用示例数据替换输入。</small>':'<div id="scheduleTables"></div>':result}
+ <a href="#replay/1/${from?from.id:'lab'}" class="line">看同一条进度怎样被两个窗口写入 →</a>
+ <p class="tip">${task}</p>
+ </article>`
+}
+function schedule(){
+ const t=[num('a'),num('b'),num('c')],q=num('q')
+ function run(quantum,label){
+  const left=[...t],queue=[0,1,2],line=[],finish=[],first=[]
+  while(queue.length){
+   const i=queue.shift(),n=Math.min(left[i],quantum)
+   first[i]??=line.length
+   for(let k=0;k<n;k++)line.push('ABC'[i])
+   left[i]-=n
+   if(left[i])queue.push(i);else finish[i]=line.length
+  }
+  const wait=finish.map((f,i)=>f-t[i])
+  const mean=(wait.reduce((a,b)=>a+b)/3).toFixed(2)
+  return {label,first,mean,line,table:`<section class="section"><h3>${label}</h3>
+  <table><thead><tr><th>任务</th><th>首次运行</th><th>完成时刻</th><th>等待</th></tr></thead><tbody>${t.map((_,i)=>`<tr><td>${'ABC'[i]}</td><td>${first[i]}</td><td>${finish[i]}</td><td>${wait[i]}</td></tr>`).join('')}</tbody></table>
+  <p>平均等待时间　(${wait.join(' + ')}) ÷ 3 ≈ ${mean}</p></section>`}
+ }
+ const runs=[run(Infinity,'先来先服务'),run(q,'时间片轮转　q = '+q)]
+ const job=$('#lab').dataset.job||'B',i='ABC'.indexOf(job)
+ document.querySelectorAll('[data-quantum]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.quantum===q))
+ document.querySelectorAll('[data-pick-job]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pickJob===job))
+ $('#scheduleTables').innerHTML='<p class="taskNote">等待时间等于完成时刻减去运行时间。</p>'+runs.map(x=>x.table).join('')
+ return `<strong class="stats">平均等待　先来 ${runs[0].mean}　轮转 ${runs[1].mean}</strong>
+ <div class="small">从 0 开始，每格 1 单位。下划线标出 ${job} 首次运行。</div>`+
+ runs.map(({label,line,first})=>`<div class="between">${label}<b>${job} 首次　${first[i]}</b></div>
+ <figure class="diagram axis" style="grid-template-columns:repeat(${line.length},minmax(0,1fr))">${line.map((x,n)=>`<span class="block ${n===first[i]?'startJob':''}" data-job="${x}" title="时刻 ${n}">${x}</span>`).join('')}</figure>`).join('')
+}
+function grid(){
+ const w=num('width'),min=num('minimum'),gap=num('gap'),n=num('cards')
+ const capacity=Math.max(1,Math.floor((w+gap)/(min+gap))),cols=Math.min(capacity,n)
+ const cell=(w-(cols-1)*gap)/cols
+ document.querySelectorAll('[data-width]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.width===w))
+ $('#gridCode').innerHTML=`<pre class="code">grid-template-columns:
+  repeat(auto-fit, minmax(${min}px, 1fr));
+gap: ${gap}px;</pre><p>每排 k 张卡，留 k − 1 道间距。最多可排 ⌊(${w} + ${gap}) ÷ (${min} + ${gap})⌋ = ${capacity} 列。现有 ${n} 张卡，实际占 ${cols} 列，扣去 ${(cols-1)*gap} 像素间隔后平分剩余空间。</p>`
+ const rows=Math.ceil(n/cols)
+ return `<h3 class="gridInfo">${cols} 列 · ${rows} 行 · <span>每列 ${+cell.toFixed(2)} px</span></h3>
+ <figure class="diagram" style="grid-template-columns:repeat(${cols}, minmax(0,1fr));column-gap:${gap*100/w}%;row-gap:${gap}px">${Array.from({length:n},(_,i)=>`<span class="block">${i+1}</span>`).join('')}</figure>
+ <p class="taskNote">三列至少需要 3 × ${min} ＋ 2 × ${gap} ＝ ${3*min+2*gap} px。<br>第 ${n} 张卡在第 ${rows} 行、第 ${(n-1)%cols+1} 列。${capacity>n?'空列已折叠。':''}</p>`
+}
+let db,clients,log,requests
+function stale(action){
+ const row=x=>`版本 ${x.v}　·　${x.done?'已学':'未学'}`
+ if(!action){db={v:0,done:false};clients={A:{...db},B:{...db}};log=[];requests={}}
+ else if(action.read){
+  const x=action.read
+  clients[x]={...db};log.unshift(x+'　重新读取　'+row(db))
+  if(requests[x])requests[x].read=true
+ }
+ else {
+  const x=action.save,c=clients[x]
+  requests[x]={version:c.v,target:!c.done,conflict:c.v!==db.v}
+  if(db.v!==c.v)log.unshift(`${x}　409 冲突　提交版本 ${c.v}，服务器版本 ${db.v}，未写入。请重新读取。`)
+  else{db={v:db.v+1,done:!c.done};clients[x]={...db};log.unshift(x+'　200 成功　'+row(db))}
+ }
+ for(const x of ['A','B']){
+  $('#view'+x).textContent=row(clients[x])
+  const r=requests[x],msg=$('#msg'+x)
+  if(!r)continue
+  const status=r.read?'已重新读取':r.conflict?'409 冲突':'200 已保存'
+  if(!r.read&&!r.conflict){
+   msg.textContent='200 已保存 · 版本 '+r.version+' → '+(r.version+1)
+   continue
+  }
+  const tip=r.conflict&&!r.read?'请先重新读取。':r.target===db.done?'目标已达到，再次切换会改变状态。':'请核对最新状态，再决定是否切换。'
+  msg.innerHTML=`<b>${status}</b> · 提交时读到版本 ${r.version}，服务器现为版本 ${db.v}。<div class="pair"><span>目标　${r.target?'已学':'未学'}</span><span>实际　${db.done?'已学':'未学'}</span></div>${tip}`
+ }
+ return '<h3>服务器　'+row(db)+'</h3><p class="small">最近操作在上方</p>'+log.slice(0,10).map(v=>'<div class="source">'+v+'</div>').join('')
+}
+function sample(kind){
+ const items=$('#values').defaultValue.trim().split(/\s+/)
+ if(kind==='larger')items[items.length-1]*=10
+ if(kind==='shorter')items.pop()
+ return items.join(' ')
+}
+function percentile(){
+ document.querySelectorAll('[data-sample]').forEach(b=>b.setAttribute('aria-pressed',sample(b.dataset.sample)===$('#values').value.trim()))
+ const fields=$('#values').value.trim().split(/[\s,，]+/),values=fields.map(Number).sort((a,b)=>a-b)
+ const n=values.length
+ if(n>200||fields.some(f=>!/^(?:\d+\.?\d*|\.\d+)$/.test(f))||values.some(x=>!Number.isFinite(x))||!Number.isFinite(values.reduce((a,b)=>a+b,0)))return '<p>请输入 1 至 200 个有效的非负十进制毫秒数。</p>'
+ const rank=Math.ceil(n*95/100),mean=values.reduce((a,b)=>a+b,0)/n
+ const prediction=$('#prediction').value
+ const hint=prediction&&$('#values').value.trim()===sample('larger')?
+  '<p class="taskNote">'+(prediction==='mean'?'预测相符。':'再看第 19 项。')+'第 20 项变大，拉高了平均值。第 19 项仍为 210&nbsp;ms，所以 P95 不变。</p>':''
+ return `<div class="metricPair"><div>平均值<strong>${+mean.toFixed(2)} ms</strong>${n} 个样本</div>
+ <div>P95<strong>${values[rank-1]} ms</strong>第 ${rank} 项</div></div>
+ <p class="taskNote"><span class="rankedTime">第 ${rank} 项 ${values[rank-1]}&nbsp;ms</span>${rank===n?'（最大值）':'　<span class="rankedTime">第 '+n+' 项 '+values[n-1]+'&nbsp;ms（最大值）</span>'}</p><div id="sorted">${values.map((v,i)=>`<span class="${i===rank-1?'hot':''}">${v}</span>`).join('')}</div>${hint}`
+}
+function refresh(action){
+ document.querySelectorAll('#lab output').forEach(o=>o.value=num(o.getAttribute('for')))
+ $('#result').innerHTML=({P23:schedule,P24:grid,P25:stale,P26:percentile})[D.project](action)
+}
+let active=null
+// Keep independent first, last and unfinished selections. Lesson completion stays manual.
+const letter=i=>'ABCDE'[i]
+const answerOf=q=>q.options.map((o,i)=>o[1]?letter(i):'').join('')
+const attempt=l=>S.picks[l.id]||{}
+const reviewList=()=>list.filter(l=>attempt(l).last&&attempt(l).last!==answerOf(D.choices[l.id]))
+const quizLink=(l,text)=>`<a class="linkrow" href="${lesson(l)}/quiz/notes">${text?E(text):title(l)} →</a>`
+function summaryLine(l){
+ const p=attempt(l),parts=[]
+ if(p.first)parts.push('首次 '+p.first)
+ if(p.last)parts.push('最近 '+p.last+' · '+(p.last===answerOf(D.choices[l.id])?'答对':'待复习'))
+ if(!p.locked&&p.draft)parts.push('待提交 '+p.draft)
+ return parts.join('　')
+}
+function exportQuiz(l){
+ const q=D.choices[l.id],p=attempt(l)
+ if(!summaryLine(l))return ''
+ return [q.prompt,...q.options.map(([a],i)=>letter(i)+'　'+a),summaryLine(l),
+  p.last?'正确组合　'+answerOf(q):'',
+  ...q.options.map(([,b,why],i)=>p.last&&p.last.includes(letter(i))!==b?(b?'漏选 ':'误选 ')+letter(i)+'　'+why:'')
+ ].filter(Boolean).join('\n')
+}
+function returnLink(){
+ const [,,where,from]=route().split('/')
+ const l=byId.get(from)
+ if(l&&where==='read')return `<a class="line small" href="${lesson(l)}/quiz">← 回到 ${l.id} 作答与反馈</a>`
+ if(where==='quiz'&&from==='notes')return '<a class="line small" href="#notes">← 返回复习记录</a>'
+ return ''
+}
+function exercise(l){
+ const q=D.choices[l.id],p=attempt(l),multi=answerOf(q).length>1
+ const type=multi?'checkbox':'radio',selected=p.locked?p.last:p.draft||''
+ return `<small>课后自测　/　${l.id}　·　${multi?'多选 · 选全才算正确':'单选'}</small>
+ <h2 id="prompt">${E(q.prompt)}</h2>
+ <fieldset aria-labelledby="prompt" class="choices">${q.options.map(([text,ok],i)=>{
+  const x=letter(i),checked=selected.includes(x)
+  const tag=!p.locked?'':checked?(ok?'选对':'误选'):ok?'漏选':''
+  return `<label class="option" data-mark="${tag}">
+   <input name="choice" type="${type}" value="${x}" ${checked?'checked':''} ${p.locked?'disabled':''}>
+   <b>${x}</b><span>${E(text)}${tag?'<strong>　'+tag+'</strong>':''}</span></label>`
+ }).join('')}</fieldset>
+ ${p.locked?feedback(l):`<div class="actions"><button class="primary" data-do="grade" ${selected?'':'disabled'}>提交选择</button>
+ <span class="small" role="status" id="choiceStatus">${selected?'已选 '+E(selected):'请选择后提交'}</span></div>`}
+ `
+}
+function feedback(l){
+ const q=D.choices[l.id],p=attempt(l),key=answerOf(q),pass=p.last===key
+ const hints=[],more=[]
+ q.options.forEach(([text,ok,why],i)=>{
+  const x=letter(i),chosen=p.last.includes(x),miss=chosen!==ok
+  const label=(miss?(ok?'漏选':'误选'):(ok?'应选':'排除'))+' '+x
+  const explanation=`<p data-why="${x}"><b>${label}</b>　${E(why)}</p>`
+  ;(miss?hints:more).push(explanation)
+ })
+ const r=byId.get(q.related)
+ return `<div class="feedback" tabindex="-1" data-pass="${pass}" role="status">
+ <h3>${pass?'答对了':'再看这一步'}　·　正确选项 ${key}</h3>
+ <small>${E(summaryLine(l))}</small>
+ ${hints.join('')}${l.id==='A01'?firstHint(p.last):''}
+ ${q.erratum?'<p class="tip">补充说明　'+E(q.erratum)+'</p>':''}
+ ${pass?more.join(''):more.length?'<details><summary>其余选项为什么这样判断</summary>'+more.join('')+'</details>':''}</div>
+ <div class="actions"><button class="primary" data-do="retry">重新作答</button><a class="line" href="${lesson(r)}/read/${l.id}">对读　${title(r)} →</a><a href="#notes">复习记录 ↗</a></div>
+ <details class="solution"><summary>对照讲义原例与参考解答</summary><p>${E(l.question)}</p><p>${E(l.answer)}</p></details>`
+}
+function firstHint(last){
+ if(D.project==='P24'){
+  if(last==='A')return '<div class="pair"><span>文档　200</span><span>样式　404</span></div>'
+  if(last==='C')return '<ol>'+list.slice(0,3).map(l=>'<li>文档中已有　'+E(l.title)+'</li>').join('')+'</ol>'
+ }
+ if(D.project==='P25'&&last!=='C')return pathSteps('8001')
+ if(D.project==='P23'&&last!=='B')return '<div class="pair"><span>进入 3 ＋ 返回 3</span><span>线程 7 → 7</span></div>'
+ if(D.project==='P26'&&last.includes('D')){
+  const sorted=[...timings].sort((a,b)=>a-b)
+  return `<div class="pair"><span>最快　${sorted[0]} ms</span><span>第 19 项　${sorted[18]} ms</span></div>
+   <small>实验的 20 次耗时（毫秒，从小到大）</small>
+   <div class="sampleTimes">${sorted.map(t=>'<span>'+t+'</span>').join('')}</div>
+   <a class="line" href="#lab/A01">放大最后一项，再比较平均值与 P95 →</a>`
+ }
+ return ''
+}
+function jumpQuiz(){
+ const box=$('#exercise')
+ box.focus({preventScroll:true});box.scrollIntoView({block:'start'})
+}
+function choose(l){
+ const draft=Array.from(document.querySelectorAll('#exercise :checked'),x=>x.value).join('')
+ S.picks[l.id]={...attempt(l),draft}
+ $('[data-do=grade]').disabled=!draft
+ $('#choiceStatus').textContent=(draft?'已选 '+draft:'请选择后提交')+(persist()?'':' · 仅本页有效')
+}
+function grade(l,action){
+ const p=attempt(l)
+ if(action==='grade'){
+  if(!p.draft||p.locked)return
+  S.picks[l.id]={first:p.first||p.draft,last:p.draft,draft:'',locked:true}
+ }else S.picks[l.id]={...p,locked:false,draft:''}
+ const saved=persist()
+ $('#exercise').innerHTML=exercise(l)
+ if(!saved)$('#saved').textContent='仅本页有效，请导出记录。'
+ if(action==='retry')jumpQuiz()
+ else{
+  const box=$('.feedback')
+  box.focus({preventScroll:true});box.scrollIntoView({block:'nearest'})
+ }
+}
+
+// The same four rows illustrate a cache hit in both the opening lesson and the replay.
+const steps=['调用 read','检查描述符','复制缓存数据','检查返回值']
+const crossings=['尚未跨界。','进入内核，累计跨界 1 次。','仍在内核，累计跨界 1 次。','返回用户态，累计跨界 2 次。']
+function trace(){
+ return `<section class="trace" aria-label="一次缓存命中的读取"><h3>一次读取，谁在执行？</h3><div class="traceRow small"><span>选择步骤</span><span>执行权限</span><span>当前线程</span></div>
+ ${steps.map((s,i)=>`<button class="traceRow" data-step="${i+1}" aria-pressed="${i===0}"><span>${i+1}　${s}</span><span>${i===1||i===2?'内核态':'用户态'}</span><span>7</span></button>`).join('')}
+ <p class="taskNote" role="status">${crossings[0]} 假设全程由线程 7 执行，线程切换 0 次。</p></section>`
+}
+function markStep(b){
+ const box=b.closest('.trace')
+ box.querySelectorAll('[data-step]').forEach(x=>x.setAttribute('aria-pressed',x===b))
+ box.querySelector('p').textContent=crossings[+b.dataset.step-1]+' 当前线程仍是 7，线程切换 0 次。'
+}
+function pathSteps(port){
+ const off=port==='8001',missing=port==='missing'
+ return `<ol class="pathSteps"><li>连接服务　${off?'8001 无监听，连接失败':'8000 已连接'}</li>
+ <li>发送路径　${off?'尚未到达，连接未建立':missing?'/missing.json':'/lessons.json'}</li>
+ <li>处理请求　${off?'尚未到达，服务器未收到请求':missing?'404 找不到资源':'200 返回课程数据'}</li></ol>`
+}
+function connectDemo(){
+ return `<section id="connectDemo"><h3>同一台机器，在哪一步停下？</h3>
+ <div class="studyChoices" role="group" aria-label="模拟服务">
+ <button data-port="8000" aria-pressed="true">8000 正常</button><button data-port="8001" aria-pressed="false">8001 无监听</button><button data-port="missing" aria-pressed="false">8000 路径错</button></div>
+ <div role="status">${pathSteps('8000')}</div></section>`
+}
+function showPath(b){
+ document.querySelectorAll('[data-port]').forEach(x=>x.setAttribute('aria-pressed',x===b))
+ $('#connectDemo [role=status]').innerHTML=pathSteps(b.dataset.port)
+}
+
+// A deterministic, offline illustration of 知谱小站/app.js and server.py. No requests or course updates.
+const stations=[
+ ['P24','按钮','I03','两扇窗口争写同一条进度'],
+ ['P25','写入','D05','分清数据库忙与版本冲突'],
+ ['P23','读取','A01','谁有权执行下一步'],
+ ['P26','验收','H03','两个窗口的冲突演练']
+]
+function replay(id,origin){
+ const index=['1','2','3','4'].includes(id)?Number(id)-1:0
+ const [pid,name,code,caption]=stations[index]
+ const from=byId.get(origin)
+ const hash=i=>'#replay/'+(i+1)+(from?'/'+from.id:origin==='lab'?'/lab':'')
+ const back=from?`<a href="${lesson(from)}">← 返回原课 ${D.project} · ${from.id}</a>`:
+  origin==='lab'?'<a href="#lab">← 返回实验</a>':'<a href="#home">← 返回本册</a>'
+ const read=(pid===D.project?'':'../'+pid+'/index.html')+'#lesson/'+code
+ const views=[
+  `<h2>两个窗口都读到了版本 0</h2>
+   <p>小站 A01「从点击到请求」尚未完成。按顺序点两次，看看哪个窗口先变。</p>
+   <div id="windows">${windows(0)}</div>`,
+  `<h2>为什么第二次没有写入？</h2>
+   <p>两个窗口都发出 <code>PUT /api/progress/A01</code>，目标均为已完成，携带的版本都是 0。</p>
+   <div id="writes">${writes(0)}</div>`,
+  `<h2>读取时，线程一定会切换吗？</h2><p>系统层概念示意。假设服务线程调用 read，数据已在缓存中。这里没有采集小站的系统调用日志。</p>${trace()}`,
+  `<h2>这次冲突处理能通过验收吗？</h2>
+   <p>验收条件为旧版本不能覆盖新记录，冲突窗口能显示最新状态并提示用户。</p>
+   <div class="pair"><span>A　200 成功<br>已完成 · 版本 1</span><span>B　409 冲突<br>已完成 · 版本 1</span></div>
+   <p>B 已提示「记录已在别处修改」，并载入响应中的当前记录。</p>
+   <fieldset class="choices"><legend>单选 · 哪项判断有证据支持？</legend>
+   ${['不通过，只要出现 409 就是服务故障','通过本例，第二次写入被拒绝，窗口也已更新','通过所有场景，断网也一定能恢复'].map((text,i)=>`<label class="option"><input type="radio" name="accept" value="${i}"><b>${letter(i)}</b><span>${text}</span></label>`).join('')}</fieldset>
+   <div id="acceptHint" role="status"></div>`
+ ]
+ return `<article class="article replay"><div class="between">${back}<small>知谱小站　·　离线模拟</small></div>
+ <h1>两次点击，几次写入？</h1><div class="stops" role="navigation" aria-label="四册串读">
+ ${stations.map(([p,n],i)=>`<a href="${hash(i)}" ${i===index?'aria-current="step"':''}>${p}<br>${n}</a>`).join('')}</div>
+ <section>${views[index]}</section>
+ <div class="between replayNav">${index?'<a href="'+hash(index-1)+'">← '+stations[index-1][1]+'</a>':'<small>可跳到任意一站</small>'}
+ <a class="primary" href="${hash((index+1)%4)}">${index===3?'重新回放 ↺':'下一站 · '+stations[index+1][1]+' →'}</a></div>
+ <a href="${read}" class="linkrow" target="_blank" rel="noopener">另页对读　${pid} / ${code}　${caption} ↗</a>
+ <small>根据配套小站的处理流程模拟，不连接服务器，不计入本册自测或学习进度。</small></article>`
+}
+function windows(n){
+ const labels=['窗口 A · 标为完成','窗口 B · 标为完成','回到点击前']
+ const notes=['两个窗口的起点相同。先模拟在 A 点击「标为完成」。','A 用响应中的记录更新按钮。B 还显示先前读到的状态。','B 提示「记录已在别处修改」，自动载入最新状态。两个按钮一样，写入结果也一样吗？']
+ return `<div class="pair">${['A','B'].map((x,i)=>`<span>窗口 ${x} · 版本 ${Number(n>i)}<br><strong>${n>i?'已完成 ✓':'标为完成'}</strong></span>`).join('')}</div>
+ <button class="primary" data-windows="${(n+1)%3}">${labels[n]}</button><p role="status">${notes[n]}</p>`
+}
+function writes(n){
+ return `<div class="pair"><span>服务器版本　${n?1:0}</span><span>${n?'已完成':'未完成'}</span></div>
+ <div role="status">${n?'<p>A · 200　版本匹配，写入一次。版本从 0 变成 1。</p>':'<p>初始记录尚未完成，版本为 0。</p>'}
+ ${n===2?'<p>B · 409　0 与 1 不同，未写入。响应直接带回已完成、版本 1，小站据此刷新 B。无需再发一次切换。</p>':''}</div>
+ <button class="primary" data-writes="${(n+1)%3}">${['先提交 A','按旧版本提交 B','重放写入'][n]}</button>`
+}
+main.addEventListener('click',e=>{
+ const b=e.target.closest('[data-windows],[data-writes]')
+ if(!b)return
+ const win=b.hasAttribute('data-windows')
+ if(win)$('#windows').innerHTML=windows(Number(b.dataset.windows))
+ else $('#writes').innerHTML=writes(Number(b.dataset.writes))
+ $(win?'[data-windows]':'[data-writes]').focus({preventScroll:true})
+})
+main.addEventListener('change',e=>{
+ if(e.target.name==='accept')$('#acceptHint').textContent=[
+  '再看冲突条件。409 表示拒绝旧版本，本例恰好需要这个保护。',
+  '判断正确。只有 A 写入，B 既提示冲突又显示了最新版本，两条条件都满足。',
+  '证据不足。这里只验证了版本冲突，连接中断后的恢复还需另测。'
+ ][e.target.value]
+})
+
+function draw(){
+ const [path,id,section]=route().split('/')
+ active=path==='lesson'?byId.get(id):null
+ if(active){S.last=active.id;persist()}
+ main.innerHTML=active?session(active):path==='notes'?notes():path==='refs'?references():path==='lab'?lab():path==='replay'?replay(id,section):home()
+ const tab=active?'home':path
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
+ if(active){
+  marks(active)
+  const side=$('.side'),row=$('.side [aria-current]')
+  if(row)side.scrollTop=Math.max(0,row.offsetTop-side.clientHeight/2)
+ }
+ if(path==='lab')refresh()
+ document.title=(active?active.id+' '+active.title+' · ':'')+D.title+' · 程谱'
+ window.scrollTo(0,0)
+ main.focus({preventScroll:true})
+ if(active&&section==='quiz')jumpQuiz()
+}
+main.oninput=e=>{
+ const el=e.target,field=el.dataset.field
+ if(field&&active){
+  S[field][active.id]=el.value
+  $('#saved').textContent=persist()?'已保存在本机':'请导出记录'
+ }else if(el.name==='choice'&&active)choose(active)
+ else if($('#lab'))refresh()
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ const act=b.dataset.do
+ if(b.dataset.term)find(b.dataset.term)
+ if(act==='close')$('#find').close()
+ if(act==='jump')jumpQuiz()
+ if(act==='grade'||act==='retry')grade(active,act)
+ if(b.dataset.step)markStep(b)
+ if(b.dataset.port)showPath(b)
+ if(b.dataset.quantum){$('#q').value=b.dataset.quantum;refresh()}
+ if(b.dataset.pickJob){$('#lab').dataset.job=b.dataset.pickJob;refresh()}
+ if(act==='fold'){
+  const all=[...document.querySelectorAll('.unit')],expand=all.every(x=>!x.open)
+  all.forEach(d=>d.open=expand);b.textContent=expand?'收起全部':'展开全部'
+ }
+ if(act==='done'||act==='mark'){
+  const obj=act==='done'?S.done:S.marked
+  obj[active.id]=!obj[active.id]
+  persist();marks(active)
+  const top=$('.side').scrollTop
+  $('#outline').innerHTML=shelf(active.id);$('.side').scrollTop=top
+ }
+ if(act==='copy'){
+  try{await navigator.clipboard.writeText(active.code);b.textContent='已复制'}
+  catch{const r=document.createRange();r.selectNodeContents($('.code'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='已选中，请复制'}
+  setTimeout(()=>b.textContent='复制',2200)
+ }
+ if(act==='export')exportNotes()
+ if(b.dataset.style){
+  const styled=b.dataset.style==='on'
+  $('#demoList').classList.toggle('styled',styled)
+  $('#cssResponse').textContent='site.css　'+(styled?'200':'404')
+  document.querySelectorAll('[data-style]').forEach(x=>x.setAttribute('aria-pressed',x===b))
+ }
+ if(b.dataset.width){$('#width').value=b.dataset.width;refresh()}
+ if(b.dataset.sample){$('#values').value=sample(b.dataset.sample);refresh()}
+ if(act==='reset'){main.innerHTML=lab();refresh()}
+ if(b.dataset.save||b.dataset.read)refresh(b.dataset)
+})
+window.addEventListener('hashchange',draw)
+draw()
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+/* 世界语言谱系。三张世界地图用颜色区分语系与语序，保留原色。 */
+@import url("P11.css");
+html[data-ink] :is(.key,.tip h3,.src,.files,.famtable,.finder,summary){font-family:var(--m-hei)}
+html[data-ink] .tip{border-left-width:2px}
+html[data-ink] :is(.finder input,.finder select){border-radius:0;border-color:var(--m-faint);background:var(--m-bg)}
+html[data-ink] :is(.src,.files,.grid) a{text-decoration:underline;text-decoration-color:var(--m-faint);text-underline-offset:5px;text-decoration-thickness:1px;border:0}
+html[data-ink] .grid tr:focus{background:var(--m-wash)}
+html[data-ink] .world img,html[data-ink=dark] .world img{filter:none;mix-blend-mode:normal;background:#fbf8f2}
+/* 正文按颜色指认方言代表点和两个宾语，这两张图也留色。 */
+html[data-ink] figure.scroll img[src$="ChineseMap.svg"],html[data-ink=dark] figure.scroll img[src$="ChineseMap.svg"]{filter:none;mix-blend-mode:normal;background:#fbf8f2}
+html[data-ink] figure.scroll img[src$="DoubleObjects.svg"]{filter:none}
+html[data-ink=dark] figure.scroll img[src$="DoubleObjects.svg"]{filter:invert(1) hue-rotate(180deg) brightness(1.2)}
