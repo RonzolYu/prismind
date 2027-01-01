@@ -57,7 +57,7 @@
   }
   const topics = window.TOPICS.map(t => {
     add(t,"path","path/"+t.id);
-    t.main = fields(t.title,t.keywords);
+    t.main = fields(t.title,t.keywords,t.track||"");
     t.full = fields(t.summary, t.steps.map(step => {
       const o = byId.get(step.book || step.school+"/"+step.code);
       step.item = o;
@@ -563,6 +563,9 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
   const picks=Object.keys(routeTitles);
   const trail=[...picks.map(id=>byId.get('path/'+id)),...topics.filter(p=>!picks.includes(p.id))];
   let routeId=trail[0].id;
+  let routeTrack='';
+  const routeTracks=[...new Set(trail.map(p=>p.track).filter(Boolean))];
+  const matchesTrack=p=>!routeTrack||(routeTrack==='*'?!!p.track:p.track===routeTrack);
   const routeName=p=>routeTitles[p.id]||p.title;
   function routePage(){
     const current=trail.find(p=>p.id===routeId)||trail[0];
@@ -570,32 +573,78 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
     const trailNo=i=>String(i+1).padStart(2,'0');
     if(!menu.children.length){
       $('#routeTotal').textContent=trail.length+' 条';
+      if(routeTracks.length){
+        const filters=node('div','routeFilters');
+        filters.setAttribute('role','group');
+        filters.setAttribute('aria-label','按主题筛选学习路线');
+        for(const key of ['','*',...routeTracks]){
+          const text=key==='*'?'新增 '+trail.filter(p=>p.track).length+' 条':key||'全部路线';
+          const filter=button(text,()=>{
+            if(routeTrack===key)return;
+            routeTrack=key;
+            const selected=trail.find(p=>p.id===routeId);
+            if(matchesTrack(selected))routePage();
+            else setRoute(trail.find(matchesTrack).id);
+          },'routeFilter');
+          filter.dataset.track=key;
+          filters.append(filter);
+        }
+        select.before(filters);
+      }
       for(const [i,p] of trail.entries()){
         const btn=button('',()=>setRoute(p.id),'trail');
         btn.dataset.route=p.id;
         btn.append(node('span','',trailNo(i)),node('span','',routeName(p)));
         menu.append(btn);
-        select.add(new Option(trailNo(i)+'　'+routeName(p),p.id));
       }
       select.onchange=()=>setRoute(select.value);
+      const pager=node('div','routePager');
+      const picker=node('label','routePicker');
+      select.before(pager);
+      picker.append(node('span','routePosition'),select);
+      const move=delta=>()=>{
+        const next=select.options[select.selectedIndex+delta];
+        if(next)setRoute(next.value);
+      };
+      pager.append(button('← 上一条',move(-1),'routePrev'),picker,button('下一条 →',move(1),'routeNext'));
+    }
+    if(!matchesTrack(current))routeTrack='';
+    for(const b of $$('.routeFilter'))b.setAttribute('aria-pressed',String(b.dataset.track===routeTrack));
+    if(select.dataset.track!==routeTrack){
+      select.replaceChildren();
+      select.dataset.track=routeTrack;
+      for(const [i,p] of trail.entries()){
+        menu.children[i].hidden=!matchesTrack(p);
+        if(matchesTrack(p))select.add(new Option(trailNo(i)+'　'+routeName(p),p.id));
+      }
     }
     select.value=current.id;
+    $('.routePosition').textContent='选择路线　'+(select.selectedIndex+1)+' / '+select.length+' ﹀';
+    $('.routePrev').disabled=select.selectedIndex<=0;
+    $('.routeNext').disabled=select.selectedIndex===select.length-1;
     for(const b of $$('[data-route]',menu)) b.setAttribute('aria-current',String(b.dataset.route===current.id));
     const intro=$('#routeIntro'), steps=$('#routeSteps');
     const line=node('div','routeLabel');
     const order=trail.indexOf(current);
-    line.append(node('span','',meta((order<picks.length?'精选路线':'学习路线')+' '+trailNo(order),current.steps.length+' 步')),bookmark(current));
+    const active=menu.children[order];
+    if(menu.clientHeight){
+      const offset=active.getBoundingClientRect().top-menu.getBoundingClientRect().top;
+      if(offset<0||offset+active.offsetHeight>menu.clientHeight)menu.scrollTop+=offset-menu.clientHeight/3;
+    }
+    line.append(node('span','',meta((order<picks.length?'精选路线':'路线')+' '+trailNo(order),current.track||'',current.steps.length+' 步',current.quiz?'单选自测':'')),bookmark(current));
     intro.replaceChildren(line,node('h2','',routeName(current)),node('p','',current.summary));
     steps.replaceChildren();
     for(const [i,st] of current.steps.entries()){
       const o=st.item;
       const btn=button('',()=>open(o),'waypoint');
       const desc=node('div');
-      desc.append(node('small','',o.s?meta(o.s.spectrum||o.s.name,o.s.english==='DevScore'?o.school:'',o.code,o.plan?'大纲':''):'讲义 · '+o.id),
+      desc.append(node('small','',o.s?meta(o.s.spectrum||o.s.name,/^P\d+$/.test(o.school)?o.school:'',o.code,o.plan?'大纲':''):'讲义 · '+o.id),
         node('strong','',o.title));
       if(st.hint)desc.append(node('span','',st.hint));
       btn.append(node('em','',trailNo(i)),desc,svg('right'));steps.append(btn);
     }
+    $('#routes article > .routeCheck')?.remove();
+    if(current.quiz)steps.after(routeCheck(current));
     $('#feature').hidden=current.id!=='heat';
   }
   function setRoute(id){
@@ -1029,6 +1078,58 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
     if(s.plan&&s.outline)foot.append(link("研谱手册 ↗",s.outline+"#"+rows[0].code,s,"go"));
     else if(s.site)foot.append(link("进入学习 ↗",s.site,s,"go"));
   }
+  const routeResponses=new Map();
+  function routeCheck(p){
+    const q=p.quiz;
+    const card=node("section","routeCheck");
+    card.setAttribute("aria-label","路线自测");
+    const title=node("h3","",q.question);
+    const choices=node("div","routeAnswers");
+    const feedback=node("p","routeFeedback");
+    feedback.setAttribute("role","status");
+    const actions=node("div","routeActions");
+    const letters=["A","B","C"];
+    const options=q.choices.map((label,i)=>{
+      const answer=button("",()=>{
+        routeResponses.set(p.id,i);
+        display();
+        feedback.focus({preventScroll:true});
+        feedback.scrollIntoView({block:"nearest"});
+      },"routeAnswer");
+      answer.append(node("span","",letters[i]),node("span","",label));
+      return answer;
+    });
+    choices.append(...options);
+    feedback.tabIndex=-1;
+    function display(){
+      const index=routeResponses.get(p.id);
+      const answered=index!==undefined;
+      const pass=index===q.correct;
+      options.forEach((b,i)=>{
+        b.disabled=answered;
+        b.setAttribute("aria-pressed",String(i===index));
+      });
+      actions.replaceChildren();
+      feedback.hidden=actions.hidden=!answered;
+      if(!answered){
+        feedback.textContent="";
+        delete feedback.dataset.result;
+        return;
+      }
+      feedback.dataset.result=pass?"right":"wrong";
+      feedback.replaceChildren(node("strong","",pass?"答对了。":"再想一想。"),document.createTextNode(q.why));
+      const item=p.steps[q.review-1].item;
+      actions.append(button("回看第 "+q.review+" 步 · "+item.title,()=>open(item),"routeReview"),
+        button(pass?"重新作答":"再试一次",()=>{
+          routeResponses.delete(p.id);
+          display();
+          options[0].focus();
+        },"routeRetry"));
+    }
+    card.append(node("p","routeCheckLabel","路线自测　·　单选"),title,choices,feedback,actions);
+    display();
+    return card;
+  }
   function path(p) {
     body.append(node("p","task",p.summary));
     const chips=node("div","keywords");
@@ -1040,6 +1141,7 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
       line.prepend(node("b","step",String(i+1)));
       body.append(line);
     }
+    if(p.quiz)body.append(routeCheck(p));
     foot.append(button("从第一步开始",()=>open(p.steps[0].item),"go"),muted("可任选一步进入课程。路线提示仅供探索，不计分。"));
   }
   function drawDetail(){
@@ -1192,7 +1294,9 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
     enter();
     if(key==='routes'||key.startsWith('routes/')||key==='topics'){
       const id=key.split('/')[1];
-      routeId=trail.some(p=>p.id===id)?id:trail[0].id;
+      routeTrack=id==='new'?'*':'';
+      const next=id==='new'?trail.find(p=>p.track):trail.find(p=>p.id===id);
+      routeId=(next||trail[0]).id;
       changeTab('topics',false);
     }else if(['saved','recent','books','listen','projects'].includes(key))changeTab(key,false);
     else if(key==='new')changeTab('projects',false);

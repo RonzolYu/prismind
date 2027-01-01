@@ -113,8 +113,19 @@ footer.frame button:hover{color:var(--ink)}
 #cancelFind{font:15px var(--song);color:var(--soft)}
 #routes{display:grid;grid-template-columns:minmax(240px,31%) 1fr;gap:clamp(48px,7vw,113px)}
 #routes h1 small{font:16px var(--fang);letter-spacing:.04em;color:var(--soft)}
-#routeChoice{display:none}
+.routePager{display:none}
 .route-index{position:sticky;top:32px}
+.routeFilters{margin:16px 0 6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.routeFilter{min-height:40px;border-bottom:1px solid var(--rule);font:16px/1.5 var(--song);color:var(--soft)}
+.routeFilter:hover,.routeFilter[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.routeFilter[aria-pressed=true]{background:var(--wash);box-shadow:inset 0 -1px var(--ink);font-weight:bold}
+.routeFilters ~ #routeList{margin-top:16px;max-height:max(130px,calc(100svh - 366px))}
+@media(max-width:780px){
+  .routeFilters{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;margin-top:10px}
+  .routeFilter{font-size:15px;min-height:42px}
+}
+@media(max-width:350px){.routeFilter{font-size:14px;letter-spacing:0}}
+@media(max-height:530px){.route-index{position:static}}
 #routeList{max-height:calc(100svh - 238px);overflow:auto;margin-top:24px;scrollbar-width:thin;overscroll-behavior:contain;scrollbar-color:var(--rule) transparent;padding-right:10px}
 .trail{display:grid;grid-template-columns:2.3em auto;width:100%;align-items:baseline;position:relative;text-align:left;padding:13px 9px 13px 0;color:var(--soft);font:17px/1.6 var(--song);border-top:1px solid var(--rule)}
 .trail span:first-child,.waypoint em{font:italic 18px var(--latin);color:var(--faint)}
@@ -128,7 +139,7 @@ footer.frame button:hover{color:var(--ink)}
 .routeLabel .mark svg{width:22px;height:22px}
 .routeLabel .mark[aria-pressed=true] svg{fill:var(--ink)}
 #routeIntro h2{font:normal clamp(28px,2.75vw,41px)/1.45 var(--song);margin:12px 0;letter-spacing:.03em}
-#routeIntro p{font:19px/1.85 var(--fang);color:var(--soft)}
+#routeIntro p{font:19px/1.85 var(--fang);color:var(--soft);text-wrap:pretty}
 #routeSteps{margin:32px 0}
 .waypoint{display:grid;grid-template-columns:48px auto 35px;text-align:left;align-items:center;width:100%;padding:20px 6px 20px 0;border-top:1px solid var(--rule);position:relative}
 .waypoint:last-child{border-bottom:1px solid var(--rule)}
@@ -187,7 +198,13 @@ footer.frame button:hover{color:var(--ink)}
   #routes{display:block}
   #routeList{display:none}
   .route-index{position:static}
-  #routeChoice{display:block;font:16px var(--song);margin:15px 0 27px;padding:13px 0;border:none;width:100%;max-width:100%;border-bottom:1px solid var(--soft);border-radius:0;background:var(--paper)}
+  .routePager{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px;align-items:center;margin:6px 0 20px;border-bottom:1px solid var(--rule);font:15px/1.5 var(--song)}
+  .routePicker,.routePager button{min-height:48px;display:grid;place-items:center;position:relative}
+  .routePicker:focus-within{outline:1px dashed var(--ink)}
+  .routePager button:disabled{color:var(--faint);cursor:default}
+  #routeChoice{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px;cursor:pointer}
+  .routeLabel{font-size:15px}
+  @media(max-width:350px){.routePager,.routeLabel{font-size:14px}}
   #routeIntro p{font-size:17px}
   #routeSteps{margin-top:21px}
   .waypoint{grid-template-columns:34px minmax(0,1fr) 25px;gap:3px}

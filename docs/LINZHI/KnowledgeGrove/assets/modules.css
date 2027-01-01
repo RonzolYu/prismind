@@ -54,3 +54,31 @@
   #sheet .moduleTools{gap:5px}
   #sheet .moduleSearch{font-size:16px}
 }
+
+/* Single-choice practice works in both the route view and the details dialog. */
+.routeCheck {margin:32px 0 8px;text-align:left;overflow-wrap:anywhere}
+.routeCheck .routeCheckLabel {margin:0;color:var(--soft,var(--mute));font-size:15px}
+.routeCheck h3,.sheet-contents .routeCheck h3 {
+  margin:10px 0 18px;font:normal clamp(19px,1.6vw,23px)/1.62 var(--song,var(--serif));
+  color:inherit;letter-spacing:0
+}
+.routeCheck .routeAnswer {
+  width:100%;min-height:52px;display:grid;align-items:baseline;
+  grid-template-columns:2em minmax(0,1fr);text-align:left;
+  border:0;border-top:1px solid var(--rule,var(--line));border-radius:0;
+  padding:12px 8px;background:none;color:inherit;font-size:17px;line-height:1.65
+}
+.routeAnswer span:first-child {font-family:Georgia,serif;color:var(--soft,var(--mute))}
+.routeAnswer:last-child {border-bottom:1px solid var(--rule,var(--line))}
+.routeAnswer:disabled {cursor:default;opacity:1}
+.routeAnswer[aria-pressed=true],.routeAnswer:hover:enabled {
+  box-shadow:inset 2px 0 currentColor;background:var(--wash,transparent)
+}
+.routeAnswer[aria-pressed=true] span:first-child {font-weight:bold;color:inherit}
+.routeCheck .routeFeedback {margin:18px 0 8px;font-size:17px;line-height:1.8}
+.routeActions {display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+.routeActions button {
+  color:inherit;background:none;border:0;padding:10px 0;min-height:44px;max-width:100%;
+  font-size:16px;line-height:1.65;text-align:left;text-decoration:underline;text-underline-offset:4px
+}
+.routeCheck [hidden] {display:none!important}

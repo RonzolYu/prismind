@@ -7,7 +7,7 @@
 默认打开黑白版。悬停或轻触四个领域图标，选择对应的谱。多册的谱先选分册，然后选大类查看课时。按 / 搜索课程或课号。右上角的太阳和月亮切换外观。收藏和阅读进度由浏览器本地保存。
 
 <!-- catalog-summary -->
-16 个子谱、35 册，共 1,999 节正式课、29 条学习路线和 80 篇通用研究方法手册。
+16 个子谱、35 册，共 1,999 节正式课、41 条学习路线和 80 篇通用研究方法手册。
 <!-- /catalog-summary -->
 
 可直接打开[电谱](https://ronzolyu.github.io/prismind/#amplitune)、[程谱](https://ronzolyu.github.io/prismind/#devscore)、[政谱](https://ronzolyu.github.io/prismind/#polis)、[史谱](https://ronzolyu.github.io/prismind/#chronicle)和[游谱](https://ronzolyu.github.io/prismind/#ludotone)。声谱增收世界语言谱系，思谱、世谱和研谱也可按分册浏览。
