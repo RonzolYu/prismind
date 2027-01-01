@@ -292,6 +292,8 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
     el.textContent=msg;
     timer=setTimeout(()=>el.hidden=true,2000);
   }
+  // 迁出的课沿用旧课号打开，收藏和最近访问也随之换成新课号。
+  const relocate=id=>Object.hasOwn(PORTAL.moved||{},id)?PORTAL.moved[id]:id;
   function restore() {
     try {
       let data=JSON.parse(localStorage.getItem(storage));
@@ -299,7 +301,7 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
         const legacy=JSON.parse(localStorage.getItem("knowledgeGrove.local.v1"));
         if (legacy) data={...legacy,recent:legacy.recent?.map(x=>x.code?x.id+"/"+x.code:x.id)};
       }
-      const valid=arr=>Array.isArray(arr)?arr.filter(id=>byId.has(id)):[];
+      const valid=arr=>Array.isArray(arr)?[...new Set(arr.map(relocate))].filter(id=>byId.has(id)):[];
       saved=valid(data?.saved);
       recent=valid(data?.recent);
       layout=data?.layout==="list"?"list":"grid";
@@ -633,6 +635,7 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
     }
     line.append(node('span','',meta((order<picks.length?'精选路线':'路线')+' '+trailNo(order),current.track||'',current.steps.length+' 步',current.quiz?'单选自测':'')),bookmark(current));
     intro.replaceChildren(line,node('h2','',routeName(current)),node('p','',current.summary));
+    if(current.goal)intro.append(routeFacts(current));
     steps.replaceChildren();
     for(const [i,st] of current.steps.entries()){
       const o=st.item;
@@ -640,7 +643,7 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
       const desc=node('div');
       desc.append(node('small','',o.s?meta(o.s.spectrum||o.s.name,/^P\d+$/.test(o.school)?o.school:'',o.code,o.plan?'大纲':''):'讲义 · '+o.id),
         node('strong','',o.title));
-      if(st.hint)desc.append(node('span','',st.hint));
+      if(st.hint)desc.append(node('span','',st.hint+(st.minutes?'　约\u00a0'+st.minutes+'\u00a0分钟':'')));
       btn.append(node('em','',trailNo(i)),desc,svg('right'));steps.append(btn);
     }
     $('#routes article > .routeCheck')?.remove();
@@ -1152,6 +1155,12 @@ let bookTrail=[];
     else if(s.site)foot.append(link("进入学习 ↗",s.site,s,"go"));
   }
   const routeResponses=new Map();
+  function routeFacts(p){
+    const box=node("dl","routeFacts");
+    for(const [name,text] of [["目标",p.goal],["适用场景",p.scene],["预计时间",p.minutes&&"约 "+p.minutes+" 分钟，可以分几次完成"]])
+      if(text)box.append(node("dt","",name),node("dd","",text));
+    return box;
+  }
   function routeCheck(p){
     const q=p.quiz;
     const card=node("section","routeCheck");
@@ -1205,12 +1214,13 @@ let bookTrail=[];
   }
   function path(p) {
     body.append(node("p","task",p.summary));
+    if(p.goal)body.append(routeFacts(p));
     const chips=node("div","keywords");
     for(const key of p.keywords) chips.append(button(key,()=>runQuery(key),"minor"));
     body.append(chips);
     for(const [i,st] of p.steps.entries()) {
       const o=st.item, l=o.s?meta(o.s.name+" "+o.code,o.plan?"大纲":null):o.id;
-      const line=detailLine(button(l+"　"+o.title,()=>open(o)),null,st.hint);
+      const line=detailLine(button(l+"　"+o.title,()=>open(o)),null,(st.hint||"")+(st.minutes?"　约\u00a0"+st.minutes+"\u00a0分钟":""));
       line.prepend(node("b","step",String(i+1)));
       body.append(line);
     }
@@ -1224,7 +1234,7 @@ let bookTrail=[];
     $("#back").textContent="← 返回";
     $("#back").hidden=stack.length===1;
     const paletteKey=o.primary?.id||o.s?.id||(o.type==="school"?o.id:"");
-    sheet.dataset.id=["P28","P29","P30"].includes(paletteKey)?"yan":["P23","P24","P25","P26"].includes(paletteKey)?"P23":["P01","P02","P04"].includes(paletteKey)?"shu":["P11","P12","P16"].includes(paletteKey)?"zhe":["P17","P18","P27"].includes(paletteKey)?"shi":["P20","P21"].includes(paletteKey)?"P19":paletteKey==="P14"?"P13":paletteKey==="P15"?"yin":paletteKey;
+    sheet.dataset.id=["P28","P29","P30"].includes(paletteKey)?"yan":["P23","P24","P25","P26"].includes(paletteKey)?"P23":["P01","P02","P04"].includes(paletteKey)?"shu":["P11","P12","P16"].includes(paletteKey)?"zhe":["P17","P18","P27"].includes(paletteKey)?"shi":["P20","P21"].includes(paletteKey)?"P19":/^P3[2-9]$/.test(paletteKey)?"P32":paletteKey==="P14"?"P13":paletteKey==="P15"?"yin":paletteKey;
     $("#sheetTitle").textContent=o.type==="school"&&o.plan?o.name+" · 课程大纲":title(o);
     $("#eyebrow").textContent={
       series:o.type==="series"?o.en+" · "+volumeCount(o):"",formula:"图解 · 热方程",album:"语谱 · 磨耳朵",work:meta("建设项目",o.id),school:o.rows?o.rows.length+(o.plan?" 条规划课程":" 节课"):"",
@@ -1363,6 +1373,9 @@ let bookTrail=[];
     if(sheet.open){stack=[];sheet.close()}
     let key='';
     try{key=decodeURIComponent(location.hash.slice(1))}catch{}
+    // 旧课号和旧目录改到美谱，地址栏同步换成新地址。
+    const now=key.startsWith('books/artmony/yi/G')?'books/beautone':relocate(key);
+    if(now!==key){key=now;history.replaceState(null,'','#'+key)}
     if(key==='cover'||(!key&&!$('#bypass').checked)){showCover();return}
     enter();
     if(key==='routes'||key.startsWith('routes/')||key==='topics'){

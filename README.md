@@ -7,8 +7,10 @@
 默认打开黑白版。悬停或轻触四个领域图标，选择对应的谱。多册的谱先选分册，然后选大类查看课时。按 / 搜索课程或课号。右上角的太阳和月亮切换外观。收藏和阅读进度由浏览器本地保存。
 
 <!-- catalog-summary -->
-17 个子谱、36 册，共 2,032 节正式课、42 条学习路线和 80 篇通用研究方法手册。
+18 个子谱、44 册，共 2,108 节正式课、48 条学习路线和 80 篇通用研究方法手册。
 <!-- /catalog-summary -->
+
+[美谱 Beautone](https://ronzolyu.github.io/prismind/#beautone) 分八册讲审美、发型、护肤化妆、体态、穿搭、配色与品牌，共 84 课。妆效、肤色和布料保留真实颜色，不随明暗主题反色。艺谱原有的八课已并入其中，旧地址会自动转到新课。
 
 可直接打开[电谱](https://ronzolyu.github.io/prismind/#amplitune)、[程谱](https://ronzolyu.github.io/prismind/#devscore)、[政谱](https://ronzolyu.github.io/prismind/#polis)、[史谱](https://ronzolyu.github.io/prismind/#chronicle)和[游谱](https://ronzolyu.github.io/prismind/#ludotone)。声谱增收世界语言谱系，思谱、世谱和研谱也可按分册浏览。
 

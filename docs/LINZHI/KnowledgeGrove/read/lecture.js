@@ -50,9 +50,80 @@
     contents.innerHTML='<h2>全书目录<small>'+lessons.length+' 篇</small></h2>'+each([...groups],chapter);
     outline.innerHTML='<h2>本课导航</h2>'+each(l.sections,([title],i)=>
       '<a data-section="s'+i+'" href="'+code(l.id)+'/s'+i+'"><span>'+num(i)+'</span><div>'+esc(title)+'</div></a>');
+    const personal=document.createElement('p');
+    personal.className='shelfLinks';
+    personal.innerHTML='<a href="../index.html#saved">我的收藏</a><a href="../index.html#recent">最近访问</a>';
+    outline.append(personal);
     math(outline);
+    lookup();
     const active=contents.querySelector('[aria-current]'),rail=contents.parentElement;
     rail.scrollTop=Math.max(0,active.offsetTop+active.offsetHeight+6-rail.clientHeight);
+  }
+  // 本册查找。匹配课号、标题和正文，清空后回到全书目录。
+  let word='';
+  const fold=text=>String(text).toLowerCase().replace(/\s+/g,'');
+  const plain=l=>l.text??=fold([l.id,l.title,l.group,l.lead,...l.sections.flat()].join(' ').replace(/<[^>]+>/g,''));
+  function lookup(){
+    const box=document.createElement('input');
+    box.type='search';
+    box.className='lookup';
+    box.value=word;
+    box.placeholder='查找课号、标题或正文';
+    box.setAttribute('aria-label','在'+book.title+'中查找');
+    const hits=document.createElement('div');
+    hits.className='hits';
+    hits.setAttribute('role','status');
+    const groups=[...contents.querySelectorAll('details')];
+    function update(){
+      word=box.value;
+      const key=fold(word);
+      for(const el of groups)el.hidden=!!key;
+      hits.hidden=!key;
+      if(!key){hits.replaceChildren();return}
+      const found=lessons.filter(l=>plain(l).includes(key)).sort((a,b)=>fold(b.id+b.title).includes(key)-fold(a.id+a.title).includes(key));
+      hits.innerHTML='<p>'+(found.length?found.length+' 篇提到“'+esc(word.trim())+'”':'没有匹配的讲义，换个短一点的词试试')+'</p>'+
+        each(found.slice(0,40),l=>'<a href="'+code(l.id)+'"><span>'+esc(l.id.split(' ').pop())+'</span> '+esc(l.title)+'</a>');
+    }
+    box.oninput=update;
+    box.onkeydown=e=>{
+      if(e.isComposing)return;
+      if(e.key==='Enter')hits.querySelector('a')?.click();
+      if(e.key==='Escape'&&box.value){e.preventDefault();box.value='';update()}
+    };
+    contents.querySelector('h2').after(box,hits);
+    update();
+  }
+  // 收藏和最近访问与总谱共用一份本机记录。
+  const storage='knowledgeGrove.a10.prismind.v1';
+  function shelf(){
+    try{
+      const data=JSON.parse(localStorage.getItem(storage))||{};
+      const list=v=>Array.isArray(v)?v.filter(x=>typeof x==='string'):[];
+      return {...data,saved:list(data.saved),recent:list(data.recent)};
+    }catch{return {saved:[],recent:[]}}
+  }
+  function keep(data){
+    try{localStorage.setItem(storage,JSON.stringify(data));return true}catch{return false}
+  }
+  function bookmark(l){
+    const uid=book.id+'/'+l.id,mark=document.createElement('button');
+    mark.type='button';
+    mark.className='keep';
+    const show=()=>{
+      const on=shelf().saved.includes(uid);
+      mark.setAttribute('aria-pressed',String(on));
+      mark.textContent=on?'已收藏':'收藏';
+    };
+    mark.onclick=()=>{
+      const data=shelf(),on=data.saved.includes(uid);
+      data.saved=on?data.saved.filter(x=>x!==uid):[uid,...data.saved];
+      if(keep(data))show();else mark.textContent='浏览器未启用存储';
+    };
+    show();
+    main.querySelector('.eyebrow').append(mark);
+    const data=shelf();
+    data.recent=[uid,...data.recent.filter(x=>x.split('/')[0]!==book.id)].slice(0,40);
+    keep(data);
   }
   function pager(id,item,label){
     const turn=$('#'+id);
@@ -76,6 +147,8 @@
       each(l.sections,([title,html],i)=>'<h2 id="s'+i+'"><span class="number">'+num(i)+'</span><span>'+esc(title)+'</span></h2>'+html)+
       '</article><nav class="pager" aria-label="相邻课程">'+pager('previous',lessons[position-1],'上一篇')+
         pager('next',lessons[position+1],'下一篇')+'</nav>';
+    bookmark(l);
+    for(const a of main.querySelectorAll('a[href^="https://"]')){a.target='_blank';a.rel='noopener'}
     math(main);
     for(const table of main.querySelectorAll('table')){
       const viewport=document.createElement('div');
@@ -124,6 +197,8 @@
   function route(){
     let [id,section]=location.hash.slice(1).split('/');
     try{id=decodeURIComponent(id)}catch{}
+    // 已迁到别册的旧讲义地址。
+    if(Object.hasOwn(book.moved||{},id)){location.replace(book.moved[id]);return}
     const l=(id==='main'?current:lessons.find(item=>item.id===id))||lessons[0];
     dismiss();
     if(l!==current){

@@ -23,6 +23,14 @@ article rt{font-size:.55em}
 article figure{margin:1.4em 0;text-align:center}
 article img:not(.plate){display:block;width:auto;height:auto;max-width:100%;margin:1.1em auto;background:#fff}
 article figcaption{color:var(--muted);font:14px/1.8 var(--sans)}
+/* 本册查找、收藏与最近访问。 */
+.lookup{box-sizing:border-box;width:100%;min-height:42px;margin:0 0 12px;padding:8px 2px;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none;color:inherit;font:16px/1.5 var(--sans)}
+.hits p{margin:4px 0 8px;color:var(--muted);font:14px/1.7 var(--sans)}
+.keep{order:3;margin-left:20px;flex:none;min-height:36px;padding:4px 12px;border:1px solid var(--rule);border-radius:0;background:none;color:inherit;font:14px/1.5 var(--sans);cursor:pointer}
+.keep:hover,.keep[aria-pressed=true]{border-color:currentColor}
+.keep:focus-visible,.lookup:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#outline .shelfLinks{display:flex;flex-wrap:wrap;gap:4px 18px;margin:22px 0 0;padding-top:12px;border-top:1px solid var(--rule)}
+#outline .shelfLinks a{display:inline-block;margin:0;padding:6px 0;border:0;font:14px/1.6 var(--sans)}
 /* Keep KaTeX positioning inside the scrollable line or table. */
 .tableScroll,.equation,article pre,.inlineeq,.scrollEq{position:relative}
 .tableScroll,article pre{overflow:auto;max-width:100%;margin:1.2em 0;scrollbar-width:thin}

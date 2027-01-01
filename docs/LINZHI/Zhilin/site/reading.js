@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const {name,rows,slug,hint}=window.PUBLIC_COURSE;
+const {name,rows,slug,hint,moved={}}=window.PUBLIC_COURSE;
 const key='prismind.read.'+slug+'.v1';
 const main=document.querySelector('main');
 const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -29,9 +29,14 @@ function review(){
  }));
  return misses.length?'<details class="mistakes"><summary>待订正 · '+misses.length+' 课</summary>'+misses.map(r=>link(r)).join('')+'</details>':'';
 }
+// 迁到美谱的课仍可从这里找到，旧网址直接转到新课。
+function away(){
+ const list=Object.entries(moved);
+ return list.length?'<section id="moved"><h2>日常形象与视觉设计</h2><p class="hint">这八课已迁入美谱，并扩充为八个分册。</p>'+list.map(([id,m])=>'<a class="away" href="'+esc(m.url)+'"><em>'+id+'</em>'+esc(m.title)+'<span>美谱</span></a>').join('')+'</section>':'';
+}
 function directory(){
  document.title=name+' · 知谱';
- main.innerHTML='<div class="legend">课程目录 · '+rows.length+' 课 · 已完成 '+number()+' 课</div><h1>'+name+'</h1><p class="hint">'+esc(hint)+'</p><form role="search"><input type="search" aria-label="按课号或标题查询" placeholder="搜索课号、标题或主题"><button type="reset">清空</button></form><div id="list"></div>';
+ main.innerHTML='<div class="legend">课程目录 · '+rows.length+' 课 · 已完成 '+number()+' 课</div><h1>'+name+'</h1><p class="hint">'+esc(hint)+'</p><form role="search"><input type="search" aria-label="按课号或标题查询" placeholder="搜索课号、标题或主题"><button type="reset">清空</button></form><div id="list"></div>'+away();
  const input=main.querySelector('input'),list=main.querySelector('#list');
  list.insertAdjacentHTML('beforebegin',review());
  function refresh(){
@@ -142,6 +147,6 @@ function read(r){
   el.scrollIntoView({block:'start'});el.querySelector('[data-option]').focus({preventScroll:true});
  });
 }
-function show(){const r=rows.find(x=>location.hash==='#'+x.hash);if(r)read(r);else directory();window.scrollTo(0,0);main.focus({preventScroll:true})}
+function show(){const old=location.hash.match(/^#course\/(\w+)$/);if(old&&Object.hasOwn(moved,old[1])){location.replace(moved[old[1]].url);return}const r=rows.find(x=>location.hash==='#'+x.hash);if(r)read(r);else directory();window.scrollTo(0,0);main.focus({preventScroll:true})}
 window.addEventListener('hashchange',show);show();
 })();

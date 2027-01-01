@@ -55,6 +55,11 @@
   #sheet .moduleSearch{font-size:16px}
 }
 
+/* 路线开头的目标、适用场景与预计时间。 */
+.routeFacts {display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:18px 0 22px;text-align:left}
+.routeFacts dt {color:var(--soft,var(--mute));font-size:15px;line-height:1.8}
+.routeFacts dd {margin:0;font-size:17px;line-height:1.7;overflow-wrap:anywhere}
+
 /* Single-choice practice works in both the route view and the details dialog. */
 .routeCheck {margin:32px 0 8px;text-align:left;overflow-wrap:anywhere}
 .routeCheck .routeCheckLabel {margin:0;color:var(--soft,var(--mute));font-size:15px}

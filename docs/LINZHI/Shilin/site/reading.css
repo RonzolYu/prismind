@@ -27,6 +27,7 @@ form{display:flex;gap:10px;margin:18px 0}
 input{min-width:0;flex:1;display:block}
 .lesson{padding:13px 0;color:var(--text);border-bottom:1px solid var(--line)}
 .lesson em{font:italic 17px Georgia;color:var(--accent)}
+.away{display:flex;align-items:center;gap:16px;min-height:44px;padding:10px 0;color:var(--text);border-bottom:1px solid var(--line)}.away em{font:italic 17px Georgia;color:var(--accent)}.away span{margin-left:auto;font-size:14px;color:var(--accent)}
 .lesson span{min-width:2.7em;text-align:right;margin-left:auto;font-size:14px;color:var(--accent)}
 .prompt,pre,.result:not(:empty){background:var(--tint);padding:17px 21px}
 pre{white-space:pre-wrap;font:16px/1.8 Consolas,monospace}
