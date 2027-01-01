@@ -1089,6 +1089,11 @@ let bookTrail=[];
       jump.dataset.devscore="open";
       body.append(detailLine(jump,null,"操作系统、前端、后端和软件工程，共 "+devShelf.size+" 讲。"));
     }
+    if(s.id==="yi"){
+      const ear=link("练耳房　→",s.site+"#ear",s,"minor");
+      ear.dataset.ear="open";
+      body.append(detailLine(ear,null,"听音、听旋律、听和声、视唱与打拍，可开麦核对音高。"));
+    }
     if(devShelf && devShelf.members.includes(s) && stack.at(-2)?.o?.en!=="DevScore")
       body.append(button("查看程谱四册与学习路线",()=>open(devShelf),"minor"));
     if (!s.plan) {

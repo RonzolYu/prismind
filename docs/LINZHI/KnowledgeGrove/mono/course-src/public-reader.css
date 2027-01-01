@@ -65,6 +65,7 @@ header select{
 @media(max-width:380px){
   header .current{font-size:16px}
   header div{gap:6px}
+  header .ear{display:none}
   #page .pager{gap:7px;justify-content:space-between;font-size:14px}
   #page .pager button{padding:8px 6px}
 }
