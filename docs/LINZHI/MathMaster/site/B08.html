@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 B08 课</small><h1>SVD 与最优低秩近似</h1><p>用几对方向和伸缩率，保留一幅图的主要轮廓</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#一次变换三步读完">一次变换，三步读完</a><a href="#舍掉哪些方向">舍掉哪些方向</a><a href="#怎样算出奇异值">怎样算出奇异值</a><a href="#用-svd-做主成分分析">用 SVD 做主成分分析</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#怎样算出奇异值">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#一次变换三步读完">一次变换，三步读完</a><a href="#舍掉哪些方向">舍掉哪些方向</a><a href="#怎样算出奇异值">怎样算出奇异值</a><a href="#用-svd-做主成分分析">用 SVD 做主成分分析</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>输入方向、输出方向与伸缩率</li><li>Eckart–Young 定理</li><li>双对角化算法；PCA 不必形成 XᵀX</li></ul><p>先修：<a href="B06.html">B06 投影与最小二乘</a></p></div></div>
 <p>一幅 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>48</mn><mo>×</mo><mn>48</mn></mrow><annotation encoding="application/x-tex">48\times48</annotation></semantics></math> 的灰度图要记录 2304 个亮度值。假如每一列都是同一个向量的倍数，只要记下这个向量和 48 个倍数，就能恢复整幅图。真实的各列没那么整齐，但能不能让它们共用少数几个方向？</p>
@@ -177,5 +181,6 @@
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/svd-rank.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

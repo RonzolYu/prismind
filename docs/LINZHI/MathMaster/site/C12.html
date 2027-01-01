@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 C12 课</small><h1>单位分解</h1><p>两张地图都画了同一条街，怎样把它们拼起来又不重复计算？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#先把局部公式放稳">先把局部公式放稳</a><a href="#让所有权重加起来等于一">让所有权重加起来等于一</a><a href="#从有限张图到任意开覆盖">从有限张图到任意开覆盖</a><a href="#为什么每个光滑流形都有度量">为什么每个光滑流形都有度量</a><a href="#截断后求导会多出什么">截断后求导会多出什么</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#为什么每个光滑流形都有度量">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#先把局部公式放稳">先把局部公式放稳</a><a href="#让所有权重加起来等于一">让所有权重加起来等于一</a><a href="#从有限张图到任意开覆盖">从有限张图到任意开覆盖</a><a href="#为什么每个光滑流形都有度量">为什么每个光滑流形都有度量</a><a href="#截断后求导会多出什么">截断后求导会多出什么</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>把局部公式安全地拼成全局对象</li><li>用它证明黎曼度量存在</li><li>局部化会带来低阶交换子项</li></ul><p>先修：<a href="C02.html">C02 图册与光滑结构</a></p></div></div>
 <p>把一个圆周分到两张坐标图里，为了让相邻路段接得上，两张图之间必须留出重叠区域。假如你已经在各图中写好积分公式，直接把两份结果相加，重叠处就被算了两次。沿一条线硬切开，又可能把原本光滑的函数切出一道跳跃。</p>
@@ -202,5 +206,6 @@
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/partition-unity.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

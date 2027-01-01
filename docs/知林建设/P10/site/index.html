@@ -175,11 +175,63 @@ textarea{resize:vertical}
 .tools{margin-top:22px}
 .tools p{margin-top:10px}
 .quick{margin:0 0 22px;gap:clamp(9px,2.5vw,25px)}.stepnums{gap:8px;margin:15px 0 12px}
-.stepnums button{height:40px;min-width:40px;border:1px solid var(--line);border-radius:50%;font:15px var(--mono)}
+.stepnums button{min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:6px;font:15px var(--mono)}
+.stepnums button[aria-pressed=true]{font-weight:700}
+#step>.between{flex-wrap:wrap}
+#step .text,#materials .portions button{min-height:44px}
+#materials .portions button{width:44px}
+#materials>.between{flex-wrap:wrap}
+#entry select{width:100%;margin-top:6px}
+.pourLinks{margin:18px 0}
+.pourLinks a{min-height:44px}
+.miniCheck{display:grid;gap:10px;margin:16px 0;padding-block:16px;border-block:1px solid var(--line)}
+.miniCheck small{font-weight:600;color:var(--red)}
+.miniCheck h3{font-size:19px}
+.miniCheck [role=status]{font-size:15px}
+.miniCheck [role=status]:empty{display:none}
+.quickGrams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.quickGrams .btn{padding-inline:4px}
+.quickGrams [aria-pressed=true]{box-shadow:inset 0 -3px currentColor;font-weight:bold}
+.potOption{justify-content:flex-start;min-height:44px;font-size:15px;text-align:left}
+.potOption:before{content:"";border:1px solid currentColor;flex:none;width:18px;height:18px;line-height:18px;text-align:center}
+.potOption[aria-pressed=true]:before{content:"✓";background:var(--ink);border-color:var(--ink);color:var(--paper)}
+#batchCheck .text{min-height:44px;padding-inline:10px}
 .step h3{font-size:25px;margin-top:-8px}
+.step .miniCheck h3{font:600 17px/1.6 var(--sans);margin:0}
+.step .miniCheck{margin-block:0}
 .step{margin-bottom:20px}
 .heat{color:var(--red);font-size:15px;gap:5px}
-.brew{margin-bottom:20px;background:#efe8dc}
+.brew{margin:6px 0 14px;padding:14px 16px;background:#efe8dc;font-variant-numeric:tabular-nums}
+.perPot{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center;font-size:16px}
+.perPot b{color:var(--green)}
+.perPot span{white-space:nowrap}
+.brew .between{margin:7px 0;gap:8px;flex-wrap:wrap;align-items:center}
+.brew .between>div{flex:1 1 88px}
+.brew .btn{padding-inline:12px;min-width:64px}
+#brewTime{display:block;font:600 29px/1.15 var(--mono);color:var(--green)}
+#brewTime .phase{display:block;font:600 14px/1.5 var(--sans);color:var(--ink)}
+.pourGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 16px;padding:8px 0;border-block:1px solid var(--line);position:relative}
+.pourGrid:after{content:"";position:absolute;left:50%;inset-block:9px;border-left:1px solid var(--line)}
+.pourExplain summary{min-height:44px;line-height:1.6;padding-block:9px;color:var(--green)}
+.pourGrid span{white-space:nowrap;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:3px}
+.pourGrid span.current{color:var(--green);box-shadow:inset 0 -2px currentColor;font-weight:700}
+.pourGrid i{font-style:normal}
+#pourHint{display:block;line-height:1.5;margin-top:6px}
+@media(max-width:560px){
+ .stepnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ .stepnums:is([data-steps="3"],[data-steps="5"],[data-steps="6"]){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .brew{padding:12px}
+ .perPot{font-size:15px}
+ .brew .btn{padding-inline:9px}
+}
+@media(max-width:370px){
+ #step.sheet{padding:12px}
+ .brew{padding:9px}
+ .brew .btn{font-size:14px;padding-inline:6px}
+ .pourGrid{column-gap:12px}
+ .pourGrid span{font-size:14px}
+ .perPot{font-size:14px;column-gap:8px}
+}
 summary{font-weight:600}
 details[open]>summary{margin-bottom:12px}
 .problem,.grocery,.order{padding:13px 0;border-bottom:1px solid var(--line)}
@@ -411,9 +463,11 @@ function library(){return pageHead('P10　/　实作','菜谱库','多个食材�
 
 
 function journalForm(l,r){
+ const pour=r?.id==='F04-1';
  return `<form id="entry" class="sheet stack" data-lesson="${l.id}" data-recipe="${r?.id||''}"><div class="between"><h3>${r?'本次制作记录':'课堂笔记'}</h3><small>${l.id} · ${r?count(r)+' 人份':today()}</small></div>
- <label>观察与结果<textarea rows="3" name="text" maxlength="3000" required placeholder="${l.id[0]==='F'?'记录原料、冲煮变量、香气与入口后的变化':'记录用量、实际时间、熟度和口感'}"></textarea></label>
- <label>下次想改的一件事<input name="next" maxlength="500" placeholder="只改一个条件，怎么判断有没有改善？"></label>
+ ${pour?`<label>本次流速<select name="flow"><option value="">选择观察结果（可跳过）</option><option>流得快</option><option>流得慢</option><option>与预期相近</option></select></label><details><summary>补充文字笔记（可选）</summary>`:''}
+ <label>观察与结果<textarea rows="3" name="text" maxlength="3000" ${pour?'':'required'} placeholder="${l.id[0]==='F'?'记录原料、冲煮变量、香气与入口后的变化':'记录用量、实际时间、熟度和口感'}"></textarea></label>
+ <label>下次想改的一件事<input name="next" maxlength="500" placeholder="只改一个条件，怎么判断有没有改善？"></label>${pour?'</details>':''}
  <div class="between"><button class="btn primary">保存记录</button>${link('journal','查看记录 '+ico('next'))}</div></form>`
 }
 const actionLink=r=>link('cook/'+r.id,`<div><strong>${r.name}</strong><small>准备 ${r.prep} 分钟 · 制作 ${r.cook} 分钟</small></div>${ico('next')}`,'actionLink');
@@ -421,6 +475,26 @@ function quiz(l){
  const q=l.quiz,a=st.answers[l.id],ok=a===q.answer;
  return `<h3>${q.q}</h3><div class="answers">${q.options.map((s,i)=>btn('answer',`<i>${'ABC'[i]}</i>${s}`,`data-id="${i}" ${pressed(i===a)}`,i===a?(ok?'ok':'wrong'):'')).join('')}</div>
  <div role="status">${a==null?'<small>选一项，查看解析。可重复作答。</small>':`<b>${ok?'答对了。':'再试一次。'}</b>${q.why}`}</div>`
+}
+// 两道随手练习不覆盖课末自检与原有学习记录。
+const pourCheck={grams:null,pots:new Set(),submitted:false};
+function waterQuestion(){
+ const n=pourCheck.grams;
+ const feedback=['答对了。250 − 165 = 85 g，全程不再归零。','上一段已多加 15 g。这次要从计划的 100 g 中扣掉它。','250 g 是累计目标，先减去秤上已有的 165 g。'];
+ return `<div class="miniCheck" id="waterCheck"><small>单选 · 按秤读数</small>
+ <h3>秤上已有 165 g，下一段要到 250 g。还需加多少水？</h3>
+ <div class="quickGrams">${['85 g','100 g','250 g'].map((label,i)=>btn('grams',label,`data-id="${i}" ${pressed(n===i)}`)).join('')}</div>
+ <div role="status">${n===null?'选一项，再核对本段的累计读数。':feedback[n]}</div></div>`
+}
+function batchQuestion(){
+ const {pots,submitted}=pourCheck;
+ const correct=pots.has(0)&&pots.has(1)&&!pots.has(2);
+ const feedback=correct?'答对了。两壶合计备豆 44 g，正式注水共 700 g，每壶仍是 350 g。':
+ [!pots.has(0)?'漏选 A。两壶各需 22 g 豆。':'',!pots.has(1)?'漏选 B。每壶水量保持 350 g。':'',pots.has(2)?'误选 C。700 g 是两壶合计。':''].join('');
+ return `<div class="miniCheck" id="batchCheck"><small>多选 · 两人份</small><h3>分两壶冲，哪些用量正确？</h3>
+ ${['A　两壶共备豆 44 g','B　每壶正式注水 350 g','C　每壶都冲到 700 g'].map((label,i)=>btn('pots',label,`data-id="${i}" ${pressed(pots.has(i))}`,'potOption')).join('')}
+ <div class="row">${btn('checkPots','核对用量',pots.size?'':'disabled') + btn('clearPots','重选','','text')}</div>
+ <div role="status">${submitted?feedback:''}</div></div>`
 }
 function reader(l){
  st.last=l.id; save();
@@ -432,11 +506,13 @@ function reader(l){
  ${pageHead(l.id+'　/　'+groups[g],l.title,l.lead)}
  ${keys.includes('alcohol')?'<p class="safe">本课通过读标和无酒精对照学习。未成年人、孕期人群和准备驾车者应避免饮酒。</p>':''}
  <p class="inset"><b>本课目标</b>　${l.goal}</p>
- ${l.sections.map(([title,text],j)=>`<section class="reading"><h2><i>${pad(j+1)}</i>${title}</h2><p>${text}</p></section>`).join('')}
- <div class="task stack"><h3>动手试试</h3><p>${l.task}</p>${extra.map(k=>actionLink(R.get(k))).join('')}
- ${g==='F'?link('flavor','进入风味室 '+ico('next')):''}</div>
+ ${l.id==='F04'?row(btn('readSection','按秤读数','data-id="3"','btn primary')+btn('readSection','理解萃取','data-id="1"')+link('cook/F04-1','直接手冲 '+ico('next')),'pourLinks'):''}
+ ${l.sections.map(([title,text],j)=>`<section class="reading" id="reading-${j+1}" tabindex="-1"><h2><i>${pad(j+1)}</i>${title}</h2>
+ ${l.id==='F04'&&j===2?`${waterQuestion()}<details class="pourExplain"><summary>看累计注水示例与计算</summary><p>${text}</p></details>`:`<p>${text}</p>`}</section>`).join('')}
+ ${extra.length||g==='F'?`<div class="task stack"><h3>配套实作</h3>${extra.map(k=>actionLink(R.get(k))).join('')}
+ ${g==='F'?link('flavor','进入风味室 '+ico('next')):''}</div>`:''}
  ${section('随堂自检')}<div id="quiz" class="sheet stack">${quiz(l)}</div>
- ${journalForm(l)}
+ <details class="sheet"><summary>课后观察与个人笔记（可选）</summary><p>${l.task}</p>${journalForm(l)}</details>
  <div class="between section">${prev?link('lesson/'+prev.id,ico('prev')+' 上一课'):''}
  ${btn('done',st.done.includes(l.id)?ico('tick')+' 已完成 · 撤销':'标记完成','',st.done.includes(l.id)?'btn':'btn primary')}
  ${next?link('lesson/'+next.id,'下一课 '+ico('next')):link('journal','回顾学习')}</div>
@@ -454,22 +530,39 @@ function materials(r){
  <ul class="materials">${r.ingredients.map(([name,q,u,m],i)=>`<li><div>${name}${m?`<small>${fill(m,r)}</small>`:''}</div><strong>${amt(r,i,n)}</strong></li>`).join('')}</ul>
  ${r.ingredients.some(([,q,u])=>/枚|个|颗/.test(u)&&!Number.isInteger(q*n/r.serves))?'<p class="hint">整颗采购时向上取整。炒蛋可打匀后按比例分取，需整枚成形的蛋请按整份分批做。</p>':''}
  <div class="row">${btn('add',ico('bag')+(st.cart[r.id]?'更新清单份量':'加入购物清单'),'','btn primary')+link('shop','查看清单')}</div>
- <div class="tools"><h3>器具</h3><p>${r.tools.join('、')}</p></div>`
+ <div class="tools"><h3>器具</h3><p>${r.tools.join('、')}</p></div>
+ ${r.id==='F04-1'&&n===2?batchQuestion():''}`
 }
 const timerKey=(id,index)=>id+'_'+index;
+function timerLabel(r,i){
+ const active=st.timers[timerKey(r.id,i)],pour=r.id==='F04-1';
+ return ico('clock')+(active?(pour?'查看辅助计时':'查看计时'):(pour?'辅助倒计时 ':'计时 ')+clock(r.steps[i].seconds))
+}
 function stepText(r,i){
- const s=r.steps[i],key=timerKey(r.id,i);
+ const s=r.steps[i];
  return `<div class="row"><span class="heat">${ico('flame',16)} ${s.heat}</span><small>${ico('clock',15)} ${s.time}</small></div>
  <p>${fill(s.template,r)}</p><div class="observe"><b>看这里</b>　${fill(s.check,r)}</div>
- <div class="row">${btn('timer',ico('clock')+(st.timers[key]?'查看计时':'计时 '+clock(s.seconds)),`data-id="${i}"`,'btn primary')}<small>到点请检查状态</small></div>`
+ <div class="row">${btn('timer',timerLabel(r,i),`data-id="${i}"`,r.id==='F04-1'?'btn':'btn primary')}<small>${r.id==='F04-1'?'分段提醒，以连续计时为准':'到点请检查状态'}</small></div>`
+}
+const pourSchedule=[[0,50],[40,150],[70,250],[100,350]];
+function brewPanel(r){
+ return `<div class="brew">
+ <div class="perPot"><b>共 ${count(r)} 壶</b><span>每壶 ${amt(r,0,1)} 粉 / ${amt(r,1,1)} 水</span></div>
+ <div class="between"><div><small>手冲连续计时</small><strong id="brewTime" role="timer">00:00</strong></div>
+ ${btn('brew','第一滴落下时启动','','btn primary')}</div>
+ <div class="pourGrid">${pourSchedule.map(([s,g])=>`<span>${s} 秒 <i>→</i> <b>${g} g</b></span>`).join('')}</div>
+ <small id="pourHint">开始时刻 → 每壶累计注水量</small></div>`
 }
 function steps(r){
  const i=st.position[r.id]||0;
  return `<div class="between"><h2>分步制作</h2>${btn('jumpPrep',count(r)+' 人份 · 看备料','','text')}</div>
- <div class="row stepnums">${r.steps.map((s,j)=>btn('step',pad(j+1),`data-id="${j}" aria-label="第 ${j+1} 步，${s.title}" ${pressed(i===j)}`,'')).join('')}</div>
- <div class="step stack"><small>第 ${i+1} / ${r.steps.length} 步</small><h3>${r.steps[i].title}</h3>${stepText(r,i)}</div>
+ ${r.id==='F04-1'?brewPanel(r):''}
+ <div class="row stepnums" data-steps="${r.steps.length}">${r.steps.map((s,j)=>btn('step',pad(j+1),`data-id="${j}" aria-label="第 ${j+1} 步，${s.title}" ${pressed(i===j)}`,'')).join('')}</div>
+ <div class="step stack"><small>第 ${i+1} / ${r.steps.length} 步</small><h3>${r.steps[i].title}</h3>
+ ${r.id==='B02-1'&&i===5?`<div class="miniCheck"><small>合炒前 · 单选</small><div id="quiz" class="stack">${quiz(L.get(r.lesson))}</div></div>`:''}
+ ${stepText(r,i)}</div>
  <div class="between">${btn('step',ico('prev')+' 上一步',`data-id="${i-1}" ${i?'':'disabled'}`)}
- ${i===r.steps.length-1?btn('review','去写制作记录 '+ico('next')):btn('step','下一步 '+ico('next'),`data-id="${i+1}"`)}</div>`
+ ${i===r.steps.length-1?link('lesson/'+r.lesson,'回到本课 '+ico('next'),'btn'):btn('step','下一步 '+ico('next'),`data-id="${i+1}"`)}</div>`
 }
 function cook(r){
  const l=L.get(r.lesson);
@@ -477,10 +570,9 @@ function cook(r){
  <div class="between cooktitle">${pageHead(r.lesson+'　/　'+short[r.id[0]],r.name,`原方 ${r.serves} 人份　·　准备 ${r.prep} 分钟　·　制作 ${r.cook} 分钟`)}
  ${btn('like',ico('heart')+(st.likes.includes(r.id)?'已收藏':'收藏'),`data-id="${r.id}" ${pressed(st.likes.includes(r.id))}`,'btn heart')}</div>
  <div class="safe"><b>开工前</b>　${r.safety}${refLinks(r.refs)}</div>
- ${row(btn('jumpSteps',ico('list')+' 直达分步制作')+btn('jumpEnd','成品与排错','','text')+btn('review','写记录','','text'),'quick')}
+ ${row(btn('jumpSteps',ico('list')+' 直达分步制作')+btn('jumpEnd','成品与排错','','text')+btn('review','制作记录','','text'),'quick')}
  <div class="cookGrid"><aside id="materials" class="sheet">${materials(r)}</aside>
  <div>
- ${r.id==='F04-1'?`<div class="brew stack"><div class="between"><h3>手冲连续计时</h3>${btn('brew','第一滴落下时启动')}</div><small>0 秒 → 50 g　 /　40 秒 → 150 g　 /　70 秒 → 250 g　 /　100 秒 → 350 g</small><div id="brewTime" hidden></div></div>`:''}
  <section id="step" class="sheet">${steps(r)}</section>
  <details id="allSteps" class="sheet"><summary>展开全部 ${r.steps.length} 步</summary>${r.steps.map((s,i)=>`<div class="reading stack"><h3>${pad(i+1)}　${s.title}</h3>${stepText(r,i)}</div>`).join('')}</details>
  <section class="reading" id="finish"><h2>成品检查</h2><p>${r.finish}</p></section>
@@ -506,9 +598,11 @@ function tick(){
  const out=$('#brewTime');
  if(out&&(brewStart||brewElapsed)){
   const n=Math.max(0,Math.floor((brewStart?Date.now()-brewStart:brewElapsed)/1000));
-  out.hidden=false;
-  const now=n<40?'闷蒸至 50 g':n<70?'累计至 150 g':n<100?'累计至 250 g':n<150?'到 350 g 停水，等滴滤':n<=210?'检查滴滤，记实际时间':'检查流速与口感';
-  out.innerHTML=`<b>${clock(n)}　${now}</b>`;
+  const phase=pourSchedule.filter(([start])=>n>=start).length-1;
+  const now=n<150?['闷蒸至 50 g','累计至 150 g','累计至 250 g','到 350 g 停水，等滴滤'][phase]:n<=210?'检查滴滤，记实际时间':'检查流速与口感';
+  out.innerHTML=`${clock(n)}<span class="phase">${now}</span>`;
+  $$('.pourGrid span').forEach((el,i)=>el.classList.toggle('current',i===phase&&n<150));
+  $('#pourHint').textContent=brewStart?'从第一滴计时，秤上读数持续累加。':'已停表。下一壶从 0 秒开始。';
   $('[data-do=brew]').textContent=brewStart?'停表':'重新开始'
  }
 }
@@ -531,11 +625,14 @@ function timerAction(action,k){
  }
  save();tick();if(action==='timer')$('#timers').scrollTop=$('#timers').scrollHeight;
  if(route==='cook'&&action!=='brew'){
-   $$('[data-do=timer]').forEach(el=>{const i=+el.dataset.id;el.innerHTML=ico('clock')+(st.timers[timerKey(id,i)]?'查看计时':'计时 '+clock(R.get(id).steps[i].seconds))})
+   $$('[data-do=timer]').forEach(el=>{el.innerHTML=timerLabel(R.get(id),+el.dataset.id)})
  }
 }
 function showStep(){
- $('#step').innerHTML=steps(R.get(id));$('#step').scrollIntoView({block:'nearest'})
+ $('#step').innerHTML=steps(R.get(id));tick();
+ const selected=$('.stepnums [aria-pressed=true]');
+ selected.focus({preventScroll:true});
+ $('#step').scrollIntoView({block:'nearest'})
 }
 
 function groceries(){
@@ -613,7 +710,7 @@ const views={home,recipes:library,map:mapView,flavor,cook:()=>cook(R.get(id)),le
 const drafts=new Map();
 function render(reset=false){
  const form=$('#entry');
- if(form)drafts.set(form.dataset.lesson+'-'+form.dataset.recipe,[form.elements.text.value,form.elements.next.value]);
+ if(form)drafts.set(form.dataset.lesson+'-'+form.dataset.recipe,[form.elements.text.value,form.elements.next.value,form.elements.flow?.value]);
  if(reset){
   [route,id,part]=location.hash.slice(1).split('/');
   if(!Object.hasOwn(views,route)||route==='lesson'&&!L.has(id)||route==='cook'&&!R.has(id))route='home';
@@ -622,7 +719,13 @@ function render(reset=false){
  }
  mast();main.innerHTML=views[route]();main.dataset.path=location.hash.slice(1)||'home';
  const entry=$('#entry');
- if(entry){const d=drafts.get(entry.dataset.lesson+'-'+entry.dataset.recipe);if(d)[entry.elements.text.value,entry.elements.next.value]=d}
+ if(entry){
+  const d=drafts.get(entry.dataset.lesson+'-'+entry.dataset.recipe);
+  if(d){
+    [entry.elements.text.value,entry.elements.next.value]=d;
+    if(entry.elements.flow)entry.elements.flow.value=d[2]||''
+  }
+ }
  document.title=(main.querySelector('h1')?.textContent||'课程')+' · 知林 P10';
  tick();
  if(reset){
@@ -658,7 +761,8 @@ document.addEventListener('submit',e=>{
  if(form.id!=='entry')return;
  const {lesson,recipe}=form.dataset;
  let text=form.elements.text.value.trim();
- if(!text){notify('请先写下一项观察。');return}
+ if(form.elements.flow?.value)text=['流速 · '+form.elements.flow.value,text].filter(Boolean).join('\n');
+ if(!text){notify(form.elements.flow?'请选择流速，或补充观察。':'请先写下一项观察。');return}
  if(route==='flavor')text=st.pair.map((v,i)=>(i?'乙':'甲')+' · '+profiles[v].name).join(' / ')+'\n'+text;
  st.records.unshift({lesson,recipe,text,n:recipe?count(R.get(recipe)):1,next:form.elements.next.value.trim(),date:today()});
  save();form.reset();drafts.delete(lesson+'-'+recipe);notify('已保存到学习记录。')
@@ -689,11 +793,32 @@ document.addEventListener('click',e=>{
  case 'clearCart':if(confirm('清空购物清单和勾选状态？')){st.cart={};syncCart();render()}break;
  case 'exportList':download('购物清单-'+today()+'.txt','知林 P10　'+today()+'\n'+Object.entries(st.cart).map(([k,n])=>R.get(k).name+' '+n+' 人份').join('、')+'\n\n'+groceries().map(x=>(st.bought.includes(x.token)?'☑ ':'□ ')+x.name+'　'+x.q+' '+x.unit).join('\n'));break;
  case 'done':toggle(st.done,id);save();render();notify(st.done.includes(id)?'本课已完成。':'已撤销完成标记。');break;
- case 'answer':st.answers[id]=+k;save();$('#quiz').innerHTML=quiz(L.get(id));$('#quiz [aria-pressed=true]').focus({preventScroll:true});break;
- case 'jumpSteps':($('.brew')||$('#step')).scrollIntoView();break;
+ case 'answer':{
+   const lesson=route==='cook'?R.get(id).lesson:id;
+   st.answers[lesson]=+k;save();
+   $('#quiz').innerHTML=quiz(L.get(lesson));
+   $('#quiz [aria-pressed=true]').focus({preventScroll:true});break
+ }
+ case 'readSection':{
+   const section=$('#reading-'+k);
+   section.focus({preventScroll:true});section.scrollIntoView();break
+ }
+ case 'grams':
+   pourCheck.grams=+k;$('#waterCheck').outerHTML=waterQuestion();
+   $('#waterCheck [aria-pressed=true]').focus({preventScroll:true});break;
+ case 'pots':case 'checkPots':case 'clearPots':{
+   const pots=pourCheck.pots;
+   if(act==='pots'){if(pots.has(+k))pots.delete(+k);else pots.add(+k)}
+   if(act==='clearPots')pots.clear();
+   pourCheck.submitted=act==='checkPots';
+   $('#batchCheck').outerHTML=batchQuestion();
+   const target=act==='pots'?`[data-id="${k}"]`:'';
+   $('#batchCheck [data-do="'+act+'"]'+target).focus({preventScroll:true});break
+ }
+ case 'jumpSteps':$('#step').scrollIntoView();break;
  case 'jumpPrep':$('#materials').scrollIntoView();break;
  case 'jumpEnd':$('#finish').scrollIntoView();break;
- case 'review':$('#entry textarea').focus();break;
+ case 'review':($('#entry select')||$('#entry textarea')).focus();break;
  case 'step':st.position[id]=+k;save();showStep();break;
  case 'timer':case 'jump':case 'stop':case 'pause':case 'reset':case 'brew':timerAction(act,k);break;
  case 'swap':st.pair.reverse();save();$('#pair').innerHTML=pairView();break;

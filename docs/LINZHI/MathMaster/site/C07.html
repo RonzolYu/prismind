@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 C07 课</small><h1>梯度、<wbr>散度与 Laplace–Beltrami 算子</h1><p>偏导数不变，最陡的方向为什么会变？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#从微分到梯度">从微分到梯度</a><a href="#散度要计入体积">散度要计入体积</a><a href="#亲手算两个-laplacian">亲手算两个 Laplacian</a><a href="#散度定理和-green-公式">散度定理和 Green 公式</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#散度要计入体积">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#从微分到梯度">从微分到梯度</a><a href="#散度要计入体积">散度要计入体积</a><a href="#亲手算两个-laplacian">亲手算两个 Laplacian</a><a href="#散度定理和-green-公式">散度定理和 Green 公式</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>逆度量为何出现在梯度中</li><li>散度定理与 Green 公式</li><li>亲手算极坐标与球面两个算子</li></ul><p>先修：<a href="C06.html">C06 黎曼度量、长度与体积</a></p></div></div>
 <p>沿 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 轴或 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> 轴前进一步，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">f(x,y)=x+y</annotation></semantics></math> 都增加 1。现在规定横向走一个坐标单位，要消耗纵向两倍的路程。若总共只能走一个单位，还会朝东北方向走吗？</p>
@@ -183,5 +187,6 @@
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/metric-gradient.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

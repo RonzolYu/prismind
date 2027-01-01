@@ -54,11 +54,12 @@
 <div class="dialog-top"><h2>学习进度</h2><button data-do="close">关闭</button></div>
 <div class="pad">
 <div id="record"></div>
-<p>记录保存在当前浏览器中。更换浏览器、移动文件夹或清除浏览数据前，请导出进度。导入时合并已学课号，保留已有记录。</p>
+<p>更换浏览器、移动文件夹或清除浏览数据前，请导出进度。导入时合并已学课号和自测记录，同一题保留本机已有作答。</p>
 <div class="group"><button class="primary" data-do="backup">导出进度</button><button class="outline" data-do="restore">导入进度</button></div>
 <input type="file" accept=".json" hidden id="import"><p id="feedback" role="status"></p>
 </div>
 </dialog>
 <div id="toast" role="status"></div>
+<script defer src="assets/math-path.js" data-math-book="P01"></script>
 <script defer src="../../../LINZHI/KnowledgeGrove/mono/course-src/P01.js"></script>
 </body></html>

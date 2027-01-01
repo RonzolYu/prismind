@@ -6,13 +6,14 @@ MM.widget("residual-error", (host) => {
 
   host.innerHTML = `
     <div class="presets" role="group" aria-label="两条直线的夹角"></div>
-    <div class="planes"></div>
-    <dl class="facts">
+    <div class="presets points" role="group" aria-label="近似解"></div>
+    <dl class="facts" aria-live="polite">
       <dt>条件数 κ(A)</dt><dd></dd>
       <dt>相对残差</dt><dd></dd>
       <dt>相对误差</dt><dd></dd>
       <dt>只凭残差能断定</dt><dd></dd>
-    </dl>`;
+    </dl>
+    <div class="planes"></div>`;
   const [ddK, ddR, ddE, ddRange] = host.querySelectorAll("dd");
   const buttons = ANGLES.map((t) => {
     const b = document.createElement("button");
@@ -23,6 +24,15 @@ MM.widget("residual-error", (host) => {
     return b;
   });
 
+  const candidates = [[0, 2], [1.25, 1.25]];
+  const pointButtons = candidates.map((point) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "(" + point.join(", ") + ")";
+    b.addEventListener("click", () => { y = [...point]; draw(); });
+    host.querySelector(".points").append(b);
+    return b;
+  });
   const planes = host.querySelector(".planes");
   const L = MM.plane(planes, "近似解，可以拖动", "真解 x、近似解与残差相同的点组成的椭圆");
   const R = MM.plane(planes, "对应的残差 r", "残差向量 r");
@@ -47,6 +57,7 @@ MM.widget("residual-error", (host) => {
     ring.setAttribute("d", MM.circlePath([1, 0, 0, 1], size));
     hold(y); tagY(y); drawR(r); tagR(r);
     buttons.forEach((el, i) => el.setAttribute("aria-pressed", ANGLES[i] === angle));
+    pointButtons.forEach((el, i) => el.setAttribute("aria-pressed", candidates[i].every((v, j) => Math.abs(v - y[j]) < 1e-8)));
     ddK.textContent = MM.number(kappa, 1);
     ddR.textContent = percent(res) + (Math.max(Math.abs(r[0]), Math.abs(r[1])) > 3.6 ? "，端点在画面外" : "");
     ddE.textContent = percent(err);

@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 E15 课</small><h1>常数核、<wbr>均值约束与热方程离散</h1><p>刚度矩阵有零特征值，为什么稳态方程可能无解，热方程却能一直往前算？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#刚度看不到常数质量却能量出均值">刚度看不到常数，质量却能量出均值</a><a href="#右端能否求解解又怎样选定">右端能否求解，解又怎样选定</a><a href="#两种适合求解器的写法">两种适合求解器的写法</a><a href="#关掉热源以后">关掉热源以后</a><a href="#后向-euler-与显式步长">后向 Euler 与显式步长</a><a href="#网格加密为什么要改变步长">网格加密为什么要改变步长</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#右端能否求解解又怎样选定">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#刚度看不到常数质量却能量出均值">刚度看不到常数，质量却能量出均值</a><a href="#右端能否求解解又怎样选定">右端能否求解，解又怎样选定</a><a href="#两种适合求解器的写法">两种适合求解器的写法</a><a href="#关掉热源以后">关掉热源以后</a><a href="#后向-euler-与显式步长">后向 Euler 与显式步长</a><a href="#网格加密为什么要改变步长">网格加密为什么要改变步长</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>刚度矩阵为何奇异，怎样正确求解</li><li>总量守恒与能量耗散</li><li>后向 Euler 稳定，显式格式受 h² 限制</li></ul><p>先修：<a href="E14.html">E14 曲面有限元装配</a>、<a href="D09.html">D09 Laplace 谱与热方程</a></p></div></div>
 <p>给一个没有边界的金属薄壳加热。若每处都持续供热，又无处散热，温度会不断升高。此时要求一个不随时间变化的温度场，线性方程组会告诉我们哪里有问题吗？再把热源全部关掉，薄壳最终会变成零度，还是某个由初温决定的常数？</p>
@@ -222,5 +226,6 @@ U_{\mathrm{后向}}^2=2\mathbf1+\tfrac14q.</annotation></semantics></math></span
 </main></div>
 <script src="assets/shell.js"></script>
 <script src="assets/lesson.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

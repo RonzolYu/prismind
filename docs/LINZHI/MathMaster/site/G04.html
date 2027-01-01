@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 G04 课</small><h1>二次变差与伊藤积分</h1><p>同一条折线，分别用每段的起点和终点记账，分得越细，两本账就越接近吗？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#平方和的极限">平方和的极限</a><a href="#每一段开始时就决定">每一段开始时就决定</a><a href="#三种记账方式">三种记账方式</a><a href="#在同一路径上加密">在同一路径上加密</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#每一段开始时就决定">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#平方和的极限">平方和的极限</a><a href="#每一段开始时就决定">每一段开始时就决定</a><a href="#三种记账方式">三种记账方式</a><a href="#在同一路径上加密">在同一路径上加密</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>二次变差不消失，总变差无限</li><li>用左端点信息构造积分；等距公式</li><li>伊藤与 Stratonovich 的差别</li></ul><p>先修：<a href="G03.html">G03 从随机游走到布朗运动</a></p></div></div>
 <p>把 <a href="G03.html">G03 从随机游走到布朗运动</a> 的布朗运动当作冲击来源。每段有多少收益，按“持有量乘这段的增量”算。如果把持有量取成当时的布朗运动水平，程序里一个下标的区别，会让两本账在一年的末尾相差大约 1。</p>
@@ -219,5 +223,6 @@ R_\pi&amp;\longrightarrow (W_T^2+T)/2,\\
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/g04-variation.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

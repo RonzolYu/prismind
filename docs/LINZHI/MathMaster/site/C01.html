@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 C01 课</small><h1>同一个对象，<wbr>不同的数字</h1><p>一支箭没动，坐标从 (3, 2) 变成 (1, 2)，长度该怎么算？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#先看是哪样东西在变">先看是哪样东西在变</a><a href="#把位移变成一个读数">把位移变成一个读数</a><a href="#长度还要记下基之间的夹角">长度还要记下基之间的夹角</a><a href="#偏导数怎样变成梯度">偏导数怎样变成梯度</a><a href="#曲线坐标要逐点计算">曲线坐标要逐点计算</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#偏导数怎样变成梯度">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#先看是哪样东西在变">先看是哪样东西在变</a><a href="#把位移变成一个读数">把位移变成一个读数</a><a href="#长度还要记下基之间的夹角">长度还要记下基之间的夹角</a><a href="#偏导数怎样变成梯度">偏导数怎样变成梯度</a><a href="#曲线坐标要逐点计算">曲线坐标要逐点计算</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>向量、协向量、内积的三种变换规律</li><li>偏导数组不是梯度，梯度依赖内积</li></ul></div></div>
 <p>从原点走到同一个路口，有两种报法。用正东、正北做一步的标准，可以说“向东 3 步，向北 2 步”。若改用正东一步和东北对角线一步，也可以说“先向东 1 步，再沿对角线走 2 步”。</p>
@@ -221,5 +225,6 @@ T^{-1}=\begin{bmatrix}1&amp;-1\\0&amp;1\end{bmatrix}.</annotation></semantics></
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/skew-basis.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 C10 课</small><h1>曲率</h1><p>把纸卷成圆筒，再想用同一张纸包住球面。哪一种弯曲必须改变纸上的长度？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#去掉速度的影响">去掉速度的影响</a><a href="#从一条截线到两个主曲率">从一条截线到两个主曲率</a><a href="#动手切开曲面">动手切开曲面</a><a href="#纸上能量出的弯曲">纸上能量出的弯曲</a><a href="#从局部积分到整体">从局部积分到整体</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#从一条截线到两个主曲率">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#去掉速度的影响">去掉速度的影响</a><a href="#从一条截线到两个主曲率">从一条截线到两个主曲率</a><a href="#动手切开曲面">动手切开曲面</a><a href="#纸上能量出的弯曲">纸上能量出的弯曲</a><a href="#从局部积分到整体">从局部积分到整体</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>曲线曲率与弧长参数</li><li>主曲率、Gauss 曲率、平均曲率</li><li>Gauss–Bonnet 定理把曲率与拓扑连起来</li></ul><p>先修：<a href="C09.html">C09 联络与平行移动</a></p></div></div>
 <p>在一张纸上画一条斜直线，把纸卷成圆筒。纸上的线在空间里变成螺旋线。若沿着它开车，方向盘却可以一直摆正。要解开这个看似矛盾的现象，得分清三件事。车在空间中怎样转向？曲面沿这个方向怎样弯？只在纸上量长度和角度，能否看出这张纸被卷过？</p>
@@ -191,5 +195,6 @@ H=\frac{\kappa_1+\kappa_2}{2}.</annotation></semantics></math></span></p>
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/principal-bend.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

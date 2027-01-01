@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 H07 课</small><h1>远期、<wbr>期货与期权</h1><p>到期能用 100 买到值 108 的股票，为什么这笔交易还是亏了？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#新远期的交割价">新远期的交割价</a><a href="#旧合同今天值多少">旧合同今天值多少</a><a href="#逐日结算改变了什么">逐日结算改变了什么</a><a href="#权利支付与损益">权利、支付与损益</a><a href="#叠加几份期权">叠加几份期权</a><a href="#用两种办法保住底价">用两种办法保住底价</a><a href="#实值时要立刻执行吗">实值时要立刻执行吗</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#旧合同今天值多少">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#新远期的交割价">新远期的交割价</a><a href="#旧合同今天值多少">旧合同今天值多少</a><a href="#逐日结算改变了什么">逐日结算改变了什么</a><a href="#权利支付与损益">权利、支付与损益</a><a href="#叠加几份期权">叠加几份期权</a><a href="#用两种办法保住底价">用两种办法保住底价</a><a href="#实值时要立刻执行吗">实值时要立刻执行吗</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>远期交割价与存续期价值</li><li>逐日盯市与现金流时点</li><li>看涨看跌平价；何时不该提前执行</li></ul><p>先修：<a href="H04.html">H04 货币时间价值与公司金融</a></p></div></div>
 <p>你花 10 买了一张凭证，一年后可以用 100 买一股，也可以放弃。到期股价是 108。行使权利，立刻转卖，能拿到 8。若当初的 10 是借来的，还清本息后剩多少？假如当初签的是一份必须买入的合同，股价跌到 80 又会怎样？</p>
@@ -334,5 +338,6 @@ s-100,&amp;100&lt;s&lt;120,\\
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/h07-options.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

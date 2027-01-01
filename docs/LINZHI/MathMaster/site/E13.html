@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 E13 课</small><h1>曲面上的切向微分</h1><p>两个温度公式在球面上给出相同读数，为什么求出来的梯度却不一样？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#哪一步改变了几何">哪一步改变了几何</a><a href="#只保留沿面的变化">只保留沿面的变化</a><a href="#改变球面之外的公式">改变球面之外的公式</a><a href="#闭曲面上的-poisson-方程">闭曲面上的 Poisson 方程</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#只保留沿面的变化">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#哪一步改变了几何">哪一步改变了几何</a><a href="#只保留沿面的变化">只保留沿面的变化</a><a href="#改变球面之外的公式">改变球面之外的公式</a><a href="#闭曲面上的-poisson-方程">闭曲面上的 Poisson 方程</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>参数坐标变换不是几何近似</li><li>切向梯度与延拓方式无关</li><li>曲面 Poisson 方程的弱形式</li></ul><p>先修：<a href="C07.html">C07 梯度、散度与 Laplace–Beltrami 算子</a>、<a href="D07.html">D07 Lax–Milgram 定理与 Poisson 方程</a></p></div></div>
 <p>一层很薄的球壳上布满温度传感器。把半径取为 1，所有传感器读数恰好等于各自的高度 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>3</mn></msub><annotation encoding="application/x-tex">x_3</annotation></semantics></math>。</span>两位同学在计算机里分别写下</p>
@@ -218,5 +222,6 @@ G^{-1}=\frac13\begin{pmatrix}2&amp;-1\\-1&amp;2\end{pmatrix}.</annotation></sema
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/surface-gradient.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

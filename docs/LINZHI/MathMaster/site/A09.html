@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 A09 课</small><h1>模式匹配、<wbr>列表与递归</h1><p>求 [2, 4, 6] 的和时，为什么先算 6 + 0？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#列表只有两种开头">列表只有两种开头</a><a href="#按形状选择分支">按形状选择分支</a><a href="#展开求和再逐层返回">展开求和，再逐层返回</a><a href="#为什么一定能停">为什么一定能停</a><a href="#给每一项做同一件事">给每一项做同一件事</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#展开求和再逐层返回">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#列表只有两种开头">列表只有两种开头</a><a href="#按形状选择分支">按形状选择分支</a><a href="#展开求和再逐层返回">展开求和，再逐层返回</a><a href="#为什么一定能停">为什么一定能停</a><a href="#给每一项做同一件事">给每一项做同一件事</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>按构造子分支，覆盖所有情形</li><li>结构递归为什么会终止</li><li>实操：列表求和与映射</li></ul><p>先修：<a href="A08.html">A08 类型、数与函数</a></p><p class="sample"><details class="prismCode"><summary>展开示例代码　A09.lean</summary><pre><code>import Std
 
@@ -354,5 +358,6 @@ def double (n : Nat) : Nat := n + n
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/list-sum.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

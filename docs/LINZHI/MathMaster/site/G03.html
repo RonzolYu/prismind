@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 G03 课</small><h1>从随机游走到布朗运动</h1><p>把一年切成四倍多的小段，每次冲击应当缩小几倍，才能留住同样的波动？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#一年里的波动怎样分摊">一年里的波动怎样分摊</a><a href="#连起网格点">连起网格点</a><a href="#回放扩散缩放">回放扩散缩放</a><a href="#布朗运动的四个条件">布朗运动的四个条件</a><a href="#从一个时刻到整条路径">从一个时刻到整条路径</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#连起网格点">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#一年里的波动怎样分摊">一年里的波动怎样分摊</a><a href="#连起网格点">连起网格点</a><a href="#回放扩散缩放">回放扩散缩放</a><a href="#布朗运动的四个条件">布朗运动的四个条件</a><a href="#从一个时刻到整条路径">从一个时刻到整条路径</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>为什么恰好是 1/√n</li><li>布朗运动的四条性质</li><li>固定时刻的正态近似不足以确定过程极限</li></ul><p>先修：<a href="G02.html">G02 鞅、可选停止与两种概率</a></p></div></div>
 <p>在纸上从原点出发，每抛一次硬币就向右走一格，正面向上，反面向下。把同样宽的一张纸划得更细，横向的格子宽度随之缩小。纵向也照这个比例缩小，画出来的折线会怎样？</p>
@@ -219,5 +223,6 @@
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/g03-walk.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

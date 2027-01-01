@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 G12 课</small><h1>随机积分器与误差报告</h1><p>同一条路径算两遍，怎样看出时间步长和抽样各造成了多少误差？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#冻结一步的系数">冻结一步的系数</a><a href="#先平方还是先平均">先平方还是先平均</a><a href="#把两个理论值都算出来">把两个理论值都算出来</a><a href="#在同一条路径上加密">在同一条路径上加密</a><a href="#状态合法还要检查动力学">状态合法还要检查动力学</a><a href="#结课自测">结课自测</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#把两个理论值都算出来">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#冻结一步的系数">冻结一步的系数</a><a href="#先平方还是先平均">先平方还是先平均</a><a href="#把两个理论值都算出来">把两个理论值都算出来</a><a href="#在同一条路径上加密">在同一条路径上加密</a><a href="#状态合法还要检查动力学">状态合法还要检查动力学</a><a href="#结课自测">结课自测</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>Euler–Maruyama 的强阶与弱阶</li><li>保持约束不代表模拟了正确的方程</li><li>离散误差与抽样误差要分开报告</li></ul><p>先修：<a href="G06.html">G06 随机微分方程：GBM 与 OU</a></p></div></div>
 <p>把一年从 64 步改成 128 步，第一条模拟路径的终值反而离精确值更远了。多算一千条，终值平均偏差也没有减半。应该先查程序，还是先查我们给“误差”下的定义？</p>
@@ -236,5 +240,6 @@ B_h&amp;=(1+\mu h)^N-e^\mu\\
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/g12-errors.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

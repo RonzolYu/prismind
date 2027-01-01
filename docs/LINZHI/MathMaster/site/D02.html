@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 D02 课</small><h1>Sobolev 空间、<wbr>紧嵌入与 Poincaré 不等式</h1><p>限制函数和斜率的总能量，能压住振荡，也能控制任意一点的高度吗？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#哪些导数要算进能量">哪些导数要算进能量</a><a href="#怎样把各张图里的导数拼起来">怎样把各张图里的导数拼起来</a><a href="#有边界时哪些函数可以补零">有边界时，哪些函数可以补零</a><a href="#紧嵌入多给了什么">紧嵌入多给了什么</a><a href="#什么时候只看梯度就够了">什么时候只看梯度就够了</a><a href="#能否读取指定一点的值">能否读取指定一点的值</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#怎样把各张图里的导数拼起来">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#哪些导数要算进能量">哪些导数要算进能量</a><a href="#怎样把各张图里的导数拼起来">怎样把各张图里的导数拼起来</a><a href="#有边界时哪些函数可以补零">有边界时，哪些函数可以补零</a><a href="#紧嵌入多给了什么">紧嵌入多给了什么</a><a href="#什么时候只看梯度就够了">什么时候只看梯度就够了</a><a href="#能否读取指定一点的值">能否读取指定一点的值</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>用图册或弱梯度定义 H¹，两者等价</li><li>Rellich 紧嵌入；连通性在 Poincaré 不等式中的作用</li><li>H¹ 函数一般没有点值</li></ul><p>先修：<a href="D01.html">D01 Hilbert 空间、弱导数与弱收敛</a>、<a href="C12.html">C12 单位分解</a></p></div></div>
 <p>在 <a href="D01.html">D01 Hilbert 空间、弱导数与弱收敛</a> 里，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sin(nx)</annotation></semantics></math> 的振幅始终是 1，波峰却越来越密。若把它当作一根绳子的形状，陡峭的斜率也要消耗能量。将斜率的平方积分加到测量标准里，哪些现象会变得不可能？</p>
@@ -256,5 +260,6 @@
 </main></div>
 <script src="assets/shell.js"></script>
 <script src="assets/lesson.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

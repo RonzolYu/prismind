@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 E10 课</small><h1>圆盘与球面：<wbr>Bessel 与球谐函数</h1><p>固定鼓面的音高由哪些零点决定？为什么球面上五种不同的起伏可以有完全相同的频率？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#圆盘的角度和半径">圆盘的角度和半径</a><a href="#用边缘条件挑出零点">用边缘条件挑出零点</a><a href="#球面没有外圈">球面没有外圈</a><a href="#球谐函数与重数">球谐函数与重数</a><a href="#转动鼓面与球面">转动鼓面与球面</a><a href="#三维中心势还缺哪一步">三维中心势还缺哪一步</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#用边缘条件挑出零点">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#圆盘的角度和半径">圆盘的角度和半径</a><a href="#用边缘条件挑出零点">用边缘条件挑出零点</a><a href="#球面没有外圈">球面没有外圈</a><a href="#球谐函数与重数">球谐函数与重数</a><a href="#转动鼓面与球面">转动鼓面与球面</a><a href="#三维中心势还缺哪一步">三维中心势还缺哪一步</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>边界零点决定圆盘的谱</li><li>球面谱 ℓ(ℓ+1) 的重数是 2ℓ+1</li></ul><p>先修：<a href="E03.html">E03 勒让德多项式：定义与构造</a>、<a href="C07.html">C07 梯度、散度与 Laplace–Beltrami 算子</a></p></div></div>
 <p>给圆鼓面撒上细沙，激起一个稳定振型。沙粒容易聚在几乎不动的线上，有些线是同心圆，有些穿过圆心。若把问题换到完整的球面，连固定的外圈都没有，还剩下什么条件来筛选频率？</p>
@@ -226,5 +230,6 @@
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/disc-harmonics.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

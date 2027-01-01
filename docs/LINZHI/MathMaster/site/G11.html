@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 G11 课</small><h1>热核、<wbr>流形得分与随机控制</h1><p>同一颗在圆上游走的粒子，可以用来寻找来路、计算终值的期望，也可以让人花代价引导它</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#热核记住所有来路">热核记住所有来路</a><a href="#倒放时朝哪里走">倒放时朝哪里走</a><a href="#终点读数怎样传回起点">终点读数怎样传回起点</a><a href="#允许改变漂移以后">允许改变漂移以后</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#倒放时朝哪里走">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#热核记住所有来路">热核记住所有来路</a><a href="#倒放时朝哪里走">倒放时朝哪里走</a><a href="#终点读数怎样传回起点">终点读数怎样传回起点</a><a href="#允许改变漂移以后">允许改变漂移以后</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>小时间热核与测地距离</li><li>流形上的反向扩散</li><li>Feynman–Kac 公式的几何版本；HJB 方程</li></ul><p>先修：<a href="G10.html">G10 球面与李群上的随机微分方程</a>、<a href="G08.html">G08 得分函数与扩散生成</a></p></div></div>
 <p>一颗微粒从圆形轨道的零度位置释放。片刻后在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>179</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">179^\circ</annotation></semantics></math> 观察到它。它一定沿逆时针方向走了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>179</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">179^\circ</annotation></semantics></math> 吗？如果观测位置再朝前挪一度，顺、逆两个方向就一样近了。用一条直线上的正态曲线解释这个转折，会漏掉什么？</p>
@@ -249,5 +253,6 @@ U(T,\theta)&amp;=2+\cos\theta.
 </main></div>
 <script src="assets/shell.js"></script>
 <script src="assets/lesson.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

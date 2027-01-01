@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 C15 课</small><h1>映射的失真</h1><p>同一个球面小圆，画到不同地图上，什么条件能让它仍然圆，什么条件能让它面积不变？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#把两把尺子放在一起">把两把尺子放在一起</a><a href="#三种保持条件">三种保持条件</a><a href="#把球面摊成地图">把球面摊成地图</a><a href="#选一个要优化的量">选一个要优化的量</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#三种保持条件">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#把两把尺子放在一起">把两把尺子放在一起</a><a href="#三种保持条件">三种保持条件</a><a href="#把球面摊成地图">把球面摊成地图</a><a href="#选一个要优化的量">选一个要优化的量</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>拉回度量与主伸缩率</li><li>保角、保面积、等距三者不同</li><li>Dirichlet 能量与调和映射</li></ul><p>先修：<a href="C06.html">C06 黎曼度量、长度与体积</a></p></div></div>
 <p>在北纬 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>60</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">60^\circ</annotation></semantics></math> 画一条很短的东西向线段，再画一条同样长的南北向线段。把它们放到地图上，一张图让两条线都变成原来的两倍长，另一张让第一条变成两倍、第二条缩短一半。哪张地图适合读角度？哪张适合估面积？</p>
@@ -252,5 +256,6 @@ F(\varphi,\beta)=(\varphi,q(\beta)).</annotation></semantics></math></span></p>
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/map-stretch.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

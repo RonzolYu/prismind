@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 C08 课</small><h1>变分法与测地线</h1><p>从北极出发，沿大圆一直走，哪一刻会错过最短路？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#当未知量是整条曲线">当未知量是整条曲线</a><a href="#为什么球面上走大圆">为什么球面上走大圆</a><a href="#指数映射把速度送到终点">指数映射把速度送到终点</a><a href="#哪段最短怎样倒推初速度">哪段最短，怎样倒推初速度</a><a href="#最短路一定存在吗">最短路一定存在吗</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#为什么球面上走大圆">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#当未知量是整条曲线">当未知量是整条曲线</a><a href="#为什么球面上走大圆">为什么球面上走大圆</a><a href="#指数映射把速度送到终点">指数映射把速度送到终点</a><a href="#哪段最短怎样倒推初速度">哪段最短，怎样倒推初速度</a><a href="#最短路一定存在吗">最短路一定存在吗</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>把未知点换成未知曲线：Euler–Lagrange 方程</li><li>球面大圆、指数映射与对数映射</li><li>测地线只在局部最短；Hopf–Rinow 定理</li></ul><p>先修：<a href="C06.html">C06 黎曼度量、长度与体积</a></p></div></div>
 <p>从北极走到赤道，沿经线可以走四分之一圈。若朝相反方向出发，也能沿同一个大圆走四分之三圈到达。两条路在经过的每一点都沿着球面直行，为什么只有一条最短？</p>
@@ -187,5 +191,6 @@
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/sphere-exp.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

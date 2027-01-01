@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 D07 课</small><h1>Lax–Milgram 定理与 Poisson 方程</h1><p>在封闭的圆环上持续加热，哪里可以让多出来的热量离开？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#从方程到能量">从方程到能量</a><a href="#两个估计各管什么">两个估计各管什么</a><a href="#为什么一定有解">为什么一定有解</a><a href="#给-poisson-方程选空间">给 Poisson 方程选空间</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#为什么一定有解">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#从方程到能量">从方程到能量</a><a href="#两个估计各管什么">两个估计各管什么</a><a href="#为什么一定有解">为什么一定有解</a><a href="#给-poisson-方程选空间">给 Poisson 方程选空间</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>有界、强制两个条件各起什么作用</li><li>闭流形上：零均值数据，解差一个常数</li><li>Lax–Milgram 的证明思路</li></ul><p>先修：<a href="D02.html">D02 Sobolev 空间、紧嵌入与 Poincaré 不等式</a>、<a href="C07.html">C07 梯度、散度与 Laplace–Beltrami 算子</a></p></div></div>
 <p>两根首尾相接的细线制成两个相同的圆环。第一个圆环处处均匀供热，第二个圆环一半加热、一半等量冷却。假设没有别的散热途径，能否给每个圆环找到一个不随时间变化的温度分布？</p>
@@ -203,5 +207,6 @@ a(u,v)=(Tu)^Tv,\qquad F(v)=5v_1.</annotation></semantics></math></span></p>
 </main></div>
 <script src="assets/shell.js"></script>
 <script src="assets/lesson.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 E04 课</small><h1>勒让德多项式：<wbr>性质、<wbr>误差与求积</h1><p>三个采样点能把五次多项式积得一丝不差，为什么稍微挪动一个点就会失效？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#两端的值与导数">两端的值与导数</a><a href="#为什么只需要相邻三阶">为什么只需要相邻三阶</a><a href="#完备性与算子定义域">完备性与算子定义域</a><a href="#截断误差藏在哪些系数中">截断误差藏在哪些系数中</a><a href="#对照三条误差曲线">对照三条误差曲线</a><a href="#用零点选择积分节点">用零点选择积分节点</a><a href="#移动求积点">移动求积点</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#为什么只需要相邻三阶">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#两端的值与导数">两端的值与导数</a><a href="#为什么只需要相邻三阶">为什么只需要相邻三阶</a><a href="#完备性与算子定义域">完备性与算子定义域</a><a href="#截断误差藏在哪些系数中">截断误差藏在哪些系数中</a><a href="#对照三条误差曲线">对照三条误差曲线</a><a href="#用零点选择积分节点">用零点选择积分节点</a><a href="#移动求积点">移动求积点</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>三项递推、范数、完备性</li><li>正则性怎样决定截断速率</li><li>N 个 Gauss 点精确到 2N−1 次</li></ul><p>先修：<a href="E03.html">E03 勒让德多项式：定义与构造</a></p></div></div>
 <p>给定函数 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>，</span>想在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1,1]</annotation></semantics></math> 上把它写成一串勒让德多项式。先要知道每一项怎么计算，再决定在哪里截断。即使选好了截断阶数，系数里还有积分要做。有限次采样够用吗？</p>
@@ -262,5 +266,6 @@ P_0=1,\quad P_1=x.</annotation></semantics></math></span></p>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/gauss-moments.js"></script>
 <script src="assets/widgets/legendre-tail.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

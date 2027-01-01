@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 F04 课</small><h1>三维旋转与刚体变换</h1><p>车头匀速向左转，车身同时向前走，最后会偏到哪里？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#用三个数构造旋转">用三个数构造旋转</a><a href="#从矩阵倒推轴和角">从矩阵倒推轴和角</a><a href="#转动一个刚体">转动一个刚体</a><a href="#一边转一边平移">一边转一边平移</a><a href="#两个参考系里的速度">两个参考系里的速度</a><a href="#群指数何时给出测地线">群指数何时给出测地线</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#从矩阵倒推轴和角">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#用三个数构造旋转">用三个数构造旋转</a><a href="#从矩阵倒推轴和角">从矩阵倒推轴和角</a><a href="#转动一个刚体">转动一个刚体</a><a href="#一边转一边平移">一边转一边平移</a><a href="#两个参考系里的速度">两个参考系里的速度</a><a href="#群指数何时给出测地线">群指数何时给出测地线</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>Rodrigues 公式与小角、半周处理</li><li>平移与旋转相互耦合</li><li>群指数与黎曼指数何时一致</li></ul><p>先修：<a href="F03.html">F03 矩阵李群与李代数</a>、<a href="C08.html">C08 变分法与测地线</a></p></div></div>
 <p>一辆小车最初朝向世界坐标的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 轴。一秒内，它以恒定角速度左转 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>90</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">90^\circ</annotation></semantics></math>，</span>轮子也匀速向前滚了一米。若把这一米加到转弯前的位置，车停在 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math>。</span>若等车转完再加，车停在 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1)</annotation></semantics></math>。</span>实际行驶时，车头朝向每一刻都在变。</p>
@@ -248,5 +252,6 @@ v_{\mathrm{space}}=(2,0,0)^T.</annotation></semantics></math></span></p>
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/f-rigid-turn.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 B16 课</small><h1>共轭梯度法</h1><p>沿最陡方向反复折返，怎样借上一步的方向直接走到谷底？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#把解写成最低点">把解写成最低点</a><a href="#最速下降为什么折返">最速下降为什么折返</a><a href="#让新方向保住旧成果">让新方向保住旧成果</a><a href="#写出-cg-的循环">写出 CG 的循环</a><a href="#有限步与收敛界">有限步与收敛界</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#最速下降为什么折返">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#把解写成最低点">把解写成最低点</a><a href="#最速下降为什么折返">最速下降为什么折返</a><a href="#让新方向保住旧成果">让新方向保住旧成果</a><a href="#写出-cg-的循环">写出 CG 的循环</a><a href="#有限步与收敛界">有限步与收敛界</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>解方程等价于最小化能量</li><li>A-共轭方向与有限步终止</li><li>收敛界由 √κ 控制</li></ul><p>先修：<a href="B15.html">B15 定常迭代与 Krylov 子空间</a></p><p class="sample"><details class="prismCode"><summary>展开示例代码　matrix_lab.py</summary><pre><code>&quot;&quot;&quot;数林 B 类实验。Python 3.9+，只用标准库。在本文件所在目录运行
 python3 matrix_lab.py           运行全部小实验
@@ -479,5 +483,6 @@ p ← r
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/cg-path.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

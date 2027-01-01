@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 B06 课</small><h1>投影与最小二乘</h1><p>方程没有精确解时，哪一个点离目标最近？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#在列空间里找最近点">在列空间里找最近点</a><a href="#正规方程从哪里来">正规方程从哪里来</a><a href="#用-qr-算投影">用 QR 算投影</a><a href="#为什么慎用正规方程求解">为什么慎用正规方程求解</a><a href="#系数不唯一时选哪一个">系数不唯一时选哪一个</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#正规方程从哪里来">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#在列空间里找最近点">在列空间里找最近点</a><a href="#正规方程从哪里来">正规方程从哪里来</a><a href="#用-qr-算投影">用 QR 算投影</a><a href="#为什么慎用正规方程求解">为什么慎用正规方程求解</a><a href="#系数不唯一时选哪一个">系数不唯一时选哪一个</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>正规方程的几何来源</li><li>正规方程使条件数平方，因此优先用 QR 或 SVD</li><li>秩亏时的最小范数解</li></ul><p>先修：<a href="B02.html">B02 条件数、稳定性与残差</a></p></div></div>
 <p>同一段长度测了两次，记录是 3 和 1。若只用一个数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 报告测量结果，方程 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x=3</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math> 无法同时成立。把两次偏差的平方加起来，得到</p>
@@ -197,5 +201,6 @@ A^TAx_*=A^Tb.</annotation></semantics></math></span></p>
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/ls-project.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

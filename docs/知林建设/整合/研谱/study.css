@@ -1,0 +1,133 @@
+/* Shared by the original and ink editions. */
+#reading{overflow-wrap:anywhere;scroll-margin-top:12px}
+#reading :is(div,p,h2,details){scroll-margin-top:16px}
+#reading :is(button,summary,label,.actions a,#path a){cursor:pointer;min-height:44px}
+#reading :is(a,button,summary,input):focus-visible,#feedback:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+#reading button,.actions a,#path a{
+  font:600 15px/1.5 var(--sans);padding:9px 14px;color:var(--teal);background:var(--paper);
+  border:1px solid var(--control);border-radius:5px;display:inline-flex;align-items:center;justify-content:center
+}
+#reading button:hover:enabled,.actions a:hover,#path a:hover{border-color:var(--teal);background:var(--soft)}
+#reading button:is(.primary,[aria-pressed=true]):enabled{background:var(--teal);color:var(--paper);border-color:var(--teal)}
+#reading button:disabled{cursor:default;color:var(--mid);background:var(--page)}
+#reading summary{font:600 15px/1.65 var(--sans);padding:10px 0}
+#path,.switches,.actions,.legend,.stations{display:flex;align-items:center;flex-wrap:wrap}
+#path{justify-content:space-between;gap:10px 4px;padding:14px 0}
+#path a{background:none;border-color:transparent;padding-inline:6px}
+.switches{gap:6px}
+#path .switches{gap:0}
+#path button:first-child{border-radius:5px 0 0 5px}
+#path button:last-child{border-radius:0 5px 5px 0}
+#lesson>.switches button{flex:1}
+#lesson h1{margin:10px 0 8px}
+#lesson h2{margin:25px 0 14px;text-wrap:pretty}
+#task small{display:inline-block;vertical-align:3px;background:var(--soft);border:1px solid var(--line);color:var(--teal);
+  font:600 14px/1.55 var(--sans);padding:2px 8px;margin-right:10px}
+#choices{display:grid;gap:9px}
+#choices label{
+  display:grid;grid-template-columns:19px 19px 1fr;gap:10px;align-items:start;
+  padding:13px 16px;border:1px solid var(--control);border-radius:6px;
+  background:var(--paper);font:17px/1.68 var(--sans);color:var(--body);text-wrap:pretty
+}
+#choices input{width:18px;height:18px;accent-color:var(--teal);margin:5px 0 0;cursor:pointer}
+#choices b{color:var(--teal);font-variant-numeric:tabular-nums;text-align:center}
+#choices label:has(:checked){background:var(--soft);border-color:var(--teal);box-shadow:inset 3px 0 var(--teal)}
+#choices label:has(:disabled),#choices input:disabled{cursor:default}
+@media(hover:hover){#choices label:has(:enabled):hover{border-color:var(--teal)}}
+.actions{gap:10px 18px;margin-block:16px}
+#trace,.chart p,.bounds,#storage-alert,#ledger,#empty,#itinerary,.previous,.previous p{font:15px/1.75 var(--sans);color:var(--mid)}
+#feedback:empty{display:none}
+#feedback{background:var(--soft);border-inline-start:3px solid var(--edge);padding:16px 20px;font:16px/1.8 var(--sans)}
+#feedback h3{font:700 21px/1.6 var(--serif);margin:0;color:var(--ink)}
+#feedback strong,#feedback a,.pair strong,.assume strong,.chart strong{color:var(--teal)}
+#feedback ul,#ledger ul{list-style:none;margin:0;padding:0}
+#feedback li,#ledger li{padding:10px 0;text-wrap:pretty}
+.math{white-space:nowrap}
+#feedback li+li,#ledger li+li{border-top:1px solid var(--line)}
+#feedback p{font:600 16px/1.75 var(--sans)}
+#feedback a,#itinerary>a,.previous a,#recap>a,#recap li a{display:inline-block;padding:9px 0}
+#solution{margin-top:24px}
+#lesson #goal{margin:0 0 8px;font:15px/1.65 var(--sans)}
+#ledger{margin-top:20px;border-top:1px solid var(--line)}
+#ledger li a{padding-inline:4px}
+#ledger p{font-size:14px;margin-top:10px}
+.chapters a[hidden]{display:none}
+#empty{padding-block:12px}
+#itinerary,.previous{border-bottom:1px solid var(--line)}
+#itinerary{border-top:1px solid var(--line)}
+.previous p{padding-bottom:6px;color:var(--body)}
+.stations{gap:8px}
+.stations a{padding:9px 12px;border:1px solid var(--control)}
+.stations a[aria-current]{background:var(--teal);color:var(--paper)}
+#lesson .scene{margin-bottom:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair section,.chart,.assume{padding:16px 18px;background:var(--soft);border-top:2px solid var(--edge)}
+.pair p{margin-top:4px}
+.pair strong,.assume strong,.chart strong{font:600 15px/1.6 var(--sans)}
+.chart{padding-block:10px 14px;margin-top:12px;font:16px/1.7 var(--sans)}
+.chart section{padding-block:6px}
+.barline{display:grid;grid-template-columns:auto 1fr 8em;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+.barline>span:last-child{text-align:right}
+.no-data{color:var(--mid);font-size:14px}
+.bar,.bar i{display:block;height:10px}
+.bar{background:var(--line)}
+.bar i{background:var(--teal)}
+.chart p{margin-top:6px}
+.survey-counts{
+  display:grid;grid-template-columns:1fr 150px 1fr;align-items:center;gap:20px;
+  background:var(--soft);padding:18px 20px;border-inline-start:3px solid var(--edge);margin:16px 0 0;
+  font:16px/1.8 var(--sans);font-variant-numeric:tabular-nums
+}
+#sample #case.counts{display:grid;gap:4px;margin:0;padding:0;border:none}
+#sample .counts span{display:flex;justify-content:space-between;align-items:center;padding:3px 0;gap:6px}
+.counts span+span{border-top:1px solid var(--line)}
+.counts strong{padding-inline:5px}
+.ring{outline:2px solid var(--teal);border-radius:50%}
+.grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.dot{display:inline-block;aspect-ratio:1;background:transparent;border:1px solid var(--teal)}
+.dot.未知{background:repeating-linear-gradient(135deg,var(--mid) 0 1px,transparent 1px 4px);border-color:var(--mid)}
+.dot.支持,.mode-2 .未知{background:var(--teal);border-radius:50%}
+.mode-1 .未知{background:transparent;border-style:dashed}
+.mode-2 .未知{box-shadow:inset 0 0 0 1px var(--soft)}
+.mode-0.highlight .未知,.mode-0.highlight .legend div:last-child{outline:1px solid var(--ink);outline-offset:1px}
+.legend{align-items:flex-start;flex-direction:column;gap:6px;font-size:15px}
+.legend .dot{width:13px;vertical-align:-1px;margin-right:7px}
+.assume{background:var(--paper);border:1px solid var(--line)}
+.assume .switches,.assume p{margin-block:8px}
+.assume p{font:17px/1.75 var(--sans)}
+.bounds{border-top:1px solid var(--line);padding-top:8px}
+.bounds,.assume p,.pair p,.scene{text-wrap:pretty}
+html[data-ink] #reading :is(button,label,a){border-radius:0}
+@media(max-width:1060px){
+  .survey-counts{grid-template-columns:1fr 135px;gap:12px 18px;padding:14px 16px}
+  .legend{grid-column:1/-1;flex-direction:row;justify-content:space-between}
+}
+@media(max-width:600px){
+  #lesson h1{font-size:29px;margin-top:12px}
+  #lesson h2{font-size:20px;margin:20px 0 12px}
+  #path{padding:10px 0}
+  #reading button,#path a,.actions a{font-size:14px;padding:8px 10px}
+  #choices label{padding:11px 12px;gap:7px;font-size:16px}
+  #choices input{margin-top:4px}
+  #feedback,.pair section,.assume,.chart{padding:12px}
+  .pair{grid-template-columns:1fr;gap:10px}
+  .survey-counts{grid-template-columns:1fr min(36vw,136px);gap:10px 14px;padding:12px;margin-top:12px}
+  .grid100{gap:2px}
+  .legend{font-size:14px}
+  .legend .dot{width:10px;margin-right:4px}
+  .compare button{flex:1 1 40%}
+  .barline{font-size:15px;grid-template-columns:auto minmax(24px,1fr) 7em;gap:7px}
+  .assume button{flex:1}
+}
+@media(max-width:365px){
+  #reading button,#path a{padding-inline:6px}
+  .survey-counts{font-size:14px;padding:9px;gap:9px}
+  #sample .counts span{gap:2px}
+  .legend{gap:4px}
+  .counts strong{padding-inline:2px}
+  .actions{gap:8px}
+  #trace{font-size:14px}
+  .assume{padding:9px}
+  #lesson>.switches button{padding-inline:2px}
+}
+@media print{#path,.actions,#ledger,.switches{display:none}#feedback,#choices label,#sample{break-inside:avoid}}

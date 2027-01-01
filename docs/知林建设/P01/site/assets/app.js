@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-const {lessons,modules,books,connections,entry,title} = window.P01;
+const {lessons,modules,books,connections,entry,title,practice} = window.P01;
 const $ = (sel,root=document)=>root.querySelector(sel);
 const $$ = (sel,root=document)=>[...root.querySelectorAll(sel)];
 const dict = Object.fromEntries(lessons.map(l=>[l.id,l]));
@@ -8,6 +8,18 @@ const mods = Object.fromEntries(modules.map(m=>[m.id,m]));
 const ids = lessons.map(l=>l.id), app = $('#app');
 const key = 'zhilin.p01.study.v1';
 let done = new Set(), memoryOnly=false, current='', last='', focusTab='', termState={module:'',type:'',text:''};
+let attempts={}, exploration={swapped:false,active:'point',sample:0},writable=true;
+const prompts=Object.fromEntries(lessons.flatMap(l=>[
+  [l.id,l.check],...(practice.stages[l.id]||[]).map((q,i)=>[l.id+'-'+(i+1),q])
+]));
+function validAnswers(data){
+  const records={};
+  for(const [k,v] of Object.entries(data||{})){
+    if(!Object.hasOwn(prompts,k)||!v||![v.first,v.last].every(i=>Number.isInteger(i)&&i>=0&&i<prompts[k].options.length))continue;
+    records[k]={first:v.first,last:v.last,retry:v.retry===true};
+  }
+  return records;
+}
 const esc = x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mathMemo=new Map();
 function fmt(text){
@@ -43,11 +55,24 @@ function read(){
     const obj=JSON.parse(localStorage.getItem(key)||'{}');
     done=new Set(ids.filter(i=>Array.isArray(obj.done)&&obj.done.includes(i)));
     last=ids.includes(obj.last)?obj.last:'';
-  }catch{memoryOnly=true}
+    attempts=validAnswers(obj.attempts);
+    const view=obj.exploration;
+    if(view&&['point','fixed'].includes(view.active)&&[0,1,2].includes(view.sample))
+      exploration={swapped:!!view.swapped,active:view.active,sample:view.sample};
+    writable=true;
+  }catch{memoryOnly=true;writable=false}
 }
-function persist(){
+function persist(changed){
+  if(!writable)return;
   try{
-    localStorage.setItem(key,JSON.stringify({done:[...done],last}));
+    const prev=JSON.parse(localStorage.getItem(key)||'{}');
+    const latest=validAnswers(prev.attempts);
+    if(changed&&attempts[changed]){
+      const record=attempts[changed];
+      latest[changed]={...record,first:latest[changed]?.first??record.first};
+    }
+    attempts={...attempts,...latest};
+    localStorage.setItem(key,JSON.stringify({...prev,done:[...done],last,attempts,exploration}));
     memoryOnly=false;
   }catch{memoryOnly=true}
 }
@@ -56,6 +81,14 @@ function toast(s){
   const el=$('#toast');el.textContent=s;el.classList.add('visible');
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),3400);
 }
+function review(){
+  const missed=Object.keys(prompts).filter(id=>attempts[id]&&attempts[id].last!==prompts[id].answer);
+  if(!missed.length)return '';
+  return `<details class="review"><summary>待订正 · ${missed.length} 题</summary>${arr(missed,key=>{
+    const [code,part]=key.split('-');
+    return chref(code+'/quiz-'+(part||'check'),code+' · '+fmt(dict[code].title)+'　'+(part?'练习 '+part:'随堂自测')+' →');
+  })}</details>`;
+}
 function home(){
   const resume=last&&!done.has(last)?last:next(ids), complete=done.size===ids.length;
   const label=complete?'从头复习':(done.size||last?'继续学习 · '+resume:'从 A01 开始');
@@ -63,7 +96,7 @@ function home(){
     <h1>${title}</h1><p>从写出第一个严谨的证明，到读懂偏微分方程中的误差估计。</p>
     <div class="group">${chref(resume,label+'　→','primary')}${chref('entry','入口自测','outline')}</div>`)+
     `<div class="between rowtitle"><h2>学习路线</h2>${meter()}${manage}</div>
-    <div class="cards">${arr(modules,m=>{
+    ${review()}<div class="cards">${arr(modules,m=>{
       const n=count(m.lessons),id=next(m.lessons);
       return `<section class="card"><div class="between"><div class="eyebrow">模块 ${m.id}<span> / </span>${m.id==='F'?'研究衔接':'10 课'}</div><span class="glyph">${m.glyph}</span></div>
       <h2>${chref('catalog/'+m.id,m.title)}</h2><p>${m.intro}</p>${meter(m.lessons)}
@@ -99,30 +132,123 @@ function updateTerms(){
   $('#results').innerHTML=`<p class="hint" aria-live="polite">${list.length} 条结果</p><div class="term-list">${arr(list,t=>
     `<a class="term-item" href="#${t.id}/${t.part}"><div>${tag(t.type)} <b>${fmt(t.name)}</b></div><p>${fmt(t.text)}</p><small>${t.id}　${fmt(dict[t.id].title)} ↗</small></a>`)}</div>`;
 }
+const choiceId=index=>index==='check'?current:current+'-'+index;
+function sentence(parts){
+  return `<div class="quantified">${arr(parts,(s,i)=>`<span data-clause="${i}">${fmt(s)}</span>`)}</div>`;
+}
 function quiz(q,index){
-  return `<div class="quiz sheet" data-quiz="${index}">
-  <b>${index==='check'?'随堂自测':Number(index)+1+' / '+entry.length}</b>
-  <p>${fmt(q.prompt)}</p><div class="options">${arr(q.options,(a,i)=>`<button data-do="answer" data-index="${i}"><i>${'ABC'[i]}</i><span>${fmt(a)}</span></button>`)}</div>
+  const stage=!!q.sentence,local=stage||index==='check';
+  const label=stage?'选择判断':local?'随堂自测':Number(index)+1+' / '+entry.length;
+  const clause=stage?q.sentence:local&&current==='A03'?
+    [String.raw`$\forall x>0$`,String.raw`$\exists n\in\mathbb{N}_+$`,'$1/n<x$']:null;
+  return `<div class="${stage?'decision':'quiz sheet'}" data-quiz="${index}" ${local?'id="quiz-'+index+'"':''}>
+  <b>${label} · 单选</b>
+  ${clause?sentence(clause):''}<p>${fmt(q.prompt)}</p>
+  <div class="options">${arr(q.options,(a,i)=>`<button data-do="answer" data-index="${i}"><i>${'ABC'[i]}</i><span class="optionLabel">${fmt(a)}</span></button>`)}</div>
   <div class="why" aria-live="polite" hidden></div></div>`;
 }
 function entryPage(){
-  return wrap(heading('起点判断　/　5 题','入口自测','先在纸上写下理由，再选出答案。完成五题后，根据首次作答推荐起点。')+
+  return wrap(heading('起点判断　/　5 题','入口自测','点选答案即可。完成五题后，根据首次作答推荐起点。')+
    `<p class="hint">五道题用于选择学习起点，不影响已学进度。</p>${arr(entry,quiz)}<div id="advice" role="status"></div>`,'listing');
 }
-function answer(btn){
-  const box=btn.closest('.quiz'), n=box.dataset.quiz, q=n==='check'?dict[current].check:entry[+n];
-  const yes=+btn.dataset.index===q.answer;
+function revealAnswer(box,selected){
+  const n=box.dataset.quiz, id=current?choiceId(n):'entry'+n;
+  const q=current?prompts[id]:entry[+n],yes=selected===q.answer,letter='ABC'[selected];
   box.dataset.correct=String(yes);
-  $$('.options button',box).forEach((b,i)=>{b.disabled=true;b.className=i===q.answer?'right':b===btn?'wrong':''});
+  $$('.options button',box).forEach((b,i)=>{
+    b.disabled=true;b.className=i===q.answer?'right':i===selected?'wrong':'';
+    b.setAttribute('aria-pressed',String(i===selected));
+  });
+  const highlight=q.focus?.[selected]??[1,1,2][selected];
+  $$('[data-clause]',box).forEach((el,i)=>el.classList.toggle('confused',!yes&&i===highlight));
   const why=$('.why',box);why.hidden=false;
-  why.innerHTML=`<b>${yes?'回答正确':'再想一步'} · 正确选项 ${'ABC'[q.answer]}</b><p>${fmt(q.explanation)}</p>${n==='check'?'<button class="text-btn" data-do="retry">重新作答</button>':link(q.lesson)}`;
-  if(n!=='check'&&$$('.quiz[data-correct]').length===entry.length){
+  const specific=q.hints?.[selected]||practice.errors[id]?.[letter];
+  const text=specific?`<p>${fmt(specific)}</p>`:'';
+  const analysis=q.explanation?(yes?`<p>${fmt(q.explanation)}</p>`:
+    detail('核对完整理由',`<p>${fmt(q.explanation)}</p>`,'reason')):'';
+  const first=current?'　首次 '+'ABC'[attempts[id].first]:'';
+  why.innerHTML=`<b>${yes?'答对了':'误选 '+letter} · 正确选项 ${'ABC'[q.answer]}</b><small>${first}</small>
+    ${text}${analysis}
+    ${current?'<button class="text-btn" data-do="retry">重新作答</button>':link(q.lesson)}`;
+  if(q.sentence)box.closest('.problem').querySelector('.solution').hidden=false;
+}
+function restoreAnswers(){
+  for(const box of $$('#practice [data-quiz]')){
+    const record=attempts[choiceId(box.dataset.quiz)];
+    if(record&&!record.retry)revealAnswer(box,record.last);
+  }
+  syncSolutions();
+}
+function syncSolutions(){
+  const btn=$('[data-do="reveal"]');
+  if(!btn)return;
+  const ready=$$('.solution:not([hidden])');
+  btn.disabled=!ready.length;
+  const label=ready.length===3?'全部':'已答题';
+  btn.textContent=ready.length?(ready.some(el=>!el.open)?'展开':'收起')+label+'解答':'作答后看解答';
+}
+function retry(btn){
+  const box=btn.closest('[data-quiz]'), n=box.dataset.quiz, id=choiceId(n);
+  attempts[id]={...attempts[id],retry:true};persist(id);
+  const sol=box.closest('.problem')?.querySelector('.solution');
+  if(sol){sol.open=false;sol.hidden=true}
+  box.outerHTML=quiz(prompts[id],n);syncSolutions();
+  const replacement=$('#quiz-'+n);
+  replacement.scrollIntoView({block:'start'});$('button',replacement).focus({preventScroll:true});
+}
+function answer(btn){
+  const box=btn.closest('[data-quiz]'),index=box.dataset.quiz,selected=+btn.dataset.index;
+  if(current){
+    const id=choiceId(index);
+    attempts[id]={first:attempts[id]?.first??selected,last:selected,retry:false};
+    persist(id);
+  }
+  revealAnswer(box,selected);syncSolutions();
+  const panel=$('.why',box);
+  if(panel.getBoundingClientRect().bottom>innerHeight)panel.scrollIntoView({block:'nearest'});
+  if(!current&&$$('.quiz[data-correct]').length===entry.length){
     const misses=$$('.quiz[data-correct="false"]').map(b=>+b.dataset.quiz);
     const start=misses.length?misses[0]<2?'A01':'C01':'D01';
     $('#advice').innerHTML=`<h2>答对 ${5-misses.length} / 5 题</h2><p>${misses.length?'建议先复习 '+groupLinks(misses.map(i=>entry[i].lesson)):'若能独立给出证明，可直接学习测度论。'}</p><div class="group">${chref(start,'从 '+start+' 开始 →','primary')}<button class="outline" data-do="again">重做自测</button></div>`;
   }
 }
 
+// Read from left to right. Only the parameters already bound can be used for a witness.
+const samples=[2,0.4,0.02];
+function comparison(){
+  const {active,swapped,sample}=exploration,x=samples[sample];
+  const panel=point=>{
+    const name=point?'point':'fixed',on=active===name;
+    const forall=`<span class="forall ${on&&point?'known':''}">∀ x &gt; 0</span>`;
+    const exists=`<button data-do="witness" data-kind="${name}" aria-pressed="${on}" aria-label="查看${point?'逐个选择':'统一选择'}中存在量词可用的参数">∃ h &gt; 0</button>`;
+    return `<div class="orderCase ${on?'active':''}">
+      <b>${point?'逐个选择':'统一选择'}</b>
+      <div class="formulaRow">${point?forall+exists:exists+forall}<span>h &lt; x</span></div>
+      <div class="caseText">${point?'先给 x，再选 h。':'先选 h，再检查每个 x。'}</div>
+    </div>`;
+  };
+  const point=active==='point';
+  return `<div class="between"><b>哪一步能用 x？</b><button class="outline" data-do="swap">${swapped?'先看逐个选择':'先看统一选择'} ⇄</button></div>
+    <p class="hint">点选任一式中的 ∃，查看选 h 时已知的参数。</p>
+    <div class="orderPair">${panel(!swapped)}${panel(swapped)}</div>
+    <div class="sampleRow"><span>${point?'给定 x':'先定 h'}</span>${arr(samples,(v,i)=>`<button data-do="sample" data-index="${i}" aria-pressed="${i===sample}">${v}</button>`)}</div>
+    <div class="caseNote" role="status">${point?
+      `<b>可依赖 x。</b>给定 x = ${x}，取 h = x/2 = ${x/2}，满足 0 &lt; h &lt; x。`:
+      `<b>不能依赖 x。</b>先定 h = ${x}，再取 x = ${x}，就有 h = x，严格小于不成立。`}</div>
+    <div class="group"><a href="#A03/result">核对定理</a><a href="#A03/practice">试选下一步 →</a></div>`;
+}
+function explore(button){
+  const kind=button.dataset.do,box=$('#compare');
+  if(kind==='swap'||kind==='startCompare'){
+    exploration.swapped=!exploration.swapped;
+    exploration.active=exploration.swapped?'fixed':'point';
+  }else if(kind==='witness')exploration.active=button.dataset.kind;
+  else exploration.sample=+button.dataset.index;
+  box.innerHTML=comparison();persist();
+  const target=kind==='sample'?'[data-do=sample][aria-pressed=true]':kind==='witness'?'[data-do=witness][aria-pressed=true]':'[data-do=swap]';
+  $(target,box).focus({preventScroll:true});
+  if(kind==='startCompare')box.scrollIntoView({block:'start'});
+}
 const tabs={start:'目标与先修',theory:'概念与推导',result:'定理与证明',examples:'例题与辨误',practice:'分层练习',source:'关联与延伸'};
 function side(l){
   return `<button id="shade" data-do="drawer" aria-label="收起侧栏"></button><aside>
@@ -145,9 +271,11 @@ function lessonPage(l){
    <div class="between crumbs"><button id="showSide" data-do="drawer" aria-expanded="false">☰　目录</button>
      <span>${chref('catalog/'+m.id,m.id+'　'+m.title)}　 /　 ${l.id}</span>
      <div class="group">${prev?chref(prev,'← 上一课'):''}${following?chref(following,'下一课 →'):''}</div></div>
-   ${mast(m.glyph,`<small>${l.id}　 /　 ${l.track}　·　核心问题</small><h1>${fmt(l.title)}</h1><p>${fmt(l.question)}</p>`)}
+   ${mast(m.glyph,`<small>数学分析 · P01 / ${l.id}　·　${l.track}</small><h1>${fmt(l.title)}</h1><p>${fmt(l.question)}</p>
+   ${l.id==='A03'?'<button class="outline compareLaunch" data-do="startCompare" aria-controls="compare">交换量词 ⇄</button>':''}`)}
    <nav class="tabs" aria-label="本课章节">${arr(Object.entries(tabs),([k,v])=>chref(l.id+'/'+k,v))}</nav>
    <article>
+   ${l.id==='A03'?`<div class="sheet" id="compare">${comparison()}</div>`:''}
    <section id="start"><h2>学习目标</h2><p>${fmt(l.goal)}</p>
    <div class="prior"><b>先修知识</b><div>${fmt(l.prior)}${l.requires.length?`<div>${groupLinks(l.requires)}</div>`:''}</div></div>
 </section>
@@ -161,8 +289,13 @@ function lessonPage(l){
    ${arr(l.examples,(e,i)=>`<div class="example"><b>例 ${i+1}　${fmt(e.problem)}</b><p>${fmt(e.solution)}</p></div>`)}
    <div class="care"><b>易错点与反例</b><p>${fmt(l.warning)}</p></div></section>
    <section id="practice"><div class="between"><h2>分层练习</h2><button class="text-btn" data-do="reveal">展开全部解答</button></div>
+   <p class="hint">${practice.stages[l.id]?'随堂自测和三道分层题都只需点选。选后可展开原题的完整解答。':'随堂自测只需点选。下方三道原题及推导可按需对照阅读。'}</p>
    ${quiz(l.check,'check')}
-   ${arr(l.exercises,(e,i)=>`<div class="sheet problem">${tag(e.level)}　<b>练习 ${i+1}</b><p>${fmt(e.problem)}</p>${detail('完整解答',`<p>${fmt(e.solution)}</p>`,'solution')}</div>`)}</section>
+   ${arr(l.exercises,(e,i)=>{
+     const q=practice.stages[l.id]?.[i];
+     return `<div class="sheet problem">${tag(e.level)}　<b>${q?'练习':'原题'} ${i+1}</b><p>${fmt(e.problem)}</p>${q?quiz(q,i+1):''}
+       <details class="solution" ${q?'hidden':''}><summary>完整解答</summary><p>${fmt(e.solution)}</p></details></div>`;
+   })}</section>
    <section id="source"><h2>关联与延伸</h2>
    <h3>关联数林课程</h3>${arr(l.related,mmCard)}
    <h3>推荐后续学习</h3><p>${fmt(l.recommendation)}</p>${groupLinks(l.next)}</section>
@@ -209,10 +342,10 @@ function openSearch(){
   $('#lookup').showModal();$('#query').value='';search();$('#query').focus();
 }
 function showProgress(){
-  $('#record').innerHTML=`<p>已完成 ${count(ids)} 课${memoryOnly?'。浏览器禁用了本地保存，请及时导出进度。':''}</p>${arr(modules,m=>`<div class="between"><small>${m.id}　${m.title}</small>${meter(m.lessons)}</div>`)}`;
+  $('#record').innerHTML=`<p>已完成 ${count(ids)} 课 · 自测已答 ${Object.keys(attempts).length} 题${memoryOnly?'。浏览器禁用了本地保存，请及时导出进度。':''}</p>${review()}${arr(modules,m=>`<div class="between"><small>${m.id}　${m.title}</small>${meter(m.lessons)}</div>`)}`;
 }
 function backup(){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({project:'P01',version:1,done:[...done],last})],{type:'application/json'}));
+  const url=URL.createObjectURL(new Blob([JSON.stringify({project:'P01',version:1,done:[...done],last,attempts})],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='P01-progress.json';a.click();
   setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
@@ -223,9 +356,10 @@ $('#import').addEventListener('change',async e=>{
     const obj=JSON.parse(await file.text());
     if(obj.project!=='P01'||obj.version!==1||!Array.isArray(obj.done)||obj.done.some(id=>!ids.includes(id)))throw Error();
     const n=done.size;obj.done.forEach(id=>done.add(id));if(ids.includes(obj.last))last=obj.last;
+    attempts={...validAnswers(obj.attempts),...attempts};
     persist();showProgress();
     $('#feedback').textContent=`已合并，新增 ${done.size-n} 课。`;
-    if(current)showDone();else if(['','home','catalog'].includes(location.hash.slice(1).split('/')[0]))render();
+    if(current){showDone();restoreAnswers()}else if(['','home','catalog'].includes(location.hash.slice(1).split('/')[0]))render();
   }catch{$('#feedback').textContent='导入失败，请选择本课程导出的进度文件。'}
   e.target.value='';
 });
@@ -247,6 +381,25 @@ function jump(part){
   const dest=document.getElementById(part);
   if(dest)dest.scrollIntoView({block:'start'});
   syncTabs();
+}
+// Remember which proofs and answers were expanded before leaving a lesson.
+// Keep this view state local to the current history entry, independent of progress.
+function viewDetails(){
+  return $$('#main .proof,#main .solution,#main .related details,#main .review');
+}
+function rememberPosition(){
+  const position={hash:location.hash,y:scrollY,open:viewDetails().map(el=>el.open)};
+  try{history.replaceState({...history.state,p01View:position},'')}catch{}
+  return position;
+}
+function restorePosition(position,scroll=true){
+  if(!position||position.hash!==location.hash||!Array.isArray(position.open))return;
+  viewDetails().forEach((el,i)=>{el.open=!!position.open[i]&&!el.hidden});
+  if(scroll&&Number.isFinite(position.y)){
+    document.fonts.ready.then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(position.hash===location.hash){window.scrollTo(0,position.y);syncTabs()}
+    })));
+  }
 }
 function syncTabs(){
   if(!current)return;
@@ -271,7 +424,7 @@ function render(){
   const section=id?'catalog':page||'home';
   $$('.main-nav a').forEach(a=>a.hash==='#'+section?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(id){
-    last=id;persist();app.innerHTML=lessonPage(dict[id]);showDone();
+    last=id;persist();app.innerHTML=lessonPage(dict[id]);showDone();restoreAnswers();
     const row=$('.navrow[aria-current]'), nav=$('#sidenav');
     nav.scrollTop=row.offsetTop-nav.clientHeight/2;
   }else if(page==='terms'){
@@ -288,6 +441,7 @@ function render(){
 document.addEventListener('click',e=>{
   const a=e.target.closest('a');
   if(a&&a.getAttribute('href')?.startsWith('#')){
+    if(a.hash!=='#main'&&a.hash!==location.hash)rememberPosition();
     $('dialog[open]')?.close();drawer(false);menu(false);
     if(a.hash==='#main'){e.preventDefault();$('#main').focus();return}
     if(a.hash===location.hash){e.preventDefault();render()}
@@ -307,19 +461,21 @@ document.addEventListener('click',e=>{
     case 'menu':menu(!document.body.classList.contains('menu'));break;
     case 'answer':answer(b);break;
     case 'again':render();break;
-    case 'retry':b.closest('.quiz').outerHTML=quiz(dict[current].check,'check');break;
+    case 'retry':retry(b);break;
+    case 'swap':case 'startCompare':case 'witness':case 'sample':explore(b);break;
     case 'done':
       if(done.has(current))done.delete(current);else done.add(current);
       persist();showDone();toast(memoryOnly?'仅保存在本次页面，离开前请导出进度。':done.has(current)?current+' 已学完，进度已保存':'已取消完成标记');break;
     case 'reveal':{
-      const open=!!$('.solution:not([open])');
-      $$('.solution').forEach(d=>d.open=open);
+      const ready=$$('.solution:not([hidden])');
+      const open=ready.some(el=>!el.open);
+      ready.forEach(d=>d.open=open);
       break;
     }
   }
 });
 document.addEventListener('toggle',e=>{
-  if(e.target.matches('details.solution')&&current)$('[data-do="reveal"]').textContent=$('.solution:not([open])')?'展开全部解答':'收起全部解答';
+  if(e.target.matches('details.solution')&&current)syncSolutions();
 },true);
 $('#query').addEventListener('input',search);
 app.addEventListener('input',e=>{
@@ -333,7 +489,11 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('storage',e=>{if(e.key===key){read();if(current)showDone();else if(!location.hash||location.hash==='#home')render()}});
 window.addEventListener('scroll',syncTabs,{passive:true});
-window.addEventListener('hashchange',render);
+window.addEventListener('hashchange',()=>{render();restorePosition(history.state?.p01View)});
+window.addEventListener('pagehide',()=>{
+  const state=rememberPosition();
+  try{sessionStorage.setItem(key+'.folds',JSON.stringify(state))}catch{}
+});
 // Only long runs need an independent horizontal scrollbar on a narrow device.
 let pending=0;
 function fitEquations(){
@@ -358,4 +518,10 @@ window.addEventListener('resize',fitEquations);
 document.addEventListener('toggle',fitEquations,true);
 document.fonts.addEventListener('loadingdone',fitEquations);
 history.scrollRestoration='manual';read();render();
+try{
+  const saved=JSON.parse(sessionStorage.getItem(key+'.folds'));
+  sessionStorage.removeItem(key+'.folds');
+  // Cross-book pixel restoration runs once in math-path.js.
+  restorePosition(saved,false);
+}catch{}
 })();

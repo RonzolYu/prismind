@@ -344,22 +344,55 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
   const link=(label,url,o,cls="textBtn")=>external(node("a",cls,label),url,o);
   const spectra=PORTAL.spectra.map(([name,en,desc,ids,group])=>{
     const members=ids.map(id=>byId.get(id));
-    return {type:"series",name,en,desc,members,group,primary:members[0],size:members.reduce((a,v)=>a+v.rows.length,0)};
+    return {type:"series",name,en,desc,members,group,primary:members[0],size:members.reduce((a,v)=>a+(v.plan?0:v.rows.length),0)};
   });
+  // A named local entry keeps project-level URLs and course progress intact.
+  const devShelf=spectra.find(item=>item.en==="DevScore");
+  if(devShelf)byId.set("devscore",devShelf);
+  const labretto=spectra.find(item=>item.en==="Labretto");
+  if(labretto)byId.set("labretto",labretto);
+  function volumeCount(item){
+    const plan=item.members.reduce((n,s)=>n+(s.plan?s.rows.length:0),0);
+    return [item.size?item.size+" 课":"",plan?plan+" 条规划":""].filter(Boolean).join(" · ");
+  }
   function series(item){
     const list=node("div","collection");
     for(const s of item.members){
       const cell=node("div","subvolume");
       const pic=svg("spec-"+s.id);
       const details=node("div","info");
-      const name=s.id==="shu"?"数学与计算基础":s.name;
-      details.append(button(name,()=>open(s),"volumeName"),muted(s.desc));
+      const name=s.plan?"研究方法与写作":s.name.replace(/^.谱 · /u,"");
+      details.append(button(name,()=>open(s),"volumeName"),muted(s.plan?"从提出问题、设计研究到写作与发表。":s.desc));
       const actions=node("div","actions");
-      actions.append(bookmark(s),button(s.rows.length+" 课目录",()=>open(s),"minor"),link("进入学习 ↗",s.site,s,"go"));
+      if(s.plan)actions.append(bookmark(s),button(s.rows.length+" 条规划",()=>open(s),"minor"),link("研究方法手册 ↗",s.outline,s,"go"));
+      else actions.append(bookmark(s),button(s.rows.length+" 课目录",()=>open(s),"minor"),link("进入学习 ↗",s.site,s,"go"));
       cell.append(pic,details,actions);
       list.append(cell);
     }
     body.append(list);
+    if(item.en==="Labretto"){
+      subhead("专题学习路线");
+      for(const p of topics.filter(x=>x.id.startsWith("research-"))){
+        body.append(detailLine(button(p.title,()=>open(p)),muted(p.steps.length+" 步"),p.summary));
+      }
+      const guide=byId.get("P30");
+      if(guide)foot.append(link("项目条件对照 ↗",guide.site+"#compare",guide,"go"));
+    }
+    if(item.en==="DevScore"){
+      const devPaths=topics.filter(p=>p.id.startsWith("dev-"));
+      if(devPaths.length){
+        subhead("专题学习路线");
+        for(const p of devPaths){
+          const el=button(p.title,()=>open(p));
+          el.dataset.devPath=p.id;
+          body.append(detailLine(el,muted(p.steps.length+" 步"),p.summary));
+        }
+      }
+      const intro=byId.get("zhi");
+      if(intro)foot.append(button("码谱基础",()=>open(intro),"minor"));
+      const project=byId.get("P26");
+      if(project)foot.append(link("知谱小站 · 实验与源码 ↗",project.site+"#lab",project,"go"));
+    }
   }
   function badge(o,text) {
     const el=node("span","badge",text);
@@ -554,7 +587,7 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
       const o=st.item;
       const btn=button('',()=>open(o),'waypoint');
       const desc=node('div');
-      desc.append(node('small','',o.s?meta(o.s.spectrum||o.s.name,o.code,o.plan?'大纲':''):'讲义 · '+o.id),
+      desc.append(node('small','',o.s?meta(o.s.spectrum||o.s.name,o.s.english==='DevScore'?o.school:'',o.code,o.plan?'大纲':''):'讲义 · '+o.id),
         node('strong','',o.title));
       if(st.hint)desc.append(node('span','',st.hint));
       btn.append(node('em','',trailNo(i)),desc,svg('right'));steps.append(btn);
@@ -762,7 +795,7 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
       $('#kinds').replaceChildren(...tabs);
       if(!count)setEmpty('没有找到匹配的内容',total?'试试搜索其他类型。':'请检查课号，或尝试更短的关键词。',total?'查看全部类型':'清空搜索',()=>runQuery(total?query.value:''));
     }
-    $('#status').textContent=home?'四个领域，十一谱':'显示 '+count+' 条结果';
+    $('#status').textContent=home?families.length+' 个领域，'+spectra.length+' 谱':'显示 '+count+' 条结果';
   }
   function syncHash(push=false){
     const hash=activeTab==='all'?'#home':activeTab==='topics'?'#routes/'+encodeURIComponent(routeId):'#'+activeTab;
@@ -822,13 +855,29 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
   }
   function lesson(o) {
     if (o.plan) {
-      body.append(muted(meta(o.module,o.minutes+" 分钟","规划阶段")),node("p","task",o.question));
+      const question=node("p","task",o.question);
+      question.style.textWrap="balance";
+      body.append(muted(meta(o.module,o.minutes+" 分钟","规划阶段")),question);
       const info=node("dl","about");
-      for(const [label,text] of [["学习目标",o.objectives.join(" / ")],["案例",o.case],["推导",o.formula],
-           ["实践任务",o.task],["练习",o.exercise],["参考解答",o.answer],["通过标准",o.criteria]]){
-        if(text) info.append(node("dt","",label),node("dd","",text));
+      for(const [label,text] of [["案例",o.case],["选择题",o.task]]){
+        const desc=node("dd","",text);
+        desc.style.textWrap="balance";
+        if(o.code==="C06" && label==="案例"){
+          desc.replaceChildren(...text.split(/(?<=，)/).map(part=>{
+            const count=node("span","",part);
+            count.style.whiteSpace="nowrap";
+            return count;
+          }));
+        }
+        info.append(node("dt","",label),desc);
       }
-      body.append(info);
+      const reference=node("details"), notes=node("dl","about");
+      for(const [label,text] of [["学习目标",o.objectives.join(" / ")],["推导",o.formula],
+           ["追问",o.exercise],["参考解答",o.answer],["通过标准",o.criteria]]){
+        if(text) notes.append(node("dt","",label),node("dd","",text));
+      }
+      reference.append(node("summary","","查阅推导、解答与通过标准"),notes);
+      body.append(info,muted("打开下方「研谱手册」即可点选作答，查看每项理由。"),reference);
       foot.append(button("查看模块大纲",()=>open(o.s,o.code),"go"),link("研谱手册 ↗",o.s.outline+"#"+o.code,o,"minor"));
     } else {
       if (o.school==="yu" && stack.at(-2)?.o.type!=="language") foot.append(button(languageOf(o)+"目录",()=>open(languages.get(languageOf(o))),"minor"));
@@ -860,6 +909,22 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
     cross(o);
   }
   function school(s,target) {
+    if(s.id==="P27"){
+      const paths=node("div","keywords");
+      for(const route of topics.filter(r=>r.id.startsWith("world-") && r.steps.some(v=>v.school==="P27"))){
+        const jump=button(route.title,()=>open(route),"minor");
+        jump.dataset.studyRoute=route.id;
+        paths.append(jump);
+      }
+      if(paths.childNodes.length){subhead("专题学习路线");body.append(paths)}
+    }
+    if(devShelf && s.id==="zhi"){
+      const jump=button("程谱 · 软件开发与工程实践　→",()=>open(devShelf),"minor");
+      jump.dataset.devscore="open";
+      body.append(detailLine(jump,null,"操作系统、前端、后端和软件工程，共 "+devShelf.size+" 讲。"));
+    }
+    if(devShelf && devShelf.members.includes(s) && stack.at(-2)?.o?.en!=="DevScore")
+      body.append(button("查看程谱四册与学习路线",()=>open(devShelf),"minor"));
     if(s.id==="yu")return languagePicker();
     if (!s.plan) {
       let last="";
@@ -900,7 +965,7 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
       line.prepend(node("b","step",String(i+1)));
       body.append(line);
     }
-    foot.append(button("从第一步开始",()=>open(p.steps[0].item),"go"),muted("也可以点击任一步，查看课程或讲义。"));
+    foot.append(button("从第一步开始",()=>open(p.steps[0].item),"go"),muted("可任选一步进入课程。路线提示仅供探索，不计分。"));
   }
   function drawDetail(){
     const {o,target,y}=stack.at(-1);
@@ -909,10 +974,10 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
     $("#back").textContent="← 返回";
     $("#back").hidden=stack.length===1;
     const paletteKey=o.primary?.id||o.s?.id||(o.type==="school"?o.id:"");
-    sheet.dataset.id=["P01","P02","P04"].includes(paletteKey)?"shu":paletteKey;
+    sheet.dataset.id=["P28","P29","P30"].includes(paletteKey)?"yan":["P23","P24","P25","P26"].includes(paletteKey)?"P23":["P01","P02","P04"].includes(paletteKey)?"shu":["P11","P12","P16"].includes(paletteKey)?"zhe":["P17","P18","P27"].includes(paletteKey)?"shi":["P20","P21"].includes(paletteKey)?"P19":paletteKey==="P14"?"P13":paletteKey==="P15"?"yin":paletteKey;
     $("#sheetTitle").textContent=o.type==="school"&&o.plan?o.name+" · 课程大纲":title(o);
     $("#eyebrow").textContent={
-      series:o.en+" · "+o.size+" 课",formula:"图解 · 热方程",album:"语谱 · 磨耳朵",work:meta("建设项目",o.id),school:o.rows?o.rows.length+(o.plan?" 条规划课程":" 节课"):"",
+      series:o.type==="series"?o.en+" · "+volumeCount(o):"",formula:"图解 · 热方程",album:"语谱 · 磨耳朵",work:meta("建设项目",o.id),school:o.rows?o.rows.length+(o.plan?" 条规划课程":" 节课"):"",
       course:meta("正式课程",o.s?.name,o.code),plan:meta("规划课程",o.s?.name,o.code),
       book:meta(o.id,o.status),path:o.steps?.length+" 步学习路线",paths:"全部学习路径"
     }[o.type];

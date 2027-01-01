@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 E17 课</small><h1>离散外微分与兼容有限元</h1><p>沿三角形绕一圈，为什么网格再粗也能把梯度的环流算成精确的零？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#把点边面上的数据分开">把点、边、面上的数据分开</a><a href="#公共边为什么一加一减">公共边为什么一加一减</a><a href="#长度角度与内积在哪里">长度、角度与内积在哪里</a><a href="#dec-与-feec-怎样连接">DEC 与 FEEC 怎样连接</a><a href="#哪些环流不能从势函数得到">哪些环流不能从势函数得到</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#公共边为什么一加一减">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#把点边面上的数据分开">把点、边、面上的数据分开</a><a href="#公共边为什么一加一减">公共边为什么一加一减</a><a href="#长度角度与内积在哪里">长度、角度与内积在哪里</a><a href="#dec-与-feec-怎样连接">DEC 与 FEEC 怎样连接</a><a href="#哪些环流不能从势函数得到">哪些环流不能从势函数得到</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>拓扑关系精确保持，度量才需要近似</li><li>DEC 与 FEEC 的联系和区别</li><li>d²=0 本身不保证数值稳定</li></ul><p>先修：<a href="E16.html">E16 几何误差与球面收敛实验</a>、<a href="C14.html">C14 de Rham 上同调与 Hodge 分解</a></p></div></div>
 <p>从山脚走到山顶，再绕另一条路回到山脚。把每一段的海拔变化带上正负号相加，结果一定是零，哪怕路线很长、坡度很陡。现在给每条路段记录风沿这条路做的功，绕行一圈的和却可能非零。计算时，怎样让前一种抵消自动成立，同时允许后一种环流存在？</p>
@@ -257,5 +261,6 @@ D_1&#39;D_0&#39;=D_1S^2D_0=D_1D_0.</annotation></semantics></math></span></p>
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/mesh-cochain.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

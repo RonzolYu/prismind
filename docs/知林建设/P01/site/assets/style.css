@@ -310,5 +310,75 @@ dialog::backdrop{background:#092d2480}
 }
 
 .card p,.reader .hero p{text-wrap:balance}
+
+/* All six sections stay visible. Section links, controls and feedback use the same scroll inset. */
+@media screen {
+  .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0;gap:0;overflow:visible}
+  .tabs a{justify-content:center;min-height:44px;white-space:nowrap}
+  article button,article summary{min-height:44px}
+  .review{margin-bottom:20px;border-block:1px solid var(--line)}
+  .review summary,.review a{display:flex;align-items:center;min-height:44px;padding:5px 0}
+  .review a{font-size:15px}
+  #practice>.hint{margin:6px 0}
+  #practice .between{gap:8px;flex-wrap:wrap}
+  #practice [data-do=reveal]:disabled{color:var(--mut);font-size:14px}
+  .decision{border-top:1px solid var(--line);padding:16px 0;color:var(--text);font-size:16px}
+  .decision>b{color:var(--g)}
+  .options button{min-height:46px}
+  .options button[aria-pressed=true] i::after{content:'已选';display:block;font:13px/1.5 var(--sans);color:inherit}
+  .options i{flex:none;width:26px;text-align:center;color:inherit}
+  .options button>.optionLabel{overflow-wrap:break-word}
+  .options button .inlineeq:not(.wide){display:inline-block;vertical-align:baseline;white-space:nowrap}
+  .options button{-webkit-tap-highlight-color:transparent}
+  .options .wrong{border-style:dashed}
+  .reason summary{font:600 15px/1.5 var(--sans);min-height:44px;padding:6px 0}
+  .why{padding:11px 0 0;margin-top:8px;border-top:1px solid var(--line);font-size:16px}
+  .why small{display:inline-block}
+  .quantified{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .quantified>span{display:block;padding:2px 6px;background:var(--mint);color:var(--g);max-width:100%}
+  .quantified .confused{background:var(--cream);color:var(--rust);outline:2px solid currentColor}
+  .quantified .confused::before{content:'再看 ';font:600 13px/1.5 var(--sans)}
+  .compareLaunch{margin-top:12px;min-height:44px}
+  #compare{padding:18px 21px;margin:24px 0;font:16px/1.65 var(--sans)}
+  #compare p.hint{font-size:15px;margin:6px 0 12px}
+  #compare .between{flex-wrap:wrap;gap:10px}
+  #compare .group{margin-top:6px;gap:18px}
+  #compare .group a{display:inline-flex;align-items:center;min-height:44px;font:15px/1.5 var(--sans)}
+  #compare button{min-width:48px;padding:4px 10px;color:var(--g);background:var(--paper);border:1px solid var(--line);border-radius:7px}
+  #compare [aria-pressed=true]{background:var(--g);color:var(--bg);border-color:var(--g);font-weight:600}
+  .orderPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .orderCase{padding:12px 14px;background:var(--bg);border-left:3px solid var(--line)}
+  .orderCase.active{border-left-color:var(--g)}
+  .orderCase>b{font:600 15px/1.6 var(--sans)}
+  .formulaRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:7px 0;font:18px/1.5 "Cambria Math",KaTeX_Main,serif}
+  .formulaRow .forall{padding:4px}
+  .formulaRow .known{background:var(--mint);color:var(--g);box-shadow:inset 0 -2px var(--g)}
+  .caseText{color:var(--mut);font-size:15px}
+  .sampleRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .caseNote{border-top:1px solid var(--line);padding-top:12px}
+  .caseNote b{color:var(--g)}
+  html[data-ink] #compare button{border-radius:0}
+  html[data-ink] #compare{padding-inline:0}
+}
+@media screen and (max-width:780px){
+  :root{--tabs:90px}
+  .tabs{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr}
+  .tabs a{font-size:15px}
+  .tabs a[aria-current]{background:var(--mint)}
+  #compare{padding:12px 14px}
+  .orderPair{grid-template-columns:1fr;gap:8px}
+  .orderCase{padding:9px 12px}
+}
+@media screen and (max-width:450px){
+  .sampleRow{gap:6px;font-size:15px}
+  .formulaRow{gap:7px;font-size:17px}
+  .orderCase{padding:8px}
+  #compare button{padding:4px 8px}
+  .decision .options button,.quiz .options button{gap:6px;padding-inline:8px}
+  .decision .options i,.quiz .options i{width:26px}
+}
+@media print{
+  #compare,.compareLaunch,.decision,.review{display:none}
+}
 #start{display:flow-root}
 .bottom .group{margin-left:auto}

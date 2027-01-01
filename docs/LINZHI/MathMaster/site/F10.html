@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 F10 课</small><h1>规范化、<wbr>表达能力与测试</h1><p>正方形转过直角仍是原样，模型凭什么说哪一条边朝前？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#从标准姿态还原预测">从标准姿态还原预测</a><a href="#对称输入的障碍">对称输入的障碍</a><a href="#增强能保证什么">增强能保证什么</a><a href="#镜像应不应该同类">镜像应不应该同类</a><a href="#怎样报告一次检验">怎样报告一次检验</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#对称输入的障碍">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#从标准姿态还原预测">从标准姿态还原预测</a><a href="#对称输入的障碍">对称输入的障碍</a><a href="#增强能保证什么">增强能保证什么</a><a href="#镜像应不应该同类">镜像应不应该同类</a><a href="#怎样报告一次检验">怎样报告一次检验</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>对称输入为何没有唯一标准姿态</li><li>结构等变与数据增强的区别</li><li>过强的不变性会丢掉手性信息</li></ul><p>先修：<a href="F09.html">F09 等变层的构造</a></p></div></div>
 <p>一台相机只能看到四个没有标号的角点。把它们摆成正方形，要求模型画一支随物体旋转的单位箭头，指向“前方”。把正方形绕中心转过 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>90</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">90^\circ</annotation></semantics></math>，</span>输入完全一样，正确的箭头却得跟着转过 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>90</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">90^\circ</annotation></semantics></math>。</span>无论训练多少遍，确定性的模型也无法同时交出这两个答案。</p>
@@ -228,5 +232,6 @@ E\le\varepsilon_{\mathrm{abs}}+\varepsilon_{\mathrm{rel}}s.</annotation></semant
 </main></div>
 <script src="assets/shell.js"></script>
 <script src="assets/lesson.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 A12 课</small><h1>证明状态与基本策略</h1><p>同一条蕴含，既能从已知往前推，也能从目标往回找</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#先看目标最外层">先看目标最外层</a><a href="#把合取交换过来">把合取交换过来</a><a href="#逐步看状态变化">逐步看状态变化</a><a href="#蕴含传递的两条路">蕴含传递的两条路</a><a href="#脚本最后构造了什么">脚本最后构造了什么</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#把合取交换过来">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#先看目标最外层">先看目标最外层</a><a href="#把合取交换过来">把合取交换过来</a><a href="#逐步看状态变化">逐步看状态变化</a><a href="#蕴含传递的两条路">蕴含传递的两条路</a><a href="#脚本最后构造了什么">脚本最后构造了什么</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>先看目标最外层结构，再选策略</li><li>intro、constructor、exact、apply、have 的准确作用</li><li>实例：合取交换、蕴含传递</li></ul><p>先修：<a href="A11.html">A11 定理声明、证明状态与报错</a></p><p class="sample"><details class="prismCode"><summary>展开示例代码　A12.lean</summary><pre><code>import Std
 
@@ -352,5 +356,6 @@ example (P Q R : Prop)
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/proof-steps.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

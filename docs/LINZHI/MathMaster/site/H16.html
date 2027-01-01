@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 H16 课</small><h1>久期、<wbr>凸性与短期利率模型</h1><p>收益率上升和下降同样多，债券价格的涨跌为什么不对称？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#把支付日期加权平均">把支付日期加权平均</a><a href="#从切线到二阶修正">从切线到二阶修正</a><a href="#沿价格曲线移动">沿价格曲线移动</a><a href="#配平久期还剩什么风险">配平久期还剩什么风险</a><a href="#违约怎样改变贴现">违约怎样改变贴现</a><a href="#选读-从短率得到债券价格">选读　从短率得到债券价格</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#从切线到二阶修正">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#把支付日期加权平均">把支付日期加权平均</a><a href="#从切线到二阶修正">从切线到二阶修正</a><a href="#沿价格曲线移动">沿价格曲线移动</a><a href="#配平久期还剩什么风险">配平久期还剩什么风险</a><a href="#违约怎样改变贴现">违约怎样改变贴现</a><a href="#选读-从短率得到债券价格">选读　从短率得到债券价格</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>久期与凸性的二阶近似</li><li>信用风险的影响</li><li>选读：Vasicek 模型的债券价格</li></ul><p>先修：<a href="H15.html">H15 贴现因子、远期利率与互换</a>、<a href="G06.html">G06 随机微分方程：GBM 与 OU</a></p></div></div>
 <p>两张债券今天都值 100。一张明年就还清，另一张要等十年才还。利率上调时，后者有更多年的现金流要按新利率贴现，受到的影响更大。可是一张分期付息的长债，究竟要算成等几年的钱？</p>
@@ -241,5 +245,6 @@ I=\int_t^T r_s\,ds.</annotation></semantics></math></span></p>
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/h16-duration.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 D10 课</small><h1>能级、<wbr>势阱与时间演化</h1><p>两个能级的测量概率各占一半，为什么粒子出现在左半边的概率却能超过九成？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#一个算子两条方程">一个算子，两条方程</a><a href="#解出无限深势阱">解出无限深势阱</a><a href="#两种测量">两种测量</a><a href="#看见相位干涉">看见相位干涉</a><a href="#同一组谱两种时间因子">同一组谱，两种时间因子</a><a href="#结课自测">结课自测</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#解出无限深势阱">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#一个算子两条方程">一个算子，两条方程</a><a href="#解出无限深势阱">解出无限深势阱</a><a href="#两种测量">两种测量</a><a href="#看见相位干涉">看见相位干涉</a><a href="#同一组谱两种时间因子">同一组谱，两种时间因子</a><a href="#结课自测">结课自测</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>能级是哈密顿算子的谱</li><li>无限深势阱的波函数与能级</li><li>单一本征态的概率密度不变，叠加态会干涉</li></ul><p>先修：<a href="D05.html">D05 自伴算子、定义域与边界条件</a></p></div></div>
 <p>把一个粒子限制在长度为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> 的一维盒子里。若反复制备同样的状态并测量能量，最低的两个能级各出现约一半。改为在同一指定时刻测量位置，绝大多数结果却在左半边。再晚一点测，结果又偏向右边。</p>
@@ -265,5 +269,6 @@ E_n=\frac{\hbar^2\pi^2}{2mL^2}n^2.</annotation></semantics></math></span></p>
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/well-beats.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

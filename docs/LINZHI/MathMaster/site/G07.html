@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 G07 课</small><h1>生成元与密度演化</h1><p>一颗粒子下一刻往哪走很难猜，一大群粒子的密度却满足一条确定的方程</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#下一瞬的平均变化">下一瞬的平均变化</a><a href="#连续噪声留下二阶导数">连续噪声留下二阶导数</a><a href="#从读数反推密度">从读数反推密度</a><a href="#回放粒子扩散">回放粒子扩散</a><a href="#极坐标里多出一项">极坐标里多出一项</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#连续噪声留下二阶导数">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#下一瞬的平均变化">下一瞬的平均变化</a><a href="#连续噪声留下二阶导数">连续噪声留下二阶导数</a><a href="#从读数反推密度">从读数反推密度</a><a href="#回放粒子扩散">回放粒子扩散</a><a href="#极坐标里多出一项">极坐标里多出一项</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>跳过程与扩散过程</li><li>生成元决定期望的变化率</li><li>极坐标中的漂移修正</li></ul><p>先修：<a href="G06.html">G06 随机微分方程：GBM 与 OU</a></p></div></div>
 <p>把一滴染料打进细管。跟踪一颗分子，记录的是左右摇摆的轨迹。每隔一秒拍一张照片，记录的是各段的浓度。现在只给出单颗分子的运动规则，能不能预测下一张照片会怎样变？</p>
@@ -235,5 +239,6 @@ d\Theta&amp;=-\frac{\sin\Theta}{R}\,dW^1\\
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/g07-density.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

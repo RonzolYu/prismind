@@ -1,5 +1,5 @@
 'use strict';
-const prefix='p10:'+self.registration.scope+':',cacheKey=prefix+'d4c78378f4089815';
+const prefix='p10:'+self.registration.scope+':',cacheKey=prefix+'dff5192b21b7d214';
 const home=new URL('./index.html',self.location).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(cacheKey);

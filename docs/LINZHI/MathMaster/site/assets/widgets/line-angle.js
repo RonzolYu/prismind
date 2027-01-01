@@ -5,7 +5,15 @@ MM.widget("line-angle", (host) => {
   const rows = (t) => [45 - t / 2, 45 + t / 2].flatMap((d) => [Math.cos((d * Math.PI) / 180), Math.sin((d * Math.PI) / 180)]);
 
   host.innerHTML = `
-    <div class="planes"></div>
+    <div class="presets" role="group" aria-label="夹角快选">
+      <button type="button" data-angle="90">90°</button>
+      <button type="button" data-angle="10">10°</button>
+      <button type="button" data-angle="3">3°</button>
+    </div>
+    <div class="presets" role="group" aria-label="改动方向快选">
+      <button type="button" data-turn="45">45° · 同向</button>
+      <button type="button" data-turn="135">135° · 反向</button>
+    </div>
     <div class="controls">
       <label>夹角 <input type="range" min="3" max="90" value="20" aria-label="两条直线的夹角"> <output></output></label>
       <label>改动方向 <input type="range" min="0" max="360" step="5" value="90" aria-label="右端的改动方向"> <output></output></label>
@@ -16,7 +24,8 @@ MM.widget("line-angle", (host) => {
       <dt>解的相对改动</dt><dd></dd>
       <dt>放大倍数</dt><dd></dd>
     </dl>
-    <p class="say" aria-live="polite"></p>`;
+    <p class="say" aria-live="polite"></p>
+    <div class="planes"></div>`;
   const planes = host.querySelector(".planes"), say = host.querySelector(".say");
   const [angle, turn] = host.querySelectorAll("input"), [angleOut, turnOut] = host.querySelectorAll("output");
   const [ddK, ddB, ddX, ddTimes] = host.querySelectorAll("dd");
@@ -47,6 +56,8 @@ MM.widget("line-angle", (host) => {
   const drawX = MM.arrow(R.root, "var(--c3)"), dotX = dot(R, "var(--ink)", 5.5), dotY = dot(R, "var(--c3)", 6.5);
 
   function draw() {
+    host.querySelectorAll("[data-angle]").forEach(b => b.setAttribute("aria-pressed", b.dataset.angle === angle.value));
+    host.querySelectorAll("[data-turn]").forEach(b => b.setAttribute("aria-pressed", b.dataset.turn === turn.value));
     const t = Number(angle.value), f = (Number(turn.value) * Math.PI) / 180;
     const A = rows(t), inv = MM.inverse(A), b = MM.apply(A, X), size = REL * Math.hypot(...b);
     const db = [size * Math.cos(f), size * Math.sin(f)], dx = MM.apply(inv, db), y = [X[0] + dx[0], X[1] + dx[1]];
@@ -81,6 +92,8 @@ MM.widget("line-angle", (host) => {
       : times < 1.005 ? "放大倍数接近最小值。把改动方向调到 45° 或 225° 可以达到 1。"
       : "放大倍数随改动方向在 1 与 κ 之间变化。";
   }
+  host.querySelectorAll("[data-angle]").forEach(b => b.addEventListener("click", () => { angle.value = b.dataset.angle; draw(); }));
+  host.querySelectorAll("[data-turn]").forEach(b => b.addEventListener("click", () => { turn.value = b.dataset.turn; draw(); }));
   angle.addEventListener("input", draw);
   turn.addEventListener("input", draw);
   draw();

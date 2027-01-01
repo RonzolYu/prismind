@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 C04 课</small><h1>切空间与导子</h1><p>同一个切向量，既能描述沿曲面运动的速度，也能告诉你沿途的温度怎样变</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#先从曲线读出速度">先从曲线读出速度</a><a href="#把速度当作求导规则">把速度当作求导规则</a><a href="#用参数或约束求切空间">用参数或约束求切空间</a><a href="#向量怎样拆成两部分">向量怎样拆成两部分</a><a href="#走一步怎样回到曲面">走一步怎样回到曲面</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#把速度当作求导规则">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#先从曲线读出速度">先从曲线读出速度</a><a href="#把速度当作求导规则">把速度当作求导规则</a><a href="#用参数或约束求切空间">用参数或约束求切空间</a><a href="#向量怎样拆成两部分">向量怎样拆成两部分</a><a href="#走一步怎样回到曲面">走一步怎样回到曲面</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>曲线速度与导子两种定义等价</li><li>水平集的切空间等于微分的核</li><li>把向量投影到切空间，与把点拉回流形，是两种操作</li></ul><p>先修：<a href="C03.html">C03 约束集何时是流形</a></p></div></div>
 <p>站在一座山坡上，给定一个竖直向上的箭头。若只能沿山坡走，箭头有多少分量指向可走的方向？把这部分箭头接在脚下，箭头的终点还在山坡上吗？</p>
@@ -203,5 +207,6 @@ w_T=w-w_N=\frac15(2,0,4)^T.</annotation></semantics></math></span></p>
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/tangent-split.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

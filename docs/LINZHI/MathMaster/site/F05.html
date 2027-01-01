@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 F05 课</small><h1>黎曼梯度与回缩</h1><p>最陡的下坡路指向球外，怎样把这一步改成沿球面走？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#同一张坡面两种最陡方向">同一张坡面，两种最陡方向</a><a href="#怎样去掉法向分量">怎样去掉法向分量</a><a href="#把速度变成合法的一步">把速度变成合法的一步</a><a href="#回放球面上的一步">回放球面上的一步</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#怎样去掉法向分量">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#同一张坡面两种最陡方向">同一张坡面，两种最陡方向</a><a href="#怎样去掉法向分量">怎样去掉法向分量</a><a href="#把速度变成合法的一步">把速度变成合法的一步</a><a href="#回放球面上的一步">回放球面上的一步</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>最陡方向依赖度量</li><li>环境梯度投影到切空间</li><li>回缩只要求一阶正确</li></ul><p>先修：<a href="F02.html">F02 标架、子空间与 PCA</a>、<a href="C07.html">C07 梯度、散度与 Laplace–Beltrami 算子</a>、<a href="B20.html">B20 梯度法、Newton 法与 Newton–Krylov</a></p></div></div>
 <p>要用一根单位向量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 代表点云最分散的方向。若直接放大 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>，</span>方差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>T</mi></msup><mi>A</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x^TAx</annotation></semantics></math> 就能变大，但这既没有改变方向，也没有解决 <a href="F02.html">F02 标架、子空间与 PCA</a> 的降维问题。把长度固定为 1 之后，仍有两件事要分别解决。先找一个使目标下降最快的合法速度，再把有限步长变成球面上的新位置。</p>
@@ -206,5 +210,6 @@ v_*=-\frac{(2,1/2)^T}{\sqrt5}.</annotation></semantics></math></span></p>
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/f-sphere-step.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

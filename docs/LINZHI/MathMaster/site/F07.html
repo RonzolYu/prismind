@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 F07 课</small><h1>不变性、<wbr>等变性与群作用</h1><p>把一艘船的点云转过直角，船型、船心和航向箭头各该怎样改变？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#先为输出选作用">先为输出选作用</a><a href="#两条路线逐项对照">两条路线逐项对照</a><a href="#哪些姿态代表同一点">哪些姿态代表同一点</a><a href="#搬动一张风场图">搬动一张风场图</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#两条路线逐项对照">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#先为输出选作用">先为输出选作用</a><a href="#两条路线逐项对照">两条路线逐项对照</a><a href="#哪些姿态代表同一点">哪些姿态代表同一点</a><a href="#搬动一张风场图">搬动一张风场图</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>分类要不变，预测向量要等变</li><li>群作用、轨道与商空间</li><li>标量场与向量场的变换规则不同</li></ul><p>先修：<a href="F03.html">F03 矩阵李群与李代数</a></p></div></div>
 <p>港口的两台扫描仪看见同一艘船。把第一台测到的坐标旋转再平移，就能与第二台的坐标对齐。分类器都该认出这是一艘渡轮。报船心的模型却得交出两套坐标。报航向的模型还要再想一步，箭头要转，箭头的分量要不要加上平移量？</p>
@@ -221,5 +225,6 @@ I(gX)=\sum_i\lVert R(x_i-m)\rVert^2=I(X).</annotation></semantics></math></span>
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/f-action-paths.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

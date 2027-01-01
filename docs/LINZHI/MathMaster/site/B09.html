@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 B09 课</small><h1>伪逆、<wbr>正则化与逆问题</h1><p>让测量误差少放大一点，需要放弃多少拟合精度？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#伪逆保留了什么">伪逆保留了什么</a><a href="#小奇异值放大噪声">小奇异值放大噪声</a><a href="#柔和地压低增益">柔和地压低增益</a><a href="#怎样选参数">怎样选参数</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#小奇异值放大噪声">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#伪逆保留了什么">伪逆保留了什么</a><a href="#小奇异值放大噪声">小奇异值放大噪声</a><a href="#柔和地压低增益">柔和地压低增益</a><a href="#怎样选参数">怎样选参数</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>小奇异值为什么放大噪声</li><li>截断 SVD 是硬滤波，Tikhonov 是软滤波</li><li>用噪声水平或交叉验证选参数</li></ul><p>先修：<a href="B08.html">B08 SVD 与最优低秩近似</a></p></div></div>
 <p>把一个信号送进仪器，第一路原样输出，第二路缩到千分之一。真实输入 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">(1,1)^T</annotation></semantics></math>，</span>本来应当读到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0.001</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">(1,0.001)^T</annotation></semantics></math>。</span>若第二路多读了 0.003，反算时就得到 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">(1,4)^T</annotation></semantics></math>。</span>这个答案能完全复现读数，却把第二个分量高估了三倍。</p>
@@ -166,5 +170,6 @@ z_i=\frac{\sigma_i}{\sigma_i^2+\lambda^2}c_i.</annotation></semantics></math></s
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/tikhonov.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

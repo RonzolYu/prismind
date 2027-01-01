@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 H14 课</small><h1>Greeks 与隐含波动率</h1><p>已经把股价的一阶风险抵掉，为什么波动率一变，组合仍会亏钱？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#一个能消项的恒等式">一个能消项的恒等式</a><a href="#四个局部导数">四个局部导数</a><a href="#移动价格曲线上的点">移动价格曲线上的点</a><a href="#对冲后还剩什么">对冲后还剩什么</a><a href="#反解前先查报价">反解前先查报价</a><a href="#什么时候有唯一解">什么时候有唯一解</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#四个局部导数">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#一个能消项的恒等式">一个能消项的恒等式</a><a href="#四个局部导数">四个局部导数</a><a href="#移动价格曲线上的点">移动价格曲线上的点</a><a href="#对冲后还剩什么">对冲后还剩什么</a><a href="#反解前先查报价">反解前先查报价</a><a href="#什么时候有唯一解">什么时候有唯一解</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>Delta、Gamma、Vega、Theta 的含义与单位</li><li>先查静态套利，再反解隐含波动率</li><li>模型风险</li></ul><p>先修：<a href="H13.html">H13 测度变换与定价公式</a></p></div></div>
 <p>卖出一张看涨期权，买入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.636831</mn><annotation encoding="application/x-tex">0.636831</annotation></semantics></math> 股。股价小幅上涨时，股票的收益几乎能抵消期权的涨价。若股价停在 100，交易屏幕上的期权却从 10.45 涨到 11.20，靠卖掉股票能补回这笔损失吗？</p>
@@ -266,5 +270,6 @@ S_T-90,&amp;90&lt;S_T\le100,\\
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/h14-greeks.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

@@ -269,3 +269,66 @@ dialog .buttons{margin-top:20px}dialog::backdrop{background:#142c2875;backdrop-f
  .mobileTools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}
  .mobileTools .sub{color:var(--green);font-size:14px}
 }
+/* Both reading palettes expose the same named colors. */
+.lessonJump{gap:8px;flex-wrap:wrap}
+.lessonJump .sub,.switcher button,.moves button,.grid button,#feedback button,.answer summary,.answer a,.large summary{min-height:44px}
+.lessonJump .sub{padding:6px 11px}
+.bayes{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;line-height:1.5}
+.fraction{display:inline-grid;max-width:100%;text-align:center;font:inherit}
+.fraction>span{padding:4px;overflow-wrap:anywhere}
+.fraction>span:first-child{border-bottom:1.5px solid}
+.bayesTree{border-block:1px solid var(--line);margin:18px 0;padding:15px 0}
+.bayesTree h2{margin:0 0 12px}
+.switcher{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.switcher button{color:var(--green);border:1px solid var(--line);background:var(--white);border-radius:7px;font-size:15px;padding:4px 6px}
+.switcher [aria-pressed=true],.branch.lit,.pathSteps .lit{background:var(--tint);color:var(--dark);border-color:currentColor;box-shadow:inset 0 0 0 1px;font-weight:650}
+.rootCount,.ratio{text-align:center;margin:12px 0 4px}
+.rootCount,.ratio,.pathSteps,.fork{font-size:15px;line-height:1.65;font-variant-numeric:tabular-nums}
+.fork,.pathSteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:center}
+.fork{margin:12px 0}
+.branch,.pathSteps li{border:1px solid var(--line);padding:10px;border-radius:8px;position:relative}
+.branch:before{content:'';position:absolute;top:-12px;left:50%;height:11px;border-left:1px solid var(--dim)}
+.branch>*{display:block}
+.branch strong,.pathSteps strong,.ratio .bayes{font-size:18px;color:var(--green)}
+.pathSteps{list-style:none;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:0}
+.pathSteps strong{display:block}
+.pathSteps li+li:before{content:'›';position:absolute;left:-10px;top:calc(50% - 14px)}
+.choices{padding:0;border:none;margin:0;min-width:0;grid-template-columns:minmax(0,1fr)}
+.choices legend{font-size:15px;padding:0;margin-bottom:9px;color:var(--dim)}
+.choices label{min-height:50px;display:grid;grid-template-columns:20px 20px minmax(0,1fr);align-items:start;gap:8px;line-height:1.7;font-size:16px}
+.choices label span{overflow-wrap:anywhere}
+.choices input{width:18px;height:18px;margin-top:4px}
+.choices [data-tag="漏选"]{border:1px dashed var(--green)}
+.choices [data-tag="误选"]{border:2px solid currentColor}
+.choices label strong,.answer p b{font-size:14px;color:var(--green)}
+.choices label:focus-within{outline:2px solid var(--green)}
+.moves{gap:8px;flex-wrap:wrap}
+#feedback{display:flex;gap:10px;align-items:center;justify-content:space-between}
+#feedback:focus{outline:none}
+#prompt{scroll-margin-top:24px}
+.grid{position:relative}
+.answer details{margin:14px 0}
+.answer summary,.large summary{line-height:1.7;padding-block:9px}
+.answer [data-reason]{font-size:16px;margin:8px 0;line-height:1.75}
+.oldAnswer p,.given{white-space:pre-wrap;overflow-wrap:anywhere}
+.answer .row,.review .row,.runnerTitle{flex-wrap:wrap}
+.quick>div,.quick span,.review .row,.review p,.group a{overflow-wrap:anywhere;min-width:0}
+@media(max-width:700px){
+ .lessonJump .label{font-size:13px}
+ .lessonJump .sub{padding-inline:8px;font-size:14px}
+ article p,article li,.answer li,.answer b,.large details{font-size:16px;line-height:1.8}
+ .bayesTree .switcher button{font-size:14px}
+ .pathSteps,.fork{gap:9px;font-size:14px}
+ .branch,.pathSteps li{padding:7px 2px}
+ .pathSteps strong,.branch strong{font-size:16px}
+ .choices label{grid-template-columns:18px 16px minmax(0,1fr);gap:6px;padding:10px}
+ .moves button{font-size:14px;padding:6px 8px}
+ .runnerTitle h2{font-size:17px}
+ .answer .row{gap:8px}
+ .answer a{font-size:15px}
+ .fields select{min-height:44px;font-size:15px}
+ .runnerTitle .link{font-size:14px;min-height:44px}
+ .stem{line-height:1.7;margin:14px 0}
+ .answer,.answer p,.solution{overflow-wrap:anywhere}
+ .cardPad .grid{grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:8px}
+}

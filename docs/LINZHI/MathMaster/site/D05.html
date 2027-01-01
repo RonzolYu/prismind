@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 D05 课</small><h1>自伴算子、<wbr>定义域与边界条件</h1><p>同一根弦，两端固定或允许自由移动，最低频率为什么会变？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#写出算子的定义域">写出算子的定义域</a><a href="#边界项能告诉我们什么">边界项能告诉我们什么</a><a href="#四组边界的谱">四组边界的谱</a><a href="#切换边界条件">切换边界条件</a><a href="#从谱列表到谱投影">从谱列表到谱投影</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#边界项能告诉我们什么">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#写出算子的定义域">写出算子的定义域</a><a href="#边界项能告诉我们什么">边界项能告诉我们什么</a><a href="#四组边界的谱">四组边界的谱</a><a href="#切换边界条件">切换边界条件</a><a href="#从谱列表到谱投影">从谱列表到谱投影</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>边界条件是算子定义的一部分</li><li>对称不等于自伴</li><li>连续谱需要投影值测度</li></ul><p>先修：<a href="D04.html">D04 紧自伴算子的谱定理</a></p></div></div>
 <p>把整根弦平移一厘米，弦上各点之间的相对位置没有变化。若两端能沿竖直滑轨自由移动，这种位移符合约束，弦仍是直的，张力也没有竖直分量。若两端钉住，整根平移连允许的位移都算不上。写成函数，两种情形下常数函数都满足 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>u</mi><mo>″</mo></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-u&#39;&#39;=0</annotation></semantics></math>。</span>哪一种有特征值零？</p>
@@ -216,5 +220,6 @@ f(x)={}&amp;1+2\sin(2\pi x)\\
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/boundary-spectrum.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

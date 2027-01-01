@@ -1,0 +1,193 @@
+/* P03 · 保留原版和黑白版各自的纸色、字体与导航。 */
+:root{--head:77px;--pad:145px;--sheet:white;--signal:#914416;--sky:#265d98;--curve:10px;scroll-padding-top:var(--pad)}
+:root[data-ink]{--sheet:var(--m-bg);--signal:var(--m-fg);--sky:var(--m-fg);--curve:0px}
+header{background:var(--sheet)}
+[hidden]{display:none!important}
+#memory-warning{color:var(--signal);border-inline-start:3px solid;padding-left:12px;margin-block:0 16px}
+#fold-nav{display:none}
+main,article .box,.course-list>a,.reading .side{min-width:0}
+.side{top:calc(var(--head) + 24px);max-height:calc(100dvh - var(--head) - 48px);overflow:auto}
+.module-top,.fold>summary,.solution>summary,.raw>summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+.modules{align-items:start}
+.modules .module{display:block;margin:0;color:var(--ink);background:var(--sheet);min-width:0}
+.modules .module-top{font:inherit;display:block;color:inherit;margin:0}
+.module-top i:before{content:'＋'}
+.module[open] i:before{content:'−'}
+.module-label{display:flex;align-items:center;justify-content:space-between;font-size:15px;min-height:44px;font-weight:600;color:var(--green);border-top:1px solid var(--line)}
+.module-label span{color:var(--muted);font-size:13px;font-weight:400}
+.module[open] .module-label b:first-child,.module:not([open]) .module-label b+b{display:none}
+.modules .module-top p{text-wrap:pretty}
+.modules .module[open]{margin:0;padding:21px 22px;font-size:16px;border-color:var(--green)}
+.module[open] .module-top{margin:0}
+.course-list>a{display:flex;align-items:baseline;gap:10px;padding:11px 0;min-height:46px;border-top:1px solid var(--line);font-size:15px}
+.course-list small{display:block;font-size:14px;color:var(--green)}
+.course-list .text-link{font-size:14px}
+.resume{display:inline-flex;align-items:center;min-height:42px;font-size:15px;font-weight:bold;color:var(--gold);text-decoration:underline;text-underline-offset:5px}
+.resume:hover{color:inherit}
+html[data-ink] .resume{color:var(--ink)}
+html[data-ink] .modules .module{padding-inline:0}
+.anchors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 0;margin:0;position:sticky;top:var(--head);background:var(--paper);z-index:2}
+.anchors a{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);font-size:16px;background:var(--sheet);color:var(--green);border-radius:var(--curve)}
+.anchors a[aria-current],.anchors a:hover{background:var(--light);border-color:var(--green);box-shadow:inset 0 -2px var(--green)}
+article .lesson-tools button,article .actions button,article .tools a,article .tools button,article .cross a,article button.primary{min-height:44px}
+article .cross,.lab-next{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;margin:10px 0}
+article .cross a,.lab-next a,.check-actions>a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--green);line-height:1.55}
+article .cross a:hover,.lab-next a:hover,.check-actions>a:hover{text-decoration:underline;text-underline-offset:4px}
+article .fold,article .solution,article .raw{margin:0;padding:0;background:transparent;line-height:1.75;font-size:16px}
+article .fold>summary,article .solution>summary,article .raw>summary{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;padding:8px 34px 8px 0;min-height:48px;font-size:16px;font-weight:650;color:var(--green);line-height:1.6;margin:0}
+article .fold>summary:after,article .solution>summary:after,article .raw>summary:after{content:'＋';position:absolute;right:2px;font-size:20px;line-height:1.4}
+article details[open]>summary:after{content:'−'}
+article .fold>summary small{font:14px/1.6 var(--mono);color:var(--muted);letter-spacing:0}
+article .box.fold{padding:6px 36px;background:var(--sheet);margin-bottom:0}
+article .box.fold[open]{padding-bottom:24px}
+article .box.fold>summary{font-size:18px}
+article .box.fold[open]>summary{margin-bottom:12px;border-bottom:1px solid var(--line)}
+article .box+.box{margin-top:16px}
+article h2 small{max-width:100%;font-family:inherit!important;line-height:1.5!important}
+article #steps{padding-top:20px}
+article .lab h3,article #refs h3{font-size:18px}
+article #free{border-top:1px solid var(--line)}
+#calc-state{min-height:1.75em;min-height:1lh;font-size:14px;color:var(--green);margin-top:8px}
+#results{margin-top:4px;overflow:visible}
+#results .error{font-size:15px}
+#journal pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--light);padding:12px}
+#journal label{display:block;font-size:15px;color:var(--muted);margin-top:18px}
+#done-status{text-align:center;min-height:24px}
+.bridge .row{padding-bottom:0}
+.bridge .fold{margin-bottom:16px}
+.two-models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.two-models section{background:var(--light);padding:14px 16px;min-width:0}
+.two-models section h3{margin:0 0 12px}
+.two-models section>b{display:block;color:var(--green);margin-top:16px}
+.two-models .text-link{display:inline-flex;padding-top:12px;min-height:44px}
+article .exercise{padding:22px 0 18px;margin:0;min-width:0}
+article .exercise:focus,#observation:focus,article [data-place]:focus{outline:none}
+article .exercise:focus-visible,#observation:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.prompt-tag{font-size:15px;font-weight:bold;color:var(--green)}
+.exercise fieldset{margin:2px 0 0;border:0;padding:0;min-width:0;width:100%}
+.exercise legend{font-size:18px;font-weight:600;line-height:1.65;margin:6px 0 4px;padding:0;width:100%;white-space:normal;float:none}
+.exercise .option{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:48px;margin:10px 0 0;padding:12px 14px;border-radius:var(--curve);border:1px solid var(--line);background:var(--sheet);font-size:16px;line-height:1.65}
+.option>span{flex:1;min-width:0}
+.option>span>b{font-family:var(--mono);color:var(--muted)}
+.option>input{accent-color:var(--green);width:19px;height:19px;flex:none;padding:0;margin:4px 0 0;cursor:inherit}
+.option:focus-within{outline:2px solid var(--green);outline-offset:3px}
+.option:has(input:enabled:checked),.option:has(input:enabled):hover{border-color:var(--green);background:var(--light)}
+.option:has(input:disabled){cursor:default}
+.option small{display:block;font-size:15px;margin-top:6px;line-height:1.72}
+.option strong{font-size:14px;color:var(--signal)}
+.option.right{border-color:var(--green);background:var(--light)}
+.option.right strong{color:var(--green)}
+.option.wrong{border-color:var(--signal);box-shadow:inset 3px 0 var(--signal)}
+.option.missed{border:2px dashed var(--signal)}
+.verdict:not(:empty){font-weight:700;color:var(--signal);margin:8px 0}
+.verdict.good{color:var(--green)}
+.exercise .solution{margin-top:14px;background:var(--light);padding:0 14px;border-radius:var(--curve)}
+.exercise .solution[open]{padding-bottom:14px}
+.check-actions{margin-top:16px}
+.check-actions button{font-size:15px}
+#observation h3{margin:14px 0 10px}
+.params{padding:14px 16px;background:var(--light);border-radius:var(--curve)}
+.params div{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 12px}
+.params div b{color:var(--green);font-variant-numeric:tabular-nums}
+.params small{display:block;margin-top:7px;line-height:1.6;font-size:14px}
+.numbers{overflow:auto;margin-top:14px}
+.numbers table{table-layout:fixed;border-top:1px solid var(--line);font-size:15px}
+.numbers th[scope=row]{background:transparent;font-weight:500}
+.numbers th,.numbers td{font-size:15px;padding:8px 6px;line-height:1.5;vertical-align:middle}
+.numbers td{font-variant-numeric:tabular-nums;white-space:normal;font-family:var(--mono)}
+.numbers td sup{font-size:.8em}
+.numbers th:first-child{width:39%}
+.raw .numbers table{table-layout:auto}
+.raw .numbers th:first-child{min-width:95px;width:auto}
+.raw .numbers td{white-space:nowrap}
+.raw>summary{font-size:14px!important}
+
+/* 两条抛物线共享空间刻度与时钟。颜色之外还用线形与标记区分。 */
+.plot-wrap{background:var(--light);border-radius:var(--curve);margin-top:10px}
+.flight-stage,.reach svg{width:100%;max-width:530px;display:block;margin:auto;font:16px var(--mono);fill:var(--ink)}
+.axes,.ruling path,.orbit,.reach path{stroke:var(--muted);fill:none;stroke-width:1.2;stroke-linecap:round}
+.ruling{opacity:.32}
+.flight-30,.range-30{color:var(--green)}
+.flight-60,.range-45{color:var(--sky)}
+.orbit,.reach path:not(.axes){stroke:currentColor;stroke-width:2.5}
+.flight-60 .orbit,.range-45{stroke-dasharray:8 5}
+.orbit.ghost{stroke-dasharray:4 5}
+.flight-stage text{fill:var(--ink)}
+.flight-stage g text{fill:currentColor;font-weight:bold}
+.flight-stage circle,.flight-stage [data-ball] path{fill:currentColor;stroke:var(--sheet);stroke-width:1}
+.flight-stage [data-ball="60"] path{fill:var(--sheet);stroke:currentColor;stroke-width:2.3}
+.caption,.skip-forecast span{font-size:14px;color:var(--muted);line-height:1.6}
+#preview .caption{margin:10px 0}
+.presets,.player{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}
+.lab :is(.presets,.player) button{font-size:15px;min-height:44px;padding:6px}
+.lab .presets button[aria-pressed=true]{color:var(--sheet);background:var(--green);border-color:var(--green)}
+.lab .player{grid-template-columns:1fr 1.3fr 1fr}
+.skip-forecast{display:flex;align-items:center;gap:16px}
+.skip-forecast .presets{flex:1;margin:0}
+.time-line{display:flex;gap:16px;align-items:center}
+.time-line output{font:700 16px var(--mono);color:var(--green);white-space:nowrap}
+.time-line input{cursor:pointer;flex:1;accent-color:var(--green);height:44px;margin:0;padding:0;border:0;background:transparent}
+#where{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;gap:8px 16px;font-size:15px;margin-top:12px;font-variant-numeric:tabular-nums}
+#where i{display:inline-block;width:24px;border-top:3px solid;vertical-align:middle;margin-right:6px}
+#where .flight-60 i{border-top-style:dashed}
+.reach{margin-top:16px;border-left:3px solid var(--green);padding:10px 14px;font-size:15px;background:var(--light)}
+.reach div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.reach b{color:var(--green);white-space:nowrap}
+.reach p{margin-top:4px}
+@media(max-width:840px){
+ .inLesson #fold-nav{display:flex;margin-left:auto;min-height:42px;padding:6px 10px;font-size:14px}
+ .inLesson #find{margin-left:8px;min-height:42px}
+ .inLesson .brand small{display:none}
+ .compact-nav #course-nav{display:none}
+ .compact-nav .bar{padding:0;min-height:56px}
+}
+@media(max-width:600px){
+ .modules .module[open],article .box.fold{padding-inline:16px}
+ article .box.fold[open]{padding-bottom:18px}
+ article .box+.box{margin-top:12px}
+ article .box.fold>summary{font-size:17px}
+ article .fold>summary small{font-size:14px;line-height:1.6;font-family:inherit}
+ article h2 small{font-size:14px}
+ .exercise .option{padding:11px;gap:8px}
+ .exercise legend{font-size:17px}
+ .option small{font-size:14px}
+ .two-models{grid-template-columns:minmax(0,1fr)}
+ .lab-next{margin:6px 0}
+ .skip-forecast{display:block}
+ .skip-forecast .presets{margin-top:6px}
+ .params{padding:10px}
+ .numbers th,.numbers td{font-size:14px;padding:8px 4px}
+ .numbers th:first-child{width:35%}
+ .lab :is(.presets,.player) button{padding:4px;font-size:14px}
+ .presets,.player{gap:5px}
+ #where{font-size:14px;justify-content:space-between;gap:6px}
+ #where i{width:15px;margin-right:4px}
+ article .cross,.lab-next{gap:0 12px}
+ .lesson-head p{font-size:16px;line-height:1.7}
+ .lesson-head .resume{font-size:14px}
+ .check-actions{gap:8px}
+ html[data-ink] article .box.fold{padding:6px 0}
+ html[data-ink] article .box.fold[open]{padding-bottom:18px}
+ .numbers .katex{font-size:1em}
+ .actions.check-actions button{font-size:14px;padding:8px 12px}
+ button#review{font-size:14px;padding:6px 10px}
+}
+@media(max-width:370px){
+ .flight-stage,.reach svg{font-size:18px}
+ .inLesson .brand svg{width:25px;height:25px}
+ .inLesson .brand b{font-size:20px}
+ .inLesson #find{padding-inline:8px}
+ .numbers td:not(:first-child){font-size:13px}
+ .lab .player{grid-template-columns:1fr 1.2fr 1fr}
+ .lab .player button{font-size:13px}
+ .exercise .option{padding:10px 8px}
+ .anchors a{font-size:15px}
+}
+@media screen and (max-height:490px){
+ .anchors{position:static}
+}
+@media print{
+ .modules .module{break-inside:avoid}
+ .inLesson #fold-nav,.presets,.player,.time-line,.check-actions,.cross,.lab-next{display:none}
+}

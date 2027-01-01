@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 E03 课</small><h1>勒让德多项式：<wbr>定义与构造</h1><p>从抛物线里减去一个常数，为什么就能得到球面上的一种振型？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#从单项式中抽出新方向">从单项式中抽出新方向</a><a href="#逐阶正交化">逐阶正交化</a><a href="#一条公式同时给出所有阶">一条公式同时给出所有阶</a><a href="#正交性怎样推出微分方程">正交性怎样推出微分方程</a><a href="#球面为什么选中了这组函数">球面为什么选中了这组函数</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#正交性怎样推出微分方程">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#从单项式中抽出新方向">从单项式中抽出新方向</a><a href="#逐阶正交化">逐阶正交化</a><a href="#一条公式同时给出所有阶">一条公式同时给出所有阶</a><a href="#正交性怎样推出微分方程">正交性怎样推出微分方程</a><a href="#球面为什么选中了这组函数">球面为什么选中了这组函数</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>正交定义与 Rodrigues 公式等价</li><li>由正交性推出微分方程</li><li>球面问题为何出现它</li></ul><p>先修：<a href="E02.html">E02 展开基、内积与权函数</a></p></div></div>
 <p>用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">1,x</annotation></semantics></math> 拟合数据后，再加入 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math>。</span>原本只想让图像能弯曲，拟合出的常数项却也跟着变了。能否把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math> 中已经能由旧方向描述的部分先去掉，让新系数只负责新增的形状？</p>
@@ -229,5 +233,6 @@ R_n(x)=\frac1{2^n n!}\frac{d^n}{dx^n}F_n(x).</annotation></semantics></math></sp
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/legendre-build.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

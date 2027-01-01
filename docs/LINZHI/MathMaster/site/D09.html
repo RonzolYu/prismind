@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 D09 课</small><h1>Laplace 谱与热方程</h1><p>同一圈温度起伏里，细小的波纹先消失，整圈的平均值却能一直保留下来</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#用紧算子得到一组振型">用紧算子得到一组振型</a><a href="#最佳常数就在谱中">最佳常数就在谱中</a><a href="#每个频率各解一个方程">每个频率各解一个方程</a><a href="#回放圆环降温">回放圆环降温</a><a href="#长期还剩多少温差">长期还剩多少温差</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#最佳常数就在谱中">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#用紧算子得到一组振型">用紧算子得到一组振型</a><a href="#最佳常数就在谱中">最佳常数就在谱中</a><a href="#每个频率各解一个方程">每个频率各解一个方程</a><a href="#回放圆环降温">回放圆环降温</a><a href="#长期还剩多少温差">长期还剩多少温差</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>特征值、谱隙与最佳 Poincaré 常数</li><li>热方程的平滑与指数衰减</li><li>单位圆上的 Fourier 算例</li></ul><p>先修：<a href="D06.html">D06 弱形式特征值问题与 min–max 原理</a>、<a href="D07.html">D07 Lax–Milgram 定理与 Poisson 方程</a></p></div></div>
 <p>一根闭合的细环上装有温度传感器。最初，某一半比另一半暖，环上还有六段更细的起伏。停止加热，让热只沿细环扩散。过一会儿，六段波纹已经看不见，大尺度温差还很明显。哪一个数决定最后这段温差消失得有多快？</p>
@@ -210,5 +214,6 @@ u_0={}&amp;2+\cos\theta\\
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/heat-modes.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

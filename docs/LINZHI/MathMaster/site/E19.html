@@ -46,7 +46,10 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 E19 课</small><h1>谱展开与边界约束</h1><p>端点都吻合的两条曲线，在区间内部还会差多少？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#boundary">边界</a><a href="#projection">投影</a><a href="#compare">截断实验</a><a href="#quiz">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro">直观</a><a href="#projection">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#boundary">边界</a><a href="#projection">投影</a><a href="#compare">截断实验</a><a href="#quiz">练习</a></div></details>
+</nav><div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>学习目标</b><p>选用满足零端值的基函数，计算有限正交投影，说明端点约束与逼近误差的区别。先修 <a href="E02.html">E02 内积与权函数</a>、<a href="E06.html">E06 Fourier 基</a>。</p></div>
 <h2 id="boundary">把端点条件写入表示</h2>
@@ -63,7 +66,7 @@
 <svg viewBox="0 0 520 224" role="img" aria-label="实线为原函数，虚线为截断函数"><path d="M20 12V205H500" stroke="currentColor" fill="none" opacity=".45"/><path id="original" stroke="currentColor" fill="none" stroke-width="2.5"/><path id="truncated" fill="none" stroke="var(--c2)" stroke-width="3" stroke-dasharray="7 5"/></svg>
 <p>实线为原函数，虚线为截断。<output id="report" aria-live="polite"></output></p></div>
 <p>保留 1 项，遗漏两项的平方积分为 (1²+0.5²)/2 = 0.625。保留 2 项只漏第三项，变为 0.125。保留 3 项时原函数已在所选空间内，误差为零。</p>
-<h2 id="quiz">练习</h2>
+<h2 id="练习"><span id="quiz">练习</span></h2>
 <div class="quiz" data-answer="2"><p>在 x = 1/2 测量位移，可以识别第二项的系数吗？</p><ol><li>可以，端点条件给出了另外两个方程。</li><li>不能，第二项在这里取值为零。</li><li>可以，因为三个基函数互相正交。</li></ol><div class="why">答案为 B。sin(2π×1/2) = 0，因此改变第二项系数不会影响中点。端点也不会提供系数信息，正交性需要在整段上积分。</div></div>
 <h3>再加一个条件</h3><p>用 2 + 3x + a sin(πx) 逼近 2 + 3x + x(1−x)。怎样选 a？若直接取中点值匹配，结果相同吗？</p>
 <details><summary>查看解答</summary><p>端值已由直线满足。按投影公式，a = 2∫₀¹ x(1−x)sin(πx) dx。分部积分一次，边界项为零，剩 2/π 倍的 ∫₀¹(1−2x)cos(πx) dx。再分部积分，后一个积分等于 (2/π)∫₀¹ sin(πx) dx = 4/π²。因此 a = 8/π³，约为 0.258。中点匹配给出 1/4，二者优化的标准不同。</p></details>
@@ -75,5 +78,6 @@
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/projection.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

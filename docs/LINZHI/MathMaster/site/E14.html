@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 E14 课</small><h1>曲面有限元装配</h1><p>两片三角形在公共边上折了一个角，怎样把各自的梯度装进同一张矩阵？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#一个节点一顶帽子">一个节点、一顶帽子</a><a href="#把三维单元放到参考三角形上">把三维单元放到参考三角形上</a><a href="#质量矩阵为什么还有非对角项">质量矩阵为什么还有非对角项</a><a href="#拖动三个顶点">拖动三个顶点</a><a href="#把重叠的贡献加起来">把重叠的贡献加起来</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#把三维单元放到参考三角形上">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#一个节点一顶帽子">一个节点、一顶帽子</a><a href="#把三维单元放到参考三角形上">把三维单元放到参考三角形上</a><a href="#质量矩阵为什么还有非对角项">质量矩阵为什么还有非对角项</a><a href="#拖动三个顶点">拖动三个顶点</a><a href="#把重叠的贡献加起来">把重叠的贡献加起来</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>分片线性函数在折面上怎样求导</li><li>局部矩阵公式与手算例子</li><li>从单元矩阵装配全局矩阵</li></ul><p>先修：<a href="E13.html">E13 曲面上的切向微分</a>、<a href="B05.html">B05 Cholesky、LDLᵀ 与稀疏填充</a></p></div></div>
 <p>把一张正方形纸沿对角线折起来。两个三角形的法向变了，原有的边长和面积却没有变。若顶点上给定温度，每个三角形内都按一次函数插值，折之前和折之后算出的热传导矩阵会一样吗？</p>
@@ -248,5 +252,6 @@ M_T=\frac1{12}\begin{pmatrix}2&amp;1&amp;1\\1&amp;2&amp;1\\1&amp;1&amp;2\end{pma
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/triangle-element.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

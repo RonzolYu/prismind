@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 H05 课</small><h1>投资组合与有效前沿</h1><p>把一部分钱换成波动大一倍的资产，组合的风险反而会下降吗？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#按期初的钱怎么分">按期初的钱怎么分</a><a href="#两个偏差会不会抵消">两个偏差会不会抵消</a><a href="#给定目标收益">给定目标收益</a><a href="#让均值估计偏一点">让均值估计偏一点</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#两个偏差会不会抵消">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#按期初的钱怎么分">按期初的钱怎么分</a><a href="#两个偏差会不会抵消">两个偏差会不会抵消</a><a href="#给定目标收益">给定目标收益</a><a href="#让均值估计偏一点">让均值估计偏一点</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>收益率、权重与协方差</li><li>给定目标收益的最小方差组合</li><li>均值估计误差的影响</li></ul><p>先修：<a href="H04.html">H04 货币时间价值与公司金融</a>、<a href="B06.html">B06 投影与最小二乘</a></p></div></div>
 <p>有两种资产，甲的收益率标准差为 10%，乙的为 20%。若只想减小波动，钱全放在甲上似乎最稳妥。先想一个极端情形。甲每次比平均水平多赚一个百分点，乙恰好少赚两个百分点。此时按二比一投资，两种偏差就能全部抵消。</p>
@@ -227,5 +231,6 @@ C=\boldsymbol\mu^\top b.</annotation></semantics></math></span></p>
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/h05-frontier.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

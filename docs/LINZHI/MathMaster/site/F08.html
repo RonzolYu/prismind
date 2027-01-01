@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 F08 课</small><h1>Haar 测度与群卷积</h1><p>三盏灯围成一圈，把亮度序列挪一格，同一个滤波器的响应会挪到哪儿？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#怎样在群上求和">怎样在群上求和</a><a href="#换元时哪两项抵消">换元时哪两项抵消</a><a href="#在三盏灯上手算">在三盏灯上手算</a><a href="#在球面上保留方向">在球面上保留方向</a><a href="#采样后还剩哪些对称">采样后还剩哪些对称</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#换元时哪两项抵消">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#怎样在群上求和">怎样在群上求和</a><a href="#换元时哪两项抵消">换元时哪两项抵消</a><a href="#在三盏灯上手算">在三盏灯上手算</a><a href="#在球面上保留方向">在球面上保留方向</a><a href="#采样后还剩哪些对称">采样后还剩哪些对称</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>等变性来自左平移换元</li><li>从齐性空间提升到群</li><li>连续群离散化后，等变性只近似成立</li></ul><p>先修：<a href="F07.html">F07 不变性、等变性与群作用</a></p></div></div>
 <p>三盏灯按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0,1,2</annotation></semantics></math> 编号，下一盏按模 3 计算。想知道沿编号方向走，哪一步亮度下降得最多，就用本盏的亮度减去下一盏的亮度，再比较三个差值。把所有亮度顺移一格，下降最快的位置也应当顺移一格。</p>
@@ -207,5 +211,6 @@
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/f-cyclic-kernel.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

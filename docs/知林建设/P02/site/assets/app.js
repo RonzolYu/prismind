@@ -1,5 +1,6 @@
 'use strict';
 const {lessons,modules,labs,sections,docs,notes}=window.P02;
+const study=window.P02Study;
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const at=id=>lessons.find(l=>l.id===id);
 const labBy=id=>labs.find(l=>l.slug===id);
@@ -10,7 +11,12 @@ const key='zhilin.p02.v1.done';
 let done=new Set(), ephemeral=false;
 try {done=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(at));}
 catch {ephemeral=true;}
-const save=()=>{try{localStorage.setItem(key,JSON.stringify([...done]));}catch{ephemeral=true;}};
+const save=id=>{try{
+  const saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'));
+  if(done.has(id))saved.add(id);else saved.delete(id);
+  localStorage.setItem(key,JSON.stringify([...saved]));
+  done=new Set([...saved].filter(at))
+}catch{ephemeral=true;}};
 const check=id=>done.has(id)?'<span aria-label="已学完" class="tick">✓</span>':'<span class="arr">↗</span>';
 const link=id=>`<a href="#${id}"><b>${id}</b> ${at(id).title}</a>`;
 const cards=(ids,current='')=>ids.map(id=>`<a class="lessonlink ${current===id?'current':''}" href="#${id}"><b>${id}</b><span>${at(id).title}</span>${check(id)}</a>`).join('');
@@ -49,13 +55,10 @@ function home(){
     <div class="progress"><progress max="36" value="${done.size}" aria-label="课程进度"></progress><span>已完成 <b>${done.size}</b> / 36</span></div></div>
     ${ephemeral?'<p role="status">本机存储不可用，当前学习进度仅在本次打开期间保留。</p>':''}
     <div class="guide">建议先修微积分、常微分方程与线性代数。初学按 A 至 H 顺序阅读，复习可按课号或关键词搜索。</div>
+    ${study.home()}
     <div class="grid">${modules.map(m=>`<section class="module" id="mod-${m.id}"><div class="row"><div class="letter">${m.id}</div><h3>${m.title}</h3><i>${m.symbol}</i></div><p>${m.lead}</p>${cards(m.ids)}</section>`).join('')}</div>
     <section class="routes"><h2>按问题复习</h2>
     ${[['从物理量到误差表','A01','B01','B04','C04','H01'],['守恒与稳定性','A03','C03','D03','E03','F03','G04'],['从频谱到误差估计','C02','F01','G05','H02','H03','H04','H05']].map(([name,...ids])=>`<div><strong>${name}</strong>${ids.map(i=>`<a title="${at(i).title}" href="#${i}">${i}</a>`).join(' → ')}</div>`).join('')}</section>`;
-}
-function renderQuiz(d){
-  const [title,answers]=d.quiz;
-  return `<div class="quiz"><div class="eyebrow">随堂单选</div><h3>${esc(title)}</h3>${answers.map((s,i)=>`<button data-choice="${i+1}"><b>${'ABC'[i]}</b><span>${esc(s)}</span></button>`).join('')}<div id="why" aria-live="polite"></div></div>`;
 }
 function finish(id){return done.has(id)?'✓ 已学完 · 取消标记':'标记本课已学完';}
 function teach(d){
@@ -66,13 +69,21 @@ function teach(d){
   const back=id=>id?link(id):'<a href="#home">返回目录</a>';
   const cross=`${relevant.map(l=>`<a class="cross" href="#lab/${l.slug}"><div><span class="eyebrow">配套实验　/　${l.title}</span><strong>${caption[labs.indexOf(l)]}</strong><small>${l.method}　·　${l.focus===id?'本课基准':'关联算例，参数见实验页'}</small></div><b>↗</b></a>`).join('')}
   ${id==='F02'||id==='F03'?'<p class="actions">'+dl('data/kdv_check.json','孤子数据')+'</p>':''}`;
-  return `${crumb()}<div class="study"><aside><div class="asidebox"><div class="eyebrow">模块 ${m.id}　/　<span id="section-progress">${count()} / ${m.ids.length}</span> 课</div><h3>${m.title}</h3>${cards(m.ids,id)}<a class="back" href="#home/${m.id}">查看全部模块 ↗</a></div></aside>
-  <article><div class="eyebrow">第 ${i+1} 课　 /　${id}　·　${m.title}</div>
-  <h1>${d.title}</h1><p class="lead">${d.lead}</p>
+  const heat=id==='C04';
+  const intro=heat?'把网格加密一倍，显式算法的步长应该怎么选？先猜一猜，对照两组数据，再看稳定条件。':d.lead;
+  const compare=heat?'<div class="stepLinks"><a href="#C04/0">回看步长预测 ↑</a><a href="#C02/4/C04">对读 C02 中点温差 →</a></div>':'';
+  return `${crumb('课程目录','home/'+m.id)}<div class="study"><aside><div class="asidebox"><div class="eyebrow">模块 ${m.id}　/　<span id="section-progress">${count()} / ${m.ids.length}</span> 课</div><h3>${m.title}</h3>${cards(m.ids,id)}<a class="back" href="#home/${m.id}">查看全部模块 ↗</a></div></aside>
+  <article><div class="eyebrow">P02 ／ ${id}　·　第 ${i+1} 课　·　${m.title}</div>
+  <h1>${d.title}</h1><p class="lead">${intro}</p>
   <div class="meta">先修　${d.requires.map(link).join('　')||'微积分与常微分方程基础'}</div>
-  <nav class="tabs" aria-label="课内导航">${subjects.map((s,j)=>`<a href="#${id}/${j}">${s}</a>`).join('')}</nav>
-  ${d.body.map((html,j)=>`<section class="prose s${j}" id="part${j}"><h2><span>0${j+1}</span>${sections[j]}</h2>${j===6?renderQuiz(d):''}${html}${j===5?cross:''}</section>`).join('')}
-  <section id="part7" class="prose"><h2><span>08</span>复习线索</h2><div class="guide">${d.tags.map(esc).join('　·　')}</div><p>合上推导，试着回答开头的问题。写出你用到的假设，再改变一个条件，检查哪个步骤先失效。</p><p>${esc(d.lead)}</p></section>
+  <nav class="tabs" aria-label="课内导航">${subjects.map((s,j)=>`<a class="${[0,2,6].includes(j)?'mainStep':'minorStep'}" href="#${id}/${j}">${heat&&j===0?'猜步长':s}</a>`).join('')}<button type="button" id="allParts" aria-expanded="false">全部 ▾</button></nav>
+  ${d.body.map((html,j)=>`<section class="prose s${j}" id="part${j}">
+  ${j===0&&heat?study.predict():''}
+  <h2><span>0${j+1}</span>${sections[j]}</h2>
+  ${heat&&j===2?`<p class="lead">${d.lead}</p>${compare}`:''}
+  ${id==='C02'&&j===4?'<a href="#C04/6" class="returnHeat">对照 C04 显式计算 →</a>':''}
+  ${j===6?study.exercises(d):html}${j===5?cross:''}${j===6?compare:''}</section>`).join('')}
+  <section id="part7" class="prose"><h2><span>08</span>复习线索</h2><div class="guide">${d.tags.map(esc).join('　·　')}</div><p>${esc(d.lead)}</p><p><a href="#${id}/2">对照推导</a>　<a href="#${id}/6">回看三道选择题</a></p></section>
   <button id="finish" class="primary" aria-pressed="${done.has(id)}">${finish(id)}</button><span id="message" role="status"></span>
   <div class="pair"><div><small>上一课</small>${back(lessons[i-1]?.id)}</div><div><small>${i===35?'全课结束':'下一课'}</small>${back(lessons[i+1]?.id)}</div></div>
   </article></div>`;
@@ -130,15 +141,19 @@ function experiment(l){
 }
 function handleLesson(d){
   const id=d.id;
-  $$('[data-choice]').forEach(b=>b.onclick=()=>{
-    const right=+b.dataset.choice===d.quiz[2];
-    $$('[data-choice]').forEach(o=>{o.classList.remove('yes','no');o.setAttribute('aria-pressed',o===b);});
-    b.classList.add(right?'yes':'no');
-    $('#why').textContent=(right?'回答正确。':'再想一想。正确选项为 '+'ABC'[d.quiz[2]-1]+'。')+d.quiz[3];
-  });
+  study.handle(d);
+  const tabs=$('.tabs'),expand=$('#allParts');
+  function setOpen(open){
+    tabs.classList.toggle('open',open);
+    expand.setAttribute('aria-expanded',open);
+    updateTabs();
+  }
+  expand.onclick=()=>setOpen(!tabs.classList.contains('open'));
+  tabs.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
+  tabs.onkeydown=e=>{if(e.key==='Escape'){setOpen(false);expand.focus();}};
   $('#finish').onclick=e=>{
     if(done.has(id)) done.delete(id); else done.add(id);
-    save();
+    save(id);
     e.currentTarget.textContent=finish(id);
     e.currentTarget.setAttribute('aria-pressed',done.has(id));
     $('#message').textContent=ephemeral?'仅本次打开有效':(done.has(id)?'本机已记录':'已取消标记');
@@ -149,6 +164,11 @@ function handleLesson(d){
 }
 let activeRoute='';
 function fitContent(){
+  for(const box of $$('.scrollTable')){
+    if(!box.clientWidth)continue;
+    box.classList.remove('compact');
+    if(box.clientWidth<550||box.scrollWidth>box.clientWidth+1)box.classList.add('compact');
+  }
   const els=$$('.scrollMath,.scrollTable,.scrollInline');
   const overflow=els.filter(el=>el.className!=='scrollTable' && el.clientWidth && el.scrollWidth>el.clientWidth+1);
   for(const el of overflow){
@@ -157,6 +177,7 @@ function fitContent(){
     const reduced=Math.min(size,Math.max(16,size*el.clientWidth/el.scrollWidth-.2));
     if(reduced<size)math.style.fontSize=reduced+'px';
   }
+  for(const el of overflow)if(el.scrollWidth>el.clientWidth+1)study.fold(el);
   for(const el of els){
     const wide=el.clientWidth>0&&el.scrollWidth>el.clientWidth+2;
     el.toggleAttribute('data-wide',wide);
@@ -164,7 +185,7 @@ function fitContent(){
   }
 }
 function route(){
-  const [route='home',part]=location.hash.slice(1).split('/');
+  const [route='home',part,from]=location.hash.slice(1).split('/');
   const main=$('#content');
   if(route==='content'){main.focus();return;}
   const d=at(route),lab=route==='lab'?labBy(part):null;
@@ -175,6 +196,7 @@ function route(){
     main.innerHTML=d?teach(d):lab?experiment(lab):view==='labs'?listLabs():home();
     if(d)handleLesson(d);
     $$('.prose table, .prose math[display="block"]').forEach(el=>{
+      if(el.nodeName==='TABLE')study.prepareTable(el);
       const box=document.createElement('div');
       box.className=el.nodeName==='TABLE'?'scrollTable':'scrollMath';
       el.before(box);box.appendChild(el);
@@ -182,7 +204,7 @@ function route(){
       tip.textContent='左右滑动查看完整'+(el.nodeName==='TABLE'?'表格':'公式')+' ↔';box.after(tip);
     });
     $$('.prose math[display="inline"]').forEach(el=>{
-      if(el.textContent.length<32 || el.closest('table'))return;
+      if(el.textContent.length<20 || el.closest('table'))return;
       const outer=document.createElement('span');outer.className='scrollInline';
       el.before(outer);outer.appendChild(el);
     });
@@ -193,9 +215,17 @@ function route(){
     main.focus({preventScroll:true});
   }
   let destination=null;
+  if(d?.id==='C02'){
+    const back=$('.returnHeat');
+    back.textContent=from==='C04'?'← 返回 C04 练习与选择':'对照 C04 显式计算 →';
+  }
   if(route==='home' && /^[A-H]$/.test(part))destination=document.getElementById('mod-'+part);
   if(d && /^[0-7]$/.test(part))destination=$('#part'+part);
   if(destination)destination.scrollIntoView();else window.scrollTo(0,0);
+  if(destination&&fresh){
+    const href=location.href;
+    document.fonts.ready.then(()=>{if(location.href===href&&destination.isConnected)destination.scrollIntoView()});
+  }
   updateTabs();
 }
 function updateTabs(){
@@ -204,7 +234,11 @@ function updateTabs(){
   let current=$$('.prose').filter(e=>e.getBoundingClientRect().top<=t).length-1;
   if(window.innerHeight+scrollY>=document.documentElement.scrollHeight-3)current=7;
   const a=$$('.tabs a')[Math.max(0,current)];
-  if(!a || a.getAttribute('aria-current')==='location')return;
+  if(!a)return;
+  const expand=$('#allParts');
+  expand.textContent=bar.classList.contains('open')?'收起 ▴':a.classList.contains('minorStep')?a.textContent+' ▾':'全部 ▾';
+  expand.setAttribute('aria-label','八段目录，当前为'+a.textContent);
+  if(a.getAttribute('aria-current')==='location')return;
   $$('.tabs a').forEach(b=>b.removeAttribute('aria-current'));a.setAttribute('aria-current','location');
   if(a.offsetLeft<bar.scrollLeft||a.offsetLeft+a.offsetWidth>bar.scrollLeft+bar.clientWidth)bar.scrollLeft=a.offsetLeft-10;
 }
@@ -237,10 +271,18 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
+  if(a&&a.hash!==location.hash)history.replaceState({...history.state,p02Top:scrollY},'');
   if(a && a.hash===location.hash){e.preventDefault();route();}
 });
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>{
+  route();
+  const top=history.state?.p02Top,href=location.href;
+  if(Number.isFinite(top))document.fonts.ready.then(()=>{if(location.href===href)scrollTo(0,top)});
+});
 window.addEventListener('scroll',updateTabs,{passive:true});
-window.addEventListener('resize',()=>{$$('.prose math[style]').forEach(el=>el.style.fontSize='');fitContent();updateTabs();});
+window.addEventListener('resize',()=>{
+  $$('.prose math[style]').forEach(el=>{study.unfold(el);el.style.fontSize=''});
+  fitContent();updateTabs();
+});
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 route();

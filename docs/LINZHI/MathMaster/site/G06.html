@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 G06 课</small><h1>随机微分方程：<wbr>GBM 与 OU</h1><p>一组路径的平均值在涨，过半的路径却在跌，这两件事能同时发生吗？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#给定噪声以后能否确定解">给定噪声以后能否确定解</a><a href="#波动按水平放大">波动按水平放大</a><a href="#偏离越远拉力越大">偏离越远拉力越大</a><a href="#看路径束与终点分布">看路径束与终点分布</a><a href="#没有漂移就能取期望吗">没有漂移就能取期望吗</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#波动按水平放大">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#给定噪声以后能否确定解">给定噪声以后能否确定解</a><a href="#波动按水平放大">波动按水平放大</a><a href="#偏离越远拉力越大">偏离越远拉力越大</a><a href="#看路径束与终点分布">看路径束与终点分布</a><a href="#没有漂移就能取期望吗">没有漂移就能取期望吗</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>强解存在唯一的常用条件</li><li>期望增长与典型路径增长不同</li><li>均值回复的显式解；局部鞅未必是真鞅</li></ul><p>先修：<a href="G05.html">G05 伊藤公式</a></p></div></div>
 <p>从 100 出发，想象把同一年重复许多次。每次都记录终值。一位同学把所有终值相加再平均，另一位按从小到大排列，找到中间那一个。只要有少数路径涨得足够多，平均值就可能在 100 以上，中位数却在 100 以下。</p>
@@ -273,5 +277,6 @@ X_t={}&amp;\theta+(X_s-\theta)e^{-\kappa h}\\
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/g06-sde.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

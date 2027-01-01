@@ -45,11 +45,15 @@
 <g color="#12453c"><use href="#pine" x="343" y="153"/><use href="#pine" x="370" y="171"/><use href="#pine" x="318" y="164"/><use href="#pine" x="156" y="203"/></g>
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
-<div><small>第 A03 课</small><h1>联结词、<wbr>量词与边界情形</h1><p>先报的数不能改口，调换两个量词就能改变输赢</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#联结词怎么用">联结词怎么用</a><a href="#充分必要与空真">充分、必要与空真</a><a href="#量词对局">量词对局</a><a href="#空集上的量词">空集上的量词</a><a href="#唯一存在的两项任务">唯一存在的两项任务</a><a href="#练习">练习</a></nav>
+<div><small>第 A03 课</small><h1>联结词、<wbr>量词与边界情形</h1><p>先选的数不能再改，调换两个量词就能改变输赢</p></div></section>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#充分必要与空真">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#联结词怎么用">联结词怎么用</a><a href="#充分必要与空真">充分、必要与空真</a><a href="#量词对局">量词对局</a><a href="#空集上的量词">空集上的量词</a><a href="#唯一存在的两项任务">唯一存在的两项任务</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>每个联结词的证明任务与使用方式</li><li>空真、充分条件与必要条件</li><li>唯一存在要证存在和唯一两件事；空集上的量词</li></ul><p>先修：<a href="A02.html">A02 项、公式与变量绑定</a></p></div></div>
-<p>你和同桌各报一个自然数。你报 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>，</span>同桌报 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>。</span>只要 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>&gt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m&gt;n</annotation></semantics></math>，</span>你就赢。现在可以自己决定谁先报。你愿意先报，还是后报？</p>
+<p>从选项中分别选出两个自然数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> 和 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>。</span>只要 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>&gt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m&gt;n</annotation></semantics></math>，</span>你就赢。先选定 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>，</span>还是等 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 确定后再选 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>？</span></p>
 <p>先别急着挑一个很大的数。赢<strong>一局</strong>和有办法赢<strong>每一局</strong>，是两件事。要把这两种要求写清楚，先来看看逻辑符号给证明安排了哪些任务。</p>
 <h2 id="联结词怎么用">联结词怎么用</h2>
 <p>用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P,Q</annotation></semantics></math> 表示两个命题。见到一个联结词，先看它出现在什么地方。写在目标里，就问自己还需要证明什么。写在已知条件里，就问能从中得到什么。</p>
@@ -129,9 +133,9 @@
 <p>在 <a href="A02.html">A02 项、公式与变量绑定</a> 中，我们用量词确定了一个字母的作用域。量词排列的顺序还决定了选数时已经知道什么。</p>
 <p><strong>全称</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>n</mi><mo>∈</mo><mi mathvariant="double-struck">ℕ</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\forall n\in\mathbb N,\ P(n)</annotation></semantics></math> 要求任意给一个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 都能证明 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(n)</annotation></semantics></math>，</span>不能只挑好算的数。反过来，已知全称命题，就可以代入任何自然数，例如 0。</p>
 <p><strong>存在</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∃</mo><mi>m</mi><mo>∈</mo><mi mathvariant="double-struck">ℕ</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exists m\in\mathbb N,\ Q(m)</annotation></semantics></math> 要求至少有一个合适的数。直接证明时，要给出一个见证和它满足条件的证明。使用已有的存在命题时，可以把某个满足条件的数叫作 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>，</span>却不能擅自认定它恰好等于 7。</p>
-<p>回到报数游戏。挑战者负责 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∀</mo><annotation encoding="application/x-tex">\forall</annotation></semantics></math>，</span>证明者负责 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∃</mo><annotation encoding="application/x-tex">\exists</annotation></semantics></math>，</span>从左到右依次选数。可以和同桌各扮演一方，也可以自己走完两步。点快捷按钮能填数，再按确定或回车提交。</p>
+<p>回到选数游戏。挑战者负责 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∀</mo><annotation encoding="application/x-tex">\forall</annotation></semantics></math>，</span>证明者负责 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∃</mo><annotation encoding="application/x-tex">\exists</annotation></semantics></math>，</span>从左到右依次选数。自己就可以扮演双方。每一步只点一个选项，再切换量词顺序比较两局。</p>
 <div class="widget" data-widget="quantifier-game">
-<p>请启用 JavaScript 进行量词对局。也可以在纸上先给出 n 再选 m，接着交换先后手，看谁能保证 m &gt; n。</p>
+<p>启用 JavaScript 可点选两步量词对局。下文给出两种顺序的完整比较。</p>
 </div>
 <p>试一试：</p>
 <ol type="1">
@@ -272,5 +276,6 @@
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/quantifier-game.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

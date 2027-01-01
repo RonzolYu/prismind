@@ -95,6 +95,7 @@ nav button[aria-pressed=true]:after,nav button:hover:after{transform:scaleX(1)}
 .unfold .leaf:nth-child(2){transition-delay:0s,.045s,.045s}
 .unfold .leaf:nth-child(3){transition-delay:0s,.09s,.09s}
 .unfold .leaf:nth-child(4){transition-delay:0s,.135s,.135s}
+.unfold .leaf:nth-child(5){transition-delay:0s,.18s,.18s}
 .leaf:is(:hover,:focus-visible) img{transform:translateY(-3px) scale(1.17)}
 footer.frame{color:var(--faint);padding:21px 0 30px;display:flex;justify-content:space-between;font:14px/1.8 var(--fang);letter-spacing:.04em}
 footer.frame div{display:flex;gap:27px}
@@ -279,4 +280,32 @@ code,kbd,samp,pre{font-family:var(--latin)}
   .imprint p{margin-top:10px;font-size:15px}
   #cover .switch{top:6px}
   .signature{width:80px;margin-bottom:10px}
+}
+
+/* 数理科学的六个分谱在窄屏下共用一行，短横屏也为展开标签保留空间。 */
+.unfold .leaf:nth-child(6){transition-delay:0s,.225s,.225s}
+.unfold #under-science{z-index:1}
+@media(min-width:831px){
+  #under-science:has(:nth-child(6)){width:max-content}
+}
+@media(max-width:620px){
+  #under-science:has(:nth-child(6)){width:200%;right:0;gap:clamp(4px,2vw,17px)}
+}
+@media(min-width:831px) and (max-height:540px){
+  .barline{min-height:60px}
+  #directory{min-height:234px}
+  .house{height:clamp(234px,100svh - 142px,354px)}
+  .leaves{top:calc(50% + min(7vw,15vh) + 11px);padding-top:7px}
+  .leaf{height:44px}
+  .leaf img{max-width:40px}
+  footer.frame{padding-top:max(7px,378px - 100svh)}
+}
+@media(max-width:830px) and (max-height:370px){
+  .barline{min-height:0;padding:4px 0;gap:0}
+  #directory{padding-top:0;min-height:464px}
+  .house.unfold .gate{transform:translateY(-52px)}
+  .leaves{top:calc(50% - 28px + clamp(55px,9vw,74.5px))}
+}
+@media(max-width:600px) and (max-height:370px){
+  .leaves{top:calc(50% - 28px + min(15.5vw,67.5px))}
 }

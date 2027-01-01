@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 B03 课</small><h1>矩阵乘法、<wbr>分块与 Schur 补</h1><p>两段程序各做 64 次乘加，为什么有一段要多搬 16 次数据？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#从一格算到整张表">从一格算到整张表</a><a href="#同一批数怎样少搬几次">同一批数怎样少搬几次</a><a href="#消元后还剩哪个矩阵">消元后还剩哪个矩阵</a><a href="#把大块更新交给谁">把大块更新交给谁</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#消元后还剩哪个矩阵">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#从一格算到整张表">从一格算到整张表</a><a href="#同一批数怎样少搬几次">同一批数怎样少搬几次</a><a href="#消元后还剩哪个矩阵">消元后还剩哪个矩阵</a><a href="#把大块更新交给谁">把大块更新交给谁</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>同样的运算量，访存不同，速度不同</li><li>Schur 补是递归消元的核心</li><li>BLAS 与 LAPACK 的分层</li></ul><p>先修：<a href="B01.html">B01 矩阵在做什么</a></p></div></div>
 <p>计算矩阵乘积时，每做一次乘法，两个数都得先到达计算单元。已经取过的数能否留在手边再用一次？把大矩阵分成小块，既能改变取数次序，又能把解方程中最费时的部分交给矩阵乘法来做。</p>
@@ -230,5 +234,6 @@
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/block-product.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

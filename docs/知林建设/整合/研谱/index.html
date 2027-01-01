@@ -10,6 +10,7 @@
 
 
   <script src="methods.js"></script>
+  <script src="survey.js"></script>
   <style>
     :root{--page:#f9fbfc;--paper:#fff;--ink:#152f39;--body:#28414b;--teal:#006b79;--mid:#506975;--soft:#e6f5f8;--line:#d2e3e8;--serif:"Source Han Serif SC","Songti SC",STSong,SimSun,serif;--sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
     :root{--control:#adcbd3;--edge:#56a7b7}
@@ -54,6 +55,10 @@
     h2{margin:30px 0 8px;font-size:22px;line-height:1.55}
     article p{font:18px/1.9 var(--serif);color:var(--body);overflow-wrap:anywhere}
     .example{padding:16px 20px;border-left:3px solid var(--edge);background:var(--soft);margin:12px 0}
+    .example,#formula,.question,.criteria{text-wrap:pretty}
+    #case.counts{display:flex;flex-wrap:wrap;gap:4px 30px;font-variant-numeric:tabular-nums}
+    .counts span{white-space:nowrap}
+    .counts+#formula{text-wrap:balance}
     .answer{border-block:1px solid var(--line);margin:14px 0 17px;background:var(--paper);padding:0 15px}
     .answer summary{padding:12px 0;font-size:15px;font-weight:600}.answer p{padding-bottom:15px}
     .criteria{font:15px/1.8 var(--sans);color:var(--body)}
@@ -67,6 +72,9 @@
       #directory>summary{min-height:44px;line-height:44px;background:var(--soft);padding-inline:14px}
       .chapters a{padding-block:11px}.chapters{max-height:53vh}
       .chapter{gap:4px 14px}article p{font-size:17px}.example{padding:14px 16px}
+      #case.counts{display:grid;gap:0;padding-block:9px}
+      .counts span{display:flex;justify-content:space-between}
+      .counts span+span{border-top:1px solid var(--line)}
       h1{margin-top:21px}.pager{align-items:start;gap:18px}.question{font-size:19px}
     }
     @media(max-width:480px){
@@ -79,6 +87,7 @@
       h1,h2{break-after:avoid}.example,.answer{break-inside:avoid;background:white}
     }
   </style>
+  <link rel="stylesheet" href="study.css">
 
 <link rel="icon" type="image/svg+xml" href="../../../LINZHI/KnowledgeGrove/mono/art/folio-yan.svg">
 <link rel="stylesheet" href="../../../LINZHI/KnowledgeGrove/mono/course-src/base.css">
@@ -112,98 +121,20 @@
       <summary>研究方法手册 · 目录</summary>
       <div class="controls"><input type="search" id="find" placeholder="检索课号、题目或关键词" aria-label="检索研谱手册"><span role="status" id="counter"></span></div>
       <nav id="chapters" class="chapters" aria-label="研谱单元与规划"></nav>
+      <p id="empty" hidden>没有匹配条目。清空检索可回到本篇。</p>
     </details>
   </aside>
   <main id="reading" tabindex="-1">
-    <noscript>请启用浏览器中的 JavaScript 后打开本地手册。</noscript>
+    <noscript>请启用浏览器中的 JavaScript 后打开研究方法手册。</noscript>
     <div class="chapter"><span id="unit"></span><span id="position"></span></div>
-    <article aria-labelledby="title">
-      <h1 id="title"></h1>
-      <p class="question" id="question"></p>
-      <p class="goal" id="goal"></p>
-      <h2>从例子出发</h2>
-      <p class="example" id="case"></p>
-      <p id="formula"></p>
-      <h2>动手练习</h2>
-      <p id="task"></p>
-      <h2>再想一步</h2>
-      <p id="exercise"></p>
-      <details class="answer" id="solution">
-        <summary>参考解答</summary>
-        <p id="answer"></p>
-      </details>
-      <p class="criteria"><strong>自查　</strong><span id="criteria"></span></p>
-    </article>
+    <div id="path"></div>
+    <article id="lesson" aria-labelledby="title"></article>
     <nav class="pager" aria-label="前后篇"><a id="prev"></a><a id="next"></a></nav>
-    <footer>研谱 Labretto　·　通用研究方法规划<br>本手册的练习材料与数字均为虚构的教学示例。可按单元顺读，也可按当前任务查阅。</footer>
+    <div id="ledger"></div>
+    <p id="storage-alert" role="status"></p>
+    <footer>研谱 Labretto　·　通用研究方法手册<br>案例与数字均为虚构的教学示例。只对选择题判分。探索、串读与查阅可自由切换。</footer>
   </main>
 </div>
-<script>
-'use strict';
-const byId=id=>document.getElementById(id);
-const small=matchMedia('(max-width:830px)');
-const entries=window.LABRETTO.flatMap(m=>m.cards.map(c=>({...c,unit:m.id+'　'+m.name})));
-const nav=byId('chapters'),directory=byId('directory'),search=byId('find');
-const current=()=>entries.find(c=>c.code===location.hash.slice(1))||entries[0];
-const anchors=new Map();
-for(const unit of window.LABRETTO){
-  const section=document.createElement('details'), heading=document.createElement('summary');
-  heading.textContent=unit.id+'　'+unit.name;section.append(heading);
-  for(const card of unit.cards){
-    const link=document.createElement('a'),number=document.createElement('span');
-    number.className='num';number.textContent=card.code;link.href='#'+card.code;
-    link.append(number,document.createTextNode(card.title));section.append(link);
-    anchors.set(card.code,link);
-    link.addEventListener('click',()=>{if(link.hash===location.hash) show(true)});
-  }
-  nav.append(section);
-}
-function filter(){
-  const key=search.value.trim().toLowerCase(),active=current().code;
-  let count=0;
-  for(const c of entries){
-    const link=anchors.get(c.code);
-    const match=[c.code,c.title,c.unit,c.question,...c.keywords].join(' ').toLowerCase().includes(key);
-    if(match) count++;
-    link.hidden=!match;
-    link.style.display=match?'':'none';
-    if(c.code===active)link.setAttribute('aria-current','page');
-    else link.removeAttribute('aria-current');
-  }
-  for(const section of nav.children){
-    section.hidden=!section.querySelector('a:not([hidden])');
-    section.open=key!==''||section.contains(anchors.get(active));
-  }
-  byId('counter').textContent=count+' / '+entries.length;
-}
-function show(move){
-  const item=current(),i=entries.indexOf(item);
-  document.title=item.code+'　'+item.title+' · 研谱 Labretto';
-  for(const field of ['title','question','case','formula','task','exercise','answer','criteria'])byId(field).textContent=item[field];
-  byId('goal').textContent='学习目标　'+item.goal;
-  byId('unit').textContent=item.unit;
-  byId('position').textContent=item.code+'　·　第 '+(i+1)+' / '+entries.length+' 篇';
-  byId('solution').open=false;
-  for(const dir of [-1,1]){
-    const target=entries[i+dir],a=byId(dir===-1?'prev':'next');
-    a.hidden=!target;
-    if(target){a.href='#'+target.code;a.textContent=dir===-1?'← '+target.title:target.title+' →'}
-  }
-  if(move)search.value='';
-  filter();
-  if(small.matches)directory.open=false;
-  const link=anchors.get(item.code);
-  if(directory.open)nav.scrollTop+=link.getBoundingClientRect().top-nav.getBoundingClientRect().top-nav.clientHeight/2;
-  if(move){byId('reading').focus({preventScroll:true});window.scrollTo(0,0)}
-}
-search.addEventListener('input',filter);
-document.querySelector('.skip').addEventListener('click',event=>{
-  event.preventDefault();
-  byId('reading').focus();
-});
-addEventListener('hashchange',()=>show(true));
-small.addEventListener('change',()=>{directory.open=!small.matches});
-show(false);
-</script>
+<script src="study.js"></script>
 </body>
 </html>

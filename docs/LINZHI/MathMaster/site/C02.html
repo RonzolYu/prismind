@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 C02 课</small><h1>图册与光滑结构</h1><p>同一个球面点可以有两套坐标。往北极走时，哪一套还能用？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#什么样的空间能铺上坐标">什么样的空间能铺上坐标</a><a href="#两张图怎样相容">两张图怎样相容</a><a href="#从南北两极看球面">从南北两极看球面</a><a href="#环面紧性与边界">环面、紧性与边界</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#两张图怎样相容">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#什么样的空间能铺上坐标">什么样的空间能铺上坐标</a><a href="#两张图怎样相容">两张图怎样相容</a><a href="#从南北两极看球面">从南北两极看球面</a><a href="#环面紧性与边界">环面、紧性与边界</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>Hausdorff、第二可数、局部欧氏各自排除什么</li><li>坐标图相容才有一致的微积分</li><li>环面、带边界流形与反例</li></ul><p>先修：<a href="C01.html">C01 同一个对象，不同的数字</a></p></div></div>
 <p>把地球表面放进一张平面地图，极区很容易被拉长，某条经线还可能变成左右两条边。<a href="C01.html">C01 同一个对象，不同的数字</a> 末尾的圆周也有类似麻烦。能不能允许一张图只管一部分，再规定怎样把重叠部分的坐标互相换算？</p>
@@ -243,5 +247,6 @@ DF(u)=\frac{I}{\lVert u\rVert^2}
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/stereo-atlas.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 D06 课</small><h1>弱形式特征值问题与 min–max 原理</h1><p>只用一根有尖角的折线，能把最低特征值估到多准？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#把一次求导交给测试函数">把一次求导交给测试函数</a><a href="#从商值读出上界">从商值读出上界</a><a href="#拖动试探函数">拖动试探函数</a><a href="#为什么先取最大再取最小">为什么先取最大再取最小</a><a href="#椭圆问题的离散谱从哪里来">椭圆问题的离散谱从哪里来</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#从商值读出上界">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#把一次求导交给测试函数">把一次求导交给测试函数</a><a href="#从商值读出上界">从商值读出上界</a><a href="#拖动试探函数">拖动试探函数</a><a href="#为什么先取最大再取最小">为什么先取最大再取最小</a><a href="#椭圆问题的离散谱从哪里来">椭圆问题的离散谱从哪里来</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>从 −u″=λu 推出弱形式</li><li>能量最低的函数与后续能级</li><li>椭圆问题为何有离散实谱</li></ul><p>先修：<a href="D05.html">D05 自伴算子、定义域与边界条件</a></p></div></div>
 <p>一根长为 1 的弦两端固定。把中点拉到高度 1，两侧保持笔直，得到一顶帐篷。顶点没有经典二阶导数，代进 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>u</mi><mo>″</mo></msup><mo>=</mo><mi>λ</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">-u&#39;&#39;=\lambda u</annotation></semantics></math> 就遇到困难。可是两侧斜率都知道，弦被拉弯所付出的能量仍然算得出来。我们能从这样的折线估计整根弦的最低能级吗？</p>
@@ -245,5 +249,6 @@ m(u,v)=\int_\Omega \rho uv\,dx.</annotation></semantics></math></span></p>
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/rayleigh-trial.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

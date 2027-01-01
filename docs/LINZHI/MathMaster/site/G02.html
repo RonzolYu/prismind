@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 G02 课</small><h1>鞅、<wbr>可选停止与两种概率</h1><p>抛到第一次赢一分就走，为什么有时算出期望为零，有时却能保证赢？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#把公平写成条件期望">把公平写成条件期望</a><a href="#下注和离场的顺序">下注和离场的顺序</a><a href="#试几种离场规则">试几种离场规则</a><a href="#一直等到赢会怎样">一直等到赢会怎样</a><a href="#同一棵树两组概率">同一棵树，两组概率</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#一直等到赢会怎样">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#把公平写成条件期望">把公平写成条件期望</a><a href="#下注和离场的顺序">下注和离场的顺序</a><a href="#试几种离场规则">试几种离场规则</a><a href="#一直等到赢会怎样">一直等到赢会怎样</a><a href="#同一棵树两组概率">同一棵树，两组概率</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>鞅、上鞅、下鞅</li><li>有界停止时刻的可选停止定理</li><li>真实概率与定价概率；前视偏差</li></ul><p>先修：<a href="G01.html">G01 信息与条件期望</a></p></div></div>
 <p>每轮抛一次独立的公平硬币，正面加一分，反面减一分。你可以事先定好轮数，也可以边看边决定什么时候离开。若规定“一旦累计赢一分就走”，能不能靠挑时机，把一场公平游戏变成平均能赚钱的游戏？</p>
@@ -236,5 +240,6 @@
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/g02-game.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

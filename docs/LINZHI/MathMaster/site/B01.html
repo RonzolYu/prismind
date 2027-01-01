@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 B01 课</small><h1>矩阵在做什么</h1><p>看一个矩阵怎样搬动整个平面</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#输出由各列拼成">输出由各列拼成</a><a href="#列空间与零空间">列空间与零空间</a><a href="#同一个矩阵四类问题">同一个矩阵，四类问题</a><a href="#为什么算法偏爱正交变换">为什么算法偏爱正交变换</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#列空间与零空间">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#输出由各列拼成">输出由各列拼成</a><a href="#列空间与零空间">列空间与零空间</a><a href="#同一个矩阵四类问题">同一个矩阵，四类问题</a><a href="#为什么算法偏爱正交变换">为什么算法偏爱正交变换</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>方程、最小二乘、谱问题、矩阵函数四类任务</li><li>列空间与零空间的几何含义</li><li>正交变换为什么是稳定算法的基本部件</li></ul></div></div>
 <p>矩阵 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> 接收一个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 维向量 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>，</span>输出一个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> 维向量 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">Ax</annotation></semantics></math>。</span>解方程、最小二乘、特征值算法问的都是这个过程。这一课先把它看清楚。</p>
@@ -232,5 +236,6 @@
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/error-steps.js"></script>
 <script src="assets/widgets/matrix-map.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

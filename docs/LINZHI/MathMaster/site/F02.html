@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 F02 课</small><h1>标架、<wbr>子空间与 PCA</h1><p>两次降维得到的基向量差得很远，重构出的点却完全一样，谁算错了？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#标架还有多少自由度">标架还有多少自由度</a><a href="#一个平面有很多套基">一个平面有很多套基</a><a href="#两种切投影">两种切投影</a><a href="#比较两张平面">比较两张平面</a><a href="#pca-到底求什么">PCA 到底求什么</a><a href="#转动投影平面">转动投影平面</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#两种切投影">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#标架还有多少自由度">标架还有多少自由度</a><a href="#一个平面有很多套基">一个平面有很多套基</a><a href="#两种切投影">两种切投影</a><a href="#比较两张平面">比较两张平面</a><a href="#pca-到底求什么">PCA 到底求什么</a><a href="#转动投影平面">转动投影平面</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>Stiefel 流形记录有序标架</li><li>Grassmann 流形去掉基的冗余</li><li>PCA 求的是子空间</li></ul><p>先修：<a href="F01.html">F01 正定矩阵的几何</a>、<a href="B08.html">B08 SVD 与最优低秩近似</a></p></div></div>
 <p>用两列单位向量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">x_1,x_2</annotation></semantics></math> 给三维点云找一张投影平面。把它们换成 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mi>−</mi><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x_2,-x_1</annotation></semantics></math>，</span>投影点在纸上的横纵坐标都变了。将纸放回原位，每个投影点却都在原来的地方。如果模型输出的是两根有编号的天线，调换它们很要紧。如果输出的是压缩后能恢复多少信息，就要看平面本身。</p>
@@ -215,5 +219,6 @@ H_2=\begin{pmatrix}0&amp;0\\0&amp;0\\5&amp;6\end{pmatrix}.</annotation></semanti
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/f-pca-plane.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

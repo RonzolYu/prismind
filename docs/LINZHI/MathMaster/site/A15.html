@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 A15 课</small><h1>列表性质、<wbr>单射与集合分配律</h1><p>一份名单，两种筛选方法，怎样证明选出的人完全一样</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#两份列表拼起来">两份列表拼起来</a><a href="#编号怎样避免冲突">编号怎样避免冲突</a><a href="#点一个区域看两种筛法">点一个区域看两种筛法</a><a href="#从一个点到集合相等">从一个点到集合相等</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#从一个点到集合相等">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#两份列表拼起来">两份列表拼起来</a><a href="#编号怎样避免冲突">编号怎样避免冲突</a><a href="#点一个区域看两种筛法">点一个区域看两种筛法</a><a href="#从一个点到集合相等">从一个点到集合相等</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>对列表结构归纳，证明拼接后的长度</li><li>单射复合的证明次序</li><li>集合等式转成命题等价</li></ul><p>先修：<a href="A14.html">A14 等式重写与自然数归纳</a>、<a href="A09.html">A09 模式匹配、列表与递归</a></p><p class="sample"><details class="prismCode"><summary>展开示例代码　A15.lean</summary><pre><code>import Std
 
@@ -384,5 +388,6 @@ example (S T : PredSet α) : meet S (joinSet S T) = S := by
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/venn.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

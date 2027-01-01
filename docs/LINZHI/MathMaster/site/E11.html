@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 E11 课</small><h1>张量积、<wbr>数值本征基与选基</h1><p>一根弦的模态已知，把两根弦的解相乘，能否直接得到一张鼓膜的模态？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#从弦到矩形膜">从弦到矩形膜</a><a href="#系数放得下吗">系数放得下吗</a><a href="#在实际网格上求模态">在实际网格上求模态</a><a href="#模态交叉时比较什么">模态交叉时比较什么</a><a href="#按问题选基">按问题选基</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#系数放得下吗">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#从弦到矩形膜">从弦到矩形膜</a><a href="#系数放得下吗">系数放得下吗</a><a href="#在实际网格上求模态">在实际网格上求模态</a><a href="#模态交叉时比较什么">模态交叉时比较什么</a><a href="#按问题选基">按问题选基</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>高维系数个数随维数指数增长</li><li>由离散矩阵构造模态；能级交叉时跟踪子空间</li><li>选基对照表</li></ul><p>先修：<a href="E05.html">E05 边界适配基</a>、<a href="E10.html">E10 圆盘与球面：Bessel 与球谐函数</a></p></div></div>
 <p>在长方形四边固定一张薄膜。沿两个坐标方向各选一个端点为零的振型，把它们相乘，就得到一个在四边都为零的函数。对均匀膜，这样还能直接算出频率。若改用密度不均匀的材料，边界仍然合适，原来互相独立的振动却可能耦合。</p>
@@ -236,5 +240,6 @@ K&amp;=K_x\otimes M_y+M_x\otimes K_y.
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/basis-guide.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

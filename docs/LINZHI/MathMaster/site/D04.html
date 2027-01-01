@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 D04 课</small><h1>紧自伴算子的谱定理</h1><p>一根两端固定的弦，为什么可以用一列正弦波重建？高频的力又为什么很难从弦的形状看出来？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#紧性怎样限制谱">紧性怎样限制谱</a><a href="#紧自伴谱定理">紧自伴谱定理</a><a href="#从弦的平衡方程求出积分核">从弦的平衡方程求出积分核</a><a href="#逐项重建载荷与位移">逐项重建载荷与位移</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#从弦的平衡方程求出积分核">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#紧性怎样限制谱">紧性怎样限制谱</a><a href="#紧自伴谱定理">紧自伴谱定理</a><a href="#从弦的平衡方程求出积分核">从弦的平衡方程求出积分核</a><a href="#逐项重建载荷与位移">逐项重建载荷与位移</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>紧性让离散谱重新出现</li><li>正交特征展开与核空间</li></ul><p>先修：<a href="D03.html">D03 从矩阵特征值到算子谱</a></p></div></div>
 <p>给一根长为 1 的弦施加横向载荷 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>。</span>把张力归一为 1，在小挠度模型里，平衡时的位移 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> 满足</p>
@@ -228,5 +232,6 @@ k(x,y)=\min(x,y)-xy.</annotation></semantics></math></span></p>
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/green-expansion.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

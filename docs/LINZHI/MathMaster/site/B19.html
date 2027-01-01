@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 B19 课</small><h1>矩阵指数与矩阵函数</h1><p>风速决定下一刻往哪走，矩阵指数告诉你一段时间后走到哪里</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#从速度到位置">从速度到位置</a><a href="#在相图里核对初值">在相图里核对初值</a><a href="#特征值以外的信息">特征值以外的信息</a><a href="#要整个矩阵还是一次作用">要整个矩阵还是一次作用</a><a href="#怎样查错">怎样查错</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#在相图里核对初值">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#从速度到位置">从速度到位置</a><a href="#在相图里核对初值">在相图里核对初值</a><a href="#特征值以外的信息">特征值以外的信息</a><a href="#要整个矩阵还是一次作用">要整个矩阵还是一次作用</a><a href="#怎样查错">怎样查错</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>矩阵指数解线性动力系统</li><li>缩放平方与 Schur–Parlett</li><li>只算 e^{tA}v 的 Krylov 方法；验证方式</li></ul><p>先修：<a href="B13.html">B13 Hessenberg、Schur 与 Arnoldi</a></p></div></div>
 <p>一片叶子从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math> 出发。它在位置 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x_1,x_2)</annotation></semantics></math> 时的速度是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-x_2,x_1)</annotation></semantics></math>。</span>刚出发时它向左上方走。若保持这个速度走一秒，会到达 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,2)</annotation></semantics></math>。</span>可它一动，位置变了，速度也跟着变。怎样把这一秒内的变化都算进去？</p>
@@ -222,5 +226,6 @@ F=\begin{bmatrix}f(a)&amp;z\\0&amp;f(b)\end{bmatrix}.</annotation></semantics></
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/linear-flow.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

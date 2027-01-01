@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 C13 课</small><h1>微分形式与 Stokes 定理</h1><p>给每个小方格绕一圈，为什么加起来只剩最外面那条路？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#交换两根向量的次序">交换两根向量的次序</a><a href="#外微分为什么做两次就归零">外微分为什么做两次就归零</a><a href="#把梯度旋度和散度连起来">把梯度、旋度和散度连起来</a><a href="#把方向传给边界">把方向传给边界</a><a href="#stokes-定理与内部相消">Stokes 定理与内部相消</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#外微分为什么做两次就归零">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#交换两根向量的次序">交换两根向量的次序</a><a href="#外微分为什么做两次就归零">外微分为什么做两次就归零</a><a href="#把梯度旋度和散度连起来">把梯度、旋度和散度连起来</a><a href="#把方向传给边界">把方向传给边界</a><a href="#stokes-定理与内部相消">Stokes 定理与内部相消</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>反对称性记录方向与面积</li><li>外微分统一 grad、curl、div，d²=0</li><li>定向与 Stokes 定理</li></ul><p>先修：<a href="C05.html">C05 微分、余切空间与推前拉回</a>、<a href="C12.html">C12 单位分解</a></p></div></div>
 <p>把一张方格纸分成四个小正方形，沿每个小格的边界逆时针走一圈。两格共用的边会走两次，方向刚好相反。若沿路的读数换向时也变号，这两次贡献就相消。所有小格的总读数，可以只沿大正方形的外边界走一次来获得。</p>
@@ -237,5 +241,6 @@ d(P\,dx+Q\,dy)
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/stokes-grid.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

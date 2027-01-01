@@ -12,10 +12,28 @@ try{record=JSON.parse(localStorage.getItem(key))||{}}catch{}
 function save(){
   try{localStorage.setItem(key,JSON.stringify(record))}catch{document.getElementById('storage').textContent='浏览器未启用存储，本次笔记和进度只在此页保留。'}
 }
+const letters='ABCD';
+function values(row,slot){
+ const item=record[row.id], saved=item?.answers?.[slot];
+ if(saved)return saved;
+ // The previous edition stored a single option number. Keep the original order.
+ if(slot==='quiz'&&Number.isInteger(item?.answer)&&row.quiz.options[item.answer]!=null){
+  const pick=letters[item.answer];return {first:pick,last:pick};
+ }
+ return {};
+}
+const questions=row=>['predict','quiz','reason','extra'].filter(k=>row[k]);
+function review(){
+ const misses=rows.filter(r=>questions(r).some(k=>{
+  const {last}=values(r,k);return last&&last!==r[k].key;
+ }));
+ return misses.length?'<details class="mistakes"><summary>待订正 · '+misses.length+' 课</summary>'+misses.map(r=>link(r)).join('')+'</details>':'';
+}
 function directory(){
  document.title=name+' · 知谱';
  main.innerHTML='<div class="legend">课程目录 · '+rows.length+' 课 · 已完成 '+number()+' 课</div><h1>'+name+'</h1><p class="hint">'+esc(hint)+'</p><form role="search"><input type="search" aria-label="按课号或标题查询" placeholder="搜索课号、标题或主题"><button type="reset">清空</button></form><div id="list"></div>';
  const input=main.querySelector('input'),list=main.querySelector('#list');
+ list.insertAdjacentHTML('beforebegin',review());
  function refresh(){
   const needle=input.value.toLowerCase().trim();let section='',body='';
   for(const r of rows){
@@ -47,32 +65,82 @@ function block(text){
  }
  return '<p>'+esc(text)+'</p>';
 }
+function panel(q,slot){
+ const multiple=q.key.length>1;
+ const heading={predict:'先做预测',quiz:'随堂判断',reason:'选择依据',extra:'换个情境'}[slot];
+ return '<section class="test" id="'+slot+'" aria-labelledby="title-'+slot+'">'+
+  '<small>'+heading+' · '+(multiple?'多选，选好后提交':'单选')+'</small><h3 id="title-'+slot+'">'+esc(q.q)+'</h3>'+
+  '<div class="answers">'+q.options.map((text,i)=>'<button type="button" data-option="'+i+'" data-letter="'+letters[i]+'" aria-label="'+letters[i]+'　'+esc(text)+'" aria-pressed="false">'+esc(text)+'</button>').join('')+'</div>'+
+  '<div class="controls"><button type="button" class="submit" hidden>提交选择</button><button type="button" class="again" hidden>重新选择</button><small></small></div>'+
+  '<div class="result" role="status"></div></section>';
+}
+function bind(row,slot,data,sync){
+ const box=main.querySelector('#'+slot),q=row[slot],multi=q.key.length>1;
+ const opts=[...box.querySelectorAll('[data-option]')],out=box.querySelector('.result');
+ const submit=box.querySelector('.submit'),again=box.querySelector('.again'),info=box.querySelector('.controls small');
+ const state=values(row,slot);
+ function display(){
+  const editing=state.draft!=null,pick=editing?state.draft:(state.last||''),graded=!editing&&!!pick;
+  submit.hidden=!multi||graded;submit.disabled=!pick;again.hidden=!graded;
+  info.textContent=graded&&state.first!==pick?'初选 '+state.first+'　最近 '+pick:multi&&!graded?'已选 '+pick.length+' 项':'';
+  const messages=[],shown=new Set();
+  opts.forEach((btn,i)=>{
+   const code=letters[i],chosen=pick.includes(code),right=q.key.includes(code);
+   btn.setAttribute('aria-pressed',String(chosen));
+   if(graded&&chosen!==right)btn.dataset.match='no';else delete btn.dataset.match;
+   if(graded&&(pick===q.key?right:chosen!==right)&&!shown.has(q.hints[i])){
+    shown.add(q.hints[i]);
+    messages.push('<p><b>'+(right?(chosen?'选对 ':'漏选 '):'误选 ')+code+'</b>　'+esc(q.hints[i])+'</p>');
+   }
+  });
+  out.innerHTML=graded?'<strong>'+(pick===q.key?'回答正确':'所选 '+pick+'　·　参考答案 '+q.key)+'</strong>'+messages.join(''):'';
+ }
+ function persist(){
+  (data.answers??={})[slot]=state;save();display();sync();
+ }
+ function grade(pick){
+  if(!pick)return;
+  state.first??=pick;state.last=pick;delete state.draft;
+  if(slot==='quiz'&&!multi)data.answer=letters.indexOf(pick);
+  persist();
+ }
+ opts.forEach((b,i)=>b.onclick=()=>{
+  if(!multi)return grade(letters[i]);
+  const selected=state.draft??state.last??'';
+  state.draft=opts.map((_,j)=>selected.includes(letters[j])!==(j===i)?letters[j]:'').join('');
+  persist();
+ });
+ submit.onclick=()=>{grade(state.draft);again.focus({preventScroll:true})};
+ again.onclick=()=>{state.draft='';persist();opts[0].focus()};
+ display();
+}
 function read(r){
  const idx=rows.indexOf(r),data=record[r.id]??={};
  document.title=r.id+' '+r.title+' · '+name;
  const refs=ids=>ids.map(i=>byId.get(i)).filter(Boolean).map(x=>link(x)).join(' · ');
- const answer=r.answer?'<details class="solution"><summary>参考解答与核验</summary>'+block(r.answer)+'</details>':'';
- const quiz=r.quiz?'<h2>随堂练习</h2><p>'+esc(r.quiz.q)+'</p><div class="answers">'+r.quiz.options.map((v,i)=>'<button type="button" aria-pressed="false" data-option="'+i+'">'+String.fromCharCode(65+i)+'　'+esc(v)+'</button>').join('')+'</div><div class="result" role="status"></div>':'';
- const interview=r.interview?'<h2>追问</h2><p>'+esc(r.interview[0])+'</p><details><summary>回答思路</summary>'+block(r.interview[1])+'</details>':'';
- main.innerHTML='<div class="legend"><span>'+r.id+'　'+esc(r.module)+'</span><a href="#map">目录</a></div><h1>'+esc(r.title)+'</h1><p class="lead">'+esc(r.lead)+'</p>'+
+ const answer=r.answer?'<h3>解答与核验</h3>'+block(r.answer):'';
+ const interview=r.interview?'<details><summary>延伸阅读 · '+esc(r.interview[0])+'</summary>'+block(r.interview[1])+'</details>':'';
+ const slots=questions(r);
+ const missed=()=>slots.find(k=>values(r,k).last&&values(r,k).last!==r[k].key);
+ main.innerHTML='<div class="legend"><span>'+r.id+'　'+esc(r.module)+'</span><button type="button" class="jump">去练习</button><a href="#map">目录</a></div><h1>'+esc(r.title)+'</h1><p class="lead">'+esc(r.lead)+'</p>'+
  (r.pre.length?'<p class="hint">先修课　'+refs(r.pre)+'</p>':'')+
+ (r.predict?panel(r.predict,'predict'):'')+(slug==='Zhelin'?panel(r.quiz,'quiz'):'')+
  r.blocks.map(([title,v])=>'<section><h2>'+esc(title)+'</h2>'+(title==='公式与算法'?'<pre>'+esc(v)+'</pre>':block(v))+'</section>').join('')+
- '<h2>动手练习</h2><p class="hint">'+esc(hint)+'</p><p class="prompt">'+esc(r.task)+'</p><textarea aria-label="练习记录" placeholder="写下推导、作答或观察记录" maxlength="12000"></textarea><small id="storage">仅保存在当前浏览器</small>'+answer+quiz+interview+
+ (slug==='Zhelin'?'<button class="jump" type="button">回看判断</button>':'<h2>随堂练习</h2>'+slots.filter(k=>k!=='predict').map(k=>panel(r[k],k)).join(''))+
+ '<details class="solution"><summary>选读 · 原课任务与思路</summary><p class="hint">以下供延伸阅读，完成选择题无需操作或提交作品。</p><p class="prompt">'+esc(r.task)+'</p>'+answer+'</details>'+interview+
+ '<details class="notes"><summary>个人笔记（可选）</summary><textarea aria-label="个人笔记" maxlength="12000"></textarea></details><small id="storage">进度与笔记仅保存在当前浏览器</small>'+
  (r.related.length?'<div class="links">延伸阅读　'+refs(r.related)+'</div>':'')+
  '<div class="pager">'+(idx?link(rows[idx-1],'← 上一课'):'<a href="#map">目录</a>')+'<button type="button" id="done"></button>'+(idx<rows.length-1?link(rows[idx+1],'下一课 →'):'<a href="#map">目录</a>')+'</div>';
  const note=main.querySelector('textarea'),done=main.querySelector('#done');
  note.value=data.note||'';note.oninput=()=>{data.note=note.value;save()};
  function status(){done.textContent=data.done?'已完成 · 撤销':'标记完成';done.setAttribute('aria-pressed',String(!!data.done))}
  done.onclick=()=>{data.done=!data.done;save();status()};status();
- if(!r.quiz)return;
- const {options,correct,why}=r.quiz,buttons=[...main.querySelectorAll('[data-option]')];
- function select(x){
-  buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(x===i));b.dataset.match=(x===i&&i!==correct)?'no':'yes'});
-  const result=main.querySelector('.result');
-  result.innerHTML='<strong>'+(x===correct?'回答正确':'参考答案　'+esc(options[correct]))+'</strong>'+block(why);
- }
- buttons.forEach((b,i)=>b.onclick=()=>{data.answer=i;save();select(i)});
- if(Number.isInteger(data.answer))select(data.answer);
+ const sync=()=>{main.querySelector('.legend .jump').textContent=missed()?'去订正':'去练习'};
+ slots.forEach(k=>bind(r,k,data,sync));sync();
+ main.querySelectorAll('.jump').forEach(button=>button.onclick=()=>{
+  const el=main.querySelector('#'+(missed()||slots[0]));
+  el.scrollIntoView({block:'start'});el.querySelector('[data-option]').focus({preventScroll:true});
+ });
 }
 function show(){const r=rows.find(x=>location.hash==='#'+x.hash);if(r)read(r);else directory();window.scrollTo(0,0);main.focus({preventScroll:true})}
 window.addEventListener('hashchange',show);show();

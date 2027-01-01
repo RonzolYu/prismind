@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 E12 课</small><h1>配点、<wbr>τ 方法与时间推进</h1><p>同一个二次多项式，三种离散方法为什么给出三个答案？算出的振幅始终为 1，能说波函数算准了吗？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#三种放置残差的办法">三种放置残差的办法</a><a href="#配点矩阵从哪里来">配点矩阵从哪里来</a><a href="#时间也要离散">时间也要离散</a><a href="#看守恒量与相位">看守恒量与相位</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#配点矩阵从哪里来">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#三种放置残差的办法">三种放置残差的办法</a><a href="#配点矩阵从哪里来">配点矩阵从哪里来</a><a href="#时间也要离散">时间也要离散</a><a href="#看守恒量与相位">看守恒量与相位</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>Galerkin、配点、τ 三种约束方式</li><li>空间离散后得到模态常微分方程</li><li>时间格式要保持幺正性或能量衰减</li></ul><p>先修：<a href="E01.html">E01 Galerkin 投影与误差</a>、<a href="B19.html">B19 矩阵指数与矩阵函数</a></p></div></div>
 <p>先把空间的自由度压缩到一个数，看看不同方法要求这个数满足什么条件。再让它随时间变化，就能分清两类误差。即使用精确的代数运算解出了空间方程，时间格式也可能把守恒量越算越大。</p>
@@ -217,5 +221,6 @@ g_{\mathrm{CN}}=\frac{1+h\alpha/2}{1-h\alpha/2}.</annotation></semantics></math>
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/time-invariants.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

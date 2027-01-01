@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 E09 课</small><h1>无界区间：<wbr>Hermite 与 Laguerre</h1><p>多项式在远处越来越大，怎么还能拿它表示一条总概率为 1 的波函数？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#把权函数分给两个因子">把权函数分给两个因子</a><a href="#整条实线上的-hermite-函数">整条实线上的 Hermite 函数</a><a href="#谐振子的本征方程">谐振子的本征方程</a><a href="#看见谐振子的能级">看见谐振子的能级</a><a href="#半直线上的-laguerre-函数">半直线上的 Laguerre 函数</a><a href="#为什么这两组函数够用">为什么这两组函数够用</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#整条实线上的-hermite-函数">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#把权函数分给两个因子">把权函数分给两个因子</a><a href="#整条实线上的-hermite-函数">整条实线上的 Hermite 函数</a><a href="#谐振子的本征方程">谐振子的本征方程</a><a href="#看见谐振子的能级">看见谐振子的能级</a><a href="#半直线上的-laguerre-函数">半直线上的 Laguerre 函数</a><a href="#为什么这两组函数够用">为什么这两组函数够用</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>Hermite 函数是谐振子的本征基</li><li>Laguerre 函数处理半直线与径向问题</li></ul><p>先修：<a href="E02.html">E02 展开基、内积与权函数</a>、<a href="D10.html">D10 能级、势阱与时间演化</a></p></div></div>
 <p>在有限区间，常数可以是归一化后的基函数。把区间向两边无限拉长，常数 1 的平方积分就发散了。换成次数更高的多项式，增长只会更快。可是量子谐振子的每一个束缚态都能用多项式写出来。关键在于，多项式外面还有一层决定远处衰减的因子。</p>
@@ -217,5 +221,6 @@ x^{\alpha/2}e^{-x/2}L_n^{(\alpha)}(x).</annotation></semantics></math></span></p
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/hermite-levels.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

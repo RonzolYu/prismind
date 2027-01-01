@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 F06 课</small><h1>步长、<wbr>驻点与数值检验</h1><p>目标下降、梯度很小、约束满足，这三条证据各能说明什么？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#怎样挑一个够好的步长">怎样挑一个够好的步长</a><a href="#从一步下降能推出什么">从一步下降能推出什么</a><a href="#旧方向怎样带到新点">旧方向怎样带到新点</a><a href="#梯度为零以后">梯度为零以后</a><a href="#只允许旋转的最小二乘">只允许旋转的最小二乘</a><a href="#旋转更新与方向检验">旋转更新与方向检验</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#从一步下降能推出什么">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#怎样挑一个够好的步长">怎样挑一个够好的步长</a><a href="#从一步下降能推出什么">从一步下降能推出什么</a><a href="#旧方向怎样带到新点">旧方向怎样带到新点</a><a href="#梯度为零以后">梯度为零以后</a><a href="#只允许旋转的最小二乘">只允许旋转的最小二乘</a><a href="#旋转更新与方向检验">旋转更新与方向检验</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>在流形上做回溯搜索；向量传输</li><li>Rayleigh 商的驻点与鞍点；特殊正交 Procrustes 问题</li><li>有限差分检查梯度，单独检查约束</li></ul><p>先修：<a href="F05.html">F05 黎曼梯度与回缩</a></p></div></div>
 <p>一段球面优化程序交出三份记录。第一份的目标值比理论下界还低。第二份的单位长度保持得很好，目标却在上升。第三份一开始梯度就等于零，换个起点反而能找到更低的值。我们用有解析解的小问题逐一排查，再把同样的检查用在旋转矩阵上。</p>
@@ -278,5 +282,6 @@ f(C(-tJ))=\frac{2t}{1+t^2/4}.</annotation></semantics></math></span></p>
 </main></div>
 <script src="assets/shell.js"></script>
 <script src="assets/lesson.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

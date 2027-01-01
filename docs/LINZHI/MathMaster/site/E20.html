@@ -46,7 +46,10 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 E20 课</small><h1>误差诊断与收敛实验</h1><p>相邻两次计算结果完全一致，就可以停止加密吗？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#rule">求积</a><a href="#order">误差阶</a><a href="#trap">假收敛</a><a href="#quiz">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro">直观</a><a href="#order">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#rule">求积</a><a href="#order">误差阶</a><a href="#trap">假收敛</a><a href="#quiz">练习</a></div></details>
+</nav><div id="lesson-intro"></div>
 <article class="prose"><div class="tip"><b>学习目标</b><p>推导梯形法误差的阶数，设计能揭示漏采样的对照实验。先修 <a href="E04.html">E04 求积</a>、<a href="E07.html">E07 混叠</a>。</p></div>
 <h2 id="rule">从一张可手算的表开始</h2>
 <p>把 [0,1] 分成 n 个等长小区间，h = 1/n。用相邻端点的函数值连直线，以直线下的有向面积估计积分。相邻区间共用的端点得到两次半权重，两个外端点只出现一次。于是</p>
@@ -59,7 +62,7 @@
 <h2 id="trap">两次都漏掉起伏</h2>
 <p>取 f(x) = cos(8πx)。积分是零。n = 2 和 n = 4 时，全部网格点都落在波峰，两个梯形和都是 1。n = 8 时，函数值交替为 1 和 −1，每段两端的平均值为零。两次读数相同既可能来自精确积分，也可能来自同一种采样偏差。</p>
 <p>复核时保留步长、原始结果和误差指标，使用不成倍的第二组网格，并在已知积分的测试函数上先核对程序。若结果受舍入误差主导，应报告可分辨的位数。</p>
-<h2 id="quiz">练习</h2>
+<h2 id="练习"><span id="quiz">练习</span></h2>
 <div class="quiz" data-answer="3"><p>已知处在二阶渐近区，两层结果差 0.012。细网格误差估计是多少？</p><ol><li>0.012</li><li>0.003</li><li>0.004</li></ol><div class="why">答案为 C。粗网格误差约是细网格的四倍，差值约是细网格误差的三倍，故取 0.012/3。</div></div>
 <h3>消去主项</h3><p>求 α 使 α T₂ₙ + (1−α)Tₙ 消去二阶项，并用 x² 的前两次结果验证。能直接断言新公式四阶吗？</p><details><summary>查看解答</summary><p>令 α/4 + 1 − α = 0，得到 α = 4/3。代入 T₂ = 3/8 和 T₁ = 1/2 得 (4×3/8−1/2)/3 = 1/3。只知道剩余项为 o(h²) 时不能推出四阶。若展开中的余项有 O(h⁴) 上界，线性组合后的余项才具有相应上界。</p></details></article>
 <div id="bottom"><button id="done" class="primary" type="button" data-lesson="E20" aria-pressed="false">标记为学完</button><a class="outline" href="E.html">返回本类大纲</a></div>
@@ -67,5 +70,6 @@
 </main></div>
 <script src="assets/shell.js"></script>
 <script src="assets/lesson.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

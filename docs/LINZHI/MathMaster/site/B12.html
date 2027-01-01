@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 B12 课</small><h1>Lanczos 与对称 QR 算法</h1><p>把幂法经过的方向留下来，一次逼近多个特征值</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#在小空间里找特征对">在小空间里找特征对</a><a href="#lanczos-的三项递推">Lanczos 的三项递推</a><a href="#ritz-值离真值还有多远">Ritz 值离真值还有多远</a><a href="#对称-qr-怎样保住全部谱">对称 QR 怎样保住全部谱</a><a href="#怎样选方法">怎样选方法</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#lanczos-的三项递推">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#在小空间里找特征对">在小空间里找特征对</a><a href="#lanczos-的三项递推">Lanczos 的三项递推</a><a href="#ritz-值离真值还有多远">Ritz 值离真值还有多远</a><a href="#对称-qr-怎样保住全部谱">对称 QR 怎样保住全部谱</a><a href="#怎样选方法">怎样选方法</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>三项递推得到三对角矩阵</li><li>失去正交性与幽灵特征值</li><li>求全部谱与求少数特征值的不同选择</li></ul><p>先修：<a href="B11.html">B11 Rayleigh 商与幂法</a>、<a href="B07.html">B07 三种正交化</a></p><p class="sample"><details class="prismCode"><summary>展开示例代码　matrix_lab.py</summary><pre><code>&quot;&quot;&quot;数林 B 类实验。Python 3.9+，只用标准库。在本文件所在目录运行
 python3 matrix_lab.py           运行全部小实验
@@ -454,5 +458,6 @@ R=\frac1{\sqrt5}\begin{bmatrix}5&amp;4\\0&amp;3\end{bmatrix}.</annotation></sema
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/ritz-track.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

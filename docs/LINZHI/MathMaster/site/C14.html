@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 C14 课</small><h1>de Rham 上同调与 Hodge 分解</h1><p>顺着圆周走一圈，角度多了 2π。回到起点时，势函数能有两个值吗？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#闭形式与恰当形式">闭形式与恰当形式</a><a href="#绕一个孔走一圈">绕一个孔走一圈</a><a href="#画出绕数">画出绕数</a><a href="#把全局障碍记录下来">把全局障碍记录下来</a><a href="#用度量选出一个代表">用度量选出一个代表</a><a href="#hodge-分解里的第三项">Hodge 分解里的第三项</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#绕一个孔走一圈">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#闭形式与恰当形式">闭形式与恰当形式</a><a href="#绕一个孔走一圈">绕一个孔走一圈</a><a href="#画出绕数">画出绕数</a><a href="#把全局障碍记录下来">把全局障碍记录下来</a><a href="#用度量选出一个代表">用度量选出一个代表</a><a href="#hodge-分解里的第三项">Hodge 分解里的第三项</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>闭形式不一定恰当，障碍来自全局形状</li><li>Hodge 星、余微分与非负 Hodge Laplacian</li><li>调和分量对应拓扑</li></ul><p>先修：<a href="C13.html">C13 微分形式与 Stokes 定理</a></p></div></div>
 <p>想给指南针的每个朝向贴上一个实数角度。向右记作 0，向上是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\pi/2</annotation></semantics></math>，</span>向左是 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>。</span>逆时针转满一圈，朝向又回到向右，可一路连续记录的数字却变成了 <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>。</span></p>
@@ -213,5 +217,6 @@
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/winding.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

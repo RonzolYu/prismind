@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 A07 课</small><h1>工具链、<wbr>文件与观察命令</h1><p>把 3 + 2 = 6 交给 Lean，看看它为什么也能通过类型检查</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#第一次读输出">第一次读输出</a><a href="#让文件跑起来">让文件跑起来</a><a href="#名字在什么地方可用">名字在什么地方可用</a><a href="#数字还没给定时">数字还没给定时</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#数字还没给定时">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#第一次读输出">第一次读输出</a><a href="#让文件跑起来">让文件跑起来</a><a href="#名字在什么地方可用">名字在什么地方可用</a><a href="#数字还没给定时">数字还没给定时</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>Lean、elan、Lake、Std、mathlib 各管什么</li><li>固定版本工程；模块、命名空间与作用域</li><li>#check、#eval、#reduce 回答的三个不同问题</li></ul><p class="sample"><details class="prismCode"><summary>展开示例代码　A07.lean</summary><pre><code>import Std
 
@@ -331,5 +335,6 @@ end Backup
 </main></div>
 <script src="assets/shell.js"></script>
 <script src="assets/lesson.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

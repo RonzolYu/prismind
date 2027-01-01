@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 A02 课</small><h1>项、<wbr>公式与变量绑定</h1><p>看清同一个字母在不同位置由谁决定，再动手代换</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#项与公式">项与公式</a><a href="#合法与真假">合法与真假</a><a href="#谁管这个字母">谁管这个字母</a><a href="#代换怎样改变了意思">代换怎样改变了意思</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#合法与真假">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#项与公式">项与公式</a><a href="#合法与真假">合法与真假</a><a href="#谁管这个字母">谁管这个字母</a><a href="#代换怎样改变了意思">代换怎样改变了意思</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>语法是否合法与语义是否为真是两个问题</li><li>自由出现与约束出现看位置，不看字母</li><li>绑定变量改名，以及避免捕获的代换</li></ul><p>先修：<a href="A01.html">A01 从自然语言到形式系统</a></p></div></div>
 <p>把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=2</annotation></semantics></math> 代入下面的式子，要改几处？</p>
@@ -247,5 +251,6 @@
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/binding.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>

@@ -46,7 +46,11 @@
 <path d="M72 206Q131 171 219 187T413 150V208Z" fill="#0c3d35"/><g color="#0c3d35"><use href="#pine" x="121" y="205"/><use href="#pine" transform="translate(375 206) scale(1.55)"/><use href="#pine" transform="translate(311 200) scale(.68)"/></g>
 <g class="birds"><use href="#bird" x="105" y="63"/><use href="#bird" x="139" y="52"/><use href="#bird" x="145" y="75"/></g></svg>
 <div><small>第 H08 课</small><h1>单期市场：<wbr>无套利与复制</h1><p>对上涨机会的看法相差一倍，为什么两个人仍会算出同一个看涨期权价格？</p></div></section>
-<nav id="tabs" aria-label="本课小节"><a href="#每列是一种资产">每列是一种资产</a><a href="#差价何时能变成套利">差价何时能变成套利</a><a href="#把今天的一元分到各状态">把今天的一元分到各状态</a><a href="#无套利的两面">无套利的两面</a><a href="#把利率推过边界">把利率推过边界</a><a href="#练习">练习</a></nav>
+<nav id="tabs" aria-label="本课小节">
+<div class="quick"><a href="#lesson-intro" aria-current="location">直观</a><a href="#差价何时能变成套利">推导</a><a href="#练习">练习</a></div>
+<details id="topics"><summary aria-label="当前段，展开本课小节"><span>本课导读</span></summary><div><a href="#lesson-intro">本课导读</a><a href="#每列是一种资产">每列是一种资产</a><a href="#差价何时能变成套利">差价何时能变成套利</a><a href="#把今天的一元分到各状态">把今天的一元分到各状态</a><a href="#无套利的两面">无套利的两面</a><a href="#把利率推过边界">把利率推过边界</a><a href="#练习">练习</a></div></details>
+</nav>
+<div id="lesson-intro"></div>
 <article class="prose">
 <div class="tip"><b>这一课讲</b><div><ul><li>用支付矩阵写交易</li><li>状态价格与资产定价基本定理</li><li>二状态复制；真实概率不进入价格</li></ul><p>先修：<a href="H07.html">H07 远期、期货与期权</a>、<a href="B01.html">B01 矩阵在做什么</a></p></div></div>
 <p>一股股票今天值 100，下期只可能值 120 或 80。不分红。一份执行价 100 的欧式看涨，到期在两种情况下分别付 20 和 0。甲估计上行概率为 90%，乙只给 45%。按各自的判断，平均能收到 18 和 9。要是有人今天卖给你这份合约，你能用股票和存款把它原样做出来吗？</p>
@@ -248,5 +252,6 @@ b=\frac{H_d-\Delta d S_0}{R}
 <script src="assets/lesson.js"></script>
 <script src="assets/plane.js"></script>
 <script src="assets/widgets/h08-replication.js"></script>
+<script defer src="assets/math-path.js" data-math-book="shu"></script>
 </body>
 </html>
