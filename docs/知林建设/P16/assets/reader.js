@@ -4,12 +4,14 @@ window.createWorldStudy = function (ctx) {
   'use strict';
   const {D,E,main,state,persist,lesson,current,tally}=ctx;
   const records=state.picks??={};
+  const guide=D.guide?window.createPlayGuide(ctx):null;
   const code=i=>String.fromCharCode(65+i);
   const letters=a=>a.map(code).join('、');
-  const phrase=s=>E(s).replace(/一级调研员|领导分工|市政府驻区|广西壮族自治区/g,'<span class="rank-title">$&</span>');
+  const phrase=s=>guide?E(s).replace(/\d+(?:,\d{3})*(?:\.\d+)?\s?(?:万元|款|年|名|层|次|个|步|张|包|秒|页|格|拍|条|分|人|%)/g,'<span class="play-unit">$&</span>'):
+    E(s).replace(/一级调研员|领导分工|市政府驻区|广西壮族自治区/g,'<span class="rank-title">$&</span>');
   const missed=(q,a)=>q.options.flatMap(([,right],i)=>right&&!a.includes(i)?[i]:[]);
   const wrong=(q,a)=>a.filter(i=>!q.options[i][1]);
-  const missingLabel=q=>D.project==='P16'&&q.options.filter(o=>o[1]).length===1?'正解':'漏选';
+  const missingLabel=q=>(guide||D.project==='P16')&&q.options.filter(o=>o[1]).length===1?'正解':'漏选';
   const result=(q,a)=>[wrong(q,a).length?'误选 '+letters(wrong(q,a)):'',missed(q,a).length?missingLabel(q)+' '+letters(missed(q,a)):''].filter(Boolean).join('，')||'选择正确';
   const empty=()=>({draft:[],submitted:null,first:null});
   const get=(l,i)=>records[l.id]?.[i]||empty();
@@ -68,7 +70,9 @@ window.createWorldStudy = function (ctx) {
   function extend(){
     const [tab,id]=current().split('/');
     const l=tab==='lesson'?lesson.get(id):null;
-    window.folioExtension?.({...ctx,focus:l?.id||'',tab,id,allAnswered:complete(l)});
+    const view={...ctx,focus:l?.id||'',tab,id,allAnswered:complete(l)};
+    if(guide)guide.extend(view);
+    else window.folioExtension?.(view);
   }
   function mount(reset){
     extend();
@@ -109,7 +113,7 @@ window.createWorldStudy = function (ctx) {
       (i?changed:block).scrollIntoView({block:'start'});
     };
   }
-  return {block,recap,summary,has,mount};
+  return {block,recap,summary,has,mount,...guide};
 };
 
 
@@ -120,10 +124,11 @@ window.philosophyLinks = function (project) {
     ['zhe','孟子 · B04','有不忍之心，就一定会施救吗？','../../LINZHI/Zhelin/site/index.html#lesson/B04'],
     ['P11','康德 · A01','能想象相反的情形吗？','../P11/index.html#lesson/A01'],
     ['P12','法哲学 · A01','知道禁令，就等于认同它吗？','../P12/index.html#lesson/A01'],
-    ['P16','思想史 · A01','维持整体只靠一种机制吗？','../P16/index.html#lesson/A01']
+    ['P16','思想史 · A01','维持整体只靠一种机制吗？','../P16/index.html#lesson/A01'],
+    ['P40','神学 · A01','诗人讲的神和哲学家讲的神，对得上吗？','../P40/index.html#lesson/A01']
   ];
   return `<details class="philosophy-links">
-    <summary>四册联读 · 从这条线索，能推出什么？</summary>
+    <summary>五册联读 · 从这条线索，能推出什么？</summary>
     ${chapters.filter(([id])=>id!==project).map(([,title,ask,url])=>
       `<a target="_blank" rel="noopener" href="${url}"><b>${title} ↗</b><span>${ask}</span></a>`).join('')}
     <small>在新标签页对照，关闭后回到本段。每册独立保存进度。</small>
@@ -282,7 +287,12 @@ const blank={last:'',done:{},marked:{},notes:{},answers:{},mode:'text',theme:'da
 let state=structuredClone(blank),focus='',zoom=1;
 function fail(){ $('#local').textContent='浏览器未允许本地保存，请导出笔记。' }
 try {state={...state,...JSON.parse(localStorage.getItem(storage)||'{}')};} catch {fail()}
-function persist(){try{localStorage.setItem(storage,JSON.stringify(state))}catch{fail()}}
+function persist(){
+ try {
+   if(study?.store)study.store(storage);
+   else localStorage.setItem(storage,JSON.stringify(state));
+ }catch{fail()}
+}
 const current=()=>location.hash.slice(1)||'home', tally=()=>L.filter(l=>state.done[l.id]).length;
 const study=D.choices?window.createWorldStudy({D,E,L,P,main,state,persist,lesson,render,current,tally}):null;
 const home='../../LINZHI/KnowledgeGrove/index.html';
@@ -304,7 +314,7 @@ function front(){
  <h1>${E(D.title)}</h1><p class="lead">${E(D.desc)}</p>
  <div class="measures"><div class="between fine">已学 ${tally()} / ${L.length} 课 <span>${D.modules.length} 个单元</span></div><progress value="${tally()}" max="${L.length}"></progress></div>
  <a class="primary" href="#lesson/${l.id}">${start}　${l.id}　→</a>
- <div class="sidenote"><a href="#page/${D.start}">${D.action}　↗</a><a href="#pages">整册页目　${P.length} 页</a></div>
+  <div class="sidenote"><a href="#${D.guide||'page/'+D.start}">${D.action}　↗</a><a href="#pages">整册页目　${P.length} 页</a></div>
  </section><section><div class="between chapterhead"><h2>课程目录</h2><button data-do="all">全部展开</button></div>${outline(l.id)}</section></div>`
 }
 function allpages(){
@@ -404,7 +414,6 @@ function notes(l){
 }
 function session(l){
  const [a,b]=l.pages;
-
 
  const links=D.links.filter(r=>r[0]===l.id);
  const title=D.project==='P18' ? E(l.title).replace('一级调研员','<span class="rank-title">一级调研员</span>') : E(l.title);

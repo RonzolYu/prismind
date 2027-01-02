@@ -303,3 +303,140 @@ button:disabled{opacity:.6;cursor:default}
   pre{padding:12px}
 }
 @media print{.zoomBar,.miniNav,.ask,.goBack,.probe button,.submitRow button,.zoomPic:after{display:none}}
+
+/* 电路实验台。颜色跟随站点与黑白版的变量，波形四色在两种底色上分别取值。 */
+body[data-page=bench] main{width:min(1680px,calc(100% - 44px));padding:20px 0 48px}
+.lab{--trace0:#257de0;--trace1:#f47230;--trace2:#00b894;--trace3:#f2a600;--glow:#f5b83d;font:15px/1.6 var(--hei);color:var(--body)}
+html[data-ink=dark] .lab{--trace0:#338ced;--trace1:#e76624;--trace2:#00a888;--trace3:#d28e05}
+.lab .num,.lab output,.lab dd,.lab em{font-variant-numeric:tabular-nums}
+.labHead,.labBar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+.labHead h1{font-size:30px;margin-right:auto}
+.labHead .lessonLink{white-space:nowrap}
+.labBar{gap:8px;margin:14px 0 12px}
+.labBar button,.zoom button,.acts2 button,.choice button,.live button,.csv{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:5px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);line-height:1.4;white-space:nowrap}
+.lab button:hover:not(:disabled){border-color:var(--accent)}
+.lab button:disabled{opacity:.4}
+.labBar .run{min-width:5.2em;background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.labBar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}
+.labBar button:has(svg){padding:5px 10px}
+.labBar .gap{flex:1}
+.labBar .clock{min-width:9em;color:var(--soft);padding-left:6px}
+.pick{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.pick span{color:var(--soft)}
+.pick select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);min-height:40px;padding:4px 8px;max-width:13em}
+.labGrid{display:grid;grid-template-columns:204px minmax(0,1fr) 248px;grid-template-rows:clamp(400px,calc(100vh - 480px),680px);border:1px solid var(--line);background:var(--card)}
+.palette{overflow-y:auto;padding:4px 10px 12px;border-right:1px solid var(--line);scrollbar-width:thin}
+.palette h2{font:600 14px/1.5 var(--hei);color:var(--soft);margin:10px 2px 4px}
+.palette section>div{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.tile{display:flex;flex-direction:column;align-items:center;padding:4px 2px 6px;border:1px solid transparent;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.tile svg{width:76px;height:50px;pointer-events:none;overflow:visible}
+.tile span{font-size:13px;line-height:1.35;text-align:center}
+.stage{position:relative;overflow:hidden;min-width:0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.stage:focus-visible{outline-offset:-3px}
+.stage>svg{display:block;width:100%;height:100%}
+.stage[data-over=pin]{cursor:crosshair}.stage[data-over=part]{cursor:move}.stage[data-over=wire]{cursor:pointer}
+#labDots circle{fill:var(--line)}
+.sym{fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sym .bold{stroke-width:3.2}
+.sym .solid{fill:var(--ink);stroke-width:1}
+.sym .glyph{fill:var(--ink);stroke:none;font:600 15px var(--hei);text-anchor:middle}.sym .glyph.small{font-size:12px}.chipView .low{text-decoration:overline}
+.sym .glow{fill:var(--glow);stroke:none;opacity:0}
+.glow[data-led="1.8"]{fill:#f0483e}.glow[data-led="2.2"]{fill:#2fbf5a}.glow[data-led="3"]{fill:#3d8bfd}
+.tag{fill:var(--ink);font:14px var(--hei);font-variant-numeric:tabular-nums;white-space:pre;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.tag .num{fill:var(--soft)}
+.tag [data-read]{fill:var(--ink);font-weight:600}
+.wires path{fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.wires .outline{stroke:var(--accent);stroke-width:9;opacity:.28}
+.flows path{fill:none;stroke:var(--trace1);stroke-width:5;stroke-linecap:round;stroke-dasharray:.01 15.99;pointer-events:none}
+.marks .joint{fill:var(--ink)}
+.marks .open{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+.marks .outline{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 4}
+.ghost{pointer-events:none}
+.ghost .rubber{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5;fill:none}
+.ghost .aim{fill:none;stroke:var(--accent);stroke-width:2.4}
+.ghost .preview{opacity:.55}
+.ghost .tip{fill:var(--ink);font:600 14px var(--hei);paint-order:stroke;stroke:var(--card);stroke-width:5px}
+.carried{position:fixed;left:0;top:0;width:88px;height:60px;z-index:9;pointer-events:none}
+.carried svg{width:88px;height:60px;overflow:visible}
+.empty{position:absolute;inset:0;display:grid;place-content:center;gap:4px;text-align:center;color:var(--soft);pointer-events:none;padding:20px}
+.empty[hidden],.carried[hidden],.scope[hidden],.lessonLink[hidden]{display:none}
+.empty p:first-child{font-size:19px;color:var(--ink)}
+.zoom{position:absolute;right:10px;bottom:10px;display:flex}
+.zoom button{min-width:40px;padding:4px 10px}.zoom button+button{margin-left:-1px}
+.inspect{border-left:1px solid var(--line);padding:12px 14px;overflow-y:auto;scrollbar-width:thin}
+.inspect h2{font:600 18px/1.5 var(--hei);margin-bottom:10px}
+.inspect h2 small{font-weight:400;font-size:14px;color:var(--soft);margin-left:10px}
+.field{display:block;border:0;padding:0;margin:0 0 12px;min-width:0}
+.field>span,.field legend{display:block;padding:0;font-size:14px;color:var(--soft)}
+.field input[type=text]{width:100%;font:16px/1.5 var(--hei);color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:7px 10px;min-height:42px;border-radius:0}
+.slide{display:grid;grid-template-columns:1fr 3em;align-items:center}.slide span{grid-column:1/-1}.slide input{width:100%;min-height:36px;accent-color:var(--accent)}.slide output{text-align:right}
+.choice button{padding:5px 10px;margin:3px 4px 0 0}
+.choice button[aria-pressed=true],.live button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.live{border-top:1px solid var(--line);margin:4px 0 14px}
+.live div{display:grid;grid-template-columns:minmax(0,1fr) auto 3.6em;gap:8px;align-items:center;min-height:42px;border-bottom:1px solid var(--line)}
+.live dt{font-size:14px;color:var(--soft)}
+.live dd:nth-of-type(1){text-align:right;color:var(--ink);white-space:nowrap}
+.live button{min-height:32px;padding:2px 9px;font-size:14px}
+.acts2{display:flex;flex-wrap:wrap;gap:6px}.acts2 button{flex:1 0 40%}
+.roster button{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:6px;width:100%;text-align:left;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.roster b{color:var(--ink);font-weight:600}.roster em{font-style:normal;white-space:nowrap}.roster span{color:var(--soft)}
+.labNote{min-height:1.7em;margin:8px 0 2px;color:var(--ink)}
+.scope .legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;min-height:42px}
+.channel{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.channel i{width:20px;height:3px;background:var(--trace0)}
+.channel[data-slot="1"] i{background:var(--trace1)}.channel[data-slot="2"] i{background:var(--trace2)}.channel[data-slot="3"] i{background:var(--trace3)}
+.channel b{min-width:5.4em;font-weight:600;color:var(--ink)}
+.channel button{width:32px;height:32px;color:var(--soft);font-size:18px}
+.csv{margin-left:auto;min-height:34px;font-size:14px}
+.scope canvas{display:block;width:100%;touch-action:pan-y}
+@media(max-width:1000px){
+  .labGrid{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .palette{display:flex;gap:14px;overflow:auto hidden;border:0;border-bottom:1px solid var(--line);padding:2px 10px 6px}
+  .palette section>div{display:flex}.palette h2{margin:6px 2px 0}
+  .tile{width:84px;touch-action:pan-x}
+  .stage{height:min(62vh,520px)}
+  .inspect{border:0;border-top:1px solid var(--line);max-height:none}
+}
+@media(max-width:600px){
+  body[data-page=bench] main{width:calc(100% - 24px)}
+  .labHead h1{font-size:26px;width:100%}
+  .labBar{gap:6px}.labBar button{padding:5px 11px}.labBar .gap{display:none}
+  .pick select{max-width:11.5em}
+  .csv{margin-left:0}
+}
+html[data-ink] .lab :is(.sym .glyph,.tag){font-family:var(--m-hei)}
+@media print{.palette,.inspect,.labBar,.zoom{display:none}.labGrid{display:block}}
+
+/* 传感器、执行器件与 555 内部电路 */
+.labHead+.about{max-width:62em;margin:8px 0 0;line-height:1.75}.about[hidden],.sense[hidden],.chip[hidden]{display:none}
+.sym .dash{stroke-dasharray:3 4;stroke-width:1.3}
+.sym .blade1,.sym .rotor,.sym .sound{visibility:hidden}
+.part.on .blade0{visibility:hidden}.part.on :is(.blade1,.rotor,.sound){visibility:visible}
+.sym .rotor path,.sym .sound{stroke:var(--trace1)}.sym .rotor .solid{fill:var(--trace1)}
+.sym .water{fill:var(--trace0);stroke:none;opacity:.24}
+.glow[data-heat]{fill:#f0483e}
+.sense{display:flex;flex-wrap:wrap;gap:6px 30px;padding:10px 14px;border-top:1px solid var(--line);grid-column:1/-1;order:1}
+.tile .glyph.small{display:none}
+.sense label{display:grid;grid-template-columns:auto minmax(110px,190px) 4.8em;align-items:center;gap:12px}
+.sense input{width:100%;min-height:36px;accent-color:var(--accent)}
+.sense button,.inner{min-height:38px;padding:5px 14px;border:1px solid var(--line);color:var(--ink)}
+.sense button[aria-pressed=true],.inner[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.inner{width:100%;margin-bottom:8px}
+.chip{margin:10px 0 18px;border-top:2px solid var(--accent)}
+.chipHead{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+.chipHead h2{font-size:21px}.chipHead button{min-height:38px;padding:4px 14px;border:1px solid var(--line)}
+.chipBody{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:10px 34px;align-items:center}
+.chipView{overflow-x:auto}.chipView svg{display:block;width:100%;min-width:620px;height:auto;font:14px var(--hei)}
+.chipView text{fill:var(--ink)}
+.chipView .w{fill:none;stroke:var(--soft);stroke-width:1.6;stroke-linejoin:round}
+.chipView .w.hi{stroke:var(--trace1);stroke-width:3}
+.chipView .el,.chipView .pin{fill:var(--paper);stroke:var(--ink);stroke-width:1.7}
+.chipView .bold{stroke-width:3.4}.chipView .solid,.chipView .joint{fill:var(--ink)}
+.chipView .tube circle{fill:none;stroke:var(--line);stroke-width:1.7}.chipView .tube.hi circle{stroke:var(--trace1);stroke-width:3}
+.chipView .val{fill:var(--soft);font-variant-numeric:tabular-nums}.chipView .bit{font-weight:700;font-size:16px}
+.chipTable table{font-size:15px}.chipTable :is(th,td){padding:8px 6px;white-space:nowrap}
+.chipTable tr[aria-current]{background:var(--wash);box-shadow:inset 4px 0 var(--accent)}.chipTable tr[aria-current] td{font-weight:600;color:var(--ink)}
+.chipTable td:first-child,.chipTable th:first-child{padding-left:12px}
+.chipTable p{font-size:14px;color:var(--soft);margin-top:10px;line-height:1.7}
+@media(max-width:1000px){.sense{order:0}.chipBody{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sense{gap:4px}.sense label{width:100%;grid-template-columns:6.4em minmax(0,1fr) 4.6em}}

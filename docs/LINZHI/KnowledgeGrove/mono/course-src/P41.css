@@ -1,0 +1,7 @@
+/* 医谱五册共用。解剖图、餐盘和药物示意保留原色，界面走黑白规则。 */
+@import url("P32.css");
+html[data-ink] .warn{background:none;border:1px solid var(--m-fg);border-left-width:5px;color:var(--m-fg)}
+html[data-ink] .warn b{color:var(--m-fg)}
+html[data-ink] .read h2.turn{border-top-color:var(--m-fg)}
+html[data-ink] .papers{font-family:var(--m-hei)}
+html[data-ink] .papers a{text-decoration:underline;text-decoration-color:var(--m-faint);text-underline-offset:5px;text-decoration-thickness:1px;border:0}

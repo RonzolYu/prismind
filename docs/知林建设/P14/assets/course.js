@@ -341,6 +341,9 @@ function circuitFigures({C,main,state,save}) {
   }
   const figures=circuitFigures({C,main,state,save});
   const study=circuitStudy({C,main,state,save,esc,figures});
+  // 电路实验台随上册提供。有对应示例的课在节首给出入口。
+  const bench=C.id==='P13'?circuitBench({C,toast,esc}):null, labBase=bench?'':'../P13/index.html';
+  const labs={P13:{A03:'divider',A04:'rc',A05:'ring',B02:'bridge',C02:'amplifier',E01:'inverting',E06:'relaxation'},P14:{A04:'vote',A06:'cmos',C01:'latch',D01:'timer'}}[C.id]||{};
   const feature=C.id==='P13'?'A04':'E05', paired=C.id==='P13'?'E05':'A04';
   const switchBook=code=>{
     const [, , via, from]=location.hash.split('/');
@@ -360,6 +363,7 @@ function circuitFigures({C,main,state,save}) {
     return {tone:"Pine", title:"", html:`<section class="cover"><div><h1>${heading}</h1><p class="sub">${C.subtitle}</p><p>${C.intro}</p>
       <p class="facts">${C.facts}${done ? `，已学 ${done} 课` : ""}</p>
       <div class="acts"><a class="go" href="#lesson/${next.code}">${state.last ? "继续" : "从头读起"}　${next.sec} ${next.title}</a><a class="featured" href="#lesson/${feature}/plot">${C.id==='P13'?'读图 · 充电曲线':'读图 · 采样点'} →</a>
+      <a href="${labBase}#bench">电路实验台 →</a>
       <a href="../${C.sibling[0]}/index.html">${C.sibling[1]}</a></div>${study.progress()}</div>
       <figure><img src="${C.cover}" width="${C.coverSize[0]}" height="${C.coverSize[1]}" alt="${esc(C.coverAlt)}" style="min-width:0"></figure></section>
       ${C.chapters.map(c => `<section class="chapter" data-tone="${c.tone}"><div><h2><a href="#chapter/${c.code}">${c.title}</a></h2><p class="deck">${c.deck}</p>
@@ -375,7 +379,7 @@ function circuitFigures({C,main,state,save}) {
     return {tone:c.tone, title:l.title, html:`${crumb(`<a href="#chapter/${c.code}">${c.title}</a>`)}
       <div class="study"><article class="read"><p class="no">${l.sec}</p><h1>${l.title}${l.ask ? `<small>${l.ask}</small>` : ""}</h1>
       <p class="lead">${l.deck}</p>
-      <div class="miniNav">${code===feature?`<a href="#lesson/${code}/plot">读图 ↓</a>`:''}<a href="#lesson/${code}/check">试一试 ↓</a>${switchBook(code)}</div>
+      <div class="miniNav">${code===feature?`<a href="#lesson/${code}/plot">读图 ↓</a>`:''}<a href="#lesson/${code}/check">试一试 ↓</a>${labs[code]?`<a href="${labBase}#bench/${labs[code]}">搭电路 →</a>`:''}${switchBook(code)}</div>
       ${study.body(l)}
       <div class="miniNav"><a href="#lesson/${code}">回看课文 ↑</a><a href="#chapter/${c.code}/exercises">章末题 →</a></div>
       <details class="ask"><summary>个人笔记 · 选填</summary>
@@ -407,6 +411,7 @@ function circuitFigures({C,main,state,save}) {
     const [kind, id, sub] = hash.replace(/^#/, "").split("/");
     if (kind === "lesson" && lessons.has(id)) return lesson(id);
     if (kind === "chapter" && chapters.has(id)) return sub === "exercises" ? exercises(id) : chapter(id);
+    if (bench && kind === "bench") return bench.page();
     if (Object.hasOwn(C.extra, kind)) return extra(kind);
     return home();
   }
@@ -569,12 +574,14 @@ function circuitFigures({C,main,state,save}) {
     });
     return true;
   }
-  let ready = false;
+  let ready = false, leave = null;
   function render() {
     if (location.hash === "#main") { main.focus(); return; }
     const page = resolve(location.hash);
+    leave?.(); leave = null;
     main.innerHTML = page.html;
     document.body.dataset.tone = page.tone;
+    if (page.mount) document.body.dataset.page = "bench"; else delete document.body.dataset.page;
     typeset(main);
     document.title = (page.title ? page.title + " · " : "") + C.title + " · 电谱";
     const now = location.hash.replace(/^#/, "").split("/")[0] || "home";
@@ -584,6 +591,7 @@ function circuitFigures({C,main,state,save}) {
     if(ready)main.focus({preventScroll:true});
     if(ready||!resume())jump();
     ready = true;
+    if (page.mount) leave = page.mount(main);
   }
   let typing;
   main.addEventListener("input", e => {

@@ -1,0 +1,4 @@
+/* 思谱推演。版式自带明暗，这里只对齐总栏与版心。 */
+html[data-ink]{--bg:var(--m-bg);--fg:var(--m-fg);--soft:var(--m-soft);--faint:var(--m-faint);--line:var(--m-line);--song:var(--m-song);--fang:var(--m-fang);--hei:var(--m-hei)}
+html[data-ink] .wrap{width:min(1080px,100% - 2 * var(--m-edge))}
+html[data-ink] .play .options button{font-family:var(--m-song)}

@@ -4,10 +4,11 @@ window.philosophyLinks = function (project) {
     ['zhe','孟子 · B04','有不忍之心，就一定会施救吗？','../../LINZHI/Zhelin/site/index.html#lesson/B04'],
     ['P11','康德 · A01','能想象相反的情形吗？','../P11/index.html#lesson/A01'],
     ['P12','法哲学 · A01','知道禁令，就等于认同它吗？','../P12/index.html#lesson/A01'],
-    ['P16','思想史 · A01','维持整体只靠一种机制吗？','../P16/index.html#lesson/A01']
+    ['P16','思想史 · A01','维持整体只靠一种机制吗？','../P16/index.html#lesson/A01'],
+    ['P40','神学 · A01','诗人讲的神和哲学家讲的神，对得上吗？','../P40/index.html#lesson/A01']
   ];
   return `<details class="philosophy-links">
-    <summary>四册联读 · 从这条线索，能推出什么？</summary>
+    <summary>五册联读 · 从这条线索，能推出什么？</summary>
     ${chapters.filter(([id])=>id!==project).map(([,title,ask,url])=>
       `<a target="_blank" rel="noopener" href="${url}"><b>${title} ↗</b><span>${ask}</span></a>`).join('')}
     <small>在新标签页对照，关闭后回到本段。每册独立保存进度。</small>
@@ -168,7 +169,7 @@ window.philosophyLinks = function (project) {
 
   function chapterRows(c, current) {
     const rows = `<ol class="rows">${c.lessons.map(x => row(lessons.get(x))).join("")}</ol>`;
-    if (C.id !== "P12") return rows;
+    if (!["P12", "P40"].includes(C.id)) return rows;
     const active = c.code === current;
     return `<details class="chapterList"${active ? " open" : ""}>
       <summary aria-label="${esc(c.title)}，共 ${c.lessons.length} 课">课目 · ${c.lessons.length} 课</summary>${rows}</details>`;

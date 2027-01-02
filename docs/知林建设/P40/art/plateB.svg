@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="453.54pt" height="119.05pt" viewBox="0 0 453.54 119.05" version="1.2">
+<defs>
+<clipPath id="clip1">
+  <path d="M 1.566 0 L 451.515 0 L 451.515 118.109 L 1.566 118.109 Z M 1.566 0 "/>
+</clipPath>
+<clipPath id="clip2">
+  <path d="M 18 3 L 227 3 L 227 103 L 18 103 Z M 18 3 "/>
+</clipPath>
+<clipPath id="clip3">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip4">
+  <path d="M 74 3 L 238 3 L 238 103 L 74 103 Z M 74 3 "/>
+</clipPath>
+<clipPath id="clip5">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip6">
+  <path d="M 147 3 L 311 3 L 311 103 L 147 103 Z M 147 3 "/>
+</clipPath>
+<clipPath id="clip7">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip8">
+  <path d="M 204 3 L 435 3 L 435 103 L 204 103 Z M 204 3 "/>
+</clipPath>
+<clipPath id="clip9">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip10">
+  <path d="M 31 16 L 39 16 L 39 24 L 31 24 Z M 31 16 "/>
+</clipPath>
+<clipPath id="clip11">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip12">
+  <path d="M 55 34 L 61 34 L 61 39 L 55 39 Z M 55 34 "/>
+</clipPath>
+<clipPath id="clip13">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip14">
+  <path d="M 43 53 L 50 53 L 50 60 L 43 60 Z M 43 53 "/>
+</clipPath>
+<clipPath id="clip15">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip16">
+  <path d="M 74 11 L 81 11 L 81 17 L 74 17 Z M 74 11 "/>
+</clipPath>
+<clipPath id="clip17">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip18">
+  <path d="M 90 30 L 99 30 L 99 38 L 90 38 Z M 90 30 "/>
+</clipPath>
+<clipPath id="clip19">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip20">
+  <path d="M 67 71 L 72 71 L 72 76 L 67 76 Z M 67 71 "/>
+</clipPath>
+<clipPath id="clip21">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip22">
+  <path d="M 108 13 L 114 13 L 114 18 L 108 18 Z M 108 13 "/>
+</clipPath>
+<clipPath id="clip23">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip24">
+  <path d="M 122 44 L 129 44 L 129 51 L 122 51 Z M 122 44 "/>
+</clipPath>
+<clipPath id="clip25">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip26">
+  <path d="M 100 59 L 106 59 L 106 65 L 100 65 Z M 100 59 "/>
+</clipPath>
+<clipPath id="clip27">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip28">
+  <path d="M 29 76 L 36 76 L 36 82 L 29 82 Z M 29 76 "/>
+</clipPath>
+<clipPath id="clip29">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip30">
+  <path d="M 139 19 L 145 19 L 145 26 L 139 26 Z M 139 19 "/>
+</clipPath>
+<clipPath id="clip31">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip32">
+  <path d="M 134 71 L 139 71 L 139 76 L 134 76 Z M 134 71 "/>
+</clipPath>
+<clipPath id="clip33">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip34">
+  <path d="M 347 17 L 376 17 L 376 47 L 347 47 Z M 347 17 "/>
+</clipPath>
+<clipPath id="clip35">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip36">
+  <path d="M 378 31 L 385 31 L 385 33 L 378 33 Z M 378 31 "/>
+</clipPath>
+<clipPath id="clip37">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip38">
+  <path d="M 377 22 L 383 22 L 383 26 L 377 26 Z M 377 22 "/>
+</clipPath>
+<clipPath id="clip39">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip40">
+  <path d="M 372 14 L 377 14 L 377 20 L 372 20 Z M 372 14 "/>
+</clipPath>
+<clipPath id="clip41">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip42">
+  <path d="M 366 10 L 369 10 L 369 16 L 366 16 Z M 366 10 "/>
+</clipPath>
+<clipPath id="clip43">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip44">
+  <path d="M 358 9 L 360 9 L 360 15 L 358 15 Z M 358 9 "/>
+</clipPath>
+<clipPath id="clip45">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip46">
+  <path d="M 349 12 L 354 12 L 354 18 L 349 18 Z M 349 12 "/>
+</clipPath>
+<clipPath id="clip47">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip48">
+  <path d="M 342 18 L 348 18 L 348 23 L 342 23 Z M 342 18 "/>
+</clipPath>
+<clipPath id="clip49">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip50">
+  <path d="M 339 27 L 345 27 L 345 29 L 339 29 Z M 339 27 "/>
+</clipPath>
+<clipPath id="clip51">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip52">
+  <path d="M 339 35 L 345 35 L 345 37 L 339 37 Z M 339 35 "/>
+</clipPath>
+<clipPath id="clip53">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip54">
+  <path d="M 342 42 L 348 42 L 348 46 L 342 46 Z M 342 42 "/>
+</clipPath>
+<clipPath id="clip55">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip56">
+  <path d="M 349 46 L 354 46 L 354 52 L 349 52 Z M 349 46 "/>
+</clipPath>
+<clipPath id="clip57">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip58">
+  <path d="M 358 49 L 360 49 L 360 55 L 358 55 Z M 358 49 "/>
+</clipPath>
+<clipPath id="clip59">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip60">
+  <path d="M 366 48 L 369 48 L 369 54 L 366 54 Z M 366 48 "/>
+</clipPath>
+<clipPath id="clip61">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip62">
+  <path d="M 372 44 L 377 44 L 377 50 L 372 50 Z M 372 44 "/>
+</clipPath>
+<clipPath id="clip63">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip64">
+  <path d="M 377 38 L 383 38 L 383 42 L 377 42 Z M 377 38 "/>
+</clipPath>
+<clipPath id="clip65">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip66">
+  <path d="M 237 58 L 435 58 L 435 103 L 237 103 Z M 237 58 "/>
+</clipPath>
+<clipPath id="clip67">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip68">
+  <path d="M 18 78 L 317 78 L 317 103 L 18 103 Z M 18 78 "/>
+</clipPath>
+<clipPath id="clip69">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip70">
+  <path d="M 18 87 L 53 87 L 53 90 L 18 90 Z M 18 87 "/>
+</clipPath>
+<clipPath id="clip71">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip72">
+  <path d="M 68 92 L 98 92 L 98 95 L 68 95 Z M 68 92 "/>
+</clipPath>
+<clipPath id="clip73">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip74">
+  <path d="M 119 87 L 154 87 L 154 90 L 119 90 Z M 119 87 "/>
+</clipPath>
+<clipPath id="clip75">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip76">
+  <path d="M 170 93 L 202 93 L 202 96 L 170 96 Z M 170 93 "/>
+</clipPath>
+<clipPath id="clip77">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip78">
+  <path d="M 220 87 L 253 87 L 253 90 L 220 90 Z M 220 87 "/>
+</clipPath>
+<clipPath id="clip79">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip80">
+  <path d="M 85 82 L 109 82 L 109 85 L 85 85 Z M 85 82 "/>
+</clipPath>
+<clipPath id="clip81">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+<clipPath id="clip82">
+  <path d="M 271 83 L 435 83 L 435 103 L 271 103 Z M 271 83 "/>
+</clipPath>
+<clipPath id="clip83">
+  <path d="M 18.441 94.484 L 18.441 12.371 C 18.441 7.710 22.218 3.933 26.875 3.933 L 426.207 3.933 C 430.867 3.933 434.644 7.710 434.644 12.371 L 434.644 94.484 C 434.644 99.144 430.867 102.921 426.207 102.921 L 26.875 102.921 C 22.218 102.921 18.441 99.144 18.441 94.484 Z M 18.441 94.484 "/>
+</clipPath>
+</defs>
+<g id="surface1">
+<g clip-path="url(#clip1)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(100%,100%,100%);fill-opacity:1;" d="M 1.566 118.109 L 1.566 -0.003 L 451.515 -0.003 L 451.515 118.109 Z M 1.566 118.109 "/>
+</g>
+<g clip-path="url(#clip2)" clip-rule="nonzero">
+<g clip-path="url(#clip3)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(14.898%,26.298%,33.699%);fill-opacity:1;" d="M 1.566 118.109 L 1.566 -0.003 L 226.542 -0.003 L 226.542 118.109 Z M 1.566 118.109 "/>
+</g>
+</g>
+<g clip-path="url(#clip4)" clip-rule="nonzero">
+<g clip-path="url(#clip5)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(20.399%,44.299%,50.999%);fill-opacity:1;" d="M 74.683 118.109 C 114.054 73.113 114.054 39.367 85.933 -0.003 L 237.792 -0.003 L 237.792 118.109 Z M 74.683 118.109 "/>
+</g>
+</g>
+<g clip-path="url(#clip6)" clip-rule="nonzero">
+<g clip-path="url(#clip7)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(50.898%,65.798%,68.998%);fill-opacity:1;" d="M 147.800 118.109 C 181.546 78.738 181.546 33.742 159.050 -0.003 L 310.906 -0.003 L 310.906 118.109 Z M 147.800 118.109 "/>
+</g>
+</g>
+<g clip-path="url(#clip8)" clip-rule="nonzero">
+<g clip-path="url(#clip9)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(96.899%,92.498%,85.499%);fill-opacity:1;" d="M 204.042 118.109 C 237.792 78.738 237.792 33.742 220.917 -0.003 L 451.515 -0.003 L 451.515 118.109 Z M 204.042 118.109 "/>
+</g>
+</g>
+<g clip-path="url(#clip10)" clip-rule="nonzero">
+<g clip-path="url(#clip11)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(93.899%,82.899%,67.898%);fill-opacity:1;" d="M 35.312 16.027 L 36.117 18.878 L 38.968 19.683 L 36.117 20.484 L 35.312 23.335 L 34.507 20.484 L 31.656 19.683 L 34.507 18.878 Z M 35.312 16.027 "/>
+</g>
+</g>
+<g clip-path="url(#clip12)" clip-rule="nonzero">
+<g clip-path="url(#clip13)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(93.899%,82.899%,67.898%);fill-opacity:1;" d="M 57.812 34.304 L 58.304 36.058 L 60.062 36.554 L 58.304 37.050 L 57.812 38.804 L 57.316 37.050 L 55.562 36.554 L 57.316 36.058 Z M 57.812 34.304 "/>
+</g>
+</g>
+<g clip-path="url(#clip14)" clip-rule="nonzero">
+<g clip-path="url(#clip15)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(93.899%,82.899%,67.898%);fill-opacity:1;" d="M 46.562 53.429 L 47.179 55.621 L 49.375 56.242 L 47.179 56.859 L 46.562 59.050 L 45.945 56.859 L 43.75 56.242 L 45.945 55.621 Z M 46.562 53.429 "/>
+</g>
+</g>
+<g clip-path="url(#clip16)" clip-rule="nonzero">
+<g clip-path="url(#clip17)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(93.899%,82.899%,67.898%);fill-opacity:1;" d="M 77.496 11.527 L 78.054 13.5 L 80.027 14.058 L 78.054 14.613 L 77.496 16.589 L 76.937 14.613 L 74.964 14.058 L 76.937 13.5 Z M 77.496 11.527 "/>
+</g>
+</g>
+<g clip-path="url(#clip18)" clip-rule="nonzero">
+<g clip-path="url(#clip19)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(93.899%,82.899%,67.898%);fill-opacity:1;" d="M 94.371 30.085 L 95.171 32.937 L 98.023 33.742 L 95.171 34.546 L 94.371 37.398 L 93.566 34.546 L 90.714 33.742 L 93.566 32.937 Z M 94.371 30.085 "/>
+</g>
+</g>
+<g clip-path="url(#clip20)" clip-rule="nonzero">
+<g clip-path="url(#clip21)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(93.899%,82.899%,67.898%);fill-opacity:1;" d="M 69.058 71.144 L 69.492 72.679 L 71.027 73.113 L 69.492 73.546 L 69.058 75.082 L 68.625 73.546 L 67.089 73.113 L 68.625 72.679 Z M 69.058 71.144 "/>
+</g>
+</g>
+<g clip-path="url(#clip22)" clip-rule="nonzero">
+<g clip-path="url(#clip23)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(93.899%,82.899%,67.898%);fill-opacity:1;" d="M 111.242 13.496 L 111.738 15.25 L 113.492 15.746 L 111.738 16.238 L 111.242 17.996 L 110.746 16.238 L 108.992 15.746 L 110.746 15.25 Z M 111.242 13.496 "/>
+</g>
+</g>
+<g clip-path="url(#clip24)" clip-rule="nonzero">
+<g clip-path="url(#clip25)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(93.899%,82.899%,67.898%);fill-opacity:1;" d="M 125.304 44.992 L 125.921 47.183 L 128.117 47.804 L 125.921 48.421 L 125.304 50.617 L 124.683 48.421 L 122.492 47.804 L 124.683 47.183 Z M 125.304 44.992 "/>
+</g>
+</g>
+<g clip-path="url(#clip26)" clip-rule="nonzero">
+<g clip-path="url(#clip27)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(93.899%,82.899%,67.898%);fill-opacity:1;" d="M 102.804 59.613 L 103.300 61.371 L 105.054 61.863 L 103.300 62.359 L 102.804 64.113 L 102.312 62.359 L 100.554 61.863 L 102.312 61.371 Z M 102.804 59.613 "/>
+</g>
+</g>
+<g clip-path="url(#clip28)" clip-rule="nonzero">
+<g clip-path="url(#clip29)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(93.899%,82.899%,67.898%);fill-opacity:1;" d="M 32.5 76.207 L 33.058 78.179 L 35.031 78.738 L 33.058 79.292 L 32.5 81.269 L 31.945 79.292 L 29.968 78.738 L 31.945 78.179 Z M 32.5 76.207 "/>
+</g>
+</g>
+<g clip-path="url(#clip30)" clip-rule="nonzero">
+<g clip-path="url(#clip31)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(93.899%,82.899%,67.898%);fill-opacity:1;" d="M 142.175 19.964 L 142.734 21.937 L 144.707 22.492 L 142.734 23.050 L 142.175 25.023 L 141.621 23.050 L 139.644 22.492 L 141.621 21.937 Z M 142.175 19.964 "/>
+</g>
+</g>
+<g clip-path="url(#clip32)" clip-rule="nonzero">
+<g clip-path="url(#clip33)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(93.899%,82.899%,67.898%);fill-opacity:1;" d="M 136.550 71.144 L 136.984 72.679 L 138.519 73.113 L 136.984 73.546 L 136.550 75.082 L 136.117 73.546 L 134.582 73.113 L 136.117 72.679 Z M 136.550 71.144 "/>
+</g>
+</g>
+<g clip-path="url(#clip34)" clip-rule="nonzero">
+<g clip-path="url(#clip35)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(87.399%,67.799%,42.999%);fill-opacity:1;" d="M 375.589 32.054 C 375.589 24.289 369.292 17.996 361.527 17.996 C 353.761 17.996 347.464 24.289 347.464 32.054 C 347.464 39.820 353.761 46.117 361.527 46.117 C 369.292 46.117 375.589 39.820 375.589 32.054 Z M 375.589 32.054 "/>
+</g>
+</g>
+<g clip-path="url(#clip36)" clip-rule="nonzero">
+<g clip-path="url(#clip37)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(84.698%,60.798%,30.999%);stroke-opacity:1;stroke-miterlimit:10;" d="M 380.409 86.740 L 385.791 86.740 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip38)" clip-rule="nonzero">
+<g clip-path="url(#clip39)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(84.698%,60.798%,30.999%);stroke-opacity:1;stroke-miterlimit:10;" d="M 378.889 93.886 L 383.807 96.080 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip40)" clip-rule="nonzero">
+<g clip-path="url(#clip41)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(84.698%,60.798%,30.999%);stroke-opacity:1;stroke-miterlimit:10;" d="M 374.593 99.800 L 378.196 103.801 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip42)" clip-rule="nonzero">
+<g clip-path="url(#clip43)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(84.698%,60.798%,30.999%);stroke-opacity:1;stroke-miterlimit:10;" d="M 368.262 103.454 L 369.927 108.577 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip44)" clip-rule="nonzero">
+<g clip-path="url(#clip45)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(84.698%,60.798%,30.999%);stroke-opacity:1;stroke-miterlimit:10;" d="M 360.993 104.218 L 360.434 109.573 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip46)" clip-rule="nonzero">
+<g clip-path="url(#clip47)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(84.698%,60.798%,30.999%);stroke-opacity:1;stroke-miterlimit:10;" d="M 354.044 101.958 L 351.351 106.624 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip48)" clip-rule="nonzero">
+<g clip-path="url(#clip49)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(84.698%,60.798%,30.999%);stroke-opacity:1;stroke-miterlimit:10;" d="M 348.614 97.068 L 344.255 100.234 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip50)" clip-rule="nonzero">
+<g clip-path="url(#clip51)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(84.698%,60.798%,30.999%);stroke-opacity:1;stroke-miterlimit:10;" d="M 345.641 90.394 L 340.373 91.512 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip52)" clip-rule="nonzero">
+<g clip-path="url(#clip53)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(84.698%,60.798%,30.999%);stroke-opacity:1;stroke-miterlimit:10;" d="M 345.641 83.086 L 340.373 81.964 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip54)" clip-rule="nonzero">
+<g clip-path="url(#clip55)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(84.698%,60.798%,30.999%);stroke-opacity:1;stroke-miterlimit:10;" d="M 348.614 76.408 L 344.255 73.243 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip56)" clip-rule="nonzero">
+<g clip-path="url(#clip57)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(84.698%,60.798%,30.999%);stroke-opacity:1;stroke-miterlimit:10;" d="M 354.044 71.518 L 351.351 66.856 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip58)" clip-rule="nonzero">
+<g clip-path="url(#clip59)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(84.698%,60.798%,30.999%);stroke-opacity:1;stroke-miterlimit:10;" d="M 360.993 69.262 L 360.434 63.903 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip60)" clip-rule="nonzero">
+<g clip-path="url(#clip61)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(84.698%,60.798%,30.999%);stroke-opacity:1;stroke-miterlimit:10;" d="M 368.262 70.026 L 369.927 64.903 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip62)" clip-rule="nonzero">
+<g clip-path="url(#clip63)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(84.698%,60.798%,30.999%);stroke-opacity:1;stroke-miterlimit:10;" d="M 374.593 73.680 L 378.196 69.675 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip64)" clip-rule="nonzero">
+<g clip-path="url(#clip65)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(84.698%,60.798%,30.999%);stroke-opacity:1;stroke-miterlimit:10;" d="M 378.889 79.590 L 383.807 77.400 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip66)" clip-rule="nonzero">
+<g clip-path="url(#clip67)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(79.399%,84.999%,76.599%);fill-opacity:1;" d="M 237.792 73.113 C 282.785 53.429 333.406 56.242 372.777 66.363 C 406.523 74.800 423.394 70.300 451.515 64.675 L 451.515 106.859 L 237.792 106.859 Z M 237.792 73.113 "/>
+</g>
+</g>
+<g clip-path="url(#clip68)" clip-rule="nonzero">
+<g clip-path="url(#clip69)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(57.699%,70.599%,72.999%);fill-opacity:1;" d="M 1.566 106.859 L 1.566 81.550 C 46.562 73.113 85.933 88.300 130.929 81.550 C 175.921 74.800 215.292 89.988 260.289 82.675 C 282.785 79.300 294.035 87.175 316.531 106.859 Z M 1.566 106.859 "/>
+</g>
+</g>
+<g clip-path="url(#clip70)" clip-rule="nonzero">
+<g clip-path="url(#clip71)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.448;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(88.198%,92.199%,90.998%);stroke-opacity:1;stroke-miterlimit:10;" d="M 17.008 30.045 C 27.210 32.880 37.416 27.210 51.024 30.045 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip72)" clip-rule="nonzero">
+<g clip-path="url(#clip73)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.448;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(88.198%,92.199%,90.998%);stroke-opacity:1;stroke-miterlimit:10;" d="M 68.030 24.379 C 76.534 27.210 85.039 21.544 96.375 24.379 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip74)" clip-rule="nonzero">
+<g clip-path="url(#clip75)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.448;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(88.198%,92.199%,90.998%);stroke-opacity:1;stroke-miterlimit:10;" d="M 119.055 30.045 C 129.260 32.880 139.462 27.210 153.070 30.045 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip76)" clip-rule="nonzero">
+<g clip-path="url(#clip77)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.448;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(88.198%,92.199%,90.998%);stroke-opacity:1;stroke-miterlimit:10;" d="M 170.076 23.812 C 179.431 26.643 188.786 20.977 201.260 23.812 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip78)" clip-rule="nonzero">
+<g clip-path="url(#clip79)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.448;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(88.198%,92.199%,90.998%);stroke-opacity:1;stroke-miterlimit:10;" d="M 221.101 29.478 C 230.456 32.313 239.811 26.643 252.281 29.478 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip80)" clip-rule="nonzero">
+<g clip-path="url(#clip81)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.448;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(88.198%,92.199%,90.998%);stroke-opacity:1;stroke-miterlimit:10;" d="M 85.039 35.148 C 91.843 37.983 98.643 32.313 107.715 35.148 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</g>
+<g clip-path="url(#clip82)" clip-rule="nonzero">
+<g clip-path="url(#clip83)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(23.098%,45.498%,40.399%);fill-opacity:1;" d="M 271.539 106.859 C 316.531 78.738 389.648 79.863 451.515 91.675 L 451.515 106.859 Z M 271.539 106.859 "/>
+</g>
+</g>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(12.5%,34.098%,31.799%);fill-opacity:1;" d="M 316.531 87.238 C 305.445 86.570 311.324 62.632 316.265 50.050 C 320.191 59.214 327.941 86.570 316.531 87.238 "/>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(12.599%,33.198%,31.199%);fill-opacity:1;" d="M 316.531 87.238 C 317.171 77.753 316.238 69.738 316.265 50.050 C 320.191 59.214 327.941 86.570 316.531 87.238 "/>
+<path style="fill:none;stroke-width:0.328;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(36.099%,25.498%,21.199%);stroke-opacity:1;stroke-miterlimit:10;" d="M 317.477 27.210 L 317.477 32.975 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style="fill:none;stroke-width:0.179;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(68.798%,65.798%,52.699%);stroke-opacity:1;stroke-miterlimit:10;" d="M 317.477 32.329 L 317.209 61.544 M 317.477 35.829 L 313.654 41.483 M 317.371 41.349 L 321.115 46.681 M 317.343 46.063 L 314.461 50.988 M 317.288 50.504 L 319.792 54.654 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(12.5%,34.098%,31.799%);fill-opacity:1;" d="M 330.593 83.355 C 314.839 82.406 323.191 48.390 330.214 30.511 C 335.792 43.531 346.804 82.406 330.593 83.355 "/>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(12.599%,33.198%,31.199%);fill-opacity:1;" d="M 330.593 83.355 C 331.503 69.878 330.175 58.488 330.214 30.511 C 335.792 43.531 346.804 82.406 330.593 83.355 "/>
+<path style="fill:none;stroke-width:0.328;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(36.099%,25.498%,21.199%);stroke-opacity:1;stroke-miterlimit:10;" d="M 331.652 29.478 L 331.652 37.668 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style="fill:none;stroke-width:0.179;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(68.798%,65.798%,52.699%);stroke-opacity:1;stroke-miterlimit:10;" d="M 331.652 36.751 L 331.270 78.271 M 331.652 41.723 L 326.218 49.760 M 331.498 49.571 L 336.818 57.146 M 331.459 56.268 L 327.364 63.269 M 331.384 62.580 L 334.943 68.474 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(12.5%,34.098%,31.799%);fill-opacity:1;" d="M 345.777 83.660 C 334.109 82.957 340.296 57.757 345.496 44.511 C 349.632 54.160 357.789 82.957 345.777 83.660 "/>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(12.599%,33.198%,31.199%);fill-opacity:1;" d="M 345.777 83.660 C 346.453 73.675 345.468 65.238 345.496 44.511 C 349.632 54.160 357.789 82.957 345.777 83.660 "/>
+<path style="fill:none;stroke-width:0.328;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(36.099%,25.498%,21.199%);stroke-opacity:1;stroke-miterlimit:10;" d="M 346.957 30.612 L 346.957 36.680 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style="fill:none;stroke-width:0.179;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(68.798%,65.798%,52.699%);stroke-opacity:1;stroke-miterlimit:10;" d="M 346.957 35.998 L 346.673 66.754 M 346.957 39.684 L 342.932 45.637 M 346.846 45.496 L 350.784 51.106 M 346.815 50.457 L 343.783 55.642 M 346.760 55.134 L 349.398 59.497 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(12.5%,34.098%,31.799%);fill-opacity:1;" d="M 389.648 83.968 C 375.644 83.125 383.070 52.886 389.312 36.992 C 394.273 48.570 404.058 83.125 389.648 83.968 "/>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(12.599%,33.198%,31.199%);fill-opacity:1;" d="M 389.648 83.968 C 390.460 71.988 389.277 61.863 389.312 36.992 C 394.273 48.570 404.058 83.125 389.648 83.968 "/>
+<path style="fill:none;stroke-width:0.328;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(36.099%,25.498%,21.199%);stroke-opacity:1;stroke-miterlimit:10;" d="M 391.178 29.478 L 391.178 36.758 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style="fill:none;stroke-width:0.179;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(68.798%,65.798%,52.699%);stroke-opacity:1;stroke-miterlimit:10;" d="M 391.178 35.943 L 390.839 72.849 M 391.178 40.365 L 386.346 47.508 M 391.044 47.338 L 395.769 54.071 M 391.008 53.292 L 387.370 59.517 M 390.941 58.902 L 394.103 64.143 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(12.5%,34.098%,31.799%);fill-opacity:1;" d="M 403.148 87.082 C 393.226 86.484 398.488 65.066 402.910 53.808 C 406.421 62.007 413.355 86.484 403.148 87.082 "/>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(12.599%,33.198%,31.199%);fill-opacity:1;" d="M 403.148 87.082 C 403.722 78.597 402.886 71.425 402.910 53.808 C 406.421 62.007 413.355 86.484 403.148 87.082 "/>
+<path style="fill:none;stroke-width:0.328;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(36.099%,25.498%,21.199%);stroke-opacity:1;stroke-miterlimit:10;" d="M 404.785 27.777 L 404.785 32.935 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style="fill:none;stroke-width:0.179;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(68.798%,65.798%,52.699%);stroke-opacity:1;stroke-miterlimit:10;" d="M 404.785 32.356 L 404.545 58.501 M 404.785 35.491 L 401.364 40.550 M 404.687 40.428 L 408.038 45.200 M 404.663 44.645 L 402.084 49.055 M 404.616 48.622 L 406.856 52.331 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(12.5%,34.098%,31.799%);fill-opacity:1;" d="M 417.769 87.75 C 404.933 86.976 411.738 59.261 417.460 44.691 C 422.007 55.300 430.980 86.976 417.769 87.75 "/>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(12.599%,33.198%,31.199%);fill-opacity:1;" d="M 417.769 87.75 C 418.511 76.769 417.429 67.488 417.460 44.691 C 422.007 55.300 430.980 86.976 417.769 87.75 "/>
+<path style="fill:none;stroke-width:0.328;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(36.099%,25.498%,21.199%);stroke-opacity:1;stroke-miterlimit:10;" d="M 419.523 26.076 L 419.523 32.750 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style="fill:none;stroke-width:0.179;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(68.798%,65.798%,52.699%);stroke-opacity:1;stroke-miterlimit:10;" d="M 419.523 32.002 L 419.212 65.832 M 419.523 36.058 L 415.098 42.605 M 419.401 42.448 L 423.736 48.622 M 419.370 47.905 L 416.031 53.611 M 419.307 53.051 L 422.205 57.851 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(36.099%,25.498%,21.199%);stroke-opacity:1;stroke-miterlimit:10;" d="M 283.462 95.812 C 285.958 96.966 288.064 96.446 290.718 93.544 C 291.738 96.489 294.368 98.190 297.203 98.214 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(36.099%,25.498%,21.199%);stroke-opacity:1;stroke-miterlimit:10;" d="M 303.306 102.470 C 305.019 103.265 306.468 102.907 308.295 100.911 C 308.996 102.939 310.803 104.108 312.752 104.124 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(36.099%,25.498%,21.199%);stroke-opacity:1;stroke-miterlimit:10;" d="M 405.352 98.076 C 407.223 98.946 408.806 98.552 410.794 96.379 C 411.558 98.588 413.534 99.863 415.657 99.879 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style="fill:none;stroke-width:1.892;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(36.099%,25.498%,21.199%);stroke-opacity:1;stroke-miterlimit:10;" d="M 227.338 79.369 C 227.338 92.205 216.931 102.612 204.091 102.612 C 191.255 102.612 180.849 92.205 180.849 79.369 C 180.849 66.533 191.255 56.127 204.091 56.127 C 216.931 56.127 227.338 66.533 227.338 79.369 Z M 227.338 79.369 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style="fill:none;stroke-width:1.892;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(36.099%,25.498%,21.199%);stroke-opacity:1;stroke-miterlimit:10;" d="M 214.080 56.410 C 214.080 69.246 203.674 79.653 190.838 79.653 C 177.998 79.653 167.591 69.246 167.591 56.410 C 167.591 43.570 177.998 33.164 190.838 33.164 C 203.674 33.164 214.080 43.570 214.080 56.410 Z M 214.080 56.410 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style="fill:none;stroke-width:1.892;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(36.099%,25.498%,21.199%);stroke-opacity:1;stroke-miterlimit:10;" d="M 240.595 56.410 C 240.595 69.246 230.188 79.653 217.348 79.653 C 204.512 79.653 194.106 69.246 194.106 56.410 C 194.106 43.570 204.512 33.164 217.348 33.164 C 230.188 33.164 240.595 43.570 240.595 56.410 Z M 240.595 56.410 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style="fill:none;stroke-width:1.245;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(89.299%,71.798%,49.499%);stroke-opacity:1;stroke-miterlimit:10;" d="M 227.338 79.369 C 227.338 92.205 216.931 102.612 204.091 102.612 C 191.255 102.612 180.849 92.205 180.849 79.369 C 180.849 66.533 191.255 56.127 204.091 56.127 C 216.931 56.127 227.338 66.533 227.338 79.369 Z M 227.338 79.369 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style="fill:none;stroke-width:1.245;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(89.299%,71.798%,49.499%);stroke-opacity:1;stroke-miterlimit:10;" d="M 214.080 56.410 C 214.080 69.246 203.674 79.653 190.838 79.653 C 177.998 79.653 167.591 69.246 167.591 56.410 C 167.591 43.570 177.998 33.164 190.838 33.164 C 203.674 33.164 214.080 43.570 214.080 56.410 Z M 214.080 56.410 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style="fill:none;stroke-width:1.245;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(89.299%,71.798%,49.499%);stroke-opacity:1;stroke-miterlimit:10;" d="M 240.595 56.410 C 240.595 69.246 230.188 79.653 217.348 79.653 C 204.512 79.653 194.106 69.246 194.106 56.410 C 194.106 43.570 204.512 33.164 217.348 33.164 C 230.188 33.164 240.595 43.570 240.595 56.410 Z M 240.595 56.410 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(93.899%,82.899%,67.898%);fill-opacity:1;" d="M 204.042 48.367 L 205.406 53.191 L 210.230 54.554 L 205.406 55.914 L 204.042 60.738 L 202.683 55.914 L 197.859 54.554 L 202.683 53.191 Z M 204.042 48.367 "/>
+<path style="fill:none;stroke-width:0.398;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(70.199%,50.199%,32.899%);stroke-opacity:1;stroke-miterlimit:10;" d="M 17.008 23.812 L 17.008 106.581 C 17.008 111.278 20.816 115.086 25.509 115.086 L 428.028 115.086 C 432.725 115.086 436.533 111.278 436.533 106.581 L 436.533 23.812 C 436.533 19.115 432.725 15.307 428.028 15.307 L 25.509 15.307 C 20.816 15.307 17.008 19.115 17.008 23.812 Z M 17.008 23.812 " transform="matrix(0.992,0,0,-0.992,1.567,118.108)"/>
+</g>
+</svg>

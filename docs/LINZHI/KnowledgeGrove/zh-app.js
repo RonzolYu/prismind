@@ -374,6 +374,12 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
       list.append(cell);
     }
     body.append(list);
+    if(window.DEBATE?.spectrum===item.en){
+      subhead("推演");
+      body.append(detailLine(debateLink(item.primary,"","与哲学家对话 ↗"),muted(window.DEBATE.count+" 课"),"坐到哲学家对面，或者坐到他的位子上。每次选一句话，一步步推出这一课的思想。"),
+        detailLine(debateLink(item.primary,"#shen","神学 ↗"),"","教父、经院、宗教改革与近现代神学，兼及伊斯兰与犹太思想。"),
+        detailLine(debateLink(item.primary,"#ma","马列毛 ↗"),"","从《资本论》到新经济政策，从农村根据地到历史决议。"));
+    }
     if(item.en==="Labretto"){
       subhead("专题学习路线");
       for(const p of topics.filter(x=>x.id.startsWith("research-"))){
@@ -398,6 +404,9 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
       if(project)foot.append(link("软件工程 · 交互实验 ↗",project.site+"#lab",project,"go"));
     }
   }
+  // Dialogue companion. Shown only when the edition's data carries a DEBATE entry.
+  function debateLink(o,hash,label){return link(label,window.DEBATE.url+hash,o,"minor debate")}
+  function debated(id){return window.DEBATE?.schools.includes(id)}
   function badge(o,text) {
     const el=node("span","badge",text);
     if (o) el.dataset.id=o.id;
@@ -1027,6 +1036,8 @@ let bookTrail=[];
       if (o.url) foot.append(link("进入课程 ↗",o.url,o,"go"));
       else foot.append(muted(share?"分享样例未附课程":"课程文件缺失"));
     }
+    const played=debated(o.school)?o.school+"/"+o.code:window.DEBATE?.also[o.school+"/"+o.code];
+    if(played) foot.append(debateLink(o,"#"+played,"推演 ↗"));
     if(o.school==="yu") listen.clip(o);
     foot.append(link("讲义阅读",lectureUrl(o),o,"minor"));
     if (!o.plan && o.module) body.append(muted("所属单元 · "+o.module));
@@ -1075,6 +1086,7 @@ let bookTrail=[];
       grid.append(option);
     }
     body.append(grid);
+    if(debated(s.id)) foot.append(debateLink(s,"#"+s.id,"推演 ↗"));
     if(s.id==="P27"){
       const paths=node("div","keywords");
       for(const route of topics.filter(r=>r.id.startsWith("world-") && r.steps.some(v=>v.school==="P27"))){
@@ -1239,7 +1251,7 @@ let bookTrail=[];
     $("#back").textContent="← 返回";
     $("#back").hidden=stack.length===1;
     const paletteKey=o.primary?.id||o.s?.id||(o.type==="school"?o.id:"");
-    sheet.dataset.id=["P28","P29","P30"].includes(paletteKey)?"yan":["P23","P24","P25","P26"].includes(paletteKey)?"P23":["P01","P02","P04"].includes(paletteKey)?"shu":["P11","P12","P16"].includes(paletteKey)?"zhe":["P17","P18","P27"].includes(paletteKey)?"shi":["P20","P21"].includes(paletteKey)?"P19":/^P3[2-9]$/.test(paletteKey)?"P32":paletteKey==="P14"?"P13":paletteKey==="P15"?"yin":paletteKey;
+    sheet.dataset.id=["P28","P29","P30"].includes(paletteKey)?"yan":["P23","P24","P25","P26"].includes(paletteKey)?"P23":["P01","P02","P04"].includes(paletteKey)?"shu":["P11","P12","P16","P40"].includes(paletteKey)?"zhe":["P17","P18","P27"].includes(paletteKey)?"shi":["P20","P21"].includes(paletteKey)?"P19":/^P3[2-9]$/.test(paletteKey)?"P32":/^P4[1-5]$/.test(paletteKey)?"P41":paletteKey==="P14"?"P13":paletteKey==="P15"?"yin":paletteKey;
     $("#sheetTitle").textContent=o.type==="school"&&o.plan?o.name+" · 课程大纲":title(o);
     $("#eyebrow").textContent={
       series:o.type==="series"?o.en+" · "+volumeCount(o):"",formula:"图解 · 热方程",album:"语谱 · 磨耳朵",work:meta("建设项目",o.id),school:o.rows?o.rows.length+(o.plan?" 条规划课程":" 节课"):"",
