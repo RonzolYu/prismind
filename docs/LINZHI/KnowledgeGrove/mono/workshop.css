@@ -1,0 +1,65 @@
+/* 工坊：汇集路线、联读、听力与各实验台的独立页面。 */
+#shop{width:min(1240px,100% - 2 * var(--margin));margin:0 auto;padding:clamp(20px,4vh,56px) 0 70px;min-height:70svh}
+#shop h1{font:normal clamp(31px,3.2vw,46px)/1.35 var(--song);letter-spacing:.1em}
+#shop h1 span{font:italic .5em var(--latin);letter-spacing:.06em;color:var(--sky);margin-left:.5em}
+#shop h1 small{font:17px var(--fang);letter-spacing:.04em;color:var(--soft)}
+#shop h1:focus,#shop section:focus{outline:none}
+.intro p,#reading>p{font:18px/1.8 var(--fang);color:var(--soft);margin-top:12px;max-width:44em;text-wrap:pretty}
+#tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(36px,5vw,84px);margin-top:34px}
+.tool{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 22px;padding:30px 0;border-top:1px solid var(--rule);align-content:start}
+.tool>img{width:58px;height:58px;margin-top:3px}
+.tool h2{font:normal 24px/1.4 var(--song);letter-spacing:.05em}
+.tool h2 a{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.tool h2 a:after{content:"↗";font:18px var(--latin);color:var(--faint);transition:transform .2s}
+.tool h2 a[href^="#"]:after{content:"→"}
+.tool h2 a:hover:after{transform:translate(2px,-2px);color:var(--ink)}
+.tool p{font:17px/1.75 var(--fang);color:var(--soft);margin-top:5px;text-wrap:pretty}
+.tool .amount{font:15px/1.6 var(--song);color:var(--faint);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}
+.chips a{font:16px/32px var(--song);color:var(--sky);border-bottom:1px solid var(--rule)}
+.chips a:hover{border-color:var(--ink);color:var(--ink)}
+#more{margin-top:44px}
+#more h2{font:normal 27px/1.4 var(--song);letter-spacing:.08em;border-bottom:1px solid var(--soft);padding-bottom:12px}
+#benches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3.4vw,54px)}
+.bench{display:block;padding:17px 0;border-bottom:1px solid var(--rule)}
+.bench small{display:block;font:15px/1.5 var(--fang);color:var(--faint)}
+.bench strong{font:normal 19px/1.5 var(--song)}
+.bench strong:after{content:" ↗";color:var(--faint);font-size:15px}
+.bench span{display:block;font:16px/1.65 var(--fang);color:var(--soft)}
+.bench:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+#reading .back{display:inline-block;font:16px/40px var(--song);color:var(--soft)}
+.picker{display:flex;flex-wrap:wrap;gap:6px 20px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.picker:empty{display:none}
+.pickers{margin-top:14px}
+.picker button{font:17px/34px var(--song);color:var(--soft);border-bottom:1px solid transparent}
+.picker button small{font:13px var(--latin);color:var(--faint);margin-left:5px}
+.picker button:hover,.picker button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+#linkQuery{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--soft);font:18px/2.5 var(--song);margin-top:20px;outline-offset:3px}
+#linkQuery::placeholder{color:var(--faint);opacity:1}
+#reading #pairCount{font:15px/1.6 var(--fang);color:var(--faint);margin:12px 0 0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);padding:20px 0;border-bottom:1px solid var(--rule)}
+.pair>i{font:20px/1.5 var(--latin);color:var(--faint);text-align:center}
+.pair a small{display:block;font:15px/1.5 var(--fang);color:var(--faint)}
+.pair a{font:19px/1.55 var(--song)}
+.pair a:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.pair strong{font-weight:normal}
+.pair p{grid-column:1/-1;font:17px/1.75 var(--fang);color:var(--soft);margin-top:7px}
+#morePairs{display:block;margin:26px auto 0;padding:8px 26px;border:1px solid var(--rule);font:16px/1.7 var(--song)}
+#morePairs:hover{border-color:var(--ink)}
+footer.frame a:hover{color:var(--ink)}
+/* 从冬季版进来时沿用它的冷色底。 */
+[data-edition=winter]{--paper:#0d1a27;--sky:#b9dcf1;--soft:#b8c7d3;--faint:#8b9dab;--rule:#274055;--wash:#15293a}
+[data-edition=winter][data-theme=light]{--paper:#f8fbfd;--ink:#17303f;--sky:#2b5d7a;--soft:#3b5160;--faint:#5b6f7c;--rule:#cfdfe8;--wash:#e6f2f8}
+@media(max-width:1000px){#benches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:830px){
+  #shop{padding-top:16px}
+  #tools{grid-template-columns:minmax(0,1fr)}
+  .tool{grid-template-columns:46px minmax(0,1fr);gap:0 16px;padding:23px 0}
+  .tool>img{width:44px;height:44px}
+}
+@media(max-width:600px){
+  #benches{grid-template-columns:minmax(0,1fr)}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .pair>i{text-align:left;line-height:1.3;transform:rotate(90deg);width:1.2em}
+  .chips a{line-height:38px}.picker button{line-height:40px}
+}

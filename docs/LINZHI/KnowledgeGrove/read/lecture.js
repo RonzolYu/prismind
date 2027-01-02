@@ -136,7 +136,7 @@
   function render(l){
     document.title=l.id+'　'+l.title+' · '+book.title+' · '+book.series+' · 知谱 Prismind';
     $('#original').href=l.url;
-    $('#returnShelf').href='../index.html#books/'+[book.slug,book.id,l.module].map(encodeURIComponent).join('/');
+    $('#returnShelf').href='../index.html#books/'+(l.shelf?l.shelf.split('/'):[book.slug,book.id,l.module]).map(encodeURIComponent).join('/');
     index(l);
     const position=lessons.indexOf(l);
     const eyebrow=book.id==='yu'?'语言学习':l.group;

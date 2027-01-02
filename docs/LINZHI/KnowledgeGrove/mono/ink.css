@@ -64,10 +64,10 @@ img.ink{filter:invert(1);transition:filter .36s ease}
 .logo em{font:18px/1 var(--latin);margin:3px 0 0 10px;letter-spacing:.016em;color:var(--sky)}
 .barline nav,.utilities{display:flex;align-items:center}
 .barline nav{gap:clamp(27px,3.2vw,64px)}
-nav button{position:relative;font:17px/42px var(--song);letter-spacing:.065em;white-space:nowrap;color:var(--soft)}
-nav button:after{content:'';position:absolute;bottom:0;left:2px;right:2px;height:1px;background:var(--ink);transform:scaleX(0);transition:transform .32s var(--ease)}
-nav button[aria-pressed=true],nav button:hover,.action:hover{color:var(--ink)}
-nav button[aria-pressed=true]:after,nav button:hover:after{transform:scaleX(1)}
+nav :is(button,a){position:relative;font:17px/42px var(--song);letter-spacing:.065em;white-space:nowrap;color:var(--soft)}
+nav :is(button,a):after{content:'';position:absolute;bottom:0;left:2px;right:2px;height:1px;background:var(--ink);transform:scaleX(0);transition:transform .32s var(--ease)}
+nav button[aria-pressed=true],nav a[aria-current],nav :is(button,a):hover,.action:hover{color:var(--ink)}
+nav button[aria-pressed=true]:after,nav a[aria-current]:after,nav :is(button,a):hover:after{transform:scaleX(1)}
 .utilities{justify-self:end;gap:clamp(4px,.7vw,14px)}
 .utilities>span{width:1px;height:16px;background:var(--rule);margin-inline:5px}
 .action,#reset{width:37px;height:42px;display:grid;place-items:center;color:var(--sky);transition:transform .25s}
@@ -182,7 +182,7 @@ footer.frame button:hover{color:var(--ink)}
 @media(max-width:830px){
   .barline{grid-template-columns:1fr auto;gap:6px;padding:17px 0 10px}
   .barline nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:10px}
-  nav button{font-size:16px}
+  nav :is(button,a){font-size:16px}
   .utilities>span{margin-inline:4px}
   .gate{width:clamp(110px,18vw,149px)}
   #directory{grid-template-columns:repeat(2,1fr);padding-top:12px;min-height:480px;grid-auto-rows:1fr}

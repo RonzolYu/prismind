@@ -50,6 +50,7 @@ function home(){
   <div class="section-head"><div><h2>课程地图</h2><p>点开模块看课题。每课一个实验、一道预测和两道练习，另有四道跨课题。</p></div>
   <a href="#records" class="meter"><span>学习进度　<b>${total()} / 48</b></span>${progress(total(),48)}</a></div>
   <div class="grid modules">${modules.map(([k,t,d],i)=>moduleCard(inGroup(k),k,t,d,i)).join('')}</div>
+  <div class="section-head"><div><h2>补充单元</h2><p>I 刚体与非惯性系，J 原子与多体量子力学，K 测量与误差，共 18 课。单独成册，学习记录也分开保存。</p></div><a class="text-link" href="../supplement/index.html">打开补充单元　↗</a></div>
   <div class="section-head"><div><h2>按问题选课</h2><p>已学过基础微积分和线性代数，可以沿下面三条路线选读。</p></div></div>
   <div class="routes">${[
     ['守恒量能检验数值解吗？','A04 B04 B05 B06 C04'],

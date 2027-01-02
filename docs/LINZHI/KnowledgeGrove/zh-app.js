@@ -25,6 +25,16 @@
     s.rows = lessons.filter(l => l.school===s.id);
     s.main = fields(s.name,s.short,s.id,s.desc,s.terms.split(" "));
   }
+  // 分册只管目录怎样归类。课仍属于原来的课程站，课号、网址、收藏和学习记录都不变。
+  const volumes = (P.volumes||[]).filter(v => v.units).map(v => {
+    const {units,...info} = v;
+    const s = add({...info,spectrum:v.series,english:v.spectrum,terms:""},"school",v.id);
+    s.parts = units.map((u,i) => ({type:"module",s,key:String(i+1),name:u.name,title:u.name,rows:u.rows.map(id => byId.get(id))}));
+    s.rows = s.parts.flatMap(u => u.rows);
+    for (const l of s.rows) l.volume = s;
+    s.main = fields(s.series+" · "+s.name,s.name,s.short,s.english,s.desc);
+    return s;
+  });
   const books = L.books.map(b => {
     add(b,"book",b.id);
     b.chapters = [];
@@ -111,9 +121,9 @@
         put(l,46+(fold(path.title).startsWith(q)?2:0)+(l.s.main.includes(q)?4:0),"相关路径 · "+path.title.split(" · ")[0]);
       } else continue;
       if (exact || q===fold(l.school+l.code) || q===fold((l.s.short||l.s.name)+l.code) || q===fold(l.s.name+l.code) || q===fold(l.code) || q===fold(l.title)) codeHit.add(l.uid);
-      fromSchool.add(l.s.id);
+      fromSchool.add((l.volume||l.s).id);
     }
-    for (const s of schools) {
+    for (const s of [...volumes,...schools]) {
       if (contains(s.main,ts)) put(s,fold(s.name)===q ? 130:100);
       else if (fromSchool.has(s.id)) put(s,55);
     }
@@ -154,7 +164,7 @@
     for (const hits of Object.values(groups)) hits.sort((a,b)=>b.score-a.score || Number(!!a.o.old)-Number(!!b.o.old));
     return groups;
   }
-  window.Grove = {byId, works, schools, lessons, books, chapters, topics, labels, search, fold, empty,
+  window.Grove = {byId, works, schools, volumes, lessons, books, chapters, topics, labels, search, fold, empty,
     share:P.edition==="share"};
 })();
 
@@ -345,8 +355,10 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
   }
   const link=(label,url,o,cls="textBtn")=>external(node("a",cls,label),url,o);
   const spectra=PORTAL.spectra.map(([name,en,desc,ids,group])=>{
-    const members=ids.map(id=>byId.get(id));
-    return {type:"series",name,en,desc,members,group,primary:members[0],size:members.reduce((a,v)=>a+(v.plan?0:v.rows.length),0)};
+    const sites=ids.map(id=>byId.get(id));
+    const shelf=(PORTAL.volumes||[]).filter(v=>v.spectrum===en).map(v=>byId.get(v.id||v.school));
+    const members=shelf.length?shelf:sites;
+    return {type:"series",name,en,desc,members,sites,group,primary:sites[0],size:members.reduce((a,v)=>a+(v.plan?0:v.rows.length),0)};
   });
   // Match the home navigation for direct subject links, including future spectra.
   for(const item of spectra){
@@ -358,22 +370,25 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
     const plan=item.members.reduce((n,s)=>n+(s.plan?s.rows.length:0),0);
     return [item.size?item.size+" 课":"",plan?plan+" 条规划":""].filter(Boolean).join(" · ");
   }
+  // 一册可能取自几个课程站，所以从册内第一课进入。
+  const firstLesson=s=>s.rows[0].url?link("从第一课开始 ↗",s.rows[0].url,s.rows[0],"go"):button("查看第一课",()=>open(s.rows[0]),"go");
   function series(item){
     const list=node("div","collection");
     for(const s of item.members){
       const cell=node("div","subvolume");
       cell.dataset.school=s.id;
-      const pic=svg("spec-"+s.id);
+      const pic=svg("spec-"+(s.icon||s.id));
       const details=node("div","info");
       const name=s.plan?"研究方法与写作":s.name.replace(/^.谱 · /u,"");
       details.append(button(name,()=>open(s),"volumeName"),muted(s.plan?"从提出问题、设计研究到写作与发表。":s.desc));
       const actions=node("div","actions");
       const choose=button(modulesFor(s).length+" 个大类 · "+s.rows.length+(s.plan?" 篇":" 课"),()=>open(s),"minor");
-      actions.append(bookmark(s),choose,s.plan?link("研究方法手册 ↗",s.outline,s,"go"):link("进入学习 ↗",s.site,s,"go"));
+      actions.append(bookmark(s),choose,s.plan?link("研究方法手册 ↗",s.outline,s,"go"):s.parts?firstLesson(s):link("进入学习 ↗",s.site,s,"go"));
       cell.append(pic,details,actions);
       list.append(cell);
     }
     body.append(list);
+    if(item.primary.id==="yu") foot.append(link("语谱首页 ↗",item.primary.site,item.primary,"minor"),button("磨耳朵 · 选课试听",listen.toHub,"go"));
     if(window.DEBATE?.spectrum===item.en){
       subhead("推演");
       body.append(detailLine(debateLink(item.primary,"","与哲学家对话 ↗"),muted(window.DEBATE.count+" 课"),"坐到哲学家对面，或者坐到他的位子上。每次选一句话，一步步推出这一课的思想。"),
@@ -398,7 +413,7 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
           body.append(detailLine(el,muted(p.steps.length+" 步"),p.summary));
         }
       }
-      const intro=byId.get("zhi");
+      const intro=byId.get("algorhythm/ai")||byId.get("zhi");
       if(intro)foot.append(button("码谱基础",()=>open(intro),"minor"));
       const project=byId.get("P26");
       if(project)foot.append(link("软件工程 · 交互实验 ↗",project.site+"#lab",project,"go"));
@@ -409,7 +424,7 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
   function debated(id){return window.DEBATE?.schools.includes(id)}
   function badge(o,text) {
     const el=node("span","badge",text);
-    if (o) el.dataset.id=o.id;
+    if (o) el.dataset.id=o.home||o.id;
     return el;
   }
   function row({o,why="",inModule=false}) {
@@ -723,13 +738,6 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
     }
     return grid;
   }
-  function languagePicker(){
-    $('#sheetTitle').textContent='选择语言';
-    $('#eyebrow').textContent=meta('语谱 Linguaria',languages.size+' 门语言');
-    body.append(languageOptions());
-    foot.append(link('语谱首页 ↗',languageSchool.site,languageSchool,'minor'),
-      button('磨耳朵 · 多语混听',listen.toHub,'go'));
-  }
   // 总检索或收藏命中不同语言时，先按语种给出入口。只显示当前命中的课。
   function splitLanguages(section,hits){
     const matched=hits.filter(hit=>hit.o.school==='yu');
@@ -754,8 +762,6 @@ function setupListening({node,button,heading,muted,link,open,changeTab,results,b
   }
   function languageDirectory(lang){
     const state=stack.at(-1);
-    const fromPicker=stack.at(-2)?.o===languageSchool;
-    if(fromPicker)$('#back').textContent='← 选择语言';
     $('#eyebrow').textContent=meta('语谱',lang.partial?'匹配 '+lang.rows.length+' 课':lang.rows.length+' 课');
     $('#sheetTitle').append(localName(lang));
     const tools=node('div','languageTools');
@@ -804,9 +810,11 @@ let bookTrail=[];
   const bookHash=(trail=bookTrail)=>['#books',...trail.map(encodeURIComponent)].join('/');
   const lectureUrl=o=>(o.school==='P01'?$('#featureText').href.split('#')[0]:'read/'+o.school+'.html')+'#'+encodeURIComponent(o.code);
   const volumeName=s=>s.id==='yan'?'研究方法手册':s.id==='yu'?'十一门语言':s.name.replace(s.spectrum+' · ','');
+  const shelfKey=s=>s.id.split('/').pop();
   function showBooks(){
     const spec=spectra.find(item=>item.en.toLowerCase()===bookTrail[0]);
-    const book=spec?.members.find(s=>s.id===bookTrail[1]);
+    // 分册编号形如 sumphony/analysis，地址里只写后半。旧地址里的课程站编号照常可用。
+    const book=spec&&(spec.members.find(s=>shelfKey(s)===bookTrail[1])||spec.sites?.find(s=>s.id===bookTrail[1]));
     const unit=book&&modulesFor(book).find(m=>m.key===bookTrail[2]);
     const labels=['全部子谱',spec?.name,book&&volumeName(book),unit?.name].filter(Boolean);
     bookTrail=bookTrail.slice(0,labels.length-1);
@@ -858,10 +866,10 @@ let bookTrail=[];
       return found.length;
     }
     const choices=book?modulesFor(book):spec?spec.members:spectra;
-    section.append(heading(subtitle,meta(choices.length+(book?' 个大类':spec?' 册':' 个子谱'),!spec?schools.length+' 册':'',amount(scope))));
+    section.append(heading(subtitle,meta(choices.length+(book?' 个大类':spec?' 册':' 个子谱'),!spec?spectra.reduce((n,item)=>n+item.members.length,0)+' 册':'',amount(scope))));
     const grid=node('div','shelfGrid'+(!spec?' spectraGrid':''));
     choices.forEach((item,i)=>{
-      const key=book?item.key:spec?item.id:item.en.toLowerCase();
+      const key=book?item.key:spec?shelfKey(item):item.en.toLowerCase();
       const a=anchor('',[...bookTrail,key],'shelfItem');
       let name,note;
       if(!spec){
@@ -952,16 +960,20 @@ let bookTrail=[];
   let opener;
   function open(o,target=""){
     if (o.type==="chapter") return open(o.b,o);
+    // 语谱以语言为分册。旧的“选择语言”地址打开分册目录，整门语言打开所在分册。
+    const books=spectra.find(s=>s.primary.id==="yu");
+    if (o.id==="yu"&&books.members.length>1) o=books;
+    if (o.type==="language"&&!o.partial) o=books.members.find(v=>v.language===o.name)||o;
     if (!stack.length) opener=document.activeElement;
     if (stack.length) {
       const state=stack.at(-1);
       state.y=body.scrollTop;
       state.expanded=$$("details",body).map(d=>d.open);
       if(state.o.type==="series"&&o.type==="school")state.bookId=o.id;
-      if(state.o.type==="module"&&o.s===state.o.s)state.lessonId=o.uid;
+      if(state.o.type==="module"&&state.o.rows.includes(o))state.lessonId=o.uid;
     }
     // A reference from a book can point at one particular lesson inside a category.
-    const selected=o.type==="school"&&target&&o.id!=="yu"&&byId.get(o.id+"/"+target);
+    const selected=o.type==="school"&&target&&o.id!=="yu"&&byId.get(o.parts?target:o.id+"/"+target);
     const unit=selected&&modulesFor(o).find(u=>u.rows.includes(selected));
     if(unit){
       if(stack.at(-2)?.o===unit&&stack.at(-1).o===selected){
@@ -1032,7 +1044,7 @@ let bookTrail=[];
       body.append(info,muted("打开下方「研谱手册」即可点选作答，查看每项理由。"),reference);
       foot.append(button("查看模块大纲",()=>open(o.s,o.code),"go"),link("研谱手册 ↗",o.s.outline+"#"+o.code,o,"minor"));
     } else {
-      if (o.school==="yu" && stack.at(-2)?.o.type!=="language") foot.append(button(languageOf(o)+"目录",()=>open(languages.get(languageOf(o))),"minor"));
+      
       if (o.url) foot.append(link("进入课程 ↗",o.url,o,"go"));
       else foot.append(muted(share?"分享样例未附课程":"课程文件缺失"));
     }
@@ -1041,6 +1053,7 @@ let bookTrail=[];
     if(o.school==="yu") listen.clip(o);
     foot.append(link("讲义阅读",lectureUrl(o),o,"minor"));
     if (!o.plan && o.module) body.append(muted("所属单元 · "+o.module));
+    if (o.volume) body.append(button("所在分册 · "+o.volume.name,()=>open(o.volume,o.uid)));
     if(!o.plan && o.summary) body.append(node("p","task",o.summary));
     if(o.extras.length){
       const tools=node("div","keywords");
@@ -1063,17 +1076,15 @@ let bookTrail=[];
     cross(o);
   }
   function school(s,target) {
-    if(s.id==="yu")return languagePicker();
     const units=modulesFor(s);
-    const label=s.id==="yu"?"语言":"大类";
     const measure=s.plan?" 篇":" 课";
-    $("#eyebrow").textContent=meta(s.spectrum||s.name,units.length+(s.id==="yu"?" 门语言":" 个大类"),s.rows.length+measure);
+    $("#eyebrow").textContent=meta(s.spectrum||s.name,units.length+" 个大类",s.rows.length+measure);
     const name=s.plan?"研究方法与写作":s.name.replace(/^.谱 · /u,"");
-    $("#sheetTitle").textContent=s.id==="yu"?"选择语言":name===s.spectrum?"选择大类":name;
+    $("#sheetTitle").textContent=name===s.spectrum?"选择大类":name;
     if(stack.at(-2)?.o.type==="series")$("#back").textContent="← 选择分册";
     const grid=node("div","moduleOptions");
     grid.setAttribute("role","group");
-    grid.setAttribute("aria-label","选择"+label);
+    grid.setAttribute("aria-label","选择大类");
     for(const unit of units){
       const option=button("",()=>{
         stack.at(-1).moduleKey=unit.key;
@@ -1081,11 +1092,23 @@ let bookTrail=[];
       },"moduleOption");
       option.dataset.module=unit.key;
       option.setAttribute("aria-label",meta(unit.title,unit.rows.length+measure));
-      if(s.id!=="yu")option.append(node("span","moduleCode",unit.key));
+      option.append(node("span","moduleCode",unit.key));
       option.append(node("strong","",unit.name),node("small","",unit.rows.length+measure),svg("right"));
       grid.append(option);
     }
     body.append(grid);
+    if(s.language){
+      const whole={type:"module",s,key:"all",name:"全部课时",title:"全部课时",rows:s.rows,parts:units};
+      body.append(button("在"+s.rows.length+" 课中查找　→",()=>open(whole),"minor wholeBook"));
+      foot.append(...languageLinks(s));
+    }
+    const shelves=s.parts?[]:[...new Set(s.rows.map(l=>l.volume).filter(Boolean))];
+    if(shelves.length){
+      subhead("按主题分册");
+      const list=node("div","keywords");
+      for(const v of shelves)list.append(button(v.name,()=>open(v),"minor"));
+      body.append(muted("这里是原课程站的目录。这些课已按主题编入下面的分册，课号和学习记录不变。"),list);
+    }
     if(debated(s.id)) foot.append(debateLink(s,"#"+s.id,"推演 ↗"));
     if(s.id==="P27"){
       const paths=node("div","keywords");
@@ -1096,7 +1119,7 @@ let bookTrail=[];
       }
       if(paths.childNodes.length){subhead("专题学习路线");body.append(paths)}
     }
-    if(devShelf && s.id==="zhi"){
+    if(devShelf && (s.id==="zhi"||s.id==="algorhythm/ai")){
       const jump=button("程谱 · 软件开发与工程实践　→",()=>open(devShelf),"minor");
       jump.dataset.devscore="open";
       body.append(detailLine(jump,null,"操作系统、前端、后端和软件工程，共 "+devShelf.size+" 讲。"));
@@ -1110,11 +1133,18 @@ let bookTrail=[];
       body.append(button("查看程谱四册与学习路线",()=>open(devShelf),"minor"));
     if (!s.plan) {
       if(s.site) foot.append(link("进入学习 ↗",s.site,s,"go"));
+      else if(s.parts && !s.language) foot.append(firstLesson(s));
     }else if(s.outline) foot.append(link("浏览研谱手册 ↗",s.outline,s,"go"));
+  }
+  function languageLinks(s){
+    const track=window.LISTENING.tracks.find(t=>t.language===s.language);
+    const home=byId.get("yu"), book=s.rows[0].url?.split(/[?#]/)[0];
+    return [track&&link("单语连听 ↗",track.site,home,"minor"),book&&link(s.name+"课本 ↗",book,home,"go")].filter(Boolean);
   }
   // Published replacements may have a different subtitle inside the same lettered unit.
   const moduleCache=new Map();
   function modulesFor(s){
+    if(s.parts)return s.parts;
     if(moduleCache.has(s))return moduleCache.get(s);
     const groups=new Map();
     for(const lesson of s.rows){
@@ -1134,7 +1164,7 @@ let bookTrail=[];
   function moduleDirectory(unit,target){
     const {s,rows}=unit,state=stack.at(-1);
     const measure=s.plan?" 篇":" 课";
-    $("#back").textContent=s.id==="yu"?"← 选择语言":"← 选择大类";
+    $("#back").textContent="← 选择大类";
     $("#eyebrow").textContent=meta(s.plan?"研究方法与写作":s.name,rows.length+measure);
     const tools=node("div","moduleTools");
     const searchBox=node("input","moduleSearch");
@@ -1156,9 +1186,12 @@ let bookTrail=[];
         words.every(w=>l.main.includes(w)||l.full.includes(w)));
       count.textContent=words.length?matches.length+" / "+rows.length+measure:rows.length+measure;
       list.replaceChildren();
+      let part;
       for(const l of matches){
+        const now=unit.parts?.find(u=>u.rows.includes(l));
+        if(now&&now!==part){part=now;list.append(node("h3","",now.key+"　"+now.name))}
         const line=row({o:l,inModule:true});
-        if(l.code===target)line.classList.add("selected");
+        if(l.code===target||l.uid===target)line.classList.add("selected");
         list.append(line);
       }
       if(!matches.length){
@@ -1169,7 +1202,11 @@ let bookTrail=[];
     searchBox.addEventListener("input",update);
     update();
     if(s.plan&&s.outline)foot.append(link("研谱手册 ↗",s.outline+"#"+rows[0].code,s,"go"));
-    else if(s.site)foot.append(link("进入学习 ↗",s.site,s,"go"));
+    else{
+      if(s.language)foot.append(...languageLinks(s));
+      const home=s.language?null:s.parts?(rows.every(l=>l.s===rows[0].s)?rows[0].s:null):s;
+      if(home?.site)foot.append(link("进入学习 ↗",home.site,home,"go"));
+    }
   }
   const routeResponses=new Map();
   function routeFacts(p){
@@ -1250,8 +1287,8 @@ let bookTrail=[];
     body.replaceChildren(); foot.replaceChildren();
     $("#back").textContent="← 返回";
     $("#back").hidden=stack.length===1;
-    const paletteKey=o.primary?.id||o.s?.id||(o.type==="school"?o.id:"");
-    sheet.dataset.id=["P28","P29","P30"].includes(paletteKey)?"yan":["P23","P24","P25","P26"].includes(paletteKey)?"P23":["P01","P02","P04"].includes(paletteKey)?"shu":["P11","P12","P16","P40"].includes(paletteKey)?"zhe":["P17","P18","P27"].includes(paletteKey)?"shi":["P20","P21"].includes(paletteKey)?"P19":/^P3[2-9]$/.test(paletteKey)?"P32":/^P4[1-5]$/.test(paletteKey)?"P41":paletteKey==="P14"?"P13":paletteKey==="P15"?"yin":paletteKey;
+    const paletteKey=o.home||o.s?.home||o.primary?.id||o.s?.id||(o.type==="school"?o.id:"");
+    sheet.dataset.id=["P28","P29","P30"].includes(paletteKey)?"yan":["P23","P24","P25","P26"].includes(paletteKey)?"P23":["P01","P02","P04","P47"].includes(paletteKey)?"shu":["P11","P12","P16","P40"].includes(paletteKey)?"zhe":["P17","P18","P27"].includes(paletteKey)?"shi":["P20","P21"].includes(paletteKey)?"P19":/^P3[2-9]$/.test(paletteKey)?"P32":/^P4[1-5]$/.test(paletteKey)?"P41":/^P5[2-5]$/.test(paletteKey)?"P03":paletteKey==="P46"?"zhi":paletteKey==="P14"?"P13":paletteKey==="P15"?"yin":paletteKey;
     $("#sheetTitle").textContent=o.type==="school"&&o.plan?o.name+" · 课程大纲":title(o);
     $("#eyebrow").textContent={
       series:o.type==="series"?o.en+" · "+volumeCount(o):"",formula:"图解 · 热方程",album:"语谱 · 磨耳朵",work:meta("建设项目",o.id),school:o.rows?o.rows.length+(o.plan?" 条规划课程":" 节课"):"",

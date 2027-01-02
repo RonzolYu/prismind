@@ -1,0 +1,11 @@
+/* 物谱新册的黑白版样式，登记时复制成 course-src/P52.css 至 P55.css。图中只留一种强调色，其余靠线型区分，暗色外观改变量。 */
+@import url("P32.css");
+html[data-ink]{--g-ink:#111;--g-soft:#555;--g-hair:#b5b5b5;--g-paper:#fff;--g-pos:#a14423;--g-neg:#111;--g-sum:#111}
+html[data-ink=dark]{--g-ink:#f2f2f2;--g-soft:#b9b9b9;--g-hair:#5c5c5c;--g-paper:#111;--g-pos:#ef9a76;--g-neg:#f2f2f2;--g-sum:#f2f2f2}
+html[data-ink] :is(.stage,.pair,.stills,.intro) :is(svg,img){filter:none;mix-blend-mode:normal;border-color:var(--m-line);border-radius:0}
+html[data-ink] .intro img{filter:brightness(1.08)}html[data-ink=dark] .intro img{filter:brightness(1.08) invert(1) hue-rotate(180deg)}
+html[data-ink] .thm{background:none;border:1px solid var(--m-line);border-left:3px solid var(--m-fg)}
+html[data-ink] :is(.key,.nums dt,.tune,.ctl,.told,.say){font-family:var(--m-hei)}
+html[data-ink] .tune output{color:var(--m-fg)}html[data-ink] .tune input{accent-color:var(--m-fg)}
+html[data-ink] .lab button{border-radius:0}html[data-ink] .lab button[aria-pressed=true]{background:var(--m-fg);color:var(--m-bg);border-color:var(--m-fg)}
+html[data-ink] .prf:after{background:var(--m-fg)}

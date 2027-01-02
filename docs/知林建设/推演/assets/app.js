@@ -42,7 +42,7 @@
   const deed = lic => { const m = lic.match(/^CC (BY(?:-SA)?) ([\d.]+)(?: (de))?$/); return m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? m[3] + '/' : ''}` : lic === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : ''; };
   const licence = lic => deed(lic) ? `<a href="${deed(lic)}" target="_blank" rel="noopener noreferrer">${esc(lic)}</a>` : esc(lic);
   const credit = c => c.blank ? '没有可确认授权的图像，用示意轮廓代替' : `${esc(c.work)}${c.by ? '，' + esc(c.by) : ''}${c.date ? '，' + esc(c.date) : ''}。${licence(c.lic)}`;
-  const sources = () => `<div class="sources"><p>各图是据所列原件重新描摹的线描，已作简化与补笔，不是原件。原件与授权见所附页面，须注明作者或相同方式共享的，描摹图照原件授权使用。标“代像”的，是没有可用的本人图像，借用旧画。</p><ol>${Object.entries(CAST).map(([n, c]) => `<li><b>${esc(n)}</b><span>${c.stand && !c.blank ? '代像：' : ''}${credit(c)}${c.page ? ` <a href="${esc(c.page)}" target="_blank" rel="noopener noreferrer">原件 ↗</a>` : ''}</span></li>`).join('')}</ol></div>`;
+  const sources = () => `<div class="sources"><p>各图取自所列原件，改成了黑白白底：去掉背景，减轻颗粒与纹理，统一明暗与取景，没有重画面容。原件与授权见所附页面，须注明作者或相同方式共享的，改后的图照原件授权使用。标“代像”的，是没有可用的本人图像，借用旧画。</p><ol>${Object.entries(CAST).map(([n, c]) => `<li><b>${esc(n)}</b><span>${c.stand && !c.blank ? '代像：' : ''}${credit(c)}${c.page ? ` <a href="${esc(c.page)}" target="_blank" rel="noopener noreferrer">原件 ↗</a>` : ''}</span></li>`).join('')}</ol></div>`;
   const role = l => l.foe ? `你是${esc(l.who)}，对面是${esc(l.foe)}` : `与${esc(l.who)}对谈`;
   function people() {
     const who = new Map([['你', order.map(find)]]);

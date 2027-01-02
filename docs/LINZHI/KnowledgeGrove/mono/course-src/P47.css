@@ -1,0 +1,10 @@
+/* 本科数学五册的黑白版样式。演示只留一种强调色，暗色外观改变量。登记时复制成 course-src/P47.css 至 P51.css。 */
+@import url("P32.css");
+html[data-ink]{--v-paper:#fff;--v-ink:#111;--v-soft:#555;--v-line:#9a9a9a}
+html[data-ink=dark]{--v-paper:#111;--v-ink:#f2f2f2;--v-soft:#b9b9b9;--v-line:#777;--v-bluel:#79b4d3;--v-blue:#1f3540;--v-cur:#e88762;--v-donel:#6fc0af}
+html[data-ink] :is(.screen,.draw,.cards) svg{filter:none;mix-blend-mode:normal}
+html[data-ink] :is(.screen,.draw>div,.cards span){border-color:var(--m-line);border-radius:0}
+html[data-ink] :is(.box,.def){background:none;border:1px solid var(--m-line);border-left:3px solid var(--m-fg)}
+html[data-ink] .proof{border-color:var(--m-line)}
+html[data-ink] :is(.dial,.facts-now dt,.cards,.papers,.later){font-family:var(--m-hei)}
+html[data-ink] .stop{font-family:var(--m-song)}

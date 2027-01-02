@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; connect-src 'none'; form-action 'none'">
+<title>工坊 · 知谱 Prismind</title>
+<script src="mono/theme.js?v=aa5a98f7af6f"></script>
+<link rel="icon" type="image/svg+xml" href="mono/art/signature-white.svg">
+<link rel="stylesheet" href="mono/ink.css?v=fb5ba9feda0d">
+<link rel="stylesheet" href="mono/workshop.css?v=7064a39141af">
+<script defer src="zh-data.js?v=5b9360cd9248"></script>
+<script defer src="mono/workshop.js?v=d137c9cefe2d"></script>
+</head>
+<body>
+<a class="skip" href="#tools">跳至正文</a>
+<header>
+  <div class="barline frame">
+    <a class="logo" data-portal="#home" href="index.html#home" aria-label="返回知谱总谱"><img class="ink" src="mono/art/signature.svg" alt="" width="49" height="31"><strong>知谱</strong><em lang="en">Prismind</em></a>
+    <nav aria-label="工坊导航"><a href="#tools">全部功能</a><a href="#links">跨课联读</a><a href="#more">动手实验</a></nav>
+    <div class="utilities"><button class="action switch" data-theme-toggle aria-label="切换亮色模式"></button></div>
+  </div>
+</header>
+<main id="shop">
+  <p id="load-error">正在载入工坊…</p>
+  <div id="front">
+    <div class="intro"><h1>工坊 <span lang="en">Atelier</span></h1><p>课文以外的练习都在这里：走一条路线，听一段对话，拆一个电路，或者和哲学家谈一谈。</p></div>
+    <section id="tools" aria-label="全部功能" tabindex="-1"></section>
+    <section id="more" aria-labelledby="moreTitle" tabindex="-1"><h2 id="moreTitle">动手实验</h2><div id="benches"></div></section>
+  </div>
+  <section id="reading" hidden aria-labelledby="readingTitle">
+    <a class="back" href="#tools">← 全部功能</a>
+    <h1 id="readingTitle" tabindex="-1">跨课联读 <small id="pairTotal"></small></h1>
+    <p>两节课谈到同一个问题、方法或材料时，这里写明它们为什么相关。先选一个谱，再选和它对读的谱。</p>
+    <div class="pickers"><div class="picker" id="first" role="group" aria-label="选择谱"></div>
+      <div class="picker partner" id="second" role="group" aria-label="选择对读的谱"></div></div>
+    <input id="linkQuery" type="search" placeholder="查找课名、课号或联读理由" aria-label="查找联读" autocomplete="off">
+    <p id="pairCount" role="status"></p>
+    <div id="pairs"></div>
+    <button type="button" id="morePairs" hidden></button>
+  </section>
+</main>
+<footer class="frame"><span id="edition"></span><div><a data-portal="#home" href="index.html#home">返回总谱</a></div></footer>
+</body>
+</html>
