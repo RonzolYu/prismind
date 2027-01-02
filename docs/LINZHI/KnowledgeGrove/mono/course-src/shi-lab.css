@@ -1,0 +1,105 @@
+/* 世谱 · 地图、图例、选区与时序事件保留数据色，界面随书页反相。 */
+:root[data-ink] {
+  --paper:var(--m-bg); --ink:var(--m-fg); --muted:var(--m-soft); --line:var(--m-line);
+  --blue:var(--m-sky); --sea:var(--m-sky); --gold:var(--m-soft); --navy:var(--m-fg);
+  --serif:var(--m-song); --shadow:none
+}
+body {font-family:var(--m-hei)}
+h3,.read .prose,.prose p,.prose li,.prose blockquote {font-family:var(--m-song)}
+.lead,.prose blockquote {font-family:var(--m-fang)}
+#bar,.bar nav,.skip,dialog {background:var(--paper);color:var(--ink)}
+#bar,#bar nav.open {border-bottom:1px solid var(--line)}
+#bar .brand {font:700 clamp(18px,2vw,24px)/1.25 var(--m-song);letter-spacing:.04em;white-space:nowrap}
+button,.btn {transition-property:border-color,opacity,transform}
+.bar .brand,.bar nav a,.bar .tools a,.bar .tools button {color:var(--ink)}
+.brand small,.signature small,.lead,.bar nav a {color:var(--muted)}
+.brand small {letter-spacing:.04em}
+.bar nav .active:after {background:var(--ink);height:1px}
+.bar nav a:hover,.bar a.active,.bar button:hover,.tools a:hover {color:var(--ink)}
+.tools>a {border-color:var(--line)}
+button,input,select,textarea,.btn,.card,dialog,.tag,.strip span,.rail a,.rail button,.read .task,#toast {
+  border-radius:2px;border-color:var(--line)
+}
+button,input,select,textarea,.btn,.card,.read .task,.prose .scroll {background:var(--paper)}
+button:hover,.btn:hover,th,.tag,#warning,.rail a:hover,.rail .chosen,.prose blockquote,.callout,.strip span {
+  background:var(--m-wash)
+}
+.prose blockquote,.callout {border-inline-start-color:var(--ink)}
+.primary,.tabs .active,#toast,.sourceMap span,.hs-chips button[aria-pressed=true],.hs-ledger thead th,.hs-relief i,.hs-key b {
+  background:var(--ink);color:var(--paper);border-color:var(--ink)
+}
+.primary:hover,.tabs .active:hover {background:var(--muted);color:var(--paper);border-color:var(--muted)}
+.progress {background:var(--line)}
+dialog::backdrop {background:rgba(0,0,0,.62)}
+:focus-visible,.hs-track button:focus-visible {outline-color:var(--ink)}
+.world,.float,.layerTools>button,#playYear,.mapkey {
+  background:var(--paper);color:var(--ink);box-shadow:none;border-color:var(--line);border-radius:2px
+}
+.float,.layerTools>button,.mapkey {border:1px solid var(--line)}
+.locator input::placeholder {color:var(--muted)}
+#hits button:hover,.zooms button:hover,#shut:hover,.layerTools>button:hover,#playYear:hover {background:var(--m-wash)}
+.geo.regionmark,.geo.regionmark i,.regionmark:hover i,.regionmark.picked i,.marker span,#credits {color:#111}
+.geo.regionmark i {font-family:var(--m-hei)}
+.geo.regionmark:hover,.geo.regionmark.picked {background:#111;color:white}
+.marker span,.geo.regionmark i {background:#fff;box-shadow:none}
+#credits {background:rgba(255,255,255,.9);padding:2px 5px}
+.scale input::-webkit-slider-runnable-track {background:var(--line)}
+.scale input::-webkit-slider-thumb {background:var(--ink);border-color:var(--paper);box-shadow:0 0 0 1px var(--ink)}
+.scale input::-moz-range-track {background:var(--line)}
+.scale input::-moz-range-thumb {background:var(--ink);border-color:var(--paper)}
+.scale button {color:var(--muted)}
+.scale button:before {background:var(--muted)}
+.studyCard,.studyCard:first-child {
+  padding-inline:4px;background:var(--paper);color:var(--ink);border:solid var(--line);
+  border-width:1px 0;border-radius:0;box-shadow:none
+}
+.studyCard:first-child .foot,.studyCard:first-child .continue {color:var(--ink)}
+.studyCard:hover {box-shadow:none;transform:none;border-color:var(--ink)}
+.studyCard .sketch {filter:grayscale(1);transition:transform .24s}
+[data-ink=dark] .studyCard .sketch {filter:grayscale(1) invert(1)}
+.studyCard:hover .sketch {transform:translateY(-4px)}
+/* 历史图册、经济实验与政治制度推演。 */
+.hs-facts>div,.hs-ledger,.hs-exhibit,.hs-compact,.hs-print,.press .freeze,.pol-case {
+  background:var(--paper);color:var(--ink);border-color:var(--line)
+}
+.hs-print,.hs-profile figure,.hs-facts,.hs-exhibit,.hs-compact,.hs-chips button,.ec-lab .ec-route,.ec-strip>div,
+.pol-detail,.pol-prompt,.pol-stat,.pol-route span,.pol-cell,.pol-case,.pol-lens .pol-question {border-radius:2px}
+.hs-profile figure,.hs-track:nth-child(even),.hs-ledger th,.hs-ledger tr:hover,.hs-jump,
+.ec-lab .ec-route,.ec-strip>div,.ec-lab .ec-meter,.ec-lab .ec-note,.ec-lab tbody th,
+.press .stack>output,.pol-detail,.pol-prompt,.pol-stat,.pol-route span,.pol-lens .pol-question,.pol-cell.pol-mutual {
+  background:var(--m-wash);border-color:var(--line)
+}
+.hs-track>div,.hs-track i {background:var(--line)}
+.ec-lab .ec-check label:has(:checked),.pol-lab [aria-pressed=true],.pol-theory [aria-pressed=true],.pol-route span.pass {
+  color:var(--ink);border-color:var(--ink);background:var(--m-wash)
+}
+.pol-town button.pol-tile,.pol-town button.pol-tile:hover {color:#111}
+.pol-town button.pol-tile:hover {border-color:#111}
+.ec-fields input:invalid,.ec-lab .ec-error,.ec-practice td input:invalid,
+.pol-set input:invalid,.pol-error,.pol-route span.fail {
+  color:var(--ink);background:var(--m-wash);border-color:var(--ink);border-style:dashed
+}
+.pol-case .kicker,.pol-case p,.press .freeze .kicker {color:var(--muted)}
+.freeze .primary,.freeze .primary[aria-pressed=true] {background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.freeze .primary[aria-pressed=true] {background:var(--m-wash);color:var(--ink)}
+.families>div {background:var(--m-wash);color:var(--ink)}
+[data-ink=dark] .hs-track button[style*="var(--ink)"]>span {color:var(--paper)}
+[data-ink=dark] .hs-event small {color:color-mix(in srgb,var(--event) 33%,white)}
+@media(max-width:360px) {#bar .tools {gap:6px} #bar .tools>a {padding-left:8px}}
+@media print {
+  :root[data-ink] {--paper:#fff;--ink:#000;--muted:#333;--line:#ccc;--blue:#000;--sea:#000}
+}
+@media (max-width:360px) {
+  .layerTools #layers span {display:none}
+  .layerTools #layers {width:37px}
+  .locator {max-width:calc(93% - 90px)}
+  .locator #allPlaces {display:block}
+  .era label {font-size:0;gap:0}
+  .era>.row {flex-wrap:nowrap}
+}
+.sourceMap span,.ec-lab .ec-route,.ec-lab .ec-plot,.hs-relief i,.hs-key b,.hs-track button>span {font-family:var(--m-hei)}
+/* 航线与收益区间图沿用原课件的分色和图例。 */
+.ec-lab .ec-route,.pol-discount svg {
+  background:#fff;color:#111;--ink:#111;--sea:#006e72;--gold:#996024
+}
+[data-ink=dark] .ec-lab .ec-plot line {stroke:var(--line)}

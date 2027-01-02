@@ -1,0 +1,52 @@
+html[data-ink]{
+ --ink:var(--m-fg);--muted:var(--m-soft);--green:var(--m-sky);--soft:var(--m-wash);--line:var(--m-line);--paper:var(--m-bg);
+ --shadow:none;--radius:0px;--mono:Consolas,"Courier New",var(--m-hei)
+}
+html[data-ink] :is(button,.action,input,textarea,select,.hero,.route,.module,.paper,.pageList,.moduleId,.badge,.panel,.result,.lesson .lead,.lead,.side a,.searchkey,details,.options b,.attRef,pre,kbd,dialog,#notice){border-radius:0;box-shadow:none;border-color:var(--line)}
+html[data-ink] :is(button,.action,input,textarea,select,.top,kbd,details,dialog){background:var(--paper);color:var(--ink);border-color:var(--line)}
+html[data-ink] :is(.btn,.light,#notice){background:var(--ink);color:var(--paper)}
+html[data-ink] :is(.action,button):hover{background:var(--soft);color:var(--ink);border-color:var(--m-faint)}
+html[data-ink] :is(.btn,.light):hover{background:var(--muted);color:var(--paper)}
+html[data-ink] :is(.head nav,.searchkey,.eyebrow,.badge,.rowEnd,.moduleId,.crumb,.lessonTabs,.side,.stats,footer,.quickLink){font-family:var(--m-hei)}
+.brand,.head nav .active,.head nav a:hover,a:hover,.formula,.result{color:var(--ink)}
+.brand{gap:0}
+.brand strong,.brand span{font:600 21px var(--m-song);letter-spacing:0}
+.head nav a,.searchkey,.module>svg,.quickLink>svg,.rowEnd,.hero p,.eyebrow,.eyebrow span{color:var(--muted)}
+html[data-ink] .hero{isolation:isolate;background:var(--paper);color:var(--ink);border-block:1px solid var(--line)}
+html[data-ink] .hero:before{content:"";position:absolute;inset:7% 5% 7% auto;width:40%;pointer-events:none;
+ background:transparent url("../art/folio-zhi.svg") center/contain no-repeat;opacity:.68;z-index:-1}
+html[data-ink=dark] .hero:before{filter:invert(1)}
+.hero .heroRead,.hero .heroRead:hover{color:var(--ink)}
+.hero .heroRead:hover,.head nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.eyebrow i{background:var(--line)}
+.rotate span{text-shadow:none}
+html[data-ink] .rotate button{border-radius:50%}
+html[data-ink] :is(.r0,.r1,.r2,.r3,.r4,.route,.module,.badge,[style*="--tint"]){--tint:var(--soft)!important;--c:var(--ink)!important}
+html[data-ink] .route{background:var(--paper)}
+html[data-ink] :is(.route,.module,.cards a):hover{box-shadow:none;border-color:var(--muted);background:var(--soft)}
+.ring{background:conic-gradient(var(--ink) var(--part),var(--line) 0)}
+.ring:before{background:var(--paper)}
+.quickLink,.courseRow{border-color:var(--line)}
+html[data-ink] :is(pre,.panel,.result,.options b,.courseRow:hover,.heat[aria-pressed=true],.attRef:not(:empty)){background:var(--soft)}
+html[data-ink] :is(.lesson .lead,.lead,.heat[aria-pressed=true],.stages .past){border-color:var(--m-faint)}
+dialog::backdrop{background:#000a}
+@media(max-width:960px){.brand span{display:none}}
+@media(max-width:750px){html[data-ink] .hero:before{opacity:.17;width:48%;right:1%}}
+
+html[data-ink] :is(.r0,.r1,.r2,.r3,.r4,.badge,.route){--color:var(--ink)}
+html[data-ink] .routeArt{filter:grayscale(1)}
+html[data-ink] .head .active:after{border-radius:0}
+@media(min-width:761px){html[data-ink] .hero:before{opacity:.45;right:9%;width:33%}}
+html[data-ink] .heat[data-row]>span{
+ background:color-mix(in srgb,var(--ink) var(--weight,8%),var(--paper))!important;
+ color:var(--ink)!important;border-radius:0
+}
+html[data-ink=dark] .heat[data-row]>span.ink-night-heavy,html[data-ink=light] .heat[data-row]>span.ink-day-heavy{color:var(--paper)!important}
+html[data-ink] .heat[data-row]>span.ink-mask{
+ background:repeating-linear-gradient(135deg,var(--paper) 0 5px,var(--line) 5px 6px)!important
+}
+html[data-ink] .options button.picked{border-color:var(--ink);background:var(--soft)}
+html[data-ink=dark] .lab :is(figure,div)>span[style^="color:"]{filter:brightness(1.7)}
+html[data-ink=dark] .lab svg[role=img] [stroke^="#"]{filter:brightness(1.32)}
+html[data-ink] .lab svg[role=img] text{font-family:var(--m-hei)}
+

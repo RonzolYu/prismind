@@ -61,6 +61,8 @@
       desc:'听音、听旋律、听和声，也练视唱与打拍，可以开麦核对音高。',chips:[]},
     {id:'circuit',name:'电路实验台',art:'folio-P13',school:'P13',hash:'#bench',
       desc:'拖动元件连成电路，看电压、电流和波形怎样变化。',chips:[['公式速查','#lookup']]},
+    {id:'interview',name:'模拟面试',art:'folio-P31',school:'P31',hash:'#mock',
+      desc:'教师资格面试从抽题练到答辩：备课、两道规定问题、试讲、追问，练完只改一处。',chips:[['单练试讲','#mock/teach'],['抽两题','#pair']]},
     window.DEBATE&&{id:'dialogue',name:'哲学对话',art:'folio-zhe',url:original(window.DEBATE.url),amount:window.DEBATE.count+' 课',
       desc:'坐到哲学家对面，或者坐到他的位子上。每次选一句话，一步步推出这一课的思想。',
       chips:[['神学',original(window.DEBATE.url)+'#shen'],['马列毛',original(window.DEBATE.url)+'#ma']]}
@@ -101,17 +103,96 @@
     ['P31','抽两题','#pair','随机抽两道面试题，限时连答。'],
     ['P20','公式图鉴','#atlas','查魔方的 OLL 与 PLL 公式。'],
     ['P33','转头看光影','#lesson/B01','转动头像、换光源，看面部明暗。'],
-    ['P37','换背景看颜色','#lesson/A02','同一块颜色放在不同背景上。']
+    ['P37','换背景看颜色','#lesson/A02','同一块颜色放在不同背景上。'],
+    ['P47','曲面、向量与若尔当块','#bench','移动平面、向量和坐标轴，看截线、线性相关与反复作用的结果。'],
+    ['zhi','三个词的注意力','#F04/lab','改一个词的值，看输出变了而权重没有变。'],
+    ['zhi','上下文与键值缓存','#F12/lab','改上下文长度，看缓存省下多少重复计算。'],
+    ['zhi','梯度下降的步长','#D06/lab','调步长，看损失是下降、来回摆动还是发散。'],
+    ['zhi','决策阈值','#D09/lab','移动阈值，看误报和漏报怎样此消彼长。'],
+    ['zhi','全部实验','#labs','从操作系统到科学机器学习，按课挑一个动手改参数。'],
+    ['shi','从选票到席位','#politics/election','同样的选票换一种分配规则，看席位怎样变。'],
+    ['shi','选区怎样划','#politics/district','选票不动，只改分界线，看多数落到谁手里。'],
+    ['shi','谁能组阁','#politics/coalition','改各党席位和过半门槛，看哪些联盟能成立。'],
+    ['shi','同一对港口，两种投影','#data/projection','移动两个港口，比较图上直线与球面最短路。'],
+    ['shi','绕航的成本','#data/route','改运费、天数和时间成本，看哪条航线更便宜。'],
+    ['shi','辛普森悖论','#data/simpson','改两组人数，看分组与合计的结论怎样相反。'],
+    ['shi','新证据怎样改变概率','#data/bayes','换先验和证据强度，看判断该调整多少。'],
+    ['shi','历史年份与地图','#map/EA','拖动年份，看同一年各地发生了什么。'],
+    ['shi','新闻工作台','#news/port','把时间停在当天，看当时能得出什么结论。'],
+    ['P07','四十八个情境','#cases','先作判断，读完后续再判断一次。'],
+    ['yin','两个声音的相位与叠加','#E03/lab','改相位差，看两列波相加还是相消。'],
+    ['yin','谐波与音色','#E04/lab','逐个加上谐波，听音高不变时音色怎样变。'],
+    ['yin','共振与驻波','#E05/lab','改管长和两端开闭，看共振频率怎样移动。'],
+    ['yin','语音分段与共振峰','#E08/lab','在声谱图上选一段元音，读两个共振峰。'],
+    ['yin','滤波与均衡','#E13/lab','切掉高频或低频，听哪些音先变模糊。'],
+    ['P32','第一眼落在哪里','#lesson/A01/lab','一次只改一样，看视线先去哪里。'],
+    ['P34','局部遮盖和全脸覆盖','#lesson/B01/lab','换遮盖方式和光线，比较底色的痕迹。'],
+    ['P35','镜头机位','#lesson/B03/lab','改镜头高低和远近，看脸与肩的比例。'],
+    ['P36','点选衣橱','#lesson/C02/lab','用同一件外套配三个场合。'],
+    ['P38','换一副眼镜','#lesson/C03/lab','换框形、粗细和帽子，看脸上的重点。'],
+    ['P39','香气时间线与香轮','#lesson/D01/lab','拨动时间，看前、中、后调怎样接替。'],
+    ['P41','上半身的肌肉','#lesson/B02/lab','点一块肌肉，看它在哪里、带动什么动作。'],
+    ['P41','皮节','#lesson/A06/lab','点一节神经，看它照看哪一条皮肤。'],
+    ['P42','器官在这里，疼在那里','#lesson/A03/lab','点一个器官，看牵涉痛常出现的位置。'],
+    ['P42','什么时候不能等','#lesson/C01/lab','按部位和急缓查需要就医的信号。'],
+    ['P43','调整一个餐盘','#lesson/C01/lab','比较三种搭配，看少了哪一类食物。'],
+    ['P43','读一张营养标签','#lesson/C02/lab','点标签上的每一项，看它说明什么。'],
+    ['P44','漏服一次以后','#lesson/A04/lab','比较按时、漏服和加倍，看血药浓度曲线。'],
+    ['P44','感冒药里的重复成分','#lesson/C02/lab','一样样加上去，看哪种成分重复了。'],
+    ['P10','找菜与份量换算','#recipes','按手头食材找菜，改人数后照步骤计时。'],
+    ['P10','风味室','#flavor','并排比较两杯，把闻到的和尝到的分开说。']
   ];
+  // 动手实验按领域分组，组内按总谱顺序。#labs 看全部，#labs/society 只看一组。
+  const fold=s=>s.normalize('NFKC').toLowerCase().replace(/[\s\p{P}]+/gu,'');
+  const FEW=9,order=new Map(P.spectra.map(([name],i)=>[name,i]));
+  // 公开站的码谱、世谱、声谱是阅读版，实验单独放在 lab 页。
+  const labSite=(id,hash)=>published&&/^(zhi|shi|yin)$/.test(id)?site(id,'lab/index.html'+hash):site(id,hash);
+  const groups=[['science','科学'],['society','社会'],['art','艺术'],['life','生活']].map(([id,name])=>({id,name,rows:[],open:false}));
   for(const [id,name,hash,note] of benches){
     if(!schools.has(id))continue;
-    const a=anchor('',site(id,hash),'bench');
-    a.append(node('small','',shelf.get(id).name),node('strong','',name),node('span','',note));
-    $('#benches').append(a);
+    const spec=shelf.get(id).name,a=anchor('',labSite(id,hash),'bench');
+    a.append(node('small','',spec),node('strong','',name),node('span','',note));
+    if(spec==='医谱')a.append(node('em','','学习用图，不能代替就诊'));
+    groups.find(g=>g.id===P.spectra[order.get(spec)][4]).rows.push({a,at:order.get(spec),text:fold(spec+name+note)});
   }
+  for(const g of groups){
+    g.rows.sort((x,y)=>x.at-y.at);
+    g.box=node('section','benchGroup');g.box.dataset.group=g.id;
+    const head=node('h3','',g.name),grid=node('div','benchGrid'),more=node('button','','');
+    head.id='labs-'+g.id;g.box.setAttribute('aria-labelledby',head.id);
+    grid.append(...g.rows.map(r=>r.a));more.type='button';g.more=more;
+    more.onclick=()=>{g.open=true;labs();g.rows[FEW].a.focus()};
+    g.box.append(head,grid,more);$('#benches').append(g.box);
+  }
+  const choice=(text,n,on,to)=>{
+    const b=node('button','',text);b.type='button';b.setAttribute('aria-pressed',String(on));
+    b.append(node('small','',String(n)));
+    b.onclick=()=>{location.hash=to};
+    return b;
+  };
+  let group='';
+  const benchCount=groups.reduce((n,g)=>n+g.rows.length,0);
+  function labs(){
+    const words=$('#labQuery').value.split(/\s+/u).map(fold).filter(Boolean);
+    let found=0;
+    for(const g of groups){
+      const all=g.open||group===g.id||words.length>0;
+      let n=0;
+      for(const r of g.rows){
+        const hit=(!group||group===g.id)&&words.every(w=>r.text.includes(w));
+        r.a.hidden=!hit||!all&&n>=FEW;
+        if(hit)n++;
+      }
+      found+=n;g.box.hidden=!n;
+      g.more.hidden=all||n<=FEW;
+      g.more.textContent='展开其余 '+(n-FEW)+' 个';
+    }
+    $('#labCount').textContent=found?(words.length||group?'找到 '+found+' 个实验':''):'没有匹配的实验，请换一个词或分组。';
+    $('#labGroups').replaceChildren(choice('全部',benchCount,!group,'labs'),...groups.map(g=>choice(g.name,g.rows.length,group===g.id,'labs/'+g.id)));
+  }
+  $('#labQuery').oninput=labs;
 
   // 跨课联读：#links、#links/谱、#links/谱/对读的谱
-  const fold=s=>s.normalize('NFKC').toLowerCase().replace(/[\s\p{P}]+/gu,'');
   let first='',second='',shown=30;
   const touch=(x,en)=>x.a.en===en||x.b.en===en;
   const facing=(x,en)=>x.a.en===en?x.b:x.a;
@@ -119,12 +200,6 @@
     const a=anchor('',portal+'#'+encodeURIComponent(l.uid).replace(/%2F/g,'/'));
     a.append(node('small','',[l.name,l.volume,l.code].filter(Boolean).join(' · ')),node('strong','',l.title));
     return a;
-  };
-  const choice=(text,n,on,to)=>{
-    const b=node('button','',text);b.type='button';b.setAttribute('aria-pressed',String(on));
-    b.append(node('small','',String(n)));
-    b.onclick=()=>{location.hash=to};
-    return b;
   };
   function reading(){
     const mine=first?links.filter(x=>touch(x,first)):links;
@@ -168,18 +243,23 @@
     current=view?page:'';
     $('#front').hidden=!!view;$('#grove').hidden=page!=='tree';$('#reading').hidden=page!=='links';
     document.title=(view?view[0]+' · ':'')+'工坊 · 知谱 Prismind';
-    for(const x of document.querySelectorAll('nav a'))x.toggleAttribute('aria-current',view?x.hash==='#'+page:x.hash===(location.hash||'#tools'));
+    const bench=page==='more'||page==='labs',next=page==='labs'&&groups.some(g=>g.id===a)?a:'';
+    const again=page==='labs'&&document.activeElement?.closest('#labGroups');
+    if(!view){group=next;labs()}
+    for(const x of document.querySelectorAll('nav a'))x.toggleAttribute('aria-current',view?x.hash==='#'+page:x.hash===(bench?'#labs':'#tools'));
     if(view){
       if(page==='links'){first=byName.has(a)?a:'';second=first&&byName.has(b)?b:'';shown=30;reading()}
       if(was!==page){window.scrollTo(0,0);$(view[1]).focus({preventScroll:true})}
       if(page==='tree')Tree.show(rest.join('/'));
-    }else if(page==='more'||was){
-      const target=$(page==='more'?'#more':'#tools');
-      if(page==='more')target.scrollIntoView();else window.scrollTo(0,0);
+    }else if(again){
+      $('#labGroups [aria-pressed=true]').focus({preventScroll:true});
+    }else if(bench||was){
+      const target=$(bench?'#more':'#tools');
+      if(bench)target.scrollIntoView();else window.scrollTo(0,0);
       target.focus({preventScroll:true});
     }
   }
-  $('#edition').textContent='工坊　·　'+tools.length+' 项功能，'+$('#benches').children.length+' 个实验';
+  $('#edition').textContent='工坊　·　'+tools.length+' 项功能，'+benchCount+' 个实验';
   $('#load-error').hidden=true;
   addEventListener('hashchange',go);
   go();

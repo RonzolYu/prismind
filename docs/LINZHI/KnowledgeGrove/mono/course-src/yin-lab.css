@@ -1,0 +1,82 @@
+/* 声谱 · 用留白区分音轨、字词和释义，波形与选区仍由播放器绘制。 */
+:root[data-ink] {
+  --ink:var(--m-fg); --muted:var(--m-soft); --line:var(--m-line); --accent:var(--m-sky);
+  --soft:var(--m-wash); --paper:var(--m-bg); --bg:var(--m-bg);
+  font-family:var(--m-hei);
+}
+body {font-family:var(--m-hei)}
+/* 主栏跟随页面自然滚动，侧栏在导航条滚出视口后吸顶。 */
+@media (min-width:1001px) {
+  body {display:grid;grid-template-columns:var(--rail) minmax(0,1fr);grid-template-rows:auto 1fr}
+  #inkbar {grid-column:1/-1}
+  #rail {position:sticky;inset:auto;top:0;align-self:start;height:100vh;height:100dvh}
+  .page {margin-left:0;min-width:0}
+}
+#rail,.bar,.skip:focus,.searchbtn,kbd,dialog {background:var(--paper)}
+.brand,.miniBrand,h1,h2,h3,.term b,.lesson p,.lesson li {font-family:var(--m-song)}
+.brand {white-space:nowrap;font-size:23px}
+#rail nav {margin-top:0}
+#rail nav a {color:var(--muted);border-radius:0;border-inline-start:2px solid transparent;margin-bottom:3px}
+#rail nav a[aria-current] {background:none;color:var(--ink);border-color:currentColor}
+#rail nav a:hover,.lessonList a:hover,.hit:hover {background:var(--soft)}
+progress::-webkit-progress-bar {background:var(--line)}
+.searchbtn,kbd,.intro p,.term span,.time,.fav,.words button {color:var(--muted)}
+.searchbtn:hover,.inlineLink:hover,.bare:hover {color:var(--ink);border-color:var(--ink)}
+.intro p,.pageTitle p {font:17px/1.7 var(--m-fang)}
+.forest {filter:grayscale(1);opacity:.62;border-radius:0}
+[data-ink=dark] .forest {filter:grayscale(1) invert(1)}
+input,select,textarea,.btn,.blind,.ac-lab select,.ac-lab input[type=number],.ac-lab input[type=text] {
+  background:var(--paper);border-color:var(--line);color:var(--ink);border-radius:2px
+}
+:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+dialog,.yc-dialog,.searchbtn,kbd,.panel,.player,.words,.words button,.materials,.result,.hit em,
+#notice:not(:empty),.ac-lab .ac-stats,.ac-lab .ac-blind,.yc :is(.yc-tree,.yc-table,[data-parent],.yc-result),
+.yd-options button,.yd-chips button,.yd-counts span,.yd-feedback,.yd-list,.yd-grid,.yd-scroll {border-radius:2px;box-shadow:none}
+.panel {border-inline:none;border-bottom:0;padding-inline:0}
+.player {border-block:1px solid var(--line);overflow:visible}
+.words {padding:0;background:none}
+.btn:hover,.btn[aria-pressed=true],.words button:hover:not([aria-pressed=true]) {
+  border-color:var(--accent);color:var(--accent);background:var(--soft)
+}
+.words button[aria-pressed=true],.primary,.primary:hover,.btn[aria-pressed=true],
+.play:hover,.play[aria-pressed=true],.ac-lab .btn[aria-pressed=true],
+.yc .btn[aria-pressed=true],.yc .btn[data-yc=publish],
+.yd-list button[aria-pressed=true],.yd-options button[aria-pressed=true],.yd-options button[data-ycheck],
+#notice:not(:empty) {box-shadow:none;color:var(--paper);background:var(--accent);border-color:var(--accent)}
+.primary:hover,.btn[aria-pressed=true]:hover,.play[aria-pressed=true]:hover {background:var(--muted);border-color:var(--muted)}
+.btn:disabled {opacity:.56}
+.track,.track.ko,.track.yue {--color:var(--accent);--tint:var(--soft);border-color:var(--line)}
+.play {border:1px solid var(--line);background:var(--paper)}
+.wave::after {box-shadow:-600px 0 0 600px color-mix(in srgb,var(--paper) 55%,transparent)}
+.fav[aria-pressed=true] svg {fill:currentColor}
+.inlineLink,.yc [data-parent] {border-color:var(--muted)}
+.materials,.result,.wrong,.yc input[readonly],.yc textarea[readonly],.yc th,.yc .yc-align div,.pulse {background:var(--soft)}
+.yc .yc-result,.yc .yc-bits bdi,.right {color:var(--accent)}
+.yd-grid small,.yd-grid dd,.yd-note,.yd-options,.yd-results,.yd-item select {font-family:var(--m-hei)}
+.yd-scroll .yd-miss,.yd-item .yd-error,.yd-feedback.yd-fix,.yc .yc-align .yc-diff,.err {
+  color:var(--ink);background:var(--soft);text-decoration:underline dashed;text-underline-offset:.23em
+}
+.wrong {border-inline-start:3px double var(--ink)}
+.open .page:before,dialog::backdrop,.yc-dialog::backdrop {background:rgba(0,0,0,.62);backdrop-filter:none}
+@media (max-width:1000px) {
+  .open #rail {z-index:102}
+  .open .page:before {z-index:101}
+}
+@media (max-width:600px) {
+  .intro p {font-size:15px}
+  .intro {min-height:118px}
+  .phead .words button {min-height:36px}
+  .lesson p,.lesson li {font-size:17px}
+  .lessonList a {gap:8px}
+}
+@media (max-width:400px) {
+  .bar {gap:7px}
+  .miniBrand {font-size:16px}
+  .searchbtn {min-width:0;overflow:hidden;padding-inline:8px;white-space:nowrap;text-overflow:ellipsis}
+}
+@media (max-width:360px) {
+  .page .bar .searchbtn {font-size:0;line-height:1;gap:6px}
+  .bar .searchbtn::after {content:"搜索";font:14px var(--m-hei)}
+}
+/* 频谱与波形轴由原实验程序直接绘制，固定白色图纸以保证标记对比。 */
+.ac-plot canvas {background:#fff}

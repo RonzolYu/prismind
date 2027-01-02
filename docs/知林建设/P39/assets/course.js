@@ -760,7 +760,7 @@ if (typeof module !== "undefined") module.exports = Figures;
     if (state.last !== code) { state.last = code; save(); }
     live.clear();
     const at = C.shelf.findIndex(x => x[0] === C.id), after = C.shelf[at + 1];
-    return {tone:c.tone, title:l.title, focus:/^(q\d|try)$/.test(sub || "") ? sub : "", html:`${crumb(`<a href="#chapter/${c.code}">${c.title}</a>`)}
+    return {tone:c.tone, title:l.title, focus:/^lab\d*$/.test(sub || "") ? sub === "lab" ? "lab" + l.blocks.findIndex(b => views[b.t]) : sub : /^(q\d|try)$/.test(sub || "") ? sub : "", html:`${crumb(`<a href="#chapter/${c.code}">${c.title}</a>`)}
       <div class="study"><article class="read"><p class="no">${l.code}<span>${l.kind}</span></p><h1>${l.title}</h1>
       <p class="scene">${l.scene}</p>
       <p class="lookfor"><b>看一看</b>${l.look}</p>
@@ -780,7 +780,7 @@ if (typeof module !== "undefined") module.exports = Figures;
   function jump(id) {
     const node = document.getElementById(id);
     if (!node) return;
-    node.focus({preventScroll:true});
+    (node.closest(".lab") || node).focus({preventScroll:true});
     node.scrollIntoView({block:"start"});
   }
   function grade(card, retry) {

@@ -12,6 +12,8 @@
 
 [美谱 Beautone](https://ronzolyu.github.io/prismind/#beautone) 分八册讲审美、发型、护肤化妆、体态、穿搭、配色与品牌，共 84 课。妆效、肤色和布料保留真实颜色，不随明暗主题反色。艺谱原有的八课已并入其中，旧地址会自动转到新课。
 
+[工坊](https://ronzolyu.github.io/prismind/LINZHI/KnowledgeGrove/工坊.html)集中放置各课的互动功能，可按领域浏览或搜索。[教谱](https://ronzolyu.github.io/prismind/知林建设/P31/index.html#mock)设有模拟面试，按备课、规定问题、试讲、答辩依次计时，也可单练其中一段。码谱、世谱和声谱另有实验页，供改参数观察结果。记录只存在本机。
+
 艺谱设有[练耳房](https://ronzolyu.github.io/prismind/LINZHI/Yilin/site/index.html#ear)，可练音级、音程、调式、节奏、旋律听写、和弦、终止式与和弦进行，也可看谱视唱和打拍，每项分三级。麦克风核对音高只在浏览器内计算，不录音，不上传。音色由程序合成。摄影构图与电影语言共 28 课配有例图，可对照裁切、透视、光线、曝光、景深、白平衡、机位与剪接。多数为按课文数值计算的三维渲染，其余取自本项目的生成静帧。
 
 可直接打开[电谱](https://ronzolyu.github.io/prismind/#amplitune)、[程谱](https://ronzolyu.github.io/prismind/#devscore)、[政谱](https://ronzolyu.github.io/prismind/#polis)、[史谱](https://ronzolyu.github.io/prismind/#chronicle)和[游谱](https://ronzolyu.github.io/prismind/#ludotone)。声谱增收世界语言谱系，思谱、世谱和研谱也可按分册浏览。

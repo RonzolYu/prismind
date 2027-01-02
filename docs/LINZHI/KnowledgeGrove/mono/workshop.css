@@ -20,12 +20,23 @@
 .chips a:hover{border-color:var(--ink);color:var(--ink)}
 #more{margin-top:44px}
 #more h2{font:normal 27px/1.4 var(--song);letter-spacing:.08em;border-bottom:1px solid var(--soft);padding-bottom:12px}
-#benches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3.4vw,54px)}
-.bench{display:block;padding:17px 0;border-bottom:1px solid var(--rule)}
+.benchGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3.4vw,54px)}
+.bench:not([hidden]){display:block}
+.bench{padding:17px 0;border-bottom:1px solid var(--rule)}
 .bench small{display:block;font:15px/1.5 var(--fang);color:var(--faint)}
 .bench strong{font:normal 19px/1.5 var(--song)}
 .bench strong:after{content:" ↗";color:var(--faint);font-size:15px}
 .bench span{display:block;font:16px/1.65 var(--fang);color:var(--soft)}
+#more{scroll-margin-top:12px}
+.bench em{display:block;font:14px/1.6 var(--fang);color:var(--faint)}
+.benchGroup h3{font:normal 20px/1.5 var(--song);letter-spacing:.1em;color:var(--soft);margin-top:30px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.benchGroup>button{display:block;margin:18px auto 0;padding:8px 26px;border:1px solid var(--rule);font:16px/1.7 var(--song)}
+.benchGroup>button[hidden]{display:none}
+.benchGroup>button:hover{border-color:var(--ink)}
+.finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,300px);align-items:center;gap:0 36px;border-bottom:1px solid var(--rule)}
+.finder .picker{border:0}
+#labCount{font:15px/1.6 var(--fang);color:var(--faint);margin-top:12px}
+#labCount:empty{display:none}
 .bench:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 .back{display:inline-block;font:16px/40px var(--song);color:var(--soft)}
 .picker{display:flex;flex-wrap:wrap;gap:6px 20px;padding:16px 0;border-bottom:1px solid var(--rule)}
@@ -34,8 +45,9 @@
 .picker button{font:17px/34px var(--song);color:var(--soft);border-bottom:1px solid transparent}
 .picker button small{font:13px var(--latin);color:var(--faint);margin-left:5px}
 .picker button:hover,.picker button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
-#linkQuery{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--soft);font:18px/2.5 var(--song);margin-top:20px;outline-offset:3px}
-#linkQuery::placeholder{color:var(--faint);opacity:1}
+#linkQuery,#labQuery{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--soft);font:18px/2.5 var(--song);margin-top:20px;outline-offset:3px}
+#labQuery{margin-top:0;font-size:17px}
+#linkQuery::placeholder,#labQuery::placeholder{color:var(--faint);opacity:1}
 #reading #pairCount{font:15px/1.6 var(--fang);color:var(--faint);margin:12px 0 0}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);padding:20px 0;border-bottom:1px solid var(--rule)}
 .pair>i{font:20px/1.5 var(--latin);color:var(--faint);text-align:center}
@@ -99,7 +111,7 @@ footer.frame a:hover{color:var(--ink)}
 /* 从冬季版进来时沿用它的冷色底。 */
 [data-edition=winter]{--paper:#0d1a27;--sky:#b9dcf1;--soft:#b8c7d3;--faint:#8b9dab;--rule:#274055;--wash:#15293a}
 [data-edition=winter][data-theme=light]{--paper:#f8fbfd;--ink:#17303f;--sky:#2b5d7a;--soft:#3b5160;--faint:#5b6f7c;--rule:#cfdfe8;--wash:#e6f2f8}
-@media(max-width:1000px){#benches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.benchGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:830px){
   #shop{padding-top:16px}
   #tools{grid-template-columns:minmax(0,1fr)}
@@ -107,7 +119,8 @@ footer.frame a:hover{color:var(--ink)}
   .tool>img{width:44px;height:44px}
 }
 @media(max-width:600px){
-  #benches{grid-template-columns:minmax(0,1fr)}
+  .benchGrid,.finder{grid-template-columns:minmax(0,1fr)}
+  .finder{padding-bottom:14px}
   .pair{grid-template-columns:minmax(0,1fr)}
   .pair>i{text-align:left;line-height:1.3;transform:rotate(90deg);width:1.2em}
   .chips a{line-height:38px}.picker button{line-height:40px}
