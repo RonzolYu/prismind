@@ -27,7 +27,7 @@
 .bench strong:after{content:" ↗";color:var(--faint);font-size:15px}
 .bench span{display:block;font:16px/1.65 var(--fang);color:var(--soft)}
 .bench:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
-#reading .back{display:inline-block;font:16px/40px var(--song);color:var(--soft)}
+.back{display:inline-block;font:16px/40px var(--song);color:var(--soft)}
 .picker{display:flex;flex-wrap:wrap;gap:6px 20px;padding:16px 0;border-bottom:1px solid var(--rule)}
 .picker:empty{display:none}
 .pickers{margin-top:14px}
@@ -47,6 +47,55 @@
 #morePairs{display:block;margin:26px auto 0;padding:8px 26px;border:1px solid var(--rule);font:16px/1.7 var(--song)}
 #morePairs:hover{border-color:var(--ink)}
 footer.frame a:hover{color:var(--ink)}
+/* 知谱树 */
+#grove{overflow-anchor:none}
+#grove .crumbs{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 24px;padding:9px 0;background:var(--paper);font:17px/1.7 var(--fang);color:var(--soft)}
+.crumbs i{font-style:normal;color:var(--faint)}
+.crumbs strong{font:normal 18px/1.6 var(--song);color:var(--ink)}
+.crumbs :is(a,button){font:16px/1.7 var(--song);color:var(--sky);border-bottom:1px solid var(--rule)}
+.crumbs :is(a,button):hover{color:var(--ink);border-color:var(--ink)}
+#grove .view{overflow:auto hidden;margin-inline:calc(-1 * var(--margin));scrollbar-width:thin;scrollbar-color:var(--rule) transparent;touch-action:pan-x pan-y}
+.field{position:relative;overflow:hidden}
+.stem{position:absolute;left:0;top:0;width:0;height:0}
+.stem>svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;stroke:var(--faint);stroke-width:1}
+.stem path.domain{stroke:var(--ink);stroke-width:2}
+.stem path.spectrum{stroke:var(--soft);stroke-width:1.2}
+.stem path.on{stroke:var(--ink);stroke-width:1.8}
+.knot{position:absolute;left:0;top:0;display:flex;align-items:center;gap:11px;width:max-content;white-space:nowrap;font:17px/1.35 var(--song);color:var(--soft);will-change:transform}
+.knot strong{font-weight:normal}
+.knot small{font:14px/1.4 var(--fang);color:var(--faint)}
+.knot:hover,.knot[data-on]{color:var(--ink)}
+.knot:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.knot[data-kind=root]{flex-direction:column;gap:3px;color:var(--ink)}
+.knot[data-kind=root] img{width:84px;height:auto}
+.knot[data-kind=root] strong{font-size:21px;letter-spacing:.2em;text-indent:.2em}
+.knot[data-kind=domain]{flex-direction:column;gap:6px;color:var(--ink);text-align:center}
+.knot[data-kind=domain] img{width:58px;height:58px}
+.knot[data-kind=domain] strong{display:block;font-size:20px;letter-spacing:.06em}
+.knot[data-kind=spectrum]{color:var(--ink);text-align:left}
+.knot[data-kind=spectrum] img{width:40px;height:40px}
+.knot[data-kind=spectrum] strong{display:block;font-size:20px}
+.knot em{font:italic 15px var(--latin);color:var(--sky);margin-left:.5em}
+.knot[data-side=left]:not([data-kind=domain]){flex-direction:row-reverse;text-align:right}
+:is([data-side=up],[data-side=down]).knot[data-kind=spectrum]{flex-direction:column;gap:5px;text-align:center}
+.knot:is([data-kind=volume],[data-kind=unit],[data-kind=lesson])>span{display:flex;align-items:baseline;gap:9px;padding:2px 0}
+.knot[data-side=left]:not([data-kind=domain])>span{flex-direction:row-reverse}
+.knot[data-side=left][data-kind=spectrum]>span{display:block}
+.knot[data-kind=volume]{font-size:18px}
+.knot:is([data-kind=unit],[data-kind=lesson]) strong{max-width:20em;overflow:hidden;text-overflow:ellipsis}
+.knot[data-kind=lesson]>span{flex-direction:row-reverse}
+.knot[data-kind=lesson][data-side=left]>span{flex-direction:row}
+.knot[data-kind=lesson]{font-size:16px}
+[data-small] .knot[data-kind=root] img{width:44px}
+[data-small] .knot[data-kind=root] strong{font-size:16px;letter-spacing:.08em;text-indent:.08em}
+[data-small] .knot[data-kind=domain]{gap:2px}
+[data-small] .knot[data-kind=domain] img{width:36px;height:36px}
+[data-small] .knot[data-kind=domain] strong{font-size:13px;letter-spacing:0}
+[data-small] .knot:is([data-kind=domain],[data-kind=spectrum]) small,[data-small] .knot em{display:none}
+[data-small] .knot[data-kind=spectrum]{flex-direction:column;gap:1px;text-align:center}
+[data-small] .knot[data-kind=spectrum] img{width:28px;height:28px}
+[data-small] .knot[data-kind=spectrum] strong{font-size:16px}
+[data-small] .knot:is([data-kind=volume],[data-kind=unit],[data-kind=lesson]){font-size:16px;min-height:34px}
 /* 从冬季版进来时沿用它的冷色底。 */
 [data-edition=winter]{--paper:#0d1a27;--sky:#b9dcf1;--soft:#b8c7d3;--faint:#8b9dab;--rule:#274055;--wash:#15293a}
 [data-edition=winter][data-theme=light]{--paper:#f8fbfd;--ink:#17303f;--sky:#2b5d7a;--soft:#3b5160;--faint:#5b6f7c;--rule:#cfdfe8;--wash:#e6f2f8}

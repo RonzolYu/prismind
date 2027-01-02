@@ -8,17 +8,18 @@
 <title>工坊 · 知谱 Prismind</title>
 <script src="mono/theme.js?v=aa5a98f7af6f"></script>
 <link rel="icon" type="image/svg+xml" href="mono/art/signature-white.svg">
-<link rel="stylesheet" href="mono/ink.css?v=fb5ba9feda0d">
-<link rel="stylesheet" href="mono/workshop.css?v=7064a39141af">
+<link rel="stylesheet" href="mono/ink.css?v=f56d68badf89">
+<link rel="stylesheet" href="mono/workshop.css?v=1b5bf1ba1270">
 <script defer src="zh-data.js?v=5b9360cd9248"></script>
-<script defer src="mono/workshop.js?v=d137c9cefe2d"></script>
+<script defer src="mono/tree.js?v=210cf9195697"></script>
+<script defer src="mono/workshop.js?v=f5b91bf7d5c3"></script>
 </head>
 <body>
 <a class="skip" href="#tools">跳至正文</a>
 <header>
   <div class="barline frame">
     <a class="logo" data-portal="#home" href="index.html#home" aria-label="返回知谱总谱"><img class="ink" src="mono/art/signature.svg" alt="" width="49" height="31"><strong>知谱</strong><em lang="en">Prismind</em></a>
-    <nav aria-label="工坊导航"><a href="#tools">全部功能</a><a href="#links">跨课联读</a><a href="#more">动手实验</a></nav>
+    <nav aria-label="工坊导航"><a href="#tools">全部功能</a><a href="#tree">知谱树</a><a href="#links">跨课联读</a><a href="#more">动手实验</a></nav>
     <div class="utilities"><button class="action switch" data-theme-toggle aria-label="切换亮色模式"></button></div>
   </div>
 </header>
@@ -29,6 +30,12 @@
     <section id="tools" aria-label="全部功能" tabindex="-1"></section>
     <section id="more" aria-labelledby="moreTitle" tabindex="-1"><h2 id="moreTitle">动手实验</h2><div id="benches"></div></section>
   </div>
+  <section id="grove" hidden aria-labelledby="treeTitle">
+    <a class="back" href="#tools">← 全部功能</a>
+    <h1 id="treeTitle" tabindex="-1">知谱树 <small id="treeTotal"></small></h1>
+    <div class="crumbs" role="status"></div>
+    <div class="view" role="group" aria-label="知谱树，按层展开"></div>
+  </section>
   <section id="reading" hidden aria-labelledby="readingTitle">
     <a class="back" href="#tools">← 全部功能</a>
     <h1 id="readingTitle" tabindex="-1">跨课联读 <small id="pairTotal"></small></h1>

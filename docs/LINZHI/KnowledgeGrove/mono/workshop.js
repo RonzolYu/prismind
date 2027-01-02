@@ -43,7 +43,10 @@
 
   const tracks=[...new Set(T.map(t=>t.track).filter(Boolean))];
   const spoken=window.LISTENING.tracks;
+  const Tree=window.KnowledgeTree;
   const tools=[
+    {id:'tree',name:'知谱树',art:'shop-tree',url:'#tree',amount:Tree.domains+' 个领域，'+Tree.spectra+' 谱，'+Tree.volumes+' 册',
+      desc:'从中心走向全部学科，可以一层层点到每一课。',chips:[]},
     {id:'routes',name:'学习路线',art:'shop-routes',url:portal+'#routes',amount:T.length+' 条',
       desc:'从一个问题出发，按顺序走过几门课。新路线末尾有一道自测题。',
       chips:tracks.map(t=>[t,portal+'#routes/'+T.find(x=>x.track===t).id])},
@@ -155,16 +158,21 @@
   $('#pairTotal').textContent=links.length+' 对';
   $('#linkQuery').oninput=()=>{shown=30;list()};
   $('#morePairs').onclick=()=>{shown+=30;list()};
+  Tree.mount($('#grove'),portal);
+  $('#treeTotal').textContent=Tree.domains+' 个领域，'+Tree.spectra+' 谱';
+  const views={tree:['知谱树','#treeTitle'],links:['跨课联读','#readingTitle']};
+  let current='';
   function go(){
-    const [page,a='',b='']=decodeURIComponent(location.hash.slice(1)).split('/');
-    const open=page==='links',was=!$('#reading').hidden;
-    $('#front').hidden=open;$('#reading').hidden=!open;
-    document.title=(open?'跨课联读 · ':'')+'工坊 · 知谱 Prismind';
-    for(const x of document.querySelectorAll('nav a'))x.toggleAttribute('aria-current',open?x.hash==='#links':x.hash===(location.hash||'#tools'));
-    if(open){
-      first=byName.has(a)?a:'';second=first&&byName.has(b)?b:'';shown=30;
-      reading();
-      if(!was){window.scrollTo(0,0);$('#readingTitle').focus({preventScroll:true})}
+    const [page,...rest]=decodeURIComponent(location.hash.slice(1)).split('/'),[a='',b='']=rest;
+    const view=views[page],was=current;
+    current=view?page:'';
+    $('#front').hidden=!!view;$('#grove').hidden=page!=='tree';$('#reading').hidden=page!=='links';
+    document.title=(view?view[0]+' · ':'')+'工坊 · 知谱 Prismind';
+    for(const x of document.querySelectorAll('nav a'))x.toggleAttribute('aria-current',view?x.hash==='#'+page:x.hash===(location.hash||'#tools'));
+    if(view){
+      if(page==='links'){first=byName.has(a)?a:'';second=first&&byName.has(b)?b:'';shown=30;reading()}
+      if(was!==page){window.scrollTo(0,0);$(view[1]).focus({preventScroll:true})}
+      if(page==='tree')Tree.show(rest.join('/'));
     }else if(page==='more'||was){
       const target=$(page==='more'?'#more':'#tools');
       if(page==='more')target.scrollIntoView();else window.scrollTo(0,0);
